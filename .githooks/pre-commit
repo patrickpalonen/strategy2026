@@ -1,0 +1,33 @@
+#!/bin/sh
+# Blocks commits that contain .env files or strings that look like API keys.
+# Enable once per clone:  git config core.hooksPath .githooks
+
+fail=0
+
+# 1. Block .env files (except .env.example)
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$f" in
+    .env.example) ;;
+    .env|.env.*|*/.env|*/.env.*|.streamlit/secrets.toml)
+      echo "✗ Refusing to commit secrets file: $f"; fail=1 ;;
+  esac
+done
+
+# 2. Block added lines that look like keys
+if git diff --cached -U0 | grep -E '^\+' | grep -v '^+++' \
+   | grep -qE '(eevo_sk_[A-Za-z0-9_-]{8,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-or-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,})'; then
+  echo "✗ A staged change looks like it contains an API key. Move it to .env."
+  fail=1
+fi
+
+# 3. Block a real value assigned to any *_API_KEY variable (e.g. OPENROUTER_API_KEY=abc...)
+if git diff --cached -U0 | grep -E '^\+' | grep -v '^+++' \
+   | grep -qE '[A-Z_]*API_KEY[ ]*[=:][ ]*["'"'"']?[A-Za-z0-9_-]{16,}'; then
+  echo "✗ A staged change assigns a value to an *_API_KEY variable. Keep it only in .env."
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "Commit blocked by .githooks/pre-commit. Bypass only if you are SURE: git commit --no-verify"
+  exit 1
+fi

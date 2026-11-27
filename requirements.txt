@@ -1,0 +1,12 @@
+# Shared file: add new deps on their own line at the end of the right section to avoid conflicts.
+
+# UI (Workstream B)
+streamlit>=1.40
+
+# Core (Workstream A)
+openai>=1.50        # OpenAI Python SDK, pointed at OpenRouter's OpenAI-compatible API
+httpx>=0.27
+python-dotenv>=1.0
+
+# Dev
+pytest>=8.0

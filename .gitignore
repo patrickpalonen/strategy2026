@@ -1,0 +1,47 @@
+# ── Secrets: NEVER commit these ─────────────────────────────
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials*.json
+service-account*.json
+# MCP client configs can hold tokens (e.g. the hackathon MCP hub); share a redacted *.example.json instead
+.mcp.json
+mcp*.json
+!*.example.json
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# ── Local data / caches ─────────────────────────────────────
+data/cache/
+data/raw/
+data/private/
+*.sqlite
+*.db
+*.log
+
+# ── Editors / OS ────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Claude Code personal settings (shared ones stay committed) ─
+.claude/settings.local.json
+CLAUDE.local.md
