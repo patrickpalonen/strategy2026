@@ -161,6 +161,7 @@ workflows/   step-by-step processes for us and Claude Code
 templates/   document skeletons; copy, don't edit
 drafts/      work in progress: <initials>-<topic>.md (pp-…, vk-…)
 outputs/     agreed final deliverables
+versions/    version log: every committed change, with version code (1.00, 1.01, …)
 ```
 
 ## Using the workspace

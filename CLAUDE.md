@@ -2,6 +2,37 @@
 
 Aaltoes PROMPT Strategy Hackathon, 28–29 Nov 2026 (https://prompthack.aaltoes.com/hackathon-05). Challenges are revealed at 10:00 Saturday and submissions are due Sunday 15:00. The challenge isn't known yet, so keep everything flexible. Priorities: a working demo and a clear strategic answer first, then polish. Prefer the simplest thing that works.
 
+## MANDATORY: Hackathon development principles
+**Every AI/LLM session (Claude Code or otherwise) must check these rules before performing any task, and follow them. They take precedence over the rest of this file.**
+
+We are a two-person team in a two-day strategy hackathon. Our primary objective is to solve a meaningful business problem and demonstrate measurable business value through a functional prototype.
+
+1. Prioritize simplicity over technical sophistication. Follow KISS (Keep It Simple).
+2. Build the minimum viable solution before expanding functionality.
+3. Do not introduce dependencies, abstractions, services or architectural layers without a clear immediate benefit.
+4. Use existing functionality wherever possible.
+5. Prefer working end-to-end solutions over perfectly engineered individual components.
+6. Use external APIs only when they meaningfully improve the solution.
+7. Avoid premature optimization and excessive documentation.
+8. Focus testing on critical functionality and demo reliability.
+9. Clearly distinguish validated evidence from assumptions.
+10. Challenge unnecessary complexity in proposed solutions, including your own.
+11. Prioritize business impact, usability, reliability and presentation quality.
+12. **Before proposing additional infrastructure**, ask whether it directly contributes to solving the challenge or improving the final demonstration. If it doesn't, don't propose it.
+13. **Preserve the existing working infrastructure.** Do not expand or refactor it unnecessarily.
+14. **Log every change in `versions/README.md`.** Every change, update, patch or improvement that is committed to Git gets a version log entry. Each entry has:
+    - **Version code:** starts at 1.00 and goes up by 0.01 per update (1.00 → 1.01 → 1.02 …).
+    - **Commit timestamp:** `YYYY-MM-DD HH:MM +TZ`.
+    - **Commit hash:** fill this in once it's known (see below).
+    - **Patch notes:** what changed.
+    - **Method:** how it was done.
+    - **Review / steps:** how it was checked.
+
+    How to do it:
+    - Add the entry in the **same commit** as the change.
+    - A commit can't contain its own hash, so write `pending` and fill in the hash and exact timestamp as part of the next update (or right after committing).
+    - To revert to a version, use `git checkout <commit>` or `git revert <commit>`, taking the hash from that version's entry.
+
 ## Stack
 - Python 3.15 (tested on 3.15.2; pinned in `.python-version`), Streamlit UI (`app/`), plain Python package for logic (`core/`)
 - LLM: OpenRouter (`https://openrouter.ai/api/v1`) through the OpenAI Python SDK, centralized in `core/llm.py`. The key and model come **only** from `.env` (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, default `~anthropic/claude-sonnet-latest`). Any call can override `model=`. Never hardcode a model ID in code, and never call an LLM SDK directly outside `core/llm.py`.
@@ -35,6 +66,7 @@ Aaltoes PROMPT Strategy Hackathon, 28–29 Nov 2026 (https://prompthack.aaltoes.
 | `templates/` | Document skeletons. Copy them and fill in the copy |
 | `drafts/` | Work in progress, one file per person per topic: `<initials>-<topic>.md` |
 | `outputs/` | Agreed, final deliverables for the submission |
+| `versions/` | Version log of every committed change (see rule 14) |
 
 Each folder has a README with its own rules.
 
