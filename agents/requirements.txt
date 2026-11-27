@@ -1,0 +1,4 @@
+# Only what the agents need on Maritime (no Streamlit).
+openai>=1.50
+httpx>=0.27
+python-dotenv>=1.0

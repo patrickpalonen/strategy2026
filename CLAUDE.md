@@ -68,6 +68,8 @@ We are a two-person team in a two-day strategy hackathon. Our primary objective 
 | `drafts/` | Work in progress, one file per person per topic: `<initials>-<topic>.md` |
 | `outputs/` | Agreed, final deliverables for the submission |
 | `versions/` | Version log of every committed change (see rule 14) |
+| `agents/` | Self-improving agent loop on Maritime: Generator, Verifier, Coach (see `agents/README.md`) |
+| `draft-results/` | The Verifier's verdicts (on branch `agent/verifier`, not `main`) |
 
 Each folder has a README with its own rules.
 
@@ -82,7 +84,7 @@ Each folder has a README with its own rules.
 ## Ownership (to avoid merge conflicts)
 | Area | Owner | Files |
 |---|---|---|
-| Workstream A (Core: data + LLM) | Patrick | `core/` except `contract.py` and `config.py`, `prompts/`, `tests/test_core*.py` |
+| Workstream A (Core: data + LLM) | Patrick | `core/` except `contract.py` and `config.py`, `prompts/`, `agents/`, `Dockerfile`, `tests/test_core*.py`, `tests/test_agents.py` |
 | Workstream B (UI + demo) | Veikka | `app/`, `.streamlit/config.toml`, `tests/test_ui*.py` |
 | Shared, change together | both | `core/contract.py`, `core/config.py`, `requirements.txt`, `.env.example`, `.gitignore`, `README.md`, `CLAUDE.md` |
 | Shared workspace | each file's author | `drafts/` (by initials), `resources/`, `data/`, `workflows/`, `templates/` |

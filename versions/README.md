@@ -10,7 +10,30 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.03: Current
+## 1.04: Current
+- **Patch notes:**
+  - Added the self-improving agent loop for Maritime (`agents/`).
+    - `gen-agent` drafts one idea per cycle to `agent/generator`.
+    - `ver-agent` judges it against the team's answer key, which is stored only on its own VM. Results go to `draft-results/draft-results.md` on `agent/verifier`.
+    - `coach-agent` turns an approved draft into a pull request that updates the generator prompt and this log. A human merge is the promotion.
+  - Spending limits per cycle and per day, a call limit and a STOP file.
+  - Safeguards against false positives:
+    - the Verifier refuses to run without an answer key
+    - 3 runs that must all agree
+    - evidence required for every pass
+    - optional Eevo second judge
+    - the draft is pinned to the exact commit judged
+  - Added the `Dockerfile` (one image for all three agents) and `.dockerignore`.
+  - `core/llm.py` now records each call's token usage (`last_usage`).
+  - The pre-commit hook now also blocks GitHub fine-grained tokens and hackathon hub tokens.
+- **Method:** Built on branch `a/self-improving-agent` with Claude Code, using only Python's standard library plus the existing `core/llm.py` and `core/eevo.py`. Maritime's custom-container rules (`/health`, `/chat` → `{"response"}`, `$PORT`, `/data`) were taken from its docs.
+- **Review / steps:**
+  - Tests: 45 offline tests passed, including a full mock Generator → Verifier → Coach cycle against a local git remote.
+  - Manual mock cycle: inspected the draft, the result and the promotion branch.
+  - Docker image: not built locally, because Docker isn't installed. The `python:3.15-slim` tag was confirmed to exist.
+  - Real calls: no paid requests were made.
+
+## 1.03: 2026-11-27 21:47 +0200 · `00744c0`
 - **Patch notes:** Added rule 15 to the mandatory principles in `CLAUDE.md`: read the Maritime CLI instructions at https://maritime.sh before running `maritime` commands. Filled in 1.02's commit timestamp and hash.
 - **Method:** Edited `CLAUDE.md` and `versions/README.md`.
 - **Review / steps:** Checked the rule sits in the mandatory section after rule 14. The CLI reference URL was read earlier this session.

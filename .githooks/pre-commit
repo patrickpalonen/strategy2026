@@ -15,7 +15,7 @@ done
 
 # 2. Block added lines that look like keys
 if git diff --cached -U0 | grep -E '^\+' | grep -v '^+++' \
-   | grep -qE '(eevo_sk_[A-Za-z0-9_-]{8,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-or-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,})'; then
+   | grep -qE '(eevo_sk_[A-Za-z0-9_-]{8,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-or-[A-Za-z0-9_-]{20,}|sk-(proj-)?[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|pmpt_[A-Za-z0-9]{20,})'; then
   echo "✗ A staged change looks like it contains an API key. Move it to .env."
   fail=1
 fi

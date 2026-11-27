@@ -1,0 +1,176 @@
+"""Agent loop tests: a full Generator -> Verifier -> Coach cycle in mock mode, against a local
+bare git repo standing in for GitHub. No network, no API calls, no cost."""
+import json
+import subprocess
+import urllib.request
+from pathlib import Path
+
+import pytest
+
+from agents import coach, common, generator, server, verifier
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def sh(*args, cwd):
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+@pytest.fixture
+def origin(tmp_path, monkeypatch):
+    """A bare 'origin' repo seeded with the real prompt, task and version log."""
+    seed = tmp_path / "seed"
+    for rel in ("agents/generator/prompt.md", "agents/generator/task.md", "versions/README.md"):
+        (seed / rel).parent.mkdir(parents=True, exist_ok=True)
+        (seed / rel).write_text((REPO_ROOT / rel).read_text())
+    sh("git", "init", "-q", "-b", "main", cwd=seed)
+    sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "add", ".", cwd=seed)
+    sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "seed", cwd=seed)
+    bare = tmp_path / "origin.git"
+    sh("git", "clone", "-q", "--bare", str(seed), str(bare), cwd=tmp_path)
+
+    monkeypatch.setattr(common, "MOCK", True)
+    monkeypatch.setattr(common, "GIT_REMOTE", str(bare))
+    monkeypatch.setattr(common, "GIT_TOKEN", "")
+    key = tmp_path / "answer_key.md"
+    key.write_text("# Answer key\n1. Names a customer and a measurable value.\n2. Every rule has a reason.\n")
+    monkeypatch.setattr(verifier, "ANSWER_KEY_PATH", key)
+    return bare
+
+
+def as_role(monkeypatch, tmp_path, role):
+    """Give each agent its own data dir and clone, like separate VMs."""
+    data = tmp_path / f"vm-{role}"
+    monkeypatch.setattr(common, "DATA_DIR", data)
+    monkeypatch.setattr(common, "WORKDIR", data / "work")
+    return data
+
+
+def show(bare, ref, path):
+    return subprocess.run(["git", "show", f"{ref}:{path}"], cwd=bare, capture_output=True, text=True).stdout
+
+
+def test_full_cycle_ends_in_promotion_request(origin, tmp_path, monkeypatch):
+    as_role(monkeypatch, tmp_path, "generator")
+    assert "pushed to agent/generator" in generator.run_cycle()
+    drafts = sh("git", "ls-tree", "--name-only", "agent/generator", "drafts/", cwd=origin).splitlines()
+    assert len(drafts) == 1 and drafts[0].startswith("drafts/agent-")
+
+    as_role(monkeypatch, tmp_path, "verifier")
+    assert verifier.run_cycle().startswith("APPROVED")
+    result = common.json_block(show(origin, "agent/verifier", "draft-results/draft-results.md"))
+    assert result["status"] == "APPROVED" and result["draft_path"] == drafts[0]
+    assert all(r["passes"] == 3 for r in result["criteria"])
+    assert "already verified" in verifier.run_cycle()  # same draft is not judged (or paid for) twice
+
+    coach_data = as_role(monkeypatch, tmp_path, "coach")
+    out = coach.run_cycle()
+    assert "Promotion request saved" in out
+    branch = f"agent/coach-{result['cycle']}"
+    prompt = show(origin, branch, "agents/generator/prompt.md")
+    assert prompt.startswith("Version: 2")
+    log = show(origin, branch, "versions/README.md")
+    assert log.count(": Current") == 1  # exactly one Current entry, the new one
+    changed = sh("git", "diff", "--name-only", "main", branch, cwd=origin).splitlines()
+    assert sorted(changed) == ["agents/generator/prompt.md", "versions/README.md"]  # nothing else touched
+    assert list((coach_data / "promotion-requests").glob("*.md"))
+    assert "already exists" in coach.run_cycle()  # never opens the same request twice
+    assert show(origin, "main", "agents/generator/prompt.md").startswith("Version: 1")  # main untouched
+
+
+def test_verifier_refuses_without_answer_key(origin, tmp_path, monkeypatch):
+    monkeypatch.setattr(verifier, "ANSWER_KEY_PATH", tmp_path / "missing.md")
+    as_role(monkeypatch, tmp_path, "verifier")
+    with pytest.raises(RuntimeError, match="Answer key not found"):
+        verifier.run_cycle()
+
+
+def test_verifier_refuses_key_without_numbered_criteria(tmp_path):
+    key = tmp_path / "k.md"
+    key.write_text("We like good ideas.")
+    with pytest.raises(RuntimeError, match="no numbered criteria"):
+        verifier.load_answer_key(key)
+
+
+def _verify_with_votes(origin, tmp_path, monkeypatch, votes):
+    as_role(monkeypatch, tmp_path, "generator")
+    generator.run_cycle()
+    as_role(monkeypatch, tmp_path, "verifier")
+    replies = iter(votes)
+    monkeypatch.setattr(common, "ask_json", lambda *a, **k: next(replies))
+    out = verifier.run_cycle()
+    return out, common.json_block(show(origin, "agent/verifier", "draft-results/draft-results.md"))
+
+
+def _vote(p1=True, p2=True, ev="quote"):
+    return {"criteria": [{"id": 1, "pass": p1, "evidence": ev, "note": "n"}, {"id": 2, "pass": p2, "evidence": ev, "note": "n"}]}
+
+
+def test_one_failing_run_rejects(origin, tmp_path, monkeypatch):
+    out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(), _vote(p2=False), _vote()])
+    assert out.startswith("REJECTED") and result["status"] == "REJECTED"
+
+
+def test_pass_without_evidence_rejects(origin, tmp_path, monkeypatch):
+    out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(), _vote(ev=""), _vote()])
+    assert out.startswith("REJECTED") and any("evidence" in p for p in result["problems"])
+
+
+def test_verdict_skipping_a_criterion_rejects(origin, tmp_path, monkeypatch):
+    partial = {"criteria": [{"id": 1, "pass": True, "evidence": "q"}]}
+    out, _ = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(), partial, _vote()])
+    assert out.startswith("REJECTED")
+
+
+def test_coach_does_nothing_when_rejected(origin, tmp_path, monkeypatch):
+    _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p1=False)] * 3)
+    as_role(monkeypatch, tmp_path, "coach")
+    monkeypatch.setattr(common, "ask_json", lambda *a, **k: pytest.fail("coach must not spend on a rejected draft"))
+    assert "Nothing to promote" in coach.run_cycle()
+
+
+def test_cycle_budget_blocks_the_call(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(common, "CYCLE_BUDGET_USD", 0.0001)
+    b = common.Budget("generator")
+    b.start_cycle()
+    with pytest.raises(common.BudgetExceeded, match="cycle budget"):
+        common.ask_json(b, "system", "prompt", mock_reply={})
+
+
+def test_daily_limits_and_stop_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(common, "MAX_CYCLES_PER_DAY", 1)
+    common.Budget("coach").start_cycle()
+    with pytest.raises(common.BudgetExceeded, match="cycle limit"):
+        common.Budget("coach").start_cycle()  # state persists across runs
+    (tmp_path / "STOP").touch()
+    with pytest.raises(common.BudgetExceeded, match="STOP"):
+        common.Budget("verifier").start_cycle()
+
+
+def test_git_errors_never_show_the_token(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "GIT_TOKEN", "secret-token-123")
+    monkeypatch.setattr(common, "GIT_REMOTE", "https://example.invalid/repo.git")
+    with pytest.raises(common.GitError) as exc:
+        common.git("ls-remote", "https://example.invalid/repo.git", cwd=tmp_path)
+    assert "secret-token-123" not in str(exc.value)
+
+
+def test_server_health_and_chat(monkeypatch):
+    monkeypatch.setattr(common, "ROLE", "generator")
+    monkeypatch.setattr(server, "run_role", lambda role: "done")
+    monkeypatch.setattr(server, "_cycle", lambda: server._state.update(busy=False, last="done"))
+    httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+    import threading
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{httpd.server_address[1]}"
+    try:
+        health = json.loads(urllib.request.urlopen(f"{base}/health", timeout=5).read())
+        assert health["ok"] and health["role"] == "generator"
+        req = urllib.request.Request(f"{base}/chat", data=json.dumps({"message": "run one cycle"}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        reply = json.loads(urllib.request.urlopen(req, timeout=5).read())
+        assert "Cycle started" in reply["response"]
+    finally:
+        httpd.shutdown()

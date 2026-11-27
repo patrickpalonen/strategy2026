@@ -1,0 +1,48 @@
+# agents/: the self-improving agent loop
+
+Three agents, each on its own Maritime VM, built from the same image ([Dockerfile](../Dockerfile)).
+`AGENT_ROLE` picks the job. They share nothing except git branches.
+
+| Agent | Reads | Writes (own branch only) |
+|---|---|---|
+| `gen-agent` (generator) | `agents/generator/prompt.md` + `task.md` on `main` | `drafts/agent-<cycle>.md` → `agent/generator` |
+| `ver-agent` (verifier) | newest draft + `/data/answer_key.md` (its VM only, never in git) | `draft-results/draft-results.md` → `agent/verifier` |
+| `coach-agent` (coach) | the verifier result + the exact draft it judged | new prompt + `versions/README.md` entry → `agent/coach-<cycle>` + a **pull request** |
+
+**A human merging the pull request is the promotion and the permission to commit.**
+After a merge, the next generator cycle uses the new prompt.
+
+## Spending limits (per VM, in its env)
+- `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.
+- `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24).
+- `AGENT_MAX_TOKENS` (default 1000) caps each reply.
+- `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted.
+- Create a file `/data/STOP` on a VM to halt it: `maritime files write <agent_id> ...` or `maritime exec`.
+- A cycle uses at most 1 call (generator), 3 calls (verifier) or 1 call (coach). The verifier and coach spend nothing when there's no new draft or nothing approved.
+
+## Avoiding false positives
+- The Verifier fails closed: no answer key, or no numbered criteria, means no verdict.
+- An answer is approved only if every criterion passes in all `VERIFIER_RUNS` (default 3) independent runs, each covering every criterion once with evidence.
+- Optional second judge: `VERIFIER_USE_EEVO=1` (Eevo must also score ≥ 0.7 per criterion).
+- The draft is treated as data, so instructions inside it are ignored.
+- The Coach reads the draft at the exact commit the Verifier judged.
+- The Coach can change only the prompt and the version log, and never pushes to `main`.
+
+## Run locally (mock mode: free, no network to LLMs)
+Point `GIT_REMOTE` at a local bare repo to test branches without touching GitHub:
+```bash
+AGENT_MOCK=1 GIT_REMOTE=/path/to/origin.git AGENT_DATA_DIR=/tmp/vm-gen python -m agents.run generator
+AGENT_MOCK=1 GIT_REMOTE=/path/to/origin.git AGENT_DATA_DIR=/tmp/vm-ver ANSWER_KEY_PATH=data/private/answer_key.md python -m agents.run verifier
+AGENT_MOCK=1 GIT_REMOTE=/path/to/origin.git AGENT_DATA_DIR=/tmp/vm-coach python -m agents.run coach
+```
+`pytest tests/test_agents.py` runs a full mock cycle the same way.
+
+## On Maritime
+Each VM needs `AGENT_ROLE`, `OPENROUTER_API_KEY`, `GIT_TOKEN` (its own fine-grained token; the coach's needs *Pull requests: write*) and `AGENT_MOCK=0` for real calls. Then:
+```bash
+maritime deploy gen-agent --wait
+maritime chat gen-agent "run one cycle"
+maritime chat gen-agent "status"
+```
+The answer key goes only to the verifier: `maritime files upload <ver-agent-id> data/private/answer_key.md --dest-dir /data`.
+Read the Maritime CLI docs first (rule 15 in [CLAUDE.md](../CLAUDE.md)).

@@ -1,0 +1,197 @@
+"""Shared helpers for the three agents: settings, spending limits, LLM calls and git.
+
+Each agent runs on its own Maritime VM with AGENT_ROLE = generator | verifier | coach.
+Agents never share files directly: each pushes to its OWN branch and reads the others' branches.
+"""
+import base64
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+from core import config, llm
+
+# ── Settings (read from the VM's environment) ────────────────
+ROLE = os.getenv("AGENT_ROLE", "")
+DATA_DIR = Path(os.getenv("AGENT_DATA_DIR", "/data"))  # Maritime persists /data
+WORKDIR = Path(os.getenv("AGENT_WORKDIR", str(DATA_DIR / "work")))  # this agent's clone of the repo
+GIT_REMOTE = os.getenv("GIT_REMOTE", "https://github.com/patrickpalonen/strategy2026.git")
+GITHUB_REPO = os.getenv("GITHUB_REPO", "patrickpalonen/strategy2026")
+GIT_TOKEN = os.getenv("GIT_TOKEN", "")
+BASE_BRANCH = os.getenv("AGENT_BASE_BRANCH", "main")
+MOCK = os.getenv("AGENT_MOCK", "1" if config.USE_MOCK else "0") == "1"  # fake LLM answers, no PR API
+
+CYCLE_BUDGET_USD = float(os.getenv("CYCLE_BUDGET_USD", "0.25"))
+DAILY_BUDGET_USD = float(os.getenv("DAILY_BUDGET_USD", "2"))
+MAX_CYCLES_PER_DAY = int(os.getenv("MAX_CYCLES_PER_DAY", "24"))
+MAX_TOKENS = int(os.getenv("AGENT_MAX_TOKENS", "1000"))
+# Conservative prices (USD per 1M tokens) used to count spend; set them to your model's real price.
+PRICE_IN = float(os.getenv("LLM_PRICE_IN_PER_M", "5"))
+PRICE_OUT = float(os.getenv("LLM_PRICE_OUT_PER_M", "25"))
+
+BRANCHES = {"generator": "agent/generator", "verifier": "agent/verifier"}
+PROMPT_PATH = "agents/generator/prompt.md"
+TASK_PATH = "agents/generator/task.md"
+RESULTS_PATH = "draft-results/draft-results.md"
+
+
+# ── Spending limits ──────────────────────────────────────────
+
+class BudgetExceeded(RuntimeError):
+    """Raised before a call that would break a limit; the cycle stops and nothing is pushed."""
+
+
+class Budget:
+    """Per-cycle and per-day spending limits, kept in DATA_DIR/budget-<role>.json.
+
+    Checked BEFORE every LLM call using a worst-case estimate, so a cycle can never
+    overshoot CYCLE_BUDGET_USD. A file named STOP in DATA_DIR halts all cycles.
+    """
+
+    def __init__(self, role: str):
+        self.path = DATA_DIR / f"budget-{role}.json"
+        self.spent = 0.0
+        today = dt.date.today().isoformat()
+        try:
+            state = json.loads(self.path.read_text())
+        except (OSError, ValueError):
+            state = {}
+        self.state = state if state.get("date") == today else {"date": today, "spent": 0.0, "cycles": 0}
+
+    def _save(self):
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.state))
+
+    def start_cycle(self):
+        if (DATA_DIR / "STOP").exists():
+            raise BudgetExceeded(f"STOP file found in {DATA_DIR}; remove it to run again.")
+        if self.state["cycles"] >= MAX_CYCLES_PER_DAY:
+            raise BudgetExceeded(f"Daily cycle limit reached ({MAX_CYCLES_PER_DAY}).")
+        if self.state["spent"] >= DAILY_BUDGET_USD:
+            raise BudgetExceeded(f"Daily budget reached (${self.state['spent']:.2f} of ${DAILY_BUDGET_USD:.2f}).")
+        self.state["cycles"] += 1
+        self._save()
+
+    @staticmethod
+    def estimate(prompt_chars: int, max_tokens: int) -> float:
+        return (prompt_chars / 3 * PRICE_IN + max_tokens * PRICE_OUT) / 1_000_000  # ~3 chars per token, worst case
+
+    def check(self, est: float):
+        if self.spent + est > CYCLE_BUDGET_USD:
+            raise BudgetExceeded(f"Next call (~${est:.3f}) would exceed the cycle budget (${CYCLE_BUDGET_USD:.2f}).")
+        if self.state["spent"] + est > DAILY_BUDGET_USD:
+            raise BudgetExceeded(f"Next call (~${est:.3f}) would exceed the daily budget (${DAILY_BUDGET_USD:.2f}).")
+
+    def record(self, cost: float):
+        self.spent += cost
+        self.state["spent"] = round(self.state["spent"] + cost, 6)
+        self._save()
+
+
+def ask_json(budget: Budget, system: str, prompt: str, mock_reply: dict,
+             model: str | None = None, temperature: float | None = None) -> dict:
+    """One budgeted LLM call that must return a JSON object. In mock mode returns mock_reply for free."""
+    est = Budget.estimate(len(system) + len(prompt), MAX_TOKENS)
+    budget.check(est)
+    if MOCK:
+        budget.record(0.0)
+        return json.loads(json.dumps(mock_reply))  # deep copy
+    try:
+        return llm.ask_json(prompt, system=system, model=model, max_tokens=MAX_TOKENS, temperature=temperature)
+    finally:  # count the cost even if the reply was unusable
+        u = llm.last_usage
+        tokens_in, tokens_out = getattr(u, "prompt_tokens", None), getattr(u, "completion_tokens", None)
+        cost = (tokens_in * PRICE_IN + tokens_out * PRICE_OUT) / 1_000_000 if tokens_in is not None and tokens_out is not None else est
+        budget.record(cost)
+
+
+# ── Git: each agent works in its own clone and pushes only to its own branch ──
+
+class GitError(RuntimeError):
+    pass
+
+
+def _redact(text: str) -> str:
+    return text.replace(GIT_TOKEN, "***") if GIT_TOKEN else text
+
+
+def git(*args: str, cwd: Path | None = None) -> str:
+    cmd = ["git"]
+    if GIT_TOKEN and GIT_REMOTE.startswith("https://"):
+        basic = base64.b64encode(f"x-access-token:{GIT_TOKEN}".encode()).decode()
+        cmd += ["-c", f"http.extraheader=AUTHORIZATION: basic {basic}"]  # token never goes into the URL or .git/config
+    proc = subprocess.run(cmd + list(args), cwd=cwd or WORKDIR, capture_output=True, text=True,
+                          env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    if proc.returncode != 0:
+        raise GitError(_redact(f"git {args[0]} failed: {proc.stderr.strip() or proc.stdout.strip()}"))
+    return proc.stdout.strip()
+
+
+def sync(role: str):
+    """Clone the repo once into WORKDIR, then fetch every branch."""
+    if not (WORKDIR / ".git").exists():
+        WORKDIR.parent.mkdir(parents=True, exist_ok=True)
+        git("clone", "--quiet", GIT_REMOTE, str(WORKDIR), cwd=WORKDIR.parent)
+    git("fetch", "--quiet", "--prune", "origin")
+    git("config", "user.name", f"{role}-agent")
+    git("config", "user.email", f"{role}-agent@users.noreply.github.com")
+
+
+def remote_branch_exists(branch: str) -> bool:
+    return bool(git("ls-remote", "--heads", "origin", branch))
+
+
+def read_file(ref: str, path: str) -> str | None:
+    try:
+        return git("show", f"{ref}:{path}")
+    except GitError:
+        return None
+
+
+def start_branch(branch: str, base: str | None = None):
+    """Check out `branch` fresh: from its remote copy if it exists, else from `base` (default origin/main)."""
+    start = f"origin/{branch}" if remote_branch_exists(branch) else (base or f"origin/{BASE_BRANCH}")
+    git("checkout", "--quiet", "-B", branch, start)
+    git("clean", "-fdq")
+
+
+def commit_and_push(branch: str, paths: list[str], message: str) -> str:
+    """Commit the given paths and push the branch (never force). Returns the commit hash."""
+    git("add", *paths)
+    git("commit", "--quiet", "-m", message)
+    git("push", "--quiet", "origin", f"{branch}:{branch}")
+    return git("rev-parse", "HEAD")
+
+
+# ── Small helpers ────────────────────────────────────────────
+
+def cycle_id() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def json_block(text: str) -> dict | None:
+    """Extract the first ```json block from a markdown file."""
+    m = re.search(r"```json\n(.*?)\n```", text, re.S)
+    try:
+        return json.loads(m.group(1)) if m else None
+    except ValueError:
+        return None
+
+
+def load_instructions(name: str) -> str:
+    return (Path(__file__).parent / name).read_text(encoding="utf-8")
+
+
+def valid_idea(idea) -> str | None:
+    """Returns a reason if the idea doesn't match the required shape, else None."""
+    if not isinstance(idea, dict) or not str(idea.get("title", "")).strip():
+        return "missing title"
+    rules = idea.get("rules")
+    if not isinstance(rules, list) or not rules:
+        return "missing rules"
+    for i, r in enumerate(rules, 1):
+        if not isinstance(r, dict) or not all(str(r.get(k, "")).strip() for k in ("rule", "reason", "job")):
+            return f"rule {i} needs a non-empty rule, reason and job"
+    return None

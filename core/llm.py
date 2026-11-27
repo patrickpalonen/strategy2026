@@ -12,6 +12,7 @@ from openai import OpenAI
 from core import config
 
 _client: OpenAI | None = None
+last_usage = None  # token usage of the most recent chat() call (used by agents/ for budget tracking)
 
 
 class LLMError(RuntimeError):
@@ -69,8 +70,11 @@ def chat(
     **kwargs,
 ) -> str:
     """Send a message list ([{"role": "system"|"user"|"assistant", "content": ...}]); return the reply text."""
+    global last_usage
     model = model or config.OPENROUTER_MODEL
+    last_usage = None
     response = _create(model, messages, temperature, max_tokens, **kwargs)
+    last_usage = getattr(response, "usage", None)
     if not getattr(response, "choices", None):
         raise LLMError(f"OpenRouter returned no answer for model '{model}'.")
     choice = response.choices[0]
