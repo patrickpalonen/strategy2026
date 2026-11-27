@@ -30,7 +30,7 @@ We are a two-person team in a two-day strategy hackathon. Our primary objective 
 
     How to do it:
     - Add the entry in the **same commit** as the change.
-    - A commit can't contain its own hash, so write `pending` and fill in the hash and exact timestamp as part of the next update (or right after committing).
+    - A commit can't contain its own hash, so label the newest version **Current** instead of a timestamp and hash. When adding the next version, replace the previous one's **Current** with its actual commit timestamp and hash.
     - To revert to a version, use `git checkout <commit>` or `git revert <commit>`, taking the hash from that version's entry.
 
 ## Stack

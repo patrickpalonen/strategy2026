@@ -4,13 +4,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 **Rules** (rule 14 in [CLAUDE.md](../CLAUDE.md)):
 - Version codes start at 1.00 and go up by 0.01 per update. Newest first.
-- Add the entry **in the same commit** as the change, with timestamp and commit `pending`. A commit can't contain its own hash, so fill both in with the next update.
+- Add the entry **in the same commit** as the change. Label the newest version **Current** in place of its timestamp and commit hash: a commit can't contain its own hash. When the next version is added, replace the previous version's **Current** with its actual commit timestamp and hash.
 - Each entry has: **Patch notes** (what changed), **Method** (how it was done), **Review / steps** (how it was checked).
 - Revert: `git checkout <commit>` to look at a version, or `git revert <commit>` to undo it on `main`.
 
 ---
 
-## 1.01: pending · pending
+## 1.02: Current
+- **Patch notes:** The newest version in this log is now labelled **Current** instead of "pending". Added that rule to the Rules section above and to rule 14 in `CLAUDE.md`. Filled in 1.01's commit timestamp and hash.
+- **Method:** Edited `versions/README.md` and `CLAUDE.md`.
+- **Review / steps:** Checked that no "pending" label remains in the log.
+
+## 1.01: 2026-11-27 20:42 +0200 · `b19d59b`
 - **Patch notes:**
   - Added mandatory hackathon development principles to `CLAUDE.md`, checked by every AI session before each task: KISS, MVP first, no infrastructure without clear immediate benefit, preserve existing infrastructure, evidence vs assumptions, and this versioning rule.
   - Turned this version log into Markdown with the fields above.
