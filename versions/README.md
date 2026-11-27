@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.02: Current
+## 1.03: Current
+- **Patch notes:** Added rule 15 to the mandatory principles in `CLAUDE.md`: read the Maritime CLI instructions at https://maritime.sh before running `maritime` commands. Filled in 1.02's commit timestamp and hash.
+- **Method:** Edited `CLAUDE.md` and `versions/README.md`.
+- **Review / steps:** Checked the rule sits in the mandatory section after rule 14. The CLI reference URL was read earlier this session.
+
+## 1.02: 2026-11-27 20:44 +0200 · `e9e4d48`
 - **Patch notes:** The newest version in this log is now labelled **Current** instead of "pending". Added that rule to the Rules section above and to rule 14 in `CLAUDE.md`. Filled in 1.01's commit timestamp and hash.
 - **Method:** Edited `versions/README.md` and `CLAUDE.md`.
 - **Review / steps:** Checked that no "pending" label remains in the log.
