@@ -10,7 +10,21 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.04: Current
+## 1.05: Current
+- **Patch notes:**
+  - **README:** the project is now documented as cross-platform macOS + Windows.
+    - Separate **macOS (Terminal)** and **Windows (PowerShell)** setup sections: install, venv, dependencies, git hook, `.env`, keys, connection check.
+    - Windows run commands, and a fix for PowerShell's *"running scripts is disabled"* error.
+  - **`.env` setup:** the command now never overwrites an existing `.env` on either system.
+  - **Line endings:** added `.gitattributes` to keep `.githooks/*` and `Dockerfile` in Unix (LF) line endings, so Git for Windows can't break the hook.
+  - **`CLAUDE.md`:** now states the project is cross-platform (Patrick on macOS, Veikka on Windows), with rules for both.
+  - **Tests:** one test now reads files with an explicit `encoding="utf-8"`.
+- **Method:** Edited `README.md`, `CLAUDE.md`, `tests/test_agents.py` and the new `.gitattributes`. Audited the hook and all Python code for macOS-only paths and commands. None found, apart from the Linux-VM default `/data` in `agents/common.py`, which can be overridden.
+- **Review / steps:**
+  - **Tested on macOS:** offline tests pass. The new `.env` command keeps an existing `.env`. A checkout with `core.autocrlf=true` (Windows behaviour) kept the hook at 0 CRLF lines, against 177 in README.
+  - **Not yet verified on Windows** (no Windows machine or PowerShell available): the `winget` package IDs, `py -3.15`, venv activation and the execution-policy fix, `Copy-Item`, the hook running under Git for Windows' shell, and the test suite on Windows.
+
+## 1.04: 2026-11-27 23:03 +0200 · `0a67c29`
 - **Patch notes:**
   - Added the self-improving agent loop for Maritime (`agents/`).
     - `gen-agent` drafts one idea per cycle to `agent/generator`.

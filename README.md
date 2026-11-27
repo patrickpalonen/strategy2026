@@ -15,6 +15,10 @@ Python 3.15 · Streamlit (UI) · OpenRouter LLM API through the OpenAI Python SD
 
 ## Setup (do this once per machine)
 
+This project works on **macOS** and **Windows**, and both use **Python 3.15**. Follow the section for your system: [macOS (Terminal)](#macos-terminal) or [Windows (PowerShell)](#windows-powershell).
+
+### macOS (Terminal)
+
 1. **Install Python 3.15** (the project is developed and tested on 3.15.2; macOS ships 3.9, which is too old):
    ```bash
    brew install python@3.15
@@ -32,9 +36,9 @@ Python 3.15 · Streamlit (UI) · OpenRouter LLM API through the OpenAI Python SD
    git config core.hooksPath .githooks
    chmod +x .githooks/pre-commit
    ```
-4. **Create your local `.env`:**
+4. **Create your local `.env`.** This copies the template only if you don't have a `.env` yet, so it never overwrites your keys:
    ```bash
-   cp .env.example .env
+   [ -f .env ] || cp .env.example .env
    ```
    That's enough for mock mode (`USE_MOCK=1`), which needs no keys. Workstream B can stop here.
 5. **For real LLM calls**, open `.env` and set:
@@ -50,10 +54,62 @@ Python 3.15 · Streamlit (UI) · OpenRouter LLM API through the OpenAI Python SD
    # → Eevo OK: key accepted (…)
    ```
 
+### Windows (PowerShell)
+
+These steps do the same as the macOS steps above. Run them in **PowerShell** (not Command Prompt).
+
+1. **Install Git and Python 3.15.** Git for Windows also provides the shell the git hook needs.
+   ```powershell
+   winget install --id Git.Git -e
+   winget install --id Python.Python.3.15 -e
+   ```
+   If `winget` isn't available, download the installers from https://git-scm.com/download/win and https://www.python.org/downloads/ instead. In the Python installer, tick **"Add python.exe to PATH"**.
+   Then close and reopen PowerShell, and check both are installed:
+   ```powershell
+   git --version
+   py -3.15 --version
+   ```
+2. **Clone and create a virtual environment:**
+   ```powershell
+   git clone https://github.com/patrickpalonen/strategy2026.git
+   cd strategy2026
+   py -3.15 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+   If activation fails with *"running scripts is disabled on this system"*, allow local scripts once, then activate again:
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   .\.venv\Scripts\Activate.ps1
+   ```
+3. **Enable the secret-blocking git hook** (required). Git for Windows runs the hook with its own shell, so there's no `chmod` step:
+   ```powershell
+   git config core.hooksPath .githooks
+   ```
+4. **Create your local `.env`.** This copies the template only if you don't have a `.env` yet, so it never overwrites your keys:
+   ```powershell
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   ```
+   That's enough for mock mode (`USE_MOCK=1`), which needs no keys. Workstream B can stop here.
+5. **For real LLM calls**, open `.env` with `notepad .env` and set `OPENROUTER_API_KEY` and `USE_MOCK=0`, as in macOS step 5. The same rules apply: **never commit `.env` or paste a key anywhere else.**
+6. **Optional, for Eevo:** as in macOS step 6.
+7. **Check the connections**, as in macOS step 7:
+   ```powershell
+   pytest -m live -s
+   ```
+
+To check that everything works without any keys, run `pytest` and look for all tests passing.
+
 ## Run
 
 ```bash
 source .venv/bin/activate
+streamlit run app/streamlit_app.py      # opens http://localhost:8501
+```
+
+On Windows (PowerShell):
+```powershell
+.\.venv\Scripts\Activate.ps1
 streamlit run app/streamlit_app.py      # opens http://localhost:8501
 ```
 

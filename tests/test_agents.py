@@ -22,7 +22,7 @@ def origin(tmp_path, monkeypatch):
     seed = tmp_path / "seed"
     for rel in ("agents/generator/prompt.md", "agents/generator/task.md", "versions/README.md"):
         (seed / rel).parent.mkdir(parents=True, exist_ok=True)
-        (seed / rel).write_text((REPO_ROOT / rel).read_text())
+        (seed / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
     sh("git", "init", "-q", "-b", "main", cwd=seed)
     sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "add", ".", cwd=seed)
     sh("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "seed", cwd=seed)

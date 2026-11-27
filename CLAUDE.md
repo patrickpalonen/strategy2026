@@ -35,6 +35,10 @@ We are a two-person team in a two-day strategy hackathon. Our primary objective 
 15. **Read the Maritime CLI instructions at https://maritime.sh before running `maritime` commands.** The CLI reference is at https://maritime.sh/docs/cli.md.
 
 ## Stack
+- **Cross-platform: macOS and Windows.** Patrick uses macOS (Terminal) and Veikka uses Windows (PowerShell).
+  - Give setup and run commands for both systems.
+  - Don't hardcode OS-specific paths or commands in Python. Use `pathlib` and `encoding="utf-8"`.
+  - Keep `.githooks/*` with Unix (LF) line endings, which `.gitattributes` enforces.
 - Python 3.15 (tested on 3.15.2; pinned in `.python-version`), Streamlit UI (`app/`), plain Python package for logic (`core/`)
 - LLM: OpenRouter (`https://openrouter.ai/api/v1`) through the OpenAI Python SDK, centralized in `core/llm.py`. The key and model come **only** from `.env` (`OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, default `~anthropic/claude-sonnet-latest`). Any call can override `model=`. Never hardcode a model ID in code, and never call an LLM SDK directly outside `core/llm.py`.
 - Timeouts, retries and the output token cap are set in `.env` (`LLM_TIMEOUT_SECONDS`, `LLM_MAX_RETRIES`, `LLM_MAX_TOKENS`). LLM failures raise `llm.LLMError`, whose message is safe to show.

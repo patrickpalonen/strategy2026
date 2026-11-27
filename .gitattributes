@@ -1,0 +1,3 @@
+# Keep shell scripts with Unix line endings on every OS (Windows would otherwise break the git hook).
+.githooks/* text eol=lf
+Dockerfile text eol=lf
