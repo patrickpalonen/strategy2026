@@ -1,6 +1,6 @@
 # Draft result: APPROVED
 
-- Draft: `drafts/agent-20261127T212450Z.md` at commit `c2e70b3` (cycle `20261127T212450Z`)
+- Draft: `drafts/agent-20261128T112958Z.md` at commit `d00a3b8` (cycle `20261128T112958Z`)
 - Rule: a criterion passes only if it passes in all 3 independent runs; approval needs at least 10 of 15 judged criteria
 - Cost this cycle: $0.000
 
@@ -27,10 +27,13 @@
 ```json
 {
   "status": "APPROVED",
-  "cycle": "20261127T212450Z",
-  "draft_path": "drafts/agent-20261127T212450Z.md",
-  "draft_commit": "c2e70b36c4a166111b4a9ef7abba43d9b83e7ec3",
+  "cycle": "20261128T112958Z",
+  "draft_path": "drafts/agent-20261128T112958Z.md",
+  "draft_commit": "d00a3b8edc78718590c727ec3230475cc27d377f",
   "runs": 3,
+  "passed": 15,
+  "judged": 15,
+  "min_pass": 10,
   "criteria": [
     {
       "id": 1,
