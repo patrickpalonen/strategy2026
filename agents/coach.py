@@ -50,7 +50,7 @@ def run_cycle() -> str:
     current = c.read_file(base, c.PROMPT_PATH) or ""
     m = re.search(r"^Version:\s*(\d+)", current, re.M)
     version = int(m.group(1)) if m else 1
-    evidence = "\n".join(f"- Criterion {r['id']} ({r['criterion']}): {r['evidence']}" for r in result["criteria"])
+    evidence = "\n".join(f"- Criterion {r['id']} ({r['criterion']}): {r['evidence']}" for r in result["criteria"] if r["evidence"])
 
     mock = {"new_prompt": current.split("\n", 1)[-1].strip() + f"\n\n- Mock lesson from cycle {cycle}.",
             "changes": ["Mock change"], "rationale": "Mock rationale"}

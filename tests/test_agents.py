@@ -231,3 +231,28 @@ def test_server_health_and_chat(monkeypatch):
         assert "Cycle started" in reply["response"]
     finally:
         httpd.shutdown()
+
+
+def _threshold_key(tmp_path, monkeypatch, k):
+    key = tmp_path / "answer_key.md"
+    key.write_text(f"1. A.\n2. B.\n3. Approval rule: approved only if at least {k} of criteria 1-2 pass.\n")
+    monkeypatch.setattr(verifier, "ANSWER_KEY_PATH", key)
+
+
+def test_approval_rule_is_parsed_not_judged(tmp_path, monkeypatch):
+    _threshold_key(tmp_path, monkeypatch, 1)
+    judged, k, rule = verifier.split_approval_rule(verifier.load_answer_key())
+    assert [n for n, _ in judged] == [1, 2] and k == 1 and rule[0] == 3
+
+
+def test_approval_rule_approves_above_threshold(origin, tmp_path, monkeypatch):
+    _threshold_key(tmp_path, monkeypatch, 1)
+    out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p2=False), _vote(), _vote()])
+    assert out.startswith("APPROVED")
+    assert [r["passes"] for r in result["criteria"]] == [3, 2, 3]  # criterion 2 failed once; rule 3 passed
+
+
+def test_approval_rule_rejects_below_threshold_and_stops_early(origin, tmp_path, monkeypatch):
+    _threshold_key(tmp_path, monkeypatch, 2)
+    out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p2=False), _vote(), _vote()])
+    assert out.startswith("REJECTED") and result["criteria"][0]["runs"] == 1  # stopped after run 1

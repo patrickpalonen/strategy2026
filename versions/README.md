@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.14: Current
+## 1.15: Current
+- **Patch notes:** Verifier approval threshold. The answer key can now contain one "Approval rule" line ("N. Approval rule: ... at least K of ..."). With that line, a draft is approved when at least K of the judged criteria pass, instead of all of them. A criterion still counts as passed only when it passes in every run. The verifier code computes the rule; the model never judges it. The rule shows up as its own row in the result table. Early stopping now halts once fewer than K criteria can still pass. Without the line, every criterion must pass, as before. The Coach now quotes only the criteria that passed. The answer key on ver-agent (outside git) now has 15 verification criteria plus rule 16: approval needs at least 10 of criteria 1–15.
+- **Method:** `split_approval_rule()` added to `agents/verifier.py`; small filter in `agents/coach.py`; 3 tests added to `tests/test_agents.py`. No new dependencies.
+- **Review / steps:** offline `pytest`: 63 passed. Parsed the real answer key: 15 judged criteria, threshold 10, rule id 16. No paid calls.
+
+## 1.14: 2026-11-28 11:38 +0200 · `6a37ba7`
 - **Patch notes:** coordination board update (workspace only). T2–T5 are marked done and T6 mostly done; T1 is waiting for Veikka's review of the contract (now on main). Added the mock replay finding to the open questions.
 - **Method:** edited `drafts/pp-coordination.md` after merging `a/srs-engine` into main (fast-forward).
 - **Review / steps:** offline `pytest`; pre-commit hook.

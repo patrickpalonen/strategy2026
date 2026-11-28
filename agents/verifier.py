@@ -8,7 +8,10 @@ Never edits: drafts, prompts, the answer key or main.
 Anti-false-positive rules:
   - no answer key, or one with no numbered criteria -> refuse to run (fail closed)
   - the draft must pass the shape check before any LLM call
-  - VERIFIER_RUNS independent verdicts; ALL must pass EVERY criterion
+  - VERIFIER_RUNS independent verdicts; a criterion passes only if ALL runs pass it
+  - approval needs EVERY criterion to pass, unless the key has an "Approval rule" line
+    ("N. Approval rule: ... at least K of ..."): then at least K judged criteria must pass.
+    That line is computed here, never sent to the model.
     (no temperature: Opus 5.5 doesn't support it, so agreement comes from the repeated runs)
   - every verdict must cover every criterion exactly once, with evidence for each pass
   - optional second judge: Eevo (VERIFIER_USE_EEVO=1), which must also agree
@@ -37,6 +40,19 @@ def load_answer_key(path: Path | None = None) -> list[tuple[int, str]]:
     return criteria
 
 
+def split_approval_rule(criteria):
+    """Separates the optional "Approval rule" line from the judged criteria.
+    Returns (judged, min_pass, rule) where rule is (id, text) or None. No rule = all must pass."""
+    rules = [(n, t) for n, t in criteria if re.match(r"approval rule\b", t, re.I)]
+    judged = [(n, t) for n, t in criteria if (n, t) not in rules]
+    if not rules:
+        return judged, len(judged), None
+    m = re.search(r"at least (\d+)", rules[0][1], re.I)
+    if len(rules) > 1 or not m or not 1 <= int(m.group(1)) <= len(judged):
+        raise RuntimeError("Answer key needs exactly one 'Approval rule' line with 'at least K' (1 <= K <= judged criteria).")
+    return judged, int(m.group(1)), rules[0]
+
+
 def check_verdict(verdict, criteria) -> str | None:
     """Returns a reason the verdict is unusable, else None. An unusable verdict counts as a fail."""
     items = verdict.get("criteria") if isinstance(verdict, dict) else None
@@ -57,7 +73,7 @@ def check_verdict(verdict, criteria) -> str | None:
 def run_cycle() -> str:
     budget = c.Budget("verifier")
     budget.start_cycle()
-    criteria = load_answer_key()
+    criteria, min_pass, rule = split_approval_rule(load_answer_key())
     c.sync("verifier")
 
     gen_ref = f"origin/{c.BRANCHES['generator']}"
@@ -98,10 +114,12 @@ def run_cycle() -> str:
                 problems.append(f"Verdict {i + 1} unusable: {bad}")
                 verdict = {"criteria": []}
             votes.append(verdict)
-            # Cost saver: approval needs every run to pass, so one failing run already decides REJECTED.
-            if bad or not all(it["pass"] for it in verdict["criteria"]):
+            # Cost saver: a criterion failed in any run stays failed, so stop once too few can still pass.
+            failed = {it["id"] for v in votes for it in v["criteria"] if not it["pass"]}
+            if bad or len(criteria) - len(failed) < min_pass:
                 if i + 1 < RUNS:
-                    problems.append(f"Stopped after run {i + 1} of {RUNS}: a criterion failed, so approval was no longer possible.")
+                    problems.append(f"Stopped after run {i + 1} of {RUNS}: fewer than {min_pass} criteria can still pass, "
+                                    "so approval was no longer possible.")
                 break
 
     # Tally: a criterion passes only if EVERY usable vote passed it and no vote was unusable.
@@ -113,7 +131,12 @@ def run_cycle() -> str:
         fail_note = next((r.get("note", "") for r in results if r and not r["pass"]), "")
         rows.append({"id": n, "criterion": text, "passes": passes, "runs": len(votes),
                      "evidence": evidence, "fail_note": fail_note})
-    approved = not problems and bool(votes) and all(r["passes"] == RUNS for r in rows)
+    passed = sum(1 for r in rows if r["passes"] == RUNS)
+    approved = not problems and bool(votes) and passed >= min_pass
+    if rule:
+        rows.append({"id": rule[0], "criterion": rule[1], "passes": RUNS if approved else 0, "runs": RUNS,
+                     "evidence": f"{passed} of {len(criteria)} judged criteria passed (needs {min_pass})" if approved else "",
+                     "fail_note": f"{passed} of {len(criteria)} judged criteria passed (needs {min_pass})"})
 
     eevo_scores = {}
     if approved and USE_EEVO and not c.MOCK:
@@ -133,7 +156,8 @@ def run_cycle() -> str:
                       f"{(r['evidence'] or r['fail_note']).replace('|', '/')[:160]} |" for r in rows)
     md = (f"# Draft result: {status}\n\n"
           f"- Draft: `{draft_path}` at commit `{draft_commit[:7]}` (cycle `{cycle}`)\n"
-          f"- Rule: every criterion must pass in all {RUNS} independent runs\n"
+          f"- Rule: a criterion passes only if it passes in all {RUNS} independent runs; "
+          f"approval needs at least {min_pass} of {len(criteria)} judged criteria\n"
           f"- Cost this cycle: ${budget.spent:.3f}\n\n"
           f"| # | Criterion | Passed | Evidence / note |\n|---|---|---|---|\n{table}\n\n"
           + ("## Problems\n" + "\n".join(f"- {p}" for p in problems) + "\n\n" if problems else "")
