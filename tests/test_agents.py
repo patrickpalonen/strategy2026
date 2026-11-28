@@ -340,3 +340,26 @@ def test_early_stop_reports_passes_from_completed_runs(origin, tmp_path, monkeyp
     out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p2=False), _vote(), _vote()])
     assert out.startswith("REJECTED") and result["passed"] == 1  # criterion 1 passed its 1 completed run
     assert "1 of 2 judged criteria passed in all 1 completed run(s)" in result["criteria"][-1]["fail_note"]
+
+
+def test_verifier_reference_data_has_facts_not_guidance():
+    task = (REPO_ROOT / "agents/generator/task.md").read_text(encoding="utf-8")
+    ref = verifier.reference_data(task)
+    assert "## Reference figures" in ref and "## Case data" in ref and "Tallgrass" in ref
+    assert "## Output requirements" not in ref and "## Lessons" not in ref and "## Challenge" not in ref
+
+
+def test_verifier_prompt_includes_reference_data(origin, tmp_path, monkeypatch):
+    seen = {}
+    as_role(monkeypatch, tmp_path, "generator")
+    generator.run_cycle()
+    as_role(monkeypatch, tmp_path, "verifier")
+    real = common.ask_json
+
+    def spy(budget, system, prompt, mock_reply, **k):
+        seen.setdefault("prompt", prompt)
+        return real(budget, system, prompt, mock_reply, **k)
+    monkeypatch.setattr(common, "ask_json", spy)
+    verifier.run_cycle()
+    p = seen["prompt"]
+    assert p.index("ANSWER KEY") < p.index("REFERENCE CASE DATA") < p.index("DRAFT TO JUDGE")

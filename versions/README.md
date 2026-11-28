@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.20: Current
+## 1.21: Current
+- **Patch notes:** ver-agent now sees the case data. Alongside the answer key and the draft, it receives the facts gen-agent was given: `agents/generator/task.md` from `main`, minus gen-agent's writing guidance (the challenge intro, "Output requirements" and "Lessons"). A new instruction line tells it to check claims against that data. A claim found there isn't fabricated, but a missing citation still counts against traceability. The reason: the second live draft (verdict `e680f03`, 4 of 15) was failed partly for "unsourced" facts that are in the data, such as Tallgrass Pump Works (`events_log.csv`, `us_pipeline_deals.csv`) and SEA price parity (`spearhead_market_comparison.csv`). The verifier also misjudged the tariff-end duty, which it couldn't check.
+- **Method:** `reference_data()` in `agents/verifier.py` splits `task.md` by section and drops the guidance sections; it is one prompt block. One line added to `agents/verifier_instructions.md`. The answer key is unchanged.
+- **Review / steps:** Offline `pytest`: 74 passed, including 2 new tests (the reference data contains the facts but not the guidance; the prompt order is key → reference data → draft). Budget: about $0.251 per run worst case. A typical run 3 still fits the $0.75 cap (about $0.72), but if runs 1 and 2 both use their full allowance, run 3 would be blocked. No paid calls.
+
+## 1.20: 2026-11-28 14:25 +0200 · `9d9382c`
 - **Patch notes:**
   - `agents/generator/task.md` has a new "Lessons from verifier rejections" section, based on the first live rejection: draft `agent-20261128T121927Z`, 3 of 15 criteria passed in run 1, verdict commit `9159e3b`. The lessons:
     - cite the file for every figure, since the reviewer can't see the datasets;
