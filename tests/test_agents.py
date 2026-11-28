@@ -111,6 +111,22 @@ def test_one_failing_run_rejects(origin, tmp_path, monkeypatch):
     assert out.startswith("REJECTED") and result["status"] == "REJECTED"
 
 
+def test_verifier_stops_paying_after_first_failure(origin, tmp_path, monkeypatch):
+    calls = []
+    votes = iter([_vote(p1=False), _vote(), _vote()])
+
+    def counting(*a, **k):
+        calls.append(1)
+        return next(votes)
+
+    as_role(monkeypatch, tmp_path, "generator")
+    generator.run_cycle()
+    as_role(monkeypatch, tmp_path, "verifier")
+    monkeypatch.setattr(common, "ask_json", counting)
+    assert verifier.run_cycle().startswith("REJECTED")
+    assert len(calls) == 1  # runs 2 and 3 skipped: they could not change the outcome
+
+
 def test_pass_without_evidence_rejects(origin, tmp_path, monkeypatch):
     out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(), _vote(ev=""), _vote()])
     assert out.startswith("REJECTED") and any("evidence" in p for p in result["problems"])
@@ -147,6 +163,47 @@ def test_daily_limits_and_stop_file(tmp_path, monkeypatch):
     (tmp_path / "STOP").touch()
     with pytest.raises(common.BudgetExceeded, match="STOP"):
         common.Budget("verifier").start_cycle()
+
+
+def test_real_call_sends_reasoning_effort_and_no_temperature(tmp_path, monkeypatch):
+    """Checks what actually reaches the OpenAI SDK, one level below core.llm."""
+    from types import SimpleNamespace
+
+    import openai as openai_mod
+    from core import config, llm
+
+    seen = {}
+
+    def fake_create(**kwargs):
+        seen.update(kwargs)
+        choice = SimpleNamespace(message=SimpleNamespace(content='{"ok": true}'), finish_reason="stop")
+        return SimpleNamespace(choices=[choice], usage=SimpleNamespace(prompt_tokens=100, completion_tokens=50))
+
+    monkeypatch.setattr(config, "OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=fake_create))))
+    monkeypatch.setattr(common, "MOCK", False)
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(common, "EFFORT", "high")
+    b = common.Budget("generator")
+    b.start_cycle()
+    assert common.ask_json(b, "system", "prompt", mock_reply={}, model="anthropic/claude-opus-5.5") == {"ok": True}
+    assert seen["model"] == "anthropic/claude-opus-5.5"
+    assert seen["extra_body"] == {"reasoning": {"effort": "high", "exclude": True}}
+    assert seen["temperature"] is openai_mod.NOT_GIVEN  # omitted: Opus 5.5 doesn't support temperature
+    assert seen["max_tokens"] == common.MAX_TOKENS
+    assert b.spent == pytest.approx((100 * common.PRICE_IN + 50 * common.PRICE_OUT) / 1_000_000)
+
+
+def test_effort_escalation_needs_explicit_opt_in(monkeypatch):
+    monkeypatch.setattr(common, "ALLOW_ESCALATION", False)
+    assert common.reasoning_effort("high") == "high"
+    for level in ("xhigh", "max"):
+        with pytest.raises(ValueError, match="AGENT_ALLOW_EFFORT_ESCALATION"):
+            common.reasoning_effort(level)
+    with pytest.raises(ValueError, match="must be one of"):
+        common.reasoning_effort("extreme")
+    monkeypatch.setattr(common, "ALLOW_ESCALATION", True)
+    assert common.reasoning_effort("max") == "max"
 
 
 def test_git_errors_never_show_the_token(tmp_path, monkeypatch):

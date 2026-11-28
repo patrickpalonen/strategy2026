@@ -12,13 +12,29 @@ Three agents, each on its own Maritime VM, built from the same image ([Dockerfil
 **A human merging the pull request is the promotion and the permission to commit.**
 After a merge, the next generator cycle uses the new prompt.
 
+## Model and reasoning effort (per VM, in its env)
+- `OPENROUTER_MODEL`: all three use `anthropic/claude-opus-5.5`.
+- `AGENT_REASONING_EFFORT` (default `high`): sent to OpenRouter as `reasoning.effort`, which OpenRouter maps to Anthropic's effort setting. Opus 5.5 accepts `low`, `medium`, `high`, `xhigh` and `max`.
+- `xhigh` and `max` also need `AGENT_ALLOW_EFFORT_ESCALATION=1` (explicit opt-in). When you use them, raise `AGENT_MAX_TOKENS` and the budgets too.
+- No temperature is sent, because Opus 5.5 doesn't support it.
+- Instruction files are sent as-is as the system prompt. Any header lines (YAML or otherwise) are **not** parsed as settings; only the env vars above configure the agents.
+
+| Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
+|---|---|---|---|
+| gen-agent | 8000 | 0.25 | 3 |
+| ver-agent | 7000 | 0.60 | 3 |
+| coach-agent | 8000 | 0.25 | 2 |
+
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.
 - `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24).
 - `AGENT_MAX_TOKENS` (default 1000) caps each reply.
 - `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted.
 - Create a file `/data/STOP` on a VM to halt it: `maritime files write <agent_id> ...` or `maritime exec`.
-- A cycle uses at most 1 call (generator), 3 calls (verifier) or 1 call (coach). The verifier and coach spend nothing when there's no new draft or nothing approved.
+- A cycle uses at most 1 call (generator), 3 calls (verifier) or 1 call (coach).
+  - The verifier stops after the first run that fails a criterion, since approval is then impossible.
+  - The verifier and coach spend nothing when there's no new draft or nothing approved.
+- `AGENT_MAX_TOKENS` covers reasoning plus the answer. Reasoning tokens are billed as output.
 
 ## Avoiding false positives
 - The Verifier fails closed: no answer key, or no numbered criteria, means no verdict.

@@ -11,6 +11,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import openai
+
 from core import config, llm
 
 # ── Settings (read from the VM's environment) ────────────────
@@ -30,6 +32,22 @@ MAX_TOKENS = int(os.getenv("AGENT_MAX_TOKENS", "1000"))
 # Conservative prices (USD per 1M tokens) used to count spend; set them to your model's real price.
 PRICE_IN = float(os.getenv("LLM_PRICE_IN_PER_M", "5"))
 PRICE_OUT = float(os.getenv("LLM_PRICE_OUT_PER_M", "25"))
+
+# Reasoning effort, sent to OpenRouter as reasoning.effort (it maps this to Anthropic's effort setting).
+# Reasoning tokens count against AGENT_MAX_TOKENS and are billed as output, so the budget check covers them.
+EFFORT = os.getenv("AGENT_REASONING_EFFORT", "high")
+ALLOW_ESCALATION = os.getenv("AGENT_ALLOW_EFFORT_ESCALATION", "0") == "1"
+EFFORTS = {"low", "medium", "high", "xhigh", "max"}  # Opus 5.5's supported efforts on OpenRouter
+
+
+def reasoning_effort(override: str | None = None) -> str:
+    """The effort to send. xhigh/max need an explicit opt-in (AGENT_ALLOW_EFFORT_ESCALATION=1)."""
+    effort = (override or EFFORT).strip().lower()
+    if effort not in EFFORTS:
+        raise ValueError(f"AGENT_REASONING_EFFORT must be one of {sorted(EFFORTS)}, got '{effort}'.")
+    if effort in ("xhigh", "max") and not ALLOW_ESCALATION:
+        raise ValueError(f"Effort '{effort}' needs AGENT_ALLOW_EFFORT_ESCALATION=1 (explicit opt-in).")
+    return effort
 
 BRANCHES = {"generator": "agent/generator", "verifier": "agent/verifier"}
 PROMPT_PATH = "agents/generator/prompt.md"
@@ -91,15 +109,22 @@ class Budget:
 
 
 def ask_json(budget: Budget, system: str, prompt: str, mock_reply: dict,
-             model: str | None = None, temperature: float | None = None) -> dict:
-    """One budgeted LLM call that must return a JSON object. In mock mode returns mock_reply for free."""
+             model: str | None = None, effort: str | None = None) -> dict:
+    """One budgeted LLM call that must return a JSON object. In mock mode returns mock_reply for free.
+
+    Sends reasoning.effort (AGENT_REASONING_EFFORT, or `effort`) and no temperature: Claude Opus 5.5
+    doesn't support temperature, so it is omitted rather than relying on OpenRouter to drop it.
+    """
+    chosen_effort = reasoning_effort(effort)  # validate even in mock mode, so bad settings show up early
     est = Budget.estimate(len(system) + len(prompt), MAX_TOKENS)
     budget.check(est)
     if MOCK:
         budget.record(0.0)
         return json.loads(json.dumps(mock_reply))  # deep copy
     try:
-        return llm.ask_json(prompt, system=system, model=model, max_tokens=MAX_TOKENS, temperature=temperature)
+        return llm.ask_json(prompt, system=system, model=model, max_tokens=MAX_TOKENS,
+                            temperature=openai.NOT_GIVEN,
+                            extra_body={"reasoning": {"effort": chosen_effort, "exclude": True}})
     finally:  # count the cost even if the reply was unusable
         u = llm.last_usage
         tokens_in, tokens_out = getattr(u, "prompt_tokens", None), getattr(u, "completion_tokens", None)

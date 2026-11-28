@@ -69,8 +69,10 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     if c.ROLE not in ("generator", "verifier", "coach"):
         raise SystemExit("Set AGENT_ROLE to generator, verifier or coach.")
+    effort = c.reasoning_effort()  # fail at startup on a bad AGENT_REASONING_EFFORT, not mid-cycle
     port = int(os.getenv("PORT", "8080"))
-    print(f"{c.ROLE}-agent listening on 0.0.0.0:{port} (mock={c.MOCK})", flush=True)
+    print(f"{c.ROLE}-agent listening on 0.0.0.0:{port} (mock={c.MOCK}, effort={effort}, "
+          f"max_tokens={c.MAX_TOKENS}, cycle_budget=${c.CYCLE_BUDGET_USD})", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
 

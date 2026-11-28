@@ -8,7 +8,8 @@ Never edits: drafts, prompts, the answer key or main.
 Anti-false-positive rules:
   - no answer key, or one with no numbered criteria -> refuse to run (fail closed)
   - the draft must pass the shape check before any LLM call
-  - VERIFIER_RUNS independent verdicts at temperature 0; ALL must pass EVERY criterion
+  - VERIFIER_RUNS independent verdicts; ALL must pass EVERY criterion
+    (no temperature: Opus 5.5 doesn't support it, so agreement comes from the repeated runs)
   - every verdict must cover every criterion exactly once, with evidence for each pass
   - optional second judge: Eevo (VERIFIER_USE_EEVO=1), which must also agree
 """
@@ -91,12 +92,17 @@ def run_cycle() -> str:
         mock = {"criteria": [{"id": n, "pass": True, "evidence": "mock evidence", "note": "mock"} for n, _ in criteria]}
         instructions = c.load_instructions("verifier_instructions.md")
         for i in range(RUNS):
-            verdict = c.ask_json(budget, system=instructions, prompt=prompt, mock_reply=mock, temperature=0)
+            verdict = c.ask_json(budget, system=instructions, prompt=prompt, mock_reply=mock)
             bad = check_verdict(verdict, criteria)
             if bad:
                 problems.append(f"Verdict {i + 1} unusable: {bad}")
                 verdict = {"criteria": []}
             votes.append(verdict)
+            # Cost saver: approval needs every run to pass, so one failing run already decides REJECTED.
+            if bad or not all(it["pass"] for it in verdict["criteria"]):
+                if i + 1 < RUNS:
+                    problems.append(f"Stopped after run {i + 1} of {RUNS}: a criterion failed, so approval was no longer possible.")
+                break
 
     # Tally: a criterion passes only if EVERY usable vote passed it and no vote was unusable.
     rows = []

@@ -10,7 +10,37 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.06: Current
+## 1.07: Current
+- **Patch notes:**
+  - **Model and effort:** all three agents are configured for `anthropic/claude-opus-5.5` with **high reasoning effort**, sent as OpenRouter's `reasoning.effort`.
+    - The effort is set per agent with `AGENT_REASONING_EFFORT`.
+    - `xhigh` and `max` need `AGENT_ALLOW_EFFORT_ESCALATION=1`.
+  - **No temperature:** Opus 5.5 doesn't support it. The Verifier's `temperature=0` was removed.
+  - **Cost saver:** the Verifier stops after the first run that fails a criterion, since approval is then impossible.
+  - **Startup:** an agent refuses to start on a bad effort value, and logs its effort, token limit and budget.
+  - **Per-VM settings** (Maritime env):
+
+    | Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
+    |---|---|---|---|
+    | gen-agent | 8000 | 0.25 | 3 (was 10) |
+    | ver-agent | 7000 | 0.60 | 3 |
+    | coach-agent | 8000 | 0.25 | 2 |
+
+    All three also get prices 4/20 USD per 1M tokens and a 180 s timeout.
+- **Method:** Inspected the live setup:
+  - **Runtime:** Maritime "custom" containers running our Dockerfile, with no framework.
+  - **Instruction files:** sent as-is as the system prompt, and none had YAML frontmatter.
+  - **Reasoning effort:** wasn't being sent.
+  - **Mock mode:** all three agents were in it.
+  - **Network allowlist:** Maritime reports `enforcement: active`.
+  - **Model data:** OpenRouter lists Opus 5.5 with mandatory reasoning, efforts `low` to `max`, and no temperature support.
+
+  Code changed only in `agents/common.py`, `agents/verifier.py` and `agents/server.py`, with no new dependencies.
+- **Review / steps:**
+  - Offline tests: 48 passed. New tests check the exact SDK call (`extra_body.reasoning.effort`, temperature omitted), the escalation opt-in, and the Verifier stopping early.
+  - Paid API calls: none made.
+
+## 1.06: 2026-11-28 09:24 +0200 · `41e54ea`
 - **Patch notes:** PM kit for the day of the challenge reveal (workspace files only, no code changes).
   - `drafts/pp-coordination.md`: coordination board with the timeline and internal deadlines (EET), the default task split, a decision log (D1–D2) and a task board.
   - `workflows/analyse-challenge.md`: 45-minute process to save the briefs, score the challenges on 5 criteria, pick one and log the decision.
