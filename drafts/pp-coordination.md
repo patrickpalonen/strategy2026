@@ -58,12 +58,12 @@ Status: todo / doing / blocked / done.
 | Read Vireon case PDF + mock-data README, choose 1–2 demo moves ([pp-vireon-findings.md](pp-vireon-findings.md)) | pp | strategy | done | Sat 12:30 |
 | Pick the challenge on the platform team page | pp | strategy | done (Atenos is picked) | Sat 18:00 |
 | OpenRouter credit ($30, team key): **approved**. Each person copies it from the platform team page into their local `.env` (never commit it) | pp + vk | A | todo | now |
-| T1: Confirm D3–D10 and the `contract.py` shape with Veikka (blueprint §5) | pp + vk | A/B | todo | Sat 13:00 |
-| T2: `data/vireon/srs_config.json` (actors, policies, bounds, surprise, assumption ranges) | session 01 | strategy | todo | Sat 14:00 |
-| T3: Hand-written mock fixture + `mock.simulate()` | session 02 | A | todo | Sat 13:30 |
-| T4: `core/vireon.py` + `core/engine.py`, with tests that reproduce the README facts | session 02 | A | todo | Sat 15:00 |
-| T5: SRS prompts + `core/simulation.py` orchestrator | session 02 | A | todo | Sat 17:00 |
-| T6: Engine/VER tests, a per-run cost guard ($3), timeouts | session 03 | A | todo | Sat 17:30 |
+| T1: Confirm D3–D10 and the `contract.py` shape with Veikka. The contract is on main (v1.12): `get_simulator(mock=True)` returns a full `SimulationResult` | pp + vk | A/B | todo (vk to review) | Sat 13:00 |
+| T2: `data/vireon/srs_config.json` (actors, policies, bounds, surprise, assumption ranges) + [pp-srs-quant-spec.md](pp-srs-quant-spec.md) | pp (00) | strategy | done (v1.11) | Sat 14:00 |
+| T3: Hand-written mock fixture + `mock.simulate()` (replays `data/fixtures/vireon_srs_script.json` through the real engine) | pp (00) | A | done (v1.13) | Sat 13:30 |
+| T4: `core/vireon.py` + `core/engine.py`, with tests that reproduce the README facts | pp (00) | A | done (v1.13) | Sat 15:00 |
+| T5: SRS prompts + `core/simulation.py` orchestrator | pp (00) | A | done (v1.13) | Sat 17:00 |
+| T6: Engine/VER tests, a per-run cost guard ($3), timeouts | pp (00) | A | mostly done (v1.13: 12 tests, cost cap); a demo dry run is still open | Sat 17:30 |
 | T7: Streamlit 3-tab UI against the mock | vk | B | todo | Sat 18:00 |
 | T8: Integration on main, end-to-end with `USE_MOCK=1` | pp + vk | A/B | todo | Sat 18:00 |
 | T9: First paid live run (**pp's OK**), recorded as the demo fixture | session 02/03 | A | todo | Sat 21:00 |
@@ -76,5 +76,6 @@ Status: todo / doing / blocked / done.
 
 - The OpenRouter key is approved, but still develop on mocks (`USE_MOCK=1`). Paid runs only on Patrick's OK.
 - Maritime: `gen-agent`, `ver-agent` and `coach-agent` are sleeping; the `*-agent-1` duplicates are in an error state. Leave them alone (D7); cleaning up needs pp's OK.
+- Mock replay result (hand-written replies, real engine numbers): A, the proposal, comes last with and without the tariff deal; C is the most robust. On paper, B beats A below ~5.5% US duty, close to the proposal's own 5% tripwire. To confirm in the first live run (T9).
 - Opus 5.5 pricing comes from aggregators only (~$4/$20 per 1M tokens); check `llm.last_usage` on the first live run.
 - Windows setup (Veikka) isn't verified yet (see v1.05). Veikka should run `pytest` early on Sat.

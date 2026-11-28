@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.13: Current
+## 1.14: Current
+- **Patch notes:** coordination board update (workspace only). T2–T5 are marked done and T6 mostly done; T1 is waiting for Veikka's review of the contract (now on main). Added the mock replay finding to the open questions.
+- **Method:** edited `drafts/pp-coordination.md` after merging `a/srs-engine` into main (fast-forward).
+- **Review / steps:** offline `pytest`; pre-commit hook.
+
+## 1.13: 2026-11-28 11:36 +0200 · `f857be3`
 - **Patch notes:** the Strategic Response Simulation backend (tasks T3–T5 from the blueprint).
   - `core/engine.py`: deterministic engine (parameters in, € out): open-order margin, US separators/pumps/service, SEA, Harbor Ridge rebate, Brno delivery risk, 3-year value, break-even scan.
   - `core/vireon.py`: the data pack loader (config, constants, starting state, the fact sheet the AI roles see).
