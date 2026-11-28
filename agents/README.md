@@ -21,9 +21,9 @@ After a merge, the next generator cycle uses the new prompt.
 
 | Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
 |---|---|---|---|
-| gen-agent | 20000 | 0.45 | 3 |
-| ver-agent | 12000 | 0.90 | 3 |
-| coach-agent | 12000 | 0.30 | 2 |
+| gen-agent | 20000 | 0.45 | 8 |
+| ver-agent | 12000 | 0.90 | 8 |
+| coach-agent | 12000 | 0.30 | 8 |
 
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.

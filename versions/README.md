@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.28: Current
+## 1.29: Current
+- **Patch notes:** Daily spending limits (`DAILY_BUDGET_USD`) raised to $8 on all three agents: gen-agent from $3, ver-agent from $3, coach-agent from $2. ver-agent had used most of its $3 for the day. Cycle caps are unchanged (gen $0.45, ver $0.90, coach $0.30). At those caps, $8 is about 17 gen cycles, 8 verifications or 26 coach runs a day; `MAX_CYCLES_PER_DAY` (24) still applies. The `agents/README.md` table is updated.
+- **Method:** `maritime env set`, then a redeploy of all three agents. Only the README changes in git.
+- **Review / steps:** The new values were confirmed with `maritime env list` and inside each running agent after the redeploy.
+
+## 1.28: 2026-11-28 17:50 +0200 · `414c995`
 - **Patch notes:** Competitor facts in gen-agent's task, after two drafts in a row lost points over Tallgrass.
   - One draft had Tallgrass quoting separators and knowing which customers asked for price protection. The next (verdict `7225de2`, 8 of 15) tagged "Tallgrass has no 15% duty" as FACT.
   - `agents/generator/task.md` has a new "Competitors in the data" section, built from `us_pipeline_deals.csv` and `events_log.csv`:
