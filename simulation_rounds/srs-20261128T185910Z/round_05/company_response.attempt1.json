@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r5-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1389,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 5,
+  "interpretation": "[SIMULATED] This is the final round. Brno is at 408.5 h base [325, 476], so it clears the 400 h tripwire only in the base case. The holiday shutdown (C5-1) ate part of the agency bridge, and the extension (ACT-5) lands in round 6, after the window. Renewals hold at 82.5%, value_3y slips 0.19 to EUR 81.42M, and Harbor Ridge is holding effort back until the rebate baseline is signed.",
+  "threats_to_objective": [
+   "[CALC] Brno low case 325 - 400 = 75 h short of the tripwire. The extension cannot help inside the window because ACT-5 is deferred to round 6.",
+   "[SIMULATED] A dispute over the rebate baseline (R5-3) could delay Harbor Ridge's return of effort past February and leave the C4-4 upside unrealised.",
+   "[CALC] The renewal low of 78.5% would breach the 80% pricing-review trigger by 1.5 pts. The base of 82.5% sits 2.5 pts below the 85% top-up threshold.",
+   "[SIMULATED] Sales-director lobbying (R5-4) could make the SEA accelerator additive or token, which would erode the margin logic of the FY2028 plan."
+  ],
+  "proposed_response": {
+   "action": "Adapt: close out the window and lock in FY2028 terms.\n(1) Brno: no new hours shift. Keep the 2-week <400 h rule. Have Tampere pre-confirm a 1-fitter loan for January so the fallback is ready to fire, not just planned.\n(2) Harbor Ridge rebate: Vireon finance fixes the baseline as trailing-12-month shipped separator volume from harbor_ridge_monthly.csv, with tariff-driven loss measured against the same months at the 15% duty. Sign by 31 January, effective at the FY2028 start. Slots stay firm-date only.\n(3) SEA accelerator: fund it as a reallocation within the FY2028 plan, not as an addition. The sales director stays recused from slots but keeps a voice on plan design.\n(4) Local assembly, final re-gate: no-go for the horizon, kept as a dated option. Re-open only if duty stays at or above 15% and the tariffs-end probability falls below about 15% by mid-2028.\n(5) Hold the surcharge, sunset, waiver cap and 85% top-up rule unchanged.",
+   "stance": "adapt",
+   "param_shifts": {},
+   "rationale": "The final round can only be moved by immediate levers. Adding a Brno shift would double count the pending ACT-5 (+3 base) and the C4-1 overlap the updater still has to fix. The value at stake now is FY2028 channel and incentive terms, which act through Harbor Ridge and sales behaviour, not company parameters.",
+   "benefits": [
+    "[SIMULATED] A fixed, file-based baseline removes Harbor Ridge's main negotiating lever and could bring its effort back from February.",
+    "[ASSUMPTION] A pre-confirmed Tampere loan cuts fallback lead time from roughly 2-4 weeks to under 1 week, judged from the R5-1 uncertainty about Tampere's European load.",
+    "Funding the SEA accelerator as a reallocation keeps incentive cost neutral and spearhead spend at EUR 0.3M of 6M (5%) [CALC]."
+   ],
+   "disadvantages": [
+    "[SIMULATED] Harbor Ridge may read a unilaterally fixed baseline as hardball and delay signing.",
+    "A reallocated SEA accelerator invites sales-org resistance (R5-4), and its SEA effect lands after the window."
+   ],
+   "quant_implications": "[CALC] Brno headroom is 408.5 - 400 = 8.5 h in the base case. The high of 476 stays under the ~520 h cap. No spend is added; the 0.1-0.2M top-up stays locked unless renewals reach 85%, which only the high case (87.5%) does. Engine value_3y for this path is 81.42 [75.06, 83.93] EUR M. The alternatives cannot be ranged by the engine this round, so they are ranked on downside and robustness, not midpoints.",
+   "execution": [
+    "COO: get Tampere's written loan confirmation by mid-December and log weekly US hours against the 2-week rule.",
+    "CFO: fix the rebate baseline from harbor_ridge_monthly.csv before the December review and set a 31 January signature deadline.",
+    "HR/CFO: put the FY2028 plan's SEA accelerator in as a reallocation of the existing 60% US-bookings weighting (incentive_plan_2027.csv), effective at the fiscal start."
+   ],
+   "risks": [
+    "The agency fitter slips and the shutdown runs 2 weeks. The C4-1 and C5-1 lows then combine and the fallback fires on a fatigued crew.",
+    "Tampere's European orders rise and the loan is withdrawn.",
+    "The local-assembly no-go becomes permanent through inertia rather than through its trigger."
+   ],
+   "expected_reactions": [
+    "[SIMULATED] Harbor Ridge contests the baseline months but signs by about February to secure FY2028 economics.",
+    "[SIMULATED] The sales director escalates to keep the 1.5x North America accelerator. SEA sellers wait for the first payout.",
+    "[SIMULATED] Unprotected US accounts keep making renewal-for-waiver trades within the 1-per-month cap."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours (2 consecutive weeks under 400 fires the fallback)",
+    "US renewal rate (under 80% opens the pricing review; 85% or above releases the top-up)",
+    "Harbor Ridge signature date and separator pipeline volume",
+    "US duty rate and tariffs-end signals for the local-assembly trigger"
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Fire the overtime and Tampere fallback pre-emptively in December instead of waiting for the 2-week rule.",
+    "why": "It closes the 75 h low-case gap during the shutdown, when the date record most shapes renewals (R5-2).",
+    "tradeoff": "It spends crew stamina that R5-1 says cannot be sustained, and spends it even in the base case where 8.5 h of headroom exists. The downside is better, the expected cost is higher."
+   },
+   {
+    "action": "Stage local assembly: fund only a site and partner pre-study now and commit no share.",
+    "why": "It preserves an option if tariffs persist; the tariffs-end probability is only 27%.",
+    "tradeoff": "It costs money from the spearhead budget before a ranged, two-scenario study exists. Its value lands far beyond the horizon and is lost if tariffs end."
+   },
+   {
+    "action": "Cut the surcharge to partial pass-through (for example 8%) to push renewals toward 85%.",
+    "why": "It targets the broken renewal assumption directly, via us_renewal_rate_pct.",
+    "tradeoff": "It gives up open-order margin (now 20.16%) on all accounts to gain a few renewals. Waivers already do this selectively, so the downside is worse."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] Tampere can lend 1 fitter in January (judged likely but uncertain, per R5-1).",
+   "[ASSUMPTION] Harbor Ridge prefers a signed FY2028 rebate to prolonged leverage (60-75% subjective likelihood; basis R5-3 'welcomes the formula').",
+   "[ASSUMPTION] A local-assembly reopen threshold of ~15% tariffs-end probability. This is a judgment, not a calibrated figure."
+  ],
+  "evidence": [
+   "[FACT: brno_assembly_hours_weekly.csv] ~520 h cap; [FACT: decisions.csv] 400 h tripwire",
+   "[FACT: spearhead_budget.csv] EUR 6M 2027 budget",
+   "[FACT: incentive_plan_2027.csv] plan changes only at fiscal-year start; 60% weight on US bookings growth",
+   "[FACT: harbor_ridge_monthly.csv] 23% commission; rebate baseline source",
+   "Engine world, round 5: Brno 408.5 [325, 476]; renewals 82.5 [78.5, 87.5]; value_3y 81.42 [75.06, 83.93]; ACT-5 deferred to round 6",
+   "Open condition: no new Brno shift, so ACT-5 and the C4-1 overlap are not double counted. The C4-1 timing fix remains with the updater."
+  ]
+ }
+}

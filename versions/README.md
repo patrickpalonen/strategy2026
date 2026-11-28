@@ -10,7 +10,13 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.37: Current
+## 1.38: Current
+- **Patch notes:** round 5 (final) of `srs-20261128T185910Z`, approved in chat. Round cost $1.69, total $5.01. Awaiting approval for COMP-AGENT.
+  - The first verification FAILED with 2 critical findings: RES understated the year-end Brno shutdown about 13-fold, and UPDATER's arithmetic left Brno at an invalid 408.5 h/week. The bounded correction redid RES, UPDATER and GEN once with the findings; the re-verification gave PASS WITH CONDITIONS, with Brno at 379 h/week (below its tripwire). Both attempts are kept (`*.attempt1.json`).
+- **Method:** `python -m agents.sim approve` / `run` on the Maritime agents.
+- **Review / steps:** first and final verification reports and the round summary read; 1 consequence (ACT-5) runs past the horizon.
+
+## 1.37: 2026-11-28 22:31 +0200 · `098f2c7`
 - **Patch notes:** round 4 of `srs-20261128T185910Z`, approved in chat. Verdict PASS WITH CONDITIONS; round cost $0.89, total $3.32. Brno is back above its tripwire (408 h/week). Awaiting approval for round 5.
   - Fix: COACH now gets the compact world view too (`agents/sim.py`). The `fit()` check from v1.34 refused its round 4 input at ~$0.301 of $0.30 before anything was sent; it now fits at ~$0.295.
 - **Method:** `python -m agents.sim approve` / `run`; the round resumed at COACH after the fix, with no stage repeated.

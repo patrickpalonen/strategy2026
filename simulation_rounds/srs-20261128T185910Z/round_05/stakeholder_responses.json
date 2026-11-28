@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r5-res-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1868,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 5,
+  "action_tested": "Adapt: extend the agency fitter through Feb 2028 (+[-2,3,3] h/week, 1-round delay), local-assembly no-go with a final re-gate, hold the 12% surcharge, waiver cap and ≥85% top-up gate, and bring the HR rebate and SEA accelerator options to the December review.",
+  "reactions": [
+   {
+    "id": "R5-1",
+    "actor": "brno_ops",
+    "category": "operations",
+    "objective": "Deliver the 11 open US orders on firm dates without burning out the thin trained crew.",
+    "trigger": "The fitter extension lands alongside pending ACT-4 and C4-1, and the Dec-Feb window contains the year-end holiday period.",
+    "reaction": "The COO keeps the extended agency fitter and holds overtime flat. Brno runs a year-end holiday shutdown [ASSUMPTION: 1-2 full weeks; basis: common European plant practice, not in case data]. Two consecutive shutdown weeks would trip the action's 400 h fallback, so recovery overtime or Tampere help follows in January.",
+    "motivation": "The crew already runs 12-16 h/week overtime [FACT: brno_assembly_hours_weekly.csv, per the brno_ops brief, which answers the round-4 retag condition]. A holiday closure is easier to defend than more overtime on fatigued staff.",
+    "alternatives": [
+     "Reduced-staffing holiday weeks at about 50%, giving about -16 to -32 h/week [CALC: 205-410 h / 13]",
+     "Shutdown cancelled or pre-built, giving 0 h"
+    ],
+    "timing": "Late Dec 2027 to early Jan 2028, with the fallback in January.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -63.0,
+      -32.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv",
+     "decisions.csv brno-assembly tripwire",
+     "case_context ~410 h/week reference reading"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Full shutdown of 1-2 weeks in a 13-week quarter. [CALC] 410/13 ≈ 31.5 h/week per week closed, so 1 week ≈ -32 and 2 weeks ≈ -63. High case 0 means no shutdown or full pre-build.",
+     "[CALC] Round-5 Brno with this shift and the action's bounds: base 414-32 = 382, low 328-63 = 265, high 479+0 = 479. Base and low fall below the 400 h tripwire, so orders_at_risk should rise in the engine re-run, with no euro figure given here."
+    ],
+    "uncertainty": "Whether any shutdown occurs, and its length, is unobserved. January fallback recovery is the company's response and is not counted here.",
+    "interactions": [
+     "Interacts with C4-1 and ACT-4. The extension's +3 is netted in the action and not recounted here.",
+     "A date slip feeds R5-2 renewals."
+    ],
+    "prior_refs": [
+     "ACT-4-brno_us_hours_weekly",
+     "C4-1",
+     "C3-4",
+     "C2-3"
+    ]
+   },
+   {
+    "id": "R5-2",
+    "actor": "us_customers",
+    "category": "customer",
+    "objective": "Secure delivery certainty and price protection at minimum cost.",
+    "trigger": "Three more capped waiver slots open in Dec-Feb. Brno hours dip around the holidays.",
+    "reaction": "About one more unprotected account locks a waiver via a firm date or renewal. Accounts whose dates slip during the shutdown hold or let lapse their service renewals at the Q1 reading.",
+    "motivation": "R4-2 tied renewals to Brno date performance, and C4-3 assumed hours near 408, not a sub-400 quarter.",
+    "alternatives": [
+     "Credits from the existing reserve on missed dates contain lapses, giving 0",
+     "No new waiver taker, giving 0 protection"
+    ],
+    "timing": "Waivers in Dec-Feb, with the renewal effect at the Q1 2028 reading.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.05,
+      0.12
+     ],
+     "us_renewal_rate_pct": [
+      -1.0,
+      -0.3,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv",
+     "us_separator_orders_open.csv price_protection_requested"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Same slot logic and basis as C4-2. The renewal downside is the residual of the shutdown slip only, because C3-2 and C4-3 already carry earlier lapses."
+    ],
+    "uncertainty": "Depends on R5-1. With no shutdown, the renewal residual is about 0.",
+    "interactions": [
+     "Driven by R5-1 date slips",
+     "The ≥85% top-up stays unreleased, so there is no reserve upside"
+    ],
+    "prior_refs": [
+     "C4-2",
+     "C4-3",
+     "C3-2",
+     "R4-2"
+    ]
+   },
+   {
+    "id": "R5-3",
+    "actor": "harbor_ridge",
+    "category": "channel partner",
+    "objective": "Restore its growth story and rebate economics for FY2028.",
+    "trigger": "The December review presents a rebate on volume net of tariff-driven loss, and slot priority stays firm-date only.",
+    "reaction": "Harbor Ridge negotiates the net-of-tariff baseline hard, pushing for a large tariff-loss carve-out. Once the formula is set, it partly returns effort to Vireon separators but keeps pressing for slots.",
+    "motivation": "The formula meets its R4-3 ask, and a 23% commission plus a credible rebate beats shifting effort to local brands.",
+    "alternatives": [
+     "Rejects the formula as too tight and keeps favouring full-commission lines into Q1"
+    ],
+    "timing": "December review, with terms effective at the FY2028 start.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Distributor rebate",
+     "harbor_ridge_monthly.csv 2026-11 -27%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Return of effort on credible terms is already in C4-4 [-0.3, 0, 0.2], so nothing is added here to avoid double counting."
+    ],
+    "uncertainty": "The baseline negotiation could stall, but that downside is also inside C4-4's low case.",
+    "interactions": [
+     "Firm-date-only priority means shutdown slips (R5-1) are not reallocated to its accounts."
+    ],
+    "prior_refs": [
+     "C4-4",
+     "C3-3",
+     "R4-3"
+    ]
+   },
+   {
+    "id": "R5-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise the 2027 bonus and keep US weighting for FY2028.",
+    "trigger": "Final local-assembly re-gate (with the sales director recused) and the SEA accelerator option at the December review.",
+    "reaction": "The sales director argues for a 'go' and US weighting through the review, not the gate. Sellers chase December US bookings for the 2027 bonus and keep underweighting SEA until FY2028 terms change.",
+    "motivation": "The 60% US bookings weight and the North America-only accelerator still apply through fiscal year-end [FACT: incentive_plan_2027.csv].",
+    "alternatives": [
+     "Accepts the SEA accelerator and shifts some effort from January"
+    ],
+    "timing": "December push; any SEA effect after FY2028 start, which is beyond this horizon.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] A December pull-forward roughly nets out within the quarter, and the SEA share effect lands after round 5, so no shift is proposed."
+    ],
+    "uncertainty": "Size of any pull-forward is unknown.",
+    "interactions": [
+     "Recusal limits influence on the gate",
+     "Competes with the Harbor Ridge rebate for US weighting"
+    ],
+    "prior_refs": [
+     "R4-4"
+    ]
+   }
+  ],
+  "limitations": [
+   "The shutdown is an assumption not found in case data. The engine must recompute Brno, orders_at_risk and the 400 h tripwire with C5-1 [-63, -32, 0].",
+   "Recovery under the company's January fallback is not netted, because RES does not write the company response.",
+   "Tallgrass, the SEA rival and trade policy were skipped: there is no new trigger or basis this round."
+  ]
+ }
+}
