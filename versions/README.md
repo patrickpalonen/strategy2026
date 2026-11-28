@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.38: Current
+## 1.39: Current
+- **Patch notes:** COMP-AGENT's final analysis of `srs-20261128T185910Z` (approved in chat): 7 leadership deliverables in `outputs/srs-20261128T185910Z/`, plus `final_comparison.json`. COMP cost $0.35; total simulation cost $5.36 for 5 rounds + COMP. Headline: the surcharge held its governance but 3-year value fell EUR 82.86M → 81.40M; price protection rose 0.363 → 0.703, halving the surcharge recovery (EUR 0.47M → 0.22M); Brno stayed at the tripwire (376 → 379 h/week); SEA was untouched.
+- **Method:** `python -m agents.sim approve` / `compare` on comp-agent's own VM. `quantitative_results.json` is computed by the engine, not by the model.
+- **Review / steps:** COMP's headline figures checked against the final world state and engine metrics (all match); every metric's per-round changes reconcile with initial → final.
+
+## 1.38: 2026-11-28 22:43 +0200 · `08415f3`
 - **Patch notes:** round 5 (final) of `srs-20261128T185910Z`, approved in chat. Round cost $1.69, total $5.01. Awaiting approval for COMP-AGENT.
   - The first verification FAILED with 2 critical findings: RES understated the year-end Brno shutdown about 13-fold, and UPDATER's arithmetic left Brno at an invalid 408.5 h/week. The bounded correction redid RES, UPDATER and GEN once with the findings; the re-verification gave PASS WITH CONDITIONS, with Brno at 379 h/week (below its tripwire). Both attempts are kept (`*.attempt1.json`).
 - **Method:** `python -m agents.sim approve` / `run` on the Maritime agents.

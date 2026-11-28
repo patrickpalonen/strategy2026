@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-comp-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 15000,
+  "cost_usd": 0.3516,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "executive_summary_md": "**The surcharge path held its governance but lost value. It did not protect the position.** [SIMULATED]\n\n- **3-year value fell from EUR 82.86M to 81.40M (−1.46M)**, and the range widened to 75.0–83.9. Only round 1 was positive (+0.76). Round 2 was the largest single loss (−1.61), when deferred channel and competitor reactions landed alongside the EUR 0.3M reserve.\n- **The surcharge base is draining.** Price protection rose from 0.363 to 0.703 of separator value, and open-order margin peaked at 21.8% before sliding about 0.35 pts a round to 20.16%. On the EUR 6.2M open book [FACT: us_separator_orders_open.csv], 12% on the unprotected share falls from about EUR 0.47M to about 0.22M gross [CALC]. That is less than half the original recovery.\n- **Brno was never fixed.** Five rounds of overtime, loans, hires and an agency bridge moved US hours only from 376 to 379 h/week (low 275). The final quarter sits below the 400 h tripwire. Orders at risk are EUR 0.99M (high 2.42).\n- **Renewals, volume and SEA all lost ground.**\n  - Renewals drifted from 84% to 82.3%. The low case of 77.7% already breaches the 80% pricing-review trigger.\n  - US volume is −4.7% (low −13.9%).\n  - SEA, the growth market at 10.4%, was untouched: share gain 0 and margin flat at 12.33.\n\n**Bottom line for leadership:** keep the surcharge as duty pass-through, but treat the waiver channel and Brno as the two leaks now setting the outcome. Then move SEA from a FY2028 footnote into the core plan. The trajectory shows defensive discipline, not strategic gain.",
+  "strategic_recommendations_md": "1. **Close the waiver leak instead of capping it.**\n   - Protection grows about 0.05 base (up to 0.12–0.18 high) every round [SIMULATED: C3-1, C4-2, C5-2]. At that pace the surcharge recovers little within a few more quarters.\n   - Freeze new waivers once the remaining firm-date commitments are honoured, and let the duty sunset (<10%) be the only exit.\n   - *Provisional, not simulated:* this risks more renewal leverage, so pair it with step 3.\n2. **Treat Brno as a structural capacity problem.**\n   - The net +3 h over five rounds shows that bridges churn and do not build capacity.\n   - Plan the year-end shutdown and the Tampere seasonal recall into the calendar, since both were foreseeable [ASSUMPTION].\n   - Size permanent headcount to the 8,120 planned hours with margin above 420 h. Cost is not in the case data and should be quantified before commitment.\n3. **Run the pricing review now, not at 80%.** The renewal low case (77.7%) already crosses the trigger, and date slips feed renewals with a lag. Use the service-credit mechanism, not list discounts.\n4. **Rebalance toward SEA.**\n   - The trajectory spent all management attention on the US, while SEA share gain stayed at 0 against 10.4% market growth.\n   - Implement the SEA accelerator at FY2028 start, as incentive rules require.\n   - Consider redirecting unused spearhead budget (EUR 0.3M of 6M spent) to SEA. *Provisional: no SEA shift was ever simulated, so no value is claimed.*\n5. **Keep local assembly as a dated option.** Re-gate at the mid-2028 tariff review using the two-world study (tariffs stay or end). Its value is unquantified, so it is provisional.\n6. **Clean the evidence base before the next decision.** Several verifier conditions are still open (listed under agent blind spots).",
+  "simulation_comparison_md": "**Initial vs final world** [SIMULATED, engine figures]\n\n| | Start | End |\n|---|---|---|\n| value_3y | 82.86 | 81.40 |\n| US margin | 15.29 | 14.90 |\n| Open-order margin | 18.01% | 20.16% |\n| Renewal rate | 84% | 82.3% |\n| US volume change | 0 | −4.7% |\n| Protection share | 0.363 | 0.703 |\n| Brno US hours | 376 | 379 |\n| SEA margin | 12.33 | 12.33 |\n| Spend | 0 | EUR 0.3M |\n\n**Round by round**\n- **R1 (+0.76):** the surcharge lifts open-order margin by 3.79 pts and is the high point. Protection, delay and renewal pressure appear immediately.\n- **R2 (−1.61):** delayed Harbor Ridge and Tallgrass effects, waiver-qualification gaming and the EUR 0.3M reserve all land. Brno briefly clears 400 h (401).\n- **R3 (−0.07):** the renewal uplift arrives (83%). A possible Tampere recall pushes Brno to 393.\n- **R4 (−0.33):** hires ramp to 408 h and orders at risk fall to 0.59, but more protection and Harbor Ridge favouring continue the erosion.\n- **R5 (−0.21):** the holiday shutdown drops Brno to 379 and orders at risk rise to 0.99 (high 2.42).\n\n**Feedback loops**\n- *Reinforcing:* waivers expand protection, which shrinks the surcharge base. The waiver criteria (firm dates) make delivery reliability more important, yet Brno misses dates, which drives renewal lapses and more leverage.\n- *Reinforcing:* Harbor Ridge commission incentives keep its effort off separators.\n- *Mitigating:* CFO gating and the audit bounded leakage to about one account a month, and the commission exclusion protected net recovery.\n\n**Beyond the horizon**\n- In the engine, only ACT-5 [−2, +3, +3 h] is pending.\n- Outside the engine, open items include FY2028 incentive terms, the mid-2028 tariff review, continuing waiver slots and lagged renewal lapses from shutdown slips [ASSUMPTION].",
+  "action_plan_md": "**Next 30 days (Jan 2028 restart)**\n- **COO:**\n  - Run the pre-built restart.\n  - Send the conditional Tampere request.\n  - Trigger capped overtime only after 2 consecutive weeks below 400 h.\n  - Publish a 12-month Brno capacity plan that includes shutdown and summer-recall calendars.\n- **CFO:**\n  - Freeze new waivers beyond those already committed.\n  - Restate surcharge recovery on the current unprotected base (about 0.297 share) [CALC].\n- **CFO and Service lead:** start the pricing and retention review now, without waiting for the 80% trigger. Use service credits from the already released EUR 0.3M and no list discounts.\n\n**FY2028 start**\n- **CEO and HR (incentive review):**\n  - Adopt the Harbor Ridge net-of-tariff rebate, with the carve-out capped at the engine's −4.7% (never beyond −13.9%).\n  - Shift part of the North America accelerator to an SEA accelerator.\n- **SEA lead:** bring an SEA share plan with an explicit spearhead allocation for simulation before any spend. It is provisional and not yet valued.\n\n**By mid-2028**\n- **COO and CFO** (sales director recused): local-assembly re-gate on the two-world study, only if duty is still ≥10%.\n- **Strategy office:**\n  - Rerun the SRS with the open verifier corrections applied.\n  - Simulate three not-yet-tested options on a common value_3y basis: waiver freeze, partial surcharge reduction and the SEA push.\n\n**Governance kept:**\n- The 12% surcharge stays as duty pass-through with the <10% sunset.\n- Brno slots are sequenced by firm delivery date.\n- Brno costs are funded from the operations budget. The reserve is booked as spearhead spend, as the engine shows.",
+  "contingencies_and_risks_md": "**Key risks** [SIMULATED / ASSUMPTION]\n- **Brno tail:**\n  - Low case is 275 h/week, and orders at risk could reach EUR 2.42M.\n  - Missed firm dates both reverse the logic behind waivers and trigger service credits.\n  - *Contingency:* if hours stay below 400 for 4 weeks, re-sequence by delivery date, inform affected customers early, and escalate permanent hiring.\n- **Renewal slide:**\n  - Low is 77.7%.\n  - *Contingency:* below 80%, the pricing review must decide between a renewal-linked surcharge reduction and deeper service guarantees. Both are unsimulated and provisional.\n- **Surcharge base erosion:**\n  - If protection exceeds about 0.75, recovery becomes immaterial while the customer grievance remains [CALC on 6.2M book].\n  - *Contingency:* reassess whether to keep the surcharge at all.\n- **Volume downside:**\n  - Low is −13.9%, driven mainly by delays and channel effort.\n  - *Contingency:* if Harbor Ridge volume does not recover after FY2028 terms, review channel exclusivity. Its terms are not in the data.\n- **Tariff swing:**\n  - The 27% probability of tariffs ending is unchanged, and the sunset handles a duty fall below 10%.\n  - A rise in duty was never simulated, so it is an unexamined tail.\n- **Spending against stale evidence:**\n  - Spearhead funding and local-assembly decisions rest on unquantified alternatives and an untraceable overtime figure.\n  - *Contingency:* make no capital commitment until these are corrected.\n- **Incentive conflict:**\n  - The sales director's US bonus biases the go/no-go pressure on local assembly.\n  - Keep the recusal in place and minute the LTI conflict.",
+  "monitoring_signals": [
+   {
+    "indicator": "Brno assembly hours a week for US orders",
+    "relevance": "Delivery reliability drives surcharge acceptance, waiver validity and renewals. It is the dominant risk in every round.",
+    "data_source": "brno_assembly_hours_weekly.csv",
+    "baseline": "379 h/week (engine range 275–476)",
+    "threshold": "Below 400 for 2 consecutive weeks; below 350 for any week",
+    "frequency": "Weekly",
+    "action": "Activate the Tampere loan or capped overtime. Below 350, re-sequence orders and escalate permanent hiring.",
+    "assumptions": "The ~520 h ceiling and 8,120 planned hours hold. Shutdown length is an assumption."
+   },
+   {
+    "indicator": "US service renewal rate",
+    "relevance": "Lagged victim of date slips and waiver competition, and the trigger for the pricing review.",
+    "data_source": "instrument_readings.csv (quarterly renewal reading)",
+    "baseline": "82.3% (low 77.7%)",
+    "threshold": "Below 80% opens the pricing review; at or above 85% allows the reserve top-up",
+    "frequency": "Monthly tracking, with the quarterly official reading",
+    "action": "Below 80%: run the pricing and retention review, with no list discounts.",
+    "assumptions": "Renewal benefit is modelled only through ACT-2, so there is no double counting."
+   },
+   {
+    "indicator": "Price-protection share and new waivers",
+    "relevance": "Measures erosion of the surcharge base, the main reinforcing loop.",
+    "data_source": "CFO waiver log; us_separator_orders_open.csv",
+    "baseline": "0.703 share; 1 waiver a month",
+    "threshold": "Share above 0.75, or more than 1 new waiver a month",
+    "frequency": "Weekly log, monthly audit",
+    "action": "Freeze new waivers and reassess whether keeping the surcharge is worthwhile.",
+    "assumptions": "About 0.09 share per account, an approximation the verifier noted."
+   },
+   {
+    "indicator": "Lost-on-price share of US deals",
+    "relevance": "Shows whether the surcharge, not delivery, is driving volume loss.",
+    "data_source": "instrument_readings.csv",
+    "baseline": "30% (October 2026 case reading)",
+    "threshold": "Above 35% for 2 months",
+    "frequency": "Monthly",
+    "action": "Feed the reading into the pricing review and test a partial surcharge option in simulation first.",
+    "assumptions": "The October reading is representative."
+   },
+   {
+    "indicator": "Harbor Ridge separator bookings vs net-of-tariff baseline",
+    "relevance": "Tests whether the FY2028 rebate brings channel effort back to separators.",
+    "data_source": "harbor_ridge_monthly.csv",
+    "baseline": "Engine US volume change −4.7%",
+    "threshold": "No improvement within 2 months of FY2028 start, or worse than −8%",
+    "frequency": "Monthly joint pipeline review",
+    "action": "Escalate to the channel-terms review and check the slot-priority demands.",
+    "assumptions": "The rebate formula is adopted at fiscal-year start."
+   },
+   {
+    "indicator": "US duty rate on EU equipment",
+    "relevance": "Determines the surcharge sunset and the local-assembly re-gate.",
+    "data_source": "Tariff watch; mid-2028 tariff review",
+    "baseline": "15%; 27% probability tariffs end within 12 months",
+    "threshold": "Below 10% triggers the sunset; still ≥10% at mid-2028 triggers the assembly re-gate",
+    "frequency": "Monthly",
+    "action": "Below 10%: remove the surcharge. Still ≥10%: run the two-world assembly study gate.",
+    "assumptions": "The probability is a judgment, not a calibrated forecast."
+   },
+   {
+    "indicator": "Vireon SEA share gain and pipeline",
+    "relevance": "SEA was neglected for five rounds and is the main untapped growth lever.",
+    "data_source": "SEA sales pipeline and market reports",
+    "baseline": "0 pts gain; 10.4% market growth",
+    "threshold": "Still 0 gain two quarters after the accelerator starts",
+    "frequency": "Quarterly",
+    "action": "Re-allocate spearhead budget and seller effort after simulating the effect first.",
+    "assumptions": "The accelerator takes effect only at FY2028 start."
+   }
+  ],
+  "turning_points": [
+   "R1: The 12% surcharge lifts open-order margin from 18.01% to 21.8% and value_3y by +0.76. This was the trajectory's peak, but it immediately triggered protection demand (+0.10), delayed orders and renewal leverage.",
+   "R2: Deferred Harbor Ridge and Tallgrass reactions land alongside the EUR 0.3M reserve and waiver-qualification gaming. Value_3y falls 1.61, the largest single move, while Brno briefly clears 400 h (401).",
+   "R3: A possible Tampere recall pulls Brno to 393 h (low 336), so the bridge strategy becomes the agenda. The renewal uplift arrives (83%) but stays short of the 85% top-up threshold.",
+   "R4: June hires ramp Brno to 408 h and cut orders at risk to EUR 0.59M, the best delivery reading. Further waivers keep eroding margin, and the local-assembly gate is deferred.",
+   "R5: The year-end shutdown drops Brno to 379 h (low 275), and orders at risk rise to EUR 0.99M (high 2.42). Net Brno progress over five rounds is +3 h, which shows the bridges churned rather than built capacity."
+  ],
+  "agent_blind_spots": [
+   "Anchoring: every round refined the original surcharge. Reversal, a waiver freeze and an SEA push were raised only as unsimulated alternatives, never stress-tested in the engine.",
+   "The strategy stopped fitting: the protection share almost doubled (0.363 to 0.703), shrinking the surcharge base by more than half [CALC]. Agents kept treating the surcharge as the value engine.",
+   "Overlooked foreseeable seasonality: Tampere's summer recall and the year-end shutdown surfaced only reactively, in R3 and R5, instead of being planned into the Brno calendar.",
+   "SEA was neglected throughout: share gain stayed at 0 and spearhead spend at EUR 0.3M of 6M. The SEA accelerator appeared only in R4–R5 and was deferred to FY2028.",
+   "Inconsistent range arithmetic recurred: Brno low cases were added to base values in R2, R3 and R4, which repeatedly understated the downside until the verifier corrected it.",
+   "Unresolved verifier condition (R4–R5, major): C4-1 contract-timing inconsistency and its double-counting with the extension shift. It was never re-issued as a traceable change.",
+   "Unresolved verifier condition (R1–R5, major): alternatives were never compared on a common value_3y horizon and method. Local-assembly and agency-fitter costs remain unquantified.",
+   "Unresolved verifier conditions (minor): the 12–16 h overtime figure is still tagged FACT without traceable support. The reserve's budget classification was inconsistent: it was called operations-funded while the engine books it as spearhead spend.",
+   "Trigger misreads: the R5 fallback was treated as live in the base case, and the fallback recovery was netted only in the low tail. The renewal low case (77.7%) already breaches the 80% review trigger, which agents did not flag."
+  ]
+ }
+}
