@@ -10,7 +10,20 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.27: Current
+## 1.28: Current
+- **Patch notes:** Competitor facts in gen-agent's task, after two drafts in a row lost points over Tallgrass.
+  - One draft had Tallgrass quoting separators and knowing which customers asked for price protection. The next (verdict `7225de2`, 8 of 15) tagged "Tallgrass has no 15% duty" as FACT.
+  - `agents/generator/task.md` has a new "Competitors in the data" section, built from `us_pipeline_deals.csv` and `events_log.csv`:
+    - Tallgrass, Keelson and Bramwell won only pump deals;
+    - Cobalt Creek Process (8) and Northgate Separation (5) are the separator rivals;
+    - the price rise and the second Tallgrass plant are listed;
+    - the data says nothing on competitors' duty position, separator plans, quotes or knowledge.
+  - One line in the lessons tells gen-agent that anything beyond those facts is an [ASSUMPTION], never a FACT.
+  - The verifier gets the new section as part of its case data, so it can check correct citations. The lessons stay hidden from it.
+- **Method:** Counted the pipeline deals by competitor and product line, and copied the two events. The answer key is unchanged.
+- **Review / steps:** Offline `pytest`: 88 passed. Worst-case budgets still fit: gen-agent $0.428 of $0.45, ver-agent $0.879 of $0.90 for 3 runs. No paid calls.
+
+## 1.27: 2026-11-28 17:31 +0200 · `910420e`
 - **Patch notes:** `agents/generator/prompt.md` must always stay under 600 words.
   - `agents/coach_instructions.md` now tells the coach to tighten first: shorten and merge without losing meaning. Only then may it add at most two rules, and only if they're worth the words. Its change list must show what it tightened, then what it added.
   - `agents/coach.py` rejects any proposal of 600 words or more, counting the Version line, before it creates or pushes a branch.

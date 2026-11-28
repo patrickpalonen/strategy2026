@@ -51,6 +51,12 @@ Horizon: 3 years. Spend is a one-off in 2027; revenue and margin effects are ass
 - US equipment revenue (last 12 months): 58.03 EUR M [FACT] (source: revenue_margin_monthly.csv)
 - Spearhead budget 2027: 6.0 EUR M [FACT] (source: spearhead_budget.csv)
 
+## Competitors in the data (us_pipeline_deals.csv: US deals Vireon lost, by competitor; events_log.csv)
+- Pump rivals, which won only dosing- and process-pump deals: Tallgrass Pump Works (52 won, 29 on price), Keelson Metering (56) and Bramwell Fluid Controls (56).
+- Separator rivals: Cobalt Creek Process (8 separator deals won) and Northgate Separation (5).
+- Tallgrass and Keelson raised US list prices about 1.5% (events_log.csv, 2025-07). Tallgrass opened a second US plant with 8-week lead times (events_log.csv, 2026-05-14).
+- The data has nothing on any competitor's duty position, separator plans, quotes to Vireon's customers, or knowledge of the price-protection requests. Those requests went to Harbor Ridge (events_log.csv, 2026-10-22).
+
 ## Output requirements
 - Tag every number and claim inline: [FACT: file.csv], [CALC], [ASSUMPTION], [SIMULATED]. Simulated outcomes are ranges or directions, not false-precision point values.
 - Every simulated consequence names its trigger and the mechanism that links them.
@@ -71,6 +77,7 @@ Horizon: 3 years. Spend is a one-off in 2027; revenue and margin effects are ass
 - Any capacity increase (Brno fitters, hours) needs who, when and the cost, or the alternative carries the shortfall as a risk.
 - Label time status: historical figures with their date, estimates such as 2026E as estimates, and everything after 2026-11-23 as [SIMULATED].
 - Under limitations, list what you didn't simulate and any inconsistency you know of.
+- Competitors: use only the facts in the Competitors section. Anything else about a competitor (its duty position, separator plans, quotes to Vireon's customers, what it knows) is an [ASSUMPTION] with a basis, never a FACT.
 
 ## Case data (generated from data/vireon by core/vireon.py fact_sheet())
 # Company: Vireon (fictional industrial pump and separator maker, ~EUR 520M revenue)
