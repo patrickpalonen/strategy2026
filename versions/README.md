@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.23: Current
+## 1.24: Current
+- **Patch notes:** The coach no longer sees the answer key.
+  - `agents/coach.py` used to send coach-agent each criterion's full text (the answer key) alongside the verifier's evidence. The first live promotion (branch `agent/coach-20261128T143923Z`, prompt v3) proposed a rule 9 that echoed the wording of answer-key criterion 4 ("final, flash or month-to-date").
+  - The coach now gets only the verifier's quotes from the draft, without the approval-rule row.
+  - The coach's version-log entry now labels the draft's commit "Judged draft commit". It used to call it the "Verifier result commit".
+- **Method:** Changed the evidence line and the prompt heading in `agents/coach.py`.
+- **Review / steps:** Offline `pytest`: 86 passed, including a new test. It approves a draft against a key with marker text, then checks that the coach's prompt has the draft quote but no key text and no approval rule. With the old code this test fails.
+
+## 1.23: 2026-11-28 16:43 +0200 · `8e39bac`
 - **Patch notes:** Token and budget settings tuned after live runs were cut off, plus two small fixes.
   - gen-agent: 20,000 tokens and a $0.45 cycle cap, up from 13,500 and $0.30 (worst case about $0.42), still at `medium` effort. The rejection lessons made drafts longer: one draft used $0.295 of the $0.30 cap, and the next was cut off at 13,500 tokens.
   - ver-agent: `medium` effort (was `high`), 12,000 tokens and a $0.90 cap, up from 10,000 and $0.75 (worst case about $0.87 for 3 runs). Its first verdict on draft `agent-20261128T143923Z` was cut off at 10,000 tokens, so no verdict was pushed. The verifier is now told to keep each evidence and note to at most 30 words, in its prompt and in `verifier_instructions.md`.

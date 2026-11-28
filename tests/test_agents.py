@@ -405,3 +405,22 @@ def test_loop_skip_gen_uses_newest_draft_without_calling_gen(monkeypatch):
     monkeypatch.setattr(loop, "start_cycle", lambda a: started.append(a))
     out = loop.run(skip_gen=True)
     assert out["status"] == "GENERATOR_FAILED" and started == []
+
+
+def test_coach_never_sees_answer_key_text(origin, tmp_path, monkeypatch):
+    key = tmp_path / "answer_key.md"
+    key.write_text("1. SECRET-CRITERION-ONE must hold.\n2. SECRET-CRITERION-TWO must hold.\n"
+                   "3. Approval rule: approved only if at least 2 of criteria 1-2 pass.\n")
+    monkeypatch.setattr(verifier, "ANSWER_KEY_PATH", key)
+    out, _ = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(ev="DRAFT-QUOTE")] * 3)
+    assert out.startswith("APPROVED")
+    as_role(monkeypatch, tmp_path, "coach")
+    seen = {}
+
+    def spy(budget, system, prompt, mock_reply, **k):
+        seen["text"] = system + prompt
+        return mock_reply
+    monkeypatch.setattr(common, "ask_json", spy)
+    coach.run_cycle()
+    assert "DRAFT-QUOTE" in seen["text"]
+    assert "SECRET-CRITERION" not in seen["text"] and "Approval rule" not in seen["text"]

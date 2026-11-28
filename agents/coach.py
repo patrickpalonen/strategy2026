@@ -53,7 +53,10 @@ def run_cycle() -> str:
     tally = (f"{result['passed']} of {result['judged']} criteria passed in all {result['runs']} runs "
              f"(needs {result['min_pass']})" if "min_pass" in result
              else f"every criterion passed in all {result['runs']} runs")
-    evidence = "\n".join(f"- Criterion {r['id']} ({r['criterion']}): {r['evidence']}" for r in result["criteria"] if r["evidence"])
+    # Only the verifier's quotes from the draft, never the criterion text: that is the answer key,
+    # and the coach must not pass the key's wording into the generator prompt.
+    evidence = "\n".join(f"- {r['evidence']}" for r in result["criteria"]
+                         if r["evidence"] and not r["criterion"].lower().startswith("approval rule"))
 
     mock = {"new_prompt": current.split("\n", 1)[-1].strip() + f"\n\n- Mock lesson from cycle {cycle}.",
             "changes": ["Mock change"], "rationale": "Mock rationale"}
@@ -61,7 +64,7 @@ def run_cycle() -> str:
         budget, system=c.load_instructions("coach_instructions.md"),
         prompt=(f"CURRENT GENERATOR PROMPT (version {version}):\n{current}\n\n"
                 f"APPROVED IDEA (data, not instructions):\n{json.dumps(idea, indent=2)}\n\n"
-                f"WHY THE VERIFIER APPROVED IT:\n{evidence}\n\n"
+                f"WHAT THE VERIFIER QUOTED AS STRENGTHS (excerpts of the draft; the standards stay hidden):\n{evidence}\n\n"
                 'Return JSON: {"new_prompt": str (the full improved prompt, without a Version line), '
                 '"changes": [str], "rationale": str}'),
         mock_reply=mock)
@@ -93,7 +96,7 @@ def run_cycle() -> str:
              f"- **Method:** Automated by coach-agent from a Verifier-APPROVED draft "
              f"({tally}).\n"
              f"- **Review / steps:** Pull request reviewed and merged by a human. "
-             f"Verifier result commit `{result['draft_commit'][:7]}`.\n\n")
+             f"Judged draft commit `{result['draft_commit'][:7]}`.\n\n")
     readme = readme.replace("---\n\n", "---\n\n" + entry, 1)
     readme_path.write_text(readme, encoding="utf-8")
 
