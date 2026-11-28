@@ -10,7 +10,14 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.11: Current
+## 1.12: Current
+- **Patch notes:** shared interface for the Strategic Response Simulation (shared files; Veikka to review).
+  - `core/contract.py`: new types `Metric` (with a `kind` label: FACT / DERIVED / ASSUMPTION / AI_HYPOTHESIS / SIMULATED), `Reaction`, `Round`, `AlternativeRun`, `SimulationRequest`, `SimulationResult`, and `get_simulator()` (mock replay or live). `Query`/`Result`/`get_runner` are unchanged.
+  - `core/config.py` + `.env.example`: `SRS_MODEL_GEN/VER/COACH/COMPARE` (empty = `OPENROUTER_MODEL`) and `SRS_MAX_COST_USD` (per-run spend cap, default 3).
+- **Method:** implements blueprint §5 (`drafts/pp-srs-blueprint.md`), so the UI can be built against `get_simulator(mock=True)`.
+- **Review / steps:** offline `pytest`; the existing contract tests still pass.
+
+## 1.11: 2026-11-28 11:29 +0200 · `3de5c0c`
 - **Patch notes:** the SRS data pack and quant spec (task T2 from the blueprint; workspace files only).
   - `data/vireon/srs_config.json`: alternatives A/B/C with policies and levers; 8 actors with briefs and evidence; 12 parameters with baseline, bounds and source; user assumption ranges (low/base/high); constants from the CSVs; 3 rounds with the scripted R2 tariff-deal surprise; 6 decision triggers mapped to `instruments.csv`.
   - `drafts/pp-srs-quant-spec.md`: the engine formulas, the data checks and the starting values per alternative.

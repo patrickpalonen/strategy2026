@@ -24,6 +24,13 @@ LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.7"))
 # ── App ──────────────────────────────────────────────────────
 USE_MOCK = os.getenv("USE_MOCK", "1") == "1"
 
+# Strategic Response Simulation: model per role (empty = OPENROUTER_MODEL) and a per-run spend cap
+SRS_MODEL_GEN = os.getenv("SRS_MODEL_GEN", "").strip() or OPENROUTER_MODEL
+SRS_MODEL_VER = os.getenv("SRS_MODEL_VER", "").strip() or OPENROUTER_MODEL
+SRS_MODEL_COACH = os.getenv("SRS_MODEL_COACH", "").strip() or OPENROUTER_MODEL
+SRS_MODEL_COMPARE = os.getenv("SRS_MODEL_COMPARE", "").strip() or OPENROUTER_MODEL
+SRS_MAX_COST_USD = float(os.getenv("SRS_MAX_COST_USD", "3"))
+
 # ── Eevo decision model (optional; independent of OpenRouter) ─
 EEVO_BASE_URL = os.getenv("EEVO_BASE_URL", "").strip() or "https://eevo.io"
 EEVO_API_KEY = os.getenv("EEVO_API_KEY", "").strip()
