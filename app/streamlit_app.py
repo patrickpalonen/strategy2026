@@ -167,6 +167,44 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 .step.done {background: #10263A; color: #8FD3FF; border-color: #1D3E5C;}
 .step.now {background: linear-gradient(180deg, #2AA8FF, #1677D2); color: #fff; border-color: transparent;}
 
+/* ── obtaining insight: the box that pops up after Get insight ── */
+.pop {animation: popIn .6s cubic-bezier(.2,.9,.3,1.15) both;}
+@keyframes popIn {from {opacity: 0; transform: translateY(18px) scale(.95);} to {opacity: 1; transform: none;}}
+.obtain {text-align: center; padding: 2.6rem 2rem 2.2rem; margin-top: 1.4rem; border-radius: 26px; border: 1px solid #22344A;
+    background: radial-gradient(500px 220px at 50% 0%, rgba(42,168,255,.14), rgba(42,168,255,0) 70%), linear-gradient(180deg, #161F2A, #111820);
+    box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(42,168,255,.06), 0 0 80px rgba(42,168,255,.08);}
+.obtain h2 {color: #F5F8FC; font-size: 2.1rem; font-weight: 800; margin: 1.8rem 0 .7rem; padding: 0; letter-spacing: -.01em;}
+.obtain p {max-width: 560px; margin: 0 auto;}
+.dots {display: inline-block; width: 1.1em; text-align: left;}
+.dots::after {content: ""; animation: dots 1.8s steps(1, end) infinite;}
+@keyframes dots {0% {content: "";} 25% {content: ".";} 50% {content: "..";} 75% {content: "...";}}
+.drum-wrap {position: relative; width: 210px; height: 210px; margin: 0 auto;}
+.drum-wrap .drum {margin: 0;}
+.ripple {position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(42,168,255,.55); pointer-events: none;
+    animation: ripple 3s cubic-bezier(.2,.6,.4,1) infinite;}
+.ripple.r2 {animation-delay: 1s;} .ripple.r3 {animation-delay: 2s;}
+@keyframes ripple {0% {transform: scale(.92); opacity: .7;} 100% {transform: scale(1.55); opacity: 0;}}
+.notify {text-align: center; margin: 1rem 0 .4rem;}
+.notify button {font: inherit; font-size: .92rem; color: #DCE5F0; background: #151C25; border: 1px solid #263345; border-radius: 999px;
+    padding: 9px 18px; cursor: pointer; transition: border-color .2s ease, color .2s ease;}
+.notify button:hover:not(:disabled) {border-color: #2AA8FF; color: #fff;}
+.notify button:disabled {cursor: default; color: #8B98AB;}
+.notify button:focus-visible {outline: 3px solid #7CCBFF; outline-offset: 2px;}
+
+/* ── ready: the check that pops in when the agents finish ── */
+.ready {border-color: #1F4A44; background: radial-gradient(500px 220px at 50% 0%, rgba(52,211,153,.14), rgba(52,211,153,0) 70%),
+    linear-gradient(180deg, #161F2A, #111820);}
+.check-wrap {position: relative; width: 132px; height: 132px; margin: 0 auto;}
+.check {position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 3.6rem; font-weight: 800;
+    background: radial-gradient(circle at 32% 28%, #6EF0C2, #19B486 55%, #0B7F61 100%);
+    box-shadow: 0 0 0 6px rgba(52,211,153,.12), 0 0 60px rgba(52,211,153,.45);
+    animation: checkIn .7s cubic-bezier(.2,.9,.3,1.4) .15s both;}
+@keyframes checkIn {from {transform: scale(0) rotate(-20deg); opacity: 0;} to {transform: none; opacity: 1;}}
+.burst {position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(52,211,153,.7); pointer-events: none;
+    animation: burst 1.4s ease-out .45s both;}
+.burst.b2 {border-color: rgba(42,168,255,.6); animation-delay: .7s;}
+@keyframes burst {0% {transform: scale(.9); opacity: .9;} 100% {transform: scale(2); opacity: 0;}}
+
 /* ── polish: edges, hover, motion, details ── */
 ::selection {background: rgba(42,168,255,.35); color: #fff;}
 ::-webkit-scrollbar {width: 10px; height: 10px;}
@@ -485,10 +523,10 @@ def start(move: str, mock: bool) -> None:
 def confirm(move: str) -> None:
     _, mid, _ = st.columns([1, 2, 1])
     with mid:
-        st.markdown(f"""<div class="center"><div class="drum" style="width:150px;height:150px"></div>
+        st.markdown(f"""<div class="pop"><div class="center"><div class="drum" style="width:150px;height:150px"></div>
 <h2>Ready to rehearse your move</h2></div>
 <div class="card" style="margin-top:2rem"><div class="label">Strategic move</div>
-<div style="color:#F2F6FB;font-size:1.15rem;font-weight:600;margin-top:10px">{esc(move)}</div></div>""",
+<div style="color:#F2F6FB;font-size:1.15rem;font-weight:600;margin-top:10px">{esc(move)}</div></div></div>""",
                     unsafe_allow_html=True)
         space(1.6)
         a, b = st.columns([2, 1])
@@ -510,22 +548,53 @@ def steps_html(current: int, sim: str) -> str:
     return f'<div class="steps">{"".join(out)}</div>'
 
 
-def tracking(name: str) -> None:
-    state = run_state(name)
-    sim = sim_of(name)
-    if sim:
-        st.query_params["sim"] = sim
-    if state == "done" and sim and has_insight(sim):
-        st.rerun()
+NOTIFY_BUTTON = """<div class="notify"><button id="il-notify" type="button">🔔&nbsp; Notify me when it's ready</button></div>
+<script>
+(function () {
+  const b = document.getElementById("il-notify");
+  if (!b || b.dataset.ready) return;
+  b.dataset.ready = "1";
+  const N = window.Notification;
+  function show() {
+    if (!N) { b.textContent = "Desktop notifications aren't supported in this browser"; b.disabled = true; return; }
+    if (N.permission === "granted") { b.textContent = "🔔  You'll get a desktop notification when it's ready"; b.disabled = true; }
+    else if (N.permission === "denied") { b.textContent = "Notifications are blocked in your browser settings"; b.disabled = true; }
+  }
+  show();
+  b.addEventListener("click", function () { if (N) N.requestPermission().then(show); });
+})();
+</script>"""
 
+
+def tracking_header(name: str, state: str, sim: str | None) -> None:
+    """The box that pops up after Get insight. Static, so its entrance animation plays once."""
     action = action_of(sim) if sim else st.session_state.get("q", "")
-    done, now, current = progress(sim) if sim else (0, "Starting the agents", 1)
-    spinning = state == "running"
     _, mid, _ = st.columns([1, 2.4, 1])
     with mid:
-        st.markdown(f"""<div class="center">{'<div class="drum"></div>' if spinning else ''}
-<h2>{"Rehearsing your move" if spinning else "The rehearsal needs you"}</h2>
-<p class="muted" style="font-size:1rem">{esc(action)}</p></div>""", unsafe_allow_html=True)
+        if state == "running":
+            st.markdown(f"""<div class="obtain pop">
+<div class="drum-wrap"><span class="ripple"></span><span class="ripple r2"></span><span class="ripple r3"></span><div class="drum"></div></div>
+<h2>Obtaining insight<span class="dots" aria-hidden="true"></span></h2>
+<p class="muted">{esc(action)}</p></div>""", unsafe_allow_html=True)
+            st.html(NOTIFY_BUTTON, unsafe_allow_javascript=True)
+        else:
+            st.markdown(f"""<div class="obtain pop"><h2>The run needs you</h2><p class="muted">{esc(action)}</p></div>""",
+                        unsafe_allow_html=True)
+    st.session_state.header_state = state
+
+
+def tracking(name: str) -> None:
+    """Live progress under the box; refreshes every 3 s and hands over to the ready screen when done."""
+    state = run_state(name)
+    sim = sim_of(name)
+    if sim and st.query_params.get("sim") != sim:
+        st.query_params["sim"] = sim
+    if state == "done" or state != st.session_state.get("header_state"):
+        st.rerun()  # the page switches to the ready screen (or redraws the header for a stop)
+
+    done, now, current = progress(sim) if sim else (0, "Starting the agents", 1)
+    _, mid, _ = st.columns([1, 2.4, 1])
+    with mid:
         if not sim:
             if state == "error":
                 st.error("The simulation could not start.")
@@ -535,7 +604,7 @@ def tracking(name: str) -> None:
             return
         m = manifest(sim)
         st.markdown(steps_html(current, sim), unsafe_allow_html=True)
-        st.progress(min(done / (ROUNDS * len(STAGES) + 1), 1.0), text=now if spinning else None)
+        st.progress(min(done / (ROUNDS * len(STAGES) + 1), 1.0), text=now if state == "running" else None)
         st.markdown(f'<p class="muted center">${m.get("cost_usd", 0):.2f} spent</p>', unsafe_allow_html=True)
         space(1.2)
         if state in ("stopped", "error"):
@@ -545,6 +614,47 @@ def tracking(name: str) -> None:
             if summary:
                 with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}", expanded=n == current - 1):
                     st.markdown(summary)
+
+
+def ready_screen(sim: str) -> None:
+    """The run finished: a check pops in, the tab title flashes, a chime plays and a desktop notification goes out."""
+    move = action_of(sim)
+    _, mid, _ = st.columns([1, 2, 1])
+    with mid:
+        st.markdown(f"""<div class="obtain ready pop">
+<div class="check-wrap"><span class="burst"></span><span class="burst b2"></span><div class="check">✓</div></div>
+<h2>Your insight is ready</h2><p class="muted">{esc(move)}</p></div>""", unsafe_allow_html=True)
+        space(1.4)
+        if st.button("View insight", type="primary", width="stretch"):
+            st.query_params["seen"] = "1"
+            st.rerun()
+    st.toast("Your insight is ready", icon="✅")
+    st.html("""<script>
+(function () {
+  if (window.__ilAnnounced === %s) return;
+  window.__ilAnnounced = %s;
+  const ready = "✓ Insight ready · InsightLabs";
+  clearInterval(window.__ilFlash);
+  window.__ilFlash = setInterval(function () {
+    if (!document.hidden) { document.title = ready; clearInterval(window.__ilFlash); return; }
+    document.title = document.title === ready ? "InsightLabs" : ready;
+  }, 1000);
+  document.title = ready;
+  try {
+    const A = window.AudioContext || window.webkitAudioContext, ctx = new A();
+    [[659.25, 0], [987.77, 0.16]].forEach(function (n) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + n[1];
+      o.type = "sine"; o.frequency.value = n[0]; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); o.start(t); o.stop(t + 0.65);
+    });
+  } catch (e) {}
+  if (window.Notification && Notification.permission === "granted") {
+    const n = new Notification("Your insight is ready", {body: %s, tag: %s});
+    n.onclick = function () { window.focus(); n.close(); };
+  }
+})();
+</script>""" % (json.dumps(sim), json.dumps(sim), json.dumps(move[:140]), json.dumps(sim)), unsafe_allow_javascript=True)
 
 
 def needs_person(name: str, sim: str, m: dict) -> None:
@@ -678,11 +788,16 @@ def insight(sim: str) -> None:
 
 # ── Page ────────────────────────────────────────────────────────────────────────────────────
 
-run, sim = st.query_params.get("run"), st.query_params.get("sim")
+run = st.query_params.get("run")
+sim = st.query_params.get("sim") or (sim_of(run) if run else None)
+state = run_state(run) if run else None
 top_bar()
 
-if run and run_state(run) in ("running", "stopped", "error") and not (sim and has_insight(sim)):
-    st.fragment(run_every=3 if run_state(run) == "running" else None)(tracking)(run)
+if run and state == "done" and sim and has_insight(sim) and not st.query_params.get("seen"):
+    ready_screen(sim)
+elif run and state in ("running", "stopped", "error") and not (sim and has_insight(sim)):
+    tracking_header(run, state, sim)
+    st.fragment(run_every=3)(tracking)(run)
 elif sim and has_insight(sim):
     insight(sim)
 elif st.session_state.get("confirm"):

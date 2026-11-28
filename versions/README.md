@@ -10,7 +10,21 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.47: Current
+## 1.48: Current
+- **Patch notes:** A clear journey from Get insight to the finished insight.
+  - **Obtaining insight box:** after Get insight (and, in live mode, Start live simulation) a box pops up smoothly. It holds the spinning drum with three ripple rings pulsing out from it, and "Obtaining insight" with looping dots (none → . → .. → ...). The box is drawn once, outside the 3-second refresh, so it never re-pops. The round steps, progress bar, spend and round summaries update underneath it.
+  - **Notify me button:** asks the browser for desktop-notification permission (shows "blocked" or "not supported" when that applies).
+  - **Ready screen:** when the agents finish, the open page switches by itself within 3 s. A green check pops in with two light bursts, under "Your insight is ready" and a **View insight** button. At the same time:
+    - a "Your insight is ready" toast appears
+    - the browser tab title flashes "✓ Insight ready · InsightLabs" while the tab is in the background
+    - a soft two-note chime plays
+    - a desktop notification goes out if permission was given
+    It announces once per run. The confirmation screen pops in the same way.
+  - Routing: a finished run shows the ready screen until View insight is clicked (`seen=1` in the URL); opening an insight from Recent insights goes straight to it.
+- **Method:** `app/streamlit_app.py`: `tracking_header()` (static box), the `tracking()` fragment (progress, switching on done), `ready_screen()` (CSS plus `st.html(..., unsafe_allow_javascript=True)` for title, chime and notification). Standard browser APIs only, no new dependencies.
+- **Review / steps:** `tests/test_ui.py` adds the Obtaining insight box (staged running run) and extends the rehearsal test through the ready screen and View insight. 109 offline tests passed. In the browser: the dots cycle, the box stays the same element across refreshes, a staged run switched to the ready screen by itself (toast and tab title confirmed), View insight opened the insight, and a real click-through rehearsal ran Get insight → box → ready screen, with no console errors. Not checked: the desktop notification and the chime itself (the built-in browser blocks notifications and plays no sound), and a live paid run.
+
+## 1.47: 2026-11-29 00:20 +0200 · `5ad9b99`
 - **Patch notes:** Professional polish for the InsightLabs UI, plus an Opportunities tab.
   - **Vireon today orb:** a glossy ball with a reflection highlight, a breathing blue glow, a slow float and a light ring orbiting its edge. The 3-year value no longer wraps next to it.
   - **Surfaces:** a light hairline along the top edge of every card, KPI tile and move tile, plus soft depth shadows. On hover, cards lift with a blue edge and tile icons glow.

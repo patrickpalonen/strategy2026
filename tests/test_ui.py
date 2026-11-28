@@ -1,4 +1,5 @@
 """Runs the Streamlit app headlessly. No keys, no paid calls."""
+import json
 import shutil
 import time
 from pathlib import Path
@@ -51,24 +52,55 @@ def test_recorded_insight_renders():
     assert len(at.tabs) >= 6  # + Opportunities for runs made after v1.46
 
 
+def _md(at) -> str:
+    return " ".join(m.value for m in at.markdown)
+
+
+def test_obtaining_insight_box_while_agents_run():
+    """A running simulation shows the pop-up box: drum, ripples, 'Obtaining insight' with looping dots, notify button."""
+    sim = "srs-20990101T000000Z-mock"
+    d, log = ROOT / "simulation_rounds" / sim, ROOT / "data" / "cache" / "agent-run" / "test-running.log"
+    try:
+        d.mkdir(parents=True)
+        (d / "simulation_config.json").write_text(json.dumps({"initial_action": MOVE}), encoding="utf-8")
+        (d / "manifest.json").write_text(json.dumps({"status": "running", "rounds": {}, "cost_usd": 0.0}), encoding="utf-8")
+        log.parent.mkdir(parents=True, exist_ok=True)
+        log.write_text(f"Simulation {sim} initialised (mock mode).\n", encoding="utf-8")
+        at = _app()
+        at.query_params["run"] = log.name
+        at.run()
+        assert not at.exception
+        html = _md(at)
+        assert "Obtaining insight" in html and 'class="dots"' in html and 'class="ripple' in html
+        assert MOVE in html
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+        log.unlink(missing_ok=True)
+
+
 def test_rehearsal_runs_end_to_end():
-    """Rehearsal mode + Get insight starts `agents.sim auto --mock` and ends on the insight page."""
+    """Rehearsal + Get insight runs `agents.sim auto --mock`, then the ready screen, then View insight opens the insight."""
     before = _sims()
     at = _app().run()
     at.toggle(key="rehearsal").set_value(True).run()
     at.text_input(key="q").input(MOVE)
     _get_insight(at)
     assert not at.exception
+    run = at.query_params.get("run")
+    run = run[0] if isinstance(run, list) else run
+    assert run, "Get insight did not start a run"
     new = []
     try:
         for _ in range(30):
             time.sleep(1)
             new = [p for p in _sims() if p not in before]
-            if new and (ROOT / "outputs" / new[0].name / "executive_summary.md").exists():
+            if new and "AGENT-RUN DONE" in (ROOT / "data" / "cache" / "agent-run" / run).read_text(encoding="utf-8"):
                 break
         assert new and new[0].name.endswith("-mock")
-        at.query_params["sim"] = new[0].name
-        at.run()
+        at.run()  # what the 3-second refresh does once the agents finish
+        assert not at.exception
+        assert "Your insight is ready" in _md(at)
+        next(b for b in at.button if b.label == "View insight").click().run()
         assert not at.exception
         assert len(at.tabs) >= 6  # + Opportunities for runs made after v1.46
     finally:
