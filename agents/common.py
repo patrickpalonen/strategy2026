@@ -52,6 +52,7 @@ def reasoning_effort(override: str | None = None) -> str:
 BRANCHES = {"generator": "agent/generator", "verifier": "agent/verifier"}
 PROMPT_PATH = "agents/generator/prompt.md"
 TASK_PATH = "agents/generator/task.md"
+RULEBOOK_PATH = "agents/generator/rulebook.md"  # fixed scope and guidelines; the coach never changes it
 RESULTS_PATH = "draft-results/draft-results.md"
 
 

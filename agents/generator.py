@@ -1,6 +1,6 @@
 """GeneratorAgent: writes ONE Strategic Response Simulation per cycle and stores it as a draft.
 
-Reads:  agents/generator/prompt.md and agents/generator/task.md on main
+Reads:  agents/generator/rulebook.md (fixed), prompt.md (coached) and task.md on main
 Writes: drafts/agent-<cycle>.md on branch agent/generator (its own branch only)
 Never sees: the answer key, the Verifier's results, the Coach's reasoning.
 """
@@ -73,12 +73,14 @@ def run_cycle() -> str:
 
     prompt = c.read_file(f"origin/{c.BASE_BRANCH}", c.PROMPT_PATH)
     task = c.read_file(f"origin/{c.BASE_BRANCH}", c.TASK_PATH) or "(no task given)"
+    rulebook = c.read_file(f"origin/{c.BASE_BRANCH}", c.RULEBOOK_PATH) or ""
     if not prompt:
         raise RuntimeError(f"{c.PROMPT_PATH} not found on {c.BASE_BRANCH}")
     m = re.search(r"^Version:\s*(\d+)", prompt, re.M)
     version = int(m.group(1)) if m else 1
 
-    idea = c.ask_json(budget, system=prompt, prompt=f"Task:\n{task}\n\n{OUTPUT_FORMAT}", mock_reply=MOCK_IDEA)
+    system = f"{rulebook}\n\n{prompt}" if rulebook else prompt
+    idea = c.ask_json(budget, system=system, prompt=f"Task:\n{task}\n\n{OUTPUT_FORMAT}", mock_reply=MOCK_IDEA)
     problem = c.valid_idea(idea)
     if problem:
         raise RuntimeError(f"Generator output rejected before saving: {problem}")

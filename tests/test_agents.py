@@ -20,7 +20,8 @@ def sh(*args, cwd):
 def origin(tmp_path, monkeypatch):
     """A bare 'origin' repo seeded with the real prompt, task and version log."""
     seed = tmp_path / "seed"
-    for rel in ("agents/generator/prompt.md", "agents/generator/task.md", "versions/README.md"):
+    for rel in ("agents/generator/prompt.md", "agents/generator/task.md", "agents/generator/rulebook.md",
+                "versions/README.md"):
         (seed / rel).parent.mkdir(parents=True, exist_ok=True)
         (seed / rel).write_text((REPO_ROOT / rel).read_text(encoding="utf-8"), encoding="utf-8")
     sh("git", "init", "-q", "-b", "main", cwd=seed)
@@ -144,6 +145,20 @@ def test_coach_does_nothing_when_rejected(origin, tmp_path, monkeypatch):
     as_role(monkeypatch, tmp_path, "coach")
     monkeypatch.setattr(common, "ask_json", lambda *a, **k: pytest.fail("coach must not spend on a rejected draft"))
     assert "Nothing to promote" in coach.run_cycle()
+
+
+def test_generator_sends_fixed_rulebook_before_coached_prompt(origin, tmp_path, monkeypatch):
+    as_role(monkeypatch, tmp_path, "generator")
+    seen = {}
+    real = common.ask_json
+
+    def spy(budget, system, prompt, mock_reply, **k):
+        seen["system"] = system
+        return real(budget, system, prompt, mock_reply, **k)
+    monkeypatch.setattr(common, "ask_json", spy)
+    generator.run_cycle()
+    assert seen["system"].startswith("# GeneratorAgent rulebook")
+    assert seen["system"].index("## Scope") < seen["system"].index("You are GeneratorAgent")
 
 
 def test_cycle_budget_blocks_the_call(tmp_path, monkeypatch):

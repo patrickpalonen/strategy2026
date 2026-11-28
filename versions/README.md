@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.17: Current
+## 1.18: Current
+- **Patch notes:** Fixed rulebook for gen-agent: `agents/generator/rulebook.md` sets its scope (one simulation of the task's move and alternatives, case data only, JSON only) and guidelines for speed (brief reasoning, reuse the task's figures, 2-3 actors per alternative per round, ~1,800 words, what to cut first) and effectiveness (priority order when short of tokens, a pre-return quality check). `agents/generator.py` sends it before the coached `prompt.md`; the CoachAgent can't change it (it still edits only `prompt.md`). If they conflict, the rulebook wins on scope and format, the task on facts.
+- **Method:** One new file, one constant (`RULEBOOK_PATH` in `agents/common.py`), 3 lines in the generator. Missing rulebook falls back to the prompt alone. No new dependencies. ~380 words added to the system prompt.
+- **Review / steps:** Offline `pytest`: 69 passed, including a new test that the rulebook is sent first. No paid calls; effect on draft quality and verifier pass rate not yet measured.
+
+## 1.17: 2026-11-28 13:27 +0200 · `8e98d3d`
 - **Patch notes:** One command runs a whole agent iteration. Typing "gen-agent: run one cycle" to Claude Code (the project skill `.claude/skills/agent-cycle/`) runs `python -m agents.loop`:
   - gen-agent runs, and its new draft must be on `agent/generator`;
   - ver-agent then judges that draft, and its verdict for that draft must be on `agent/verifier`;
