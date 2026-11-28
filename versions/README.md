@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.46: Current
+## 1.47: Current
+- **Patch notes:** Professional polish for the InsightLabs UI, plus an Opportunities tab.
+  - **Vireon today orb:** a glossy ball with a reflection highlight, a breathing blue glow, a slow float and a light ring orbiting its edge. The 3-year value no longer wraps next to it.
+  - **Surfaces:** a light hairline along the top edge of every card, KPI tile and move tile, plus soft depth shadows. On hover, cards lift with a blue edge and tile icons glow.
+  - **Details:** a light sweep and a press effect on the primary button, a pulsing "agents online" dot, a gradient divider under the top bar, fade-up entrances, a slow sheen on the insight banner, blue text selection, a slim dark scrollbar and a footer ("InsightLabs · Strategic Response Simulation", "Simulated rehearsals, not forecasts · © year"). Every animation and transition switches off for users who prefer reduced motion.
+  - **Opportunities tab** on the insight page, reading the new `opportunities.md` from 1.46. Tabs only appear when their file exists, so older runs show no empty tab.
+- **Method:** CSS in `app/streamlit_app.py`, plus `footer()`, a divider in `top_bar()` and a data-driven tab list. `tests/test_ui.py` accepts 6 or more tabs. No new dependencies.
+- **Review / steps:** 108 offline tests passed (the mock rehearsal now produces the Opportunities tab). Checked the orb, the card, the hover effect and the footer in the browser, with no console errors.
+
+## 1.46: 2026-11-29 00:14 +0200 · `ab49051`
 - **Patch notes:** COMP-AGENT now delivers **opportunities** next to risks: a new `outputs/<sim_id>/opportunities.md` (field `opportunities_md`).
   - It's evaluated like `contingencies_and_risks.md`, as its mirror image: the 3-6 most favourable opportunities the trajectory revealed or left unused (from reactions, feedback loops, alternatives not taken, its own recommendations, delayed consequences). Each one gives its evidence (round, reaction or event id); its potential value (engine figures where they exist, otherwise a provisional range tagged [ASSUMPTION], never invented numbers); what it takes to capture (prerequisites, owner, timing); what could stop it; and the trigger to act. They're ranked by value and feasibility, with no-regret moves named.
   - Changed: `agents/srs_instructions/comp.md`, the COMP output format (`agents/srs.py`), output validation (`core/srs_world.py`), deliverable writing (`agents/sim.py`), the test, and the COMP row in `agents/README.md`.

@@ -99,16 +99,28 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
     background: #10263A; border: 1px solid #1D3E5C;}
 .tile .title {font-weight: 700; color: #F2F6FB; margin: 18px 0 10px;}
 .tile .meta {color: #8B98AB; font-size: .85rem;}
-.today .big {font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
+.today .big {white-space: nowrap; font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
 .today .big small {font-size: 1rem; font-weight: 500; color: #8B98AB;}
 .today .name {color: #2AA8FF; font-weight: 700; font-size: 1.2rem; margin-top: 4px;}
 .today .row {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;}
 .today .kpi {flex: 1 1 90px; background: #0F151C; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px 12px;}
 .today .kpi b {display: block; color: #F2F6FB; font-size: 1.15rem; white-space: nowrap;}
 .today .kpi span {color: #8B98AB; font-size: .8rem;}
-.orb {width: 92px; height: 92px; border-radius: 50%; float: right; margin-left: 12px;
-    background: radial-gradient(circle at 35% 30%, #3A4656 0%, #12171E 55%, #07090C 100%);
-    box-shadow: inset 0 0 0 3px #2A3442, inset 0 0 18px #000, 0 0 30px rgba(42,168,255,.15);}
+/* the orb: glossy ball, breathing glow, slow float, a light ring orbiting its edge */
+.orb {width: 92px; height: 92px; border-radius: 50%; float: right; margin: 4px 6px 12px 14px; position: relative;
+    background: radial-gradient(circle at 34% 28%, #51627A 0%, #1A2431 38%, #0A0E14 72%, #05070A 100%);
+    animation: orbGlow 4.5s ease-in-out infinite, orbFloat 7s ease-in-out infinite;}
+.orb::before {content: ""; position: absolute; inset: -7px; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(42,168,255,0) 0 60%, rgba(42,168,255,.85) 82%, #BDE8FF 86%, rgba(42,168,255,0) 92%);
+    -webkit-mask: radial-gradient(circle closest-side, transparent 88%, #000 90%, #000 97%, transparent 99%);
+    mask: radial-gradient(circle closest-side, transparent 88%, #000 90%, #000 97%, transparent 99%);
+    animation: spin 5s linear infinite;}
+.orb::after {content: ""; position: absolute; top: 13%; left: 19%; width: 36%; height: 22%; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 72%); transform: rotate(-32deg);}
+@keyframes orbGlow {
+    0%, 100% {box-shadow: inset 0 0 0 2px #2A3442, inset 0 -12px 26px rgba(0,0,0,.85), 0 0 26px rgba(42,168,255,.22), 0 0 0 0 rgba(42,168,255,0);}
+    50% {box-shadow: inset 0 0 0 2px #2F4A66, inset 0 -12px 26px rgba(0,0,0,.85), 0 0 58px rgba(42,168,255,.55), 0 0 0 10px rgba(42,168,255,.06);}}
+@keyframes orbFloat {0%, 100% {transform: translateY(0);} 50% {transform: translateY(-7px);}}
 
 /* insight */
 .insight {background: linear-gradient(135deg, #0C3A66 0%, #1268B3 60%, #2AA8FF 100%); border-radius: 20px; padding: 32px 36px;
@@ -155,6 +167,61 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 .step.done {background: #10263A; color: #8FD3FF; border-color: #1D3E5C;}
 .step.now {background: linear-gradient(180deg, #2AA8FF, #1677D2); color: #fff; border-color: transparent;}
 
+/* ── polish: edges, hover, motion, details ── */
+::selection {background: rgba(42,168,255,.35); color: #fff;}
+::-webkit-scrollbar {width: 10px; height: 10px;}
+::-webkit-scrollbar-track {background: #0E1319;}
+::-webkit-scrollbar-thumb {background: #243042; border-radius: 10px; border: 2px solid #0E1319;}
+::-webkit-scrollbar-thumb:hover {background: #2F4A66;}
+input::placeholder {color: #66758A !important;}
+
+/* a light hairline along the top edge of every surface */
+.card, .tip, [data-testid="stMetric"], div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {
+    background-image: linear-gradient(90deg, rgba(42,168,255,0) 8%, rgba(120,200,255,.45) 50%, rgba(42,168,255,0) 92%),
+        linear-gradient(180deg, #18212C 0%, #121921 100%) !important;
+    background-size: 100% 1px, 100% 100% !important; background-repeat: no-repeat !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.02) inset, 0 12px 32px rgba(0,0,0,.28);}
+
+/* hover: lift and a blue edge */
+.today, .tip, [data-testid="stMetric"], div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+.today:hover, .tip:hover, [data-testid="stMetric"]:hover, div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile):hover {
+    transform: translateY(-3px); border-color: #2E4D70 !important;
+    box-shadow: 0 18px 44px rgba(0,0,0,.4), 0 0 0 1px rgba(42,168,255,.12), 0 0 30px rgba(42,168,255,.08);}
+.tile .icon {transition: box-shadow .25s ease, transform .25s ease;}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile):hover .tile .icon {box-shadow: 0 0 20px rgba(42,168,255,.5); transform: scale(1.06);}
+.today .kpi {transition: border-color .2s ease, background .2s ease;}
+.today .kpi:hover {border-color: #2E4D70; background: #111B26;}
+
+/* primary button: a light sweep on hover, a press on click */
+button[data-testid^="stBaseButton-primary"] {position: relative; overflow: hidden; transition: transform .15s ease, box-shadow .25s ease;}
+button[data-testid^="stBaseButton-primary"]::after {content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.28), rgba(255,255,255,0)); transform: skewX(-20deg);}
+button[data-testid^="stBaseButton-primary"]:hover::after {animation: sweep .9s ease;}
+button[data-testid^="stBaseButton-primary"]:hover {box-shadow: 0 14px 36px rgba(42,168,255,.5);}
+button[data-testid^="stBaseButton-primary"]:active {transform: translateY(1px) scale(.99);}
+button[data-testid^="stBaseButton-secondary"] {transition: border-color .2s ease, background .2s ease;}
+@keyframes sweep {to {left: 130%;}}
+
+/* live status dot pulses */
+.dot {animation: pulse 2.2s ease-out infinite;}
+@keyframes pulse {0% {box-shadow: 0 0 0 0 rgba(52,211,153,.55);} 100% {box-shadow: 0 0 0 9px rgba(52,211,153,0);}}
+.dot.off {animation: none;}
+
+/* top bar divider, entrance motion, slow sheen on the insight banner */
+.topline {height: 1px; margin: 1.4rem 0 0; background: linear-gradient(90deg, rgba(42,168,255,0), rgba(42,168,255,.35), rgba(42,168,255,0));}
+.hero, .today, .insight, .move {animation: fadeUp .6s ease both;}
+.today {animation-delay: .12s;}
+@keyframes fadeUp {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: none;}}
+.insight {background-size: 180% 180%; animation: fadeUp .6s ease both, sheen 12s ease-in-out infinite;}
+@keyframes sheen {0%, 100% {background-position: 0% 50%;} 50% {background-position: 100% 50%;}}
+
+/* footer */
+.foot {margin-top: 6rem; padding-top: 1.6rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    color: #66758A; font-size: .82rem; border-top: 1px solid #1C2532;}
+.foot b {color: #9AA7B9; font-weight: 600;}
+
+@media (prefers-reduced-motion: reduce) {*, *::before, *::after {animation: none !important; transition: none !important;}}
 @media (max-width: 900px) {.hero h1 {font-size: 2.1rem; margin-top: 2rem;} .block-container {padding: 1.4rem 1.1rem 3rem;}
     .eyebrow {margin-top: 3rem;}}
 </style>
@@ -322,6 +389,12 @@ def top_bar() -> None:
             st.text_input("Objective (optional)", key="objective", placeholder="Default: protect 3-year margin and position")
             st.toggle("Include the scripted US–EU tariff-deal surprise", key="surprise")
             st.caption("Maritime: connected" if online else "Maritime: not connected. Set MARITIME_TOKEN in .env and restart.")
+    st.markdown('<div class="topline"></div>', unsafe_allow_html=True)
+
+
+def footer() -> None:
+    st.markdown(f'''<div class="foot"><span><b>InsightLabs</b> · Strategic Response Simulation</span>
+<span>Simulated rehearsals, not forecasts · © {dt.date.today().year} InsightLabs</span></div>''', unsafe_allow_html=True)
 
 
 def space(rem: float = 2.4) -> None:
@@ -589,9 +662,12 @@ def insight(sim: str) -> None:
                    help=x.get("method", ""))
 
     space(3)
-    tabs = st.tabs(["Summary", "Recommendations", "Action plan", "Risks", "Signals to watch", "Round by round"])
-    for tab, f in zip(tabs, ["executive_summary", "strategic_recommendations", "action_plan", "contingencies_and_risks", "monitoring_signals"]):
-        tab.markdown(read_md(out / f"{f}.md") or "_Not available._")
+    docs = [("Summary", "executive_summary"), ("Recommendations", "strategic_recommendations"), ("Action plan", "action_plan"),
+            ("Opportunities", "opportunities"), ("Risks", "contingencies_and_risks"), ("Signals to watch", "monitoring_signals")]
+    docs = [(name, f) for name, f in docs if (out / f"{f}.md").exists()]  # runs before COMP's opportunities have no such file
+    tabs = st.tabs([name for name, _ in docs] + ["Round by round"])
+    for tab, (_, f) in zip(tabs, docs):
+        tab.markdown(read_md(out / f"{f}.md"))
     with tabs[-1]:
         for n in range(1, ROUNDS + 1):
             text = round_md(sim, n)
@@ -613,3 +689,4 @@ elif st.session_state.get("confirm"):
     confirm(st.session_state.confirm)
 else:
     home()
+footer()

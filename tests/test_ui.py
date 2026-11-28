@@ -48,7 +48,7 @@ def test_recorded_insight_renders():
     assert not at.exception
     assert not at.error
     assert len(at.metric) == 4
-    assert len(at.tabs) == 6
+    assert len(at.tabs) >= 6  # + Opportunities for runs made after v1.46
 
 
 def test_rehearsal_runs_end_to_end():
@@ -70,7 +70,7 @@ def test_rehearsal_runs_end_to_end():
         at.query_params["sim"] = new[0].name
         at.run()
         assert not at.exception
-        assert len(at.tabs) == 6
+        assert len(at.tabs) >= 6  # + Opportunities for runs made after v1.46
     finally:
         for p in new:  # leave no rehearsal records behind
             shutil.rmtree(p, ignore_errors=True)
