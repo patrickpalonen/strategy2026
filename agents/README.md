@@ -60,5 +60,7 @@ maritime deploy gen-agent --wait
 maritime chat gen-agent "run one cycle"
 maritime chat gen-agent "status"
 ```
+**One whole iteration with one command:** tell Claude Code "gen-agent: run one cycle" (skill `.claude/skills/agent-cycle/`), or run `python -m agents.loop` yourself. It runs gen → ver → coach, checking GitHub between steps. It stops at a rejection, and it never merges without your OK.
+
 The answer key goes only to the verifier: `maritime files upload <ver-agent-id> data/private/answer_key.md --dest-dir /data`.
 Read the Maritime CLI docs first (rule 15 in [CLAUDE.md](../CLAUDE.md)).

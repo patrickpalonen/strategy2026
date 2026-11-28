@@ -265,3 +265,56 @@ def test_shape_check_rejects_old_rule_list_drafts():
     assert common.valid_idea(old) == "missing move"
     one_round = {**generator.MOCK_IDEA, "rounds": generator.MOCK_IDEA["rounds"][:1]}
     assert "2 rounds" in common.valid_idea(one_round)
+
+
+def _fake_maritime(monkeypatch, replies):
+    """replies: list of (message_expected, reply) consumed in order; records paid sends."""
+    from agents import loop
+    sent = []
+    it = iter(replies)
+
+    def chat_once(agent, message):
+        expected, reply = next(it)
+        assert message == expected
+        if message == "run one cycle":
+            sent.append(agent)
+        return reply
+    monkeypatch.setattr(loop, "chat_once", chat_once)
+    monkeypatch.setattr(loop.time, "sleep", lambda s: None)
+    return loop, sent
+
+
+def test_loop_does_not_resend_when_first_message_arrived(monkeypatch):
+    loop, sent = _fake_maritime(monkeypatch, [
+        ("status", "[generator] Last result: old"),
+        ("run one cycle", None),                      # Maritime timed out...
+        ("status", "[generator] Busy. Last result: old"),  # ...but the cycle did start
+    ])
+    assert loop.start_cycle("gen-agent") == "[generator] Last result: old"
+    assert sent == ["gen-agent"]
+
+
+def test_loop_resends_once_when_first_message_was_lost(monkeypatch):
+    loop, sent = _fake_maritime(monkeypatch, [
+        ("status", "[generator] Last result: old"),
+        ("run one cycle", None),
+        ("status", "[generator] Last result: old"),   # nothing changed: it never arrived
+        ("run one cycle", "[generator] Cycle started. Send 'status' for the result."),
+    ])
+    loop.start_cycle("gen-agent")
+    assert sent == ["gen-agent", "gen-agent"]
+
+
+def test_loop_refuses_a_busy_agent(monkeypatch):
+    loop, sent = _fake_maritime(monkeypatch, [("status", "[generator] Busy. Last result: old")])
+    with pytest.raises(loop.LoopError, match="already running"):
+        loop.start_cycle("gen-agent")
+    assert sent == []
+
+
+def test_loop_wait_done_handles_identical_result_text(monkeypatch):
+    loop, _ = _fake_maritime(monkeypatch, [
+        ("status", "[generator] Busy. Last result: same"),
+        ("status", "[generator] Last result: same"),
+    ])
+    assert loop.wait_done("gen-agent", "[generator] Last result: same") == "same"

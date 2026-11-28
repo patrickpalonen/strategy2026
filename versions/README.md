@@ -10,7 +10,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.16: Current
+## 1.17: Current
+- **Patch notes:** One command runs a whole agent iteration. Typing "gen-agent: run one cycle" to Claude Code (the project skill `.claude/skills/agent-cycle/`) runs `python -m agents.loop`:
+  - gen-agent runs, and its new draft must be on `agent/generator`;
+  - ver-agent then judges that draft, and its verdict for that draft must be on `agent/verifier`;
+  - REJECTED stops the iteration and links the verdict commit as the failure record on GitHub;
+  - APPROVED checks the draft at the judged commit, runs coach-agent and prints the proposed prompt diff and version entry.
+  
+  Claude then judges the promotion and asks before merging. It never merges on its own. The paid "run one cycle" message is resent only if a free `status` check shows the first one never arrived, so Maritime timeouts can't start two cycles.
+- **Method:** `agents/loop.py` uses the `maritime` CLI and git only (the `gh` token can't read pull requests). The skill describes the result handling and the merge procedure. No new dependencies.
+- **Review / steps:** Offline `pytest`: 68 passed, including 4 tests on the resend guard and on waiting for a cycle to finish. The GitHub checks (`fetch`, `exists`, reading the verdict) were run against the real branches. The paid chain wasn't run.
+
+## 1.16: 2026-11-28 12:54 +0200 · `4563c99`
 - **Patch notes:** The generator agent now works on the Atenos/Vireon challenge, not the pre-challenge placeholder.
   - `agents/generator/task.md`: the Strategic Response Simulation task. It has the same move, alternatives A/B/C, actors and 3 rounds as `data/vireon/srs_config.json`, the reference figures for the US separator book, the starting state, output rules (FACT/CALC/ASSUMPTION/SIMULATED tags, break-evens, limitations, a length cap) and the case fact sheet. The figures, starting state and fact sheet are generated from `core/vireon.py` (`initial_state()` and `fact_sheet()`).
   - `agents/generator/prompt.md`: Version 2, with 8 rules (each with its reason) matched to the verifier's 15 criteria.
