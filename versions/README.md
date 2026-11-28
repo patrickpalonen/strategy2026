@@ -10,7 +10,14 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.10: Current
+## 1.11: Current
+- **Patch notes:** the SRS data pack and quant spec (task T2 from the blueprint; workspace files only).
+  - `data/vireon/srs_config.json`: alternatives A/B/C with policies and levers; 8 actors with briefs and evidence; 12 parameters with baseline, bounds and source; user assumption ranges (low/base/high); constants from the CSVs; 3 rounds with the scripted R2 tariff-deal surprise; 6 decision triggers mapped to `instruments.csv`.
+  - `drafts/pp-srs-quant-spec.md`: the engine formulas, the data checks and the starting values per alternative.
+- **Method:** derived from the Vireon CSVs and README with short Python checks. Spend-effectiveness ranges are marked as assumptions.
+- **Review / steps:** checked that the margin formula reproduces 31.0% / 18.0% on the €6.2M open orders, and that the protection share (36.3%), Brno hours (376) and renewals (84.2%) match the CSVs; offline `pytest`; pre-commit hook.
+
+## 1.10: 2026-11-28 11:25 +0200 · `22e0159`
 - **Patch notes:** the Atenos SRS implementation blueprint and decisions (workspace files only, no code changes).
   - `drafts/pp-srs-blueprint.md`: the approved blueprint, covering scope, simulation method and architecture, AI roles and models, quant method, the proposed `contract.py` shape, UX and demo, tasks T1–T11, git strategy, cost, risks and session handoffs.
   - `drafts/pp-coordination.md`: decisions D5–D10 (Patrick approved the six defining questions; Veikka still has to confirm). Tasks T1–T11 added. The OpenRouter credit is marked approved, and the Maritime VM status is noted.

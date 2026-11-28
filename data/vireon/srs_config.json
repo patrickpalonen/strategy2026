@@ -1,0 +1,465 @@
+{
+  "company": "vireon",
+  "company_name": "Vireon (fictional industrial pump and separator maker, ~EUR 520M revenue)",
+  "case_date": "2026-11-23",
+  "horizon_years": 3,
+  "horizon_note": "Spend is a one-off in 2027; revenue and margin effects are assumed to persist for 3 years (assumption, rehearsal not forecast).",
+  "move": "Commit the EUR 6M 2027 spearhead budget, while the US tariff response (hold prices, surcharge or bring US final assembly forward) is still open.",
+  "alternatives": [
+    {
+      "id": "A",
+      "name": "Southeast Asia all-in",
+      "summary": "The proposal as written: all EUR 6M into Southeast Asia, US prices held, Brno unchanged.",
+      "policy": "COACH may adjust SEA execution and the US price response (surcharge 0-12%), but may not move budget to the US or change the 2027 incentive plan (it is only changed at the start of a fiscal year).",
+      "levers": {
+        "spend_sea_m": 6.0,
+        "spend_us_m": 0.0,
+        "reserve_m": 0.0,
+        "local_assembly_share": 0.0,
+        "incentive_fixed": 0
+      },
+      "source": "decisions.csv spearhead-southeast-asia; spearhead_budget.csv"
+    },
+    {
+      "id": "B",
+      "name": "US spearhead",
+      "summary": "EUR 6M into the US: own US sales office plus bringing separator final assembly to the US forward.",
+      "policy": "COACH may set the US surcharge (0-12%), raise the local-assembly share (max 0.5), and adjust Harbor Ridge terms. No SEA spend beyond the current team.",
+      "levers": {
+        "spend_sea_m": 0.0,
+        "spend_us_m": 6.0,
+        "reserve_m": 0.0,
+        "local_assembly_share": 0.3,
+        "incentive_fixed": 0
+      },
+      "source": "decisions.csv spearhead-southeast-asia alternative; hold-us-prices tripwire response options"
+    },
+    {
+      "id": "C",
+      "name": "Staged SEA + incentive fix + US option",
+      "summary": "EUR 4M into SEA now, EUR 2M held as a reserve released to the US if a tariff signal fires; the 2027 incentive plan is re-aligned at the December review.",
+      "policy": "COACH may release the EUR 2M reserve to the US only when a trigger fires (tariffs-end probability >= 70% or duty < 6%), may set the US surcharge (0-12%) and may add Brno capacity.",
+      "levers": {
+        "spend_sea_m": 4.0,
+        "spend_us_m": 0.0,
+        "reserve_m": 2.0,
+        "local_assembly_share": 0.0,
+        "incentive_fixed": 1
+      },
+      "source": "assumption (our framing); incentive_plan_2027.csv Review row (changed only at the start of a fiscal year, reviewed each December)"
+    }
+  ],
+  "actors": [
+    {
+      "id": "harbor_ridge",
+      "name": "Harbor Ridge (US distributor)",
+      "side": "outside",
+      "brief": "Earns a 23% commission on US list value plus a 3% rebate on US volume growth, paid from Vireon's international growth budget. US volume fell 27% YoY in November. Loses its growth story if Vireon deprioritises the US; levers: push for better terms, shift effort to local brands, or co-invest in a US recovery.",
+      "params": [
+        "us_volume_change_pct"
+      ],
+      "evidence": [
+        "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+        "incentive_plan_2027.csv Distributor rebate",
+        "company_profile.csv Harbor Ridge commercial model"
+      ]
+    },
+    {
+      "id": "us_customers",
+      "name": "US customers (utilities and food processors)",
+      "side": "outside",
+      "brief": "4 of the 11 open separator orders (EUR 6.2M) ask for price protection. Service renewals slipped from 94% to 84% after discount requests. Levers: demand price protection, let service contracts lapse, delay or cancel orders, switch to a local supplier.",
+      "params": [
+        "us_renewal_rate_pct",
+        "us_volume_change_pct",
+        "price_protection_share"
+      ],
+      "evidence": [
+        "us_separator_orders_open.csv price_protection_requested (4 yes)",
+        "us_service_renewals_quarterly.csv 2026-Q2 94.4%, 2026-Q3 84.2%",
+        "events_log.csv 2026-10-22"
+      ]
+    },
+    {
+      "id": "tallgrass",
+      "name": "Tallgrass Pump Works (US rival)",
+      "side": "outside",
+      "brief": "Local US competitor that wins on lead time (8 weeks), not only on price. Gains if Vireon's US delivery slips or US focus drops. Levers: target lapsed service customers and delayed orders, price matching.",
+      "params": [
+        "us_volume_change_pct",
+        "us_share_gain_pts"
+      ],
+      "evidence": [
+        "events_log.csv competitor entries",
+        "us_pipeline_deals.csv competitor column",
+        "us_lost_deals_price_share_monthly.csv 2026-10 30%"
+      ]
+    },
+    {
+      "id": "sea_rival",
+      "name": "Regional SEA competitor",
+      "side": "outside",
+      "brief": "Opened a service centre in Ho Chi Minh City in February 2026. Reacts to a Vireon push with price and service-network moves. Levers: price at par or below, lock in utilities with service contracts.",
+      "params": [
+        "sea_share_gain_pts"
+      ],
+      "evidence": [
+        "events_log.csv 2026-02 Ho Chi Minh City service centre",
+        "spearhead_market_comparison.csv price position at par",
+        "dosing_pump_market_annual.csv SEA share 2.9%"
+      ]
+    },
+    {
+      "id": "us_trade_policy",
+      "name": "US trade policy",
+      "side": "outside",
+      "brief": "Raised the tariff on EU process equipment from 5% to 15% from 1 November 2026. A prediction market gives 27-31% that US tariffs on EU goods end within 12 months. Levers: hold, raise, or negotiate the tariff down.",
+      "params": [
+        "us_duty_rate_pct",
+        "tariffs_end_probability_pct"
+      ],
+      "evidence": [
+        "tariff_schedule.csv",
+        "us_tariffs_end_probability_daily.csv 2026-11-23 27%",
+        "events_log.csv 2026-10-21"
+      ]
+    },
+    {
+      "id": "sales_org",
+      "name": "Sales director and regional sales teams",
+      "side": "inside",
+      "brief": "The 2027 incentive plan pays the sales director 60% on US bookings growth plus a one-off bonus for opening a US office; the 1.5x accelerator applies only to North America; SEA quotas are flat, SEA new hires get no commission for 6 months, and the executive LTI excludes SEA revenue. Sellers follow the money unless the plan changes.",
+      "params": [
+        "sea_share_gain_pts",
+        "us_volume_change_pct"
+      ],
+      "evidence": [
+        "incentive_plan_2027.csv (all rows)"
+      ]
+    },
+    {
+      "id": "brno_ops",
+      "name": "Brno operations (COO Aino Niemi)",
+      "side": "inside",
+      "brief": "Both trained separator fitters have left; US-order assembly hours fell to 368-376 a week, below the 400-hour tripwire (decisions.csv still says Armed). Overtime is 12-16 h a week. The 11 open US orders need 8,120 assembly hours before end of March 2027.",
+      "params": [
+        "brno_us_hours_weekly"
+      ],
+      "evidence": [
+        "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+        "decisions.csv brno-assembly tripwire",
+        "us_separator_orders_open.csv assembly_hours_planned"
+      ]
+    },
+    {
+      "id": "finance_service",
+      "name": "CFO Mikko Saar and Service EVP Oskari Laine",
+      "side": "inside",
+      "brief": "The CFO owns the assumption that the US tariff stays below 10% (now not holding); the service EVP owns list-price renewals (tripwire fired at 84%). Levers: tighten discount approvals, offer renewal discounts, push a surcharge.",
+      "params": [
+        "us_renewal_rate_pct",
+        "sep_surcharge_pct"
+      ],
+      "evidence": [
+        "assumptions.csv us-tariff, renewal-rate",
+        "decisions.csv renew-service-contracts, hold-us-prices"
+      ]
+    }
+  ],
+  "params": {
+    "us_duty_rate_pct": {
+      "label": "US duty rate on EU equipment",
+      "unit": "%",
+      "baseline": 15.0,
+      "min": 0,
+      "max": 30,
+      "max_shift": 15,
+      "kind": "FACT",
+      "source": "tariff_schedule.csv (15% from 2026-11-01)"
+    },
+    "sep_surcharge_pct": {
+      "label": "US separator surcharge",
+      "unit": "%",
+      "baseline": 0.0,
+      "min": 0,
+      "max": 15,
+      "max_shift": 12,
+      "kind": "FACT",
+      "source": "decisions.csv hold-us-prices (adopted)"
+    },
+    "price_protection_share": {
+      "label": "Share of separator value with price protection",
+      "unit": "share",
+      "baseline": 0.363,
+      "min": 0,
+      "max": 1,
+      "max_shift": 0.4,
+      "kind": "DERIVED",
+      "source": "us_separator_orders_open.csv: EUR 2.25M of EUR 6.2M list asks for protection"
+    },
+    "local_assembly_share": {
+      "label": "Share of US separator value assembled in the US",
+      "unit": "share",
+      "baseline": 0.0,
+      "min": 0,
+      "max": 0.5,
+      "max_shift": 0.3,
+      "kind": "FACT",
+      "source": "company_profile.csv (all assembly in Tampere/Brno)"
+    },
+    "us_volume_change_pct": {
+      "label": "US equipment volume change vs last 12 months",
+      "unit": "%",
+      "baseline": 0.0,
+      "min": -40,
+      "max": 30,
+      "max_shift": 15,
+      "kind": "DERIVED",
+      "source": "revenue_margin_monthly.csv Dec 2025-Nov 2026 as the base"
+    },
+    "us_renewal_rate_pct": {
+      "label": "US service renewal rate",
+      "unit": "%",
+      "baseline": 84.0,
+      "min": 50,
+      "max": 100,
+      "max_shift": 10,
+      "kind": "FACT",
+      "source": "us_service_renewals_quarterly.csv 2026-Q3 84.2%"
+    },
+    "brno_us_hours_weekly": {
+      "label": "Brno assembly hours a week for US orders",
+      "unit": "h/week",
+      "baseline": 376.0,
+      "min": 200,
+      "max": 520,
+      "max_shift": 100,
+      "kind": "FACT",
+      "source": "brno_assembly_hours_weekly.csv 2026-11-23 (plan)"
+    },
+    "sea_market_growth_pct": {
+      "label": "SEA dosing-pump market growth",
+      "unit": "%",
+      "baseline": 10.4,
+      "min": 0,
+      "max": 15,
+      "max_shift": 3,
+      "kind": "FACT",
+      "source": "dosing_pump_market_annual.csv 2026E; proposal range 8-11%"
+    },
+    "sea_share_gain_pts": {
+      "label": "Vireon SEA share gain",
+      "unit": "pts",
+      "baseline": 0.0,
+      "min": -1.5,
+      "max": 2.0,
+      "max_shift": 0.5,
+      "kind": "DERIVED",
+      "source": "dosing_pump_market_annual.csv share 2.9% (base, no gain)"
+    },
+    "us_share_gain_pts": {
+      "label": "Vireon US share gain",
+      "unit": "pts",
+      "baseline": 0.0,
+      "min": -0.8,
+      "max": 1.0,
+      "max_shift": 0.3,
+      "kind": "DERIVED",
+      "source": "dosing_pump_market_annual.csv share 1.7% (base, no gain)"
+    },
+    "tariffs_end_probability_pct": {
+      "label": "Probability US tariffs end within 12 months",
+      "unit": "%",
+      "baseline": 27.0,
+      "min": 0,
+      "max": 100,
+      "max_shift": 50,
+      "kind": "FACT",
+      "source": "us_tariffs_end_probability_daily.csv 2026-11-23"
+    },
+    "reserve_released_m": {
+      "label": "Reserve released to the US",
+      "unit": "EUR M",
+      "baseline": 0.0,
+      "min": 0,
+      "max": 2.0,
+      "max_shift": 2.0,
+      "kind": "ASSUMPTION",
+      "source": "alternative C policy"
+    }
+  },
+  "company_levers": [
+    "sep_surcharge_pct",
+    "local_assembly_share",
+    "reserve_released_m",
+    "brno_us_hours_weekly",
+    "us_renewal_rate_pct"
+  ],
+  "assumptions": {
+    "sea_market_growth_pct": {
+      "label": "SEA market growth (proposal range)",
+      "low": 8.0,
+      "base": 10.4,
+      "high": 11.0,
+      "basis": "spearhead_market_comparison.csv 8-11%; 2026E 10.4%"
+    },
+    "sea_pts_per_eur_m": {
+      "label": "SEA share gain per EUR M spent",
+      "low": 0.1,
+      "base": 0.2,
+      "high": 0.3,
+      "basis": "assumption: EUR 6M roughly doubles the Singapore-led sales and service capacity (spearhead_budget.csv); 0.2 pts per EUR M = +1.2 pts on a 2.9% share"
+    },
+    "us_pts_per_eur_m": {
+      "label": "US share gain per EUR M spent",
+      "low": 0.03,
+      "base": 0.05,
+      "high": 0.08,
+      "basis": "assumption: a US office on a 4x larger market, against a tariff headwind"
+    }
+  },
+  "constants": {
+    "harbor_ridge_commission": {
+      "value": 0.23,
+      "source": "company_profile.csv Harbor Ridge commercial model"
+    },
+    "hr_growth_rebate": {
+      "value": 0.03,
+      "source": "incentive_plan_2027.csv Distributor rebate"
+    },
+    "margin_pts_per_duty_pt": {
+      "value": 1.3,
+      "source": "README: duty on list, 23% commission off revenue, so 1/0.77 = 1.3 margin pts per duty pt"
+    },
+    "open_orders_list_eur": {
+      "value": 6200000,
+      "source": "us_separator_orders_open.csv"
+    },
+    "open_orders_cogs_eur": {
+      "value": 2984060,
+      "source": "us_separator_orders_open.csv cost_of_goods_ex_duty_eur"
+    },
+    "open_orders_hours": {
+      "value": 8120,
+      "source": "us_separator_orders_open.csv assembly_hours_planned"
+    },
+    "weeks_to_ship": {
+      "value": 18,
+      "source": "2026-11-23 to 2027-03-26 (last planned ship date)"
+    },
+    "brno_tripwire_hours": {
+      "value": 400,
+      "source": "assumptions.csv brno-hours"
+    },
+    "us_sep_net_eur": {
+      "value": 13700000,
+      "source": "revenue_margin_monthly.csv US Separators Dec 2025-Nov 2026"
+    },
+    "us_pump_net_eur": {
+      "value": 44330000,
+      "source": "revenue_margin_monthly.csv US Dosing + Process pumps Dec 2025-Nov 2026"
+    },
+    "us_pump_margin_pct_at_15": {
+      "value": 21.3,
+      "source": "revenue_margin_monthly.csv US pumps Dec 2025-Nov 2026 (15% duty throughout)"
+    },
+    "sep_cogs_ratio": {
+      "value": 0.4813,
+      "source": "us_separator_orders_open.csv cogs / list"
+    },
+    "us_service_value_due_eur": {
+      "value": 8876000,
+      "source": "us_service_renewals_quarterly.csv 2026-Q1..Q4 annual_value_due_eur"
+    },
+    "us_service_margin_pct": {
+      "value": 45.3,
+      "source": "revenue_margin_monthly.csv US Lifecycle service Dec 2025-Nov 2026"
+    },
+    "sea_net_eur": {
+      "value": 32100000,
+      "source": "revenue_margin_monthly.csv SEA all lines Dec 2025-Nov 2026"
+    },
+    "sea_margin_pct": {
+      "value": 34.8,
+      "source": "revenue_margin_monthly.csv SEA all lines Dec 2025-Nov 2026"
+    },
+    "sea_pump_market_eur_2026": {
+      "value": 458100000,
+      "source": "dosing_pump_market_annual.csv 2026E"
+    },
+    "us_pump_market_eur_2026": {
+      "value": 1695000000,
+      "source": "dosing_pump_market_annual.csv 2026E"
+    },
+    "us_market_growth_pct": {
+      "value": 5.8,
+      "source": "dosing_pump_market_annual.csv 2026E"
+    }
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "period": "Dec 2026 - Feb 2027",
+      "focus": "The announcement and first reactions.",
+      "event": null
+    },
+    {
+      "n": 2,
+      "period": "Mar - Jun 2027",
+      "focus": "Second-order effects (incentive behaviour, Brno delivery, renewals) and a surprise.",
+      "event": {
+        "text": "Surprise: a US-EU tariff deal is announced in January 2027 and US tariffs on EU goods end in February 2027.",
+        "set": {
+          "us_duty_rate_pct": 2.0,
+          "tariffs_end_probability_pct": 100.0
+        },
+        "source": "data/vireon/README.md last line (scripted by the organisers, left out of the data); 2% = pre-tariff separator duty in tariff_schedule.csv",
+        "optional": true
+      }
+    },
+    {
+      "n": 3,
+      "period": "Jul - Dec 2027",
+      "focus": "Consolidation: who has gained, who has lost, and where the plan now stands.",
+      "event": null
+    }
+  ],
+  "triggers": [
+    {
+      "signal": "US duty rate on EU dosing pumps",
+      "instrument_id": "us-duty-rate",
+      "threshold": "below 6% (not holding)",
+      "action": "Re-open the spearhead decision; release the US reserve (alternative C)."
+    },
+    {
+      "signal": "Probability US tariffs end within 12 months",
+      "instrument_id": "tariffs-end-probability",
+      "threshold": "70% or more",
+      "action": "Release the EUR 2M reserve to the US and brief Harbor Ridge on a recovery plan."
+    },
+    {
+      "signal": "Share of lost US deals lost on price",
+      "instrument_id": "lost-on-price",
+      "threshold": "below 25%",
+      "action": "The proposal's 'US is lost on price' premise no longer holds: compete on lead time and service, not price."
+    },
+    {
+      "signal": "Brno assembly hours for US orders",
+      "instrument_id": "brno-assembly-hours",
+      "threshold": "below 400 a week (fired: 376 planned on 2026-11-23)",
+      "action": "Add fitters or move US separator assembly to Tampere before the March ship dates."
+    },
+    {
+      "signal": "US service renewal rate",
+      "instrument_id": "renewals",
+      "threshold": "below 90% (fired: 84% in Q3)",
+      "action": "Decide on renewal pricing for the 10 open Q4 contracts before they lapse."
+    },
+    {
+      "signal": "US tariff on EU process equipment",
+      "instrument_id": "tariff-rate",
+      "threshold": "15% or more (fired)",
+      "action": "Close the open tariff response: surcharge, hold, or local final assembly."
+    }
+  ]
+}
