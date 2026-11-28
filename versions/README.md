@@ -10,7 +10,14 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.09: Current
+## 1.10: Current
+- **Patch notes:** the Atenos SRS implementation blueprint and decisions (workspace files only, no code changes).
+  - `drafts/pp-srs-blueprint.md`: the approved blueprint, covering scope, simulation method and architecture, AI roles and models, quant method, the proposed `contract.py` shape, UX and demo, tasks T1–T11, git strategy, cost, risks and session handoffs.
+  - `drafts/pp-coordination.md`: decisions D5–D10 (Patrick approved the six defining questions; Veikka still has to confirm). Tasks T1–T11 added. The OpenRouter credit is marked approved, and the Maritime VM status is noted.
+- **Method:** a read-only audit in the PM session (plan mode): the code in `core/` and `agents/`, the challenge PDF, the Vireon data README, the prompthack and Maritime MCPs (read-only), and OpenRouter pricing from a web search.
+- **Review / steps:** offline `pytest` run; pre-commit hook ran; only workspace files and this log changed. No paid API calls.
+
+## 1.09: 2026-11-28 10:52 +0200 · `9dace45`
 - **Patch notes:** the Vireon mock dataset is now in the repo at `data/vireon/`: 31 CSV files plus the README (data dictionary) that came with them, so both teammates and the app read the same files.
   - `data/README.md`: dataset log row with the source.
 - **Method:** Copied unchanged from the organisers' Vireon mock data ZIP (already downloaded to the gitignored `data/raw/vireon/`). 324 KB in total, under the 5 MB limit in `data/README.md`. Mock data (the ECB FX file is public), and the repo is private.
