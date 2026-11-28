@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.35: Current
+## 1.36: Current
+- **Patch notes:** round 3 of `srs-20261128T185910Z`, approved in chat. Verdict PASS WITH CONDITIONS; round cost $0.87, total $2.43. Brno fell back below its tripwire (393 h/week) as the Tampere fitter was recalled. Awaiting approval for round 4.
+- **Method:** `python -m agents.sim approve` / `run` on the Maritime agents, in one pass with no stops.
+- **Review / steps:** round summary read in full; the Python transition rejected 0 changes; 3 consequences are pending for round 4.
+
+## 1.35: 2026-11-28 22:08 +0200 · `1145b51`
 - **Patch notes:** round 2 of `srs-20261128T185910Z`, approved in chat (`decisions.jsonl`). Verdict PASS WITH CONDITIONS; round cost $0.86, total $1.56. Round 1's open condition on the price-protection share was picked up and resolved by the updater (the verifier confirms the decomposition). Awaiting approval for round 3.
 - **Method:** `python -m agents.sim approve` / `run` on the Maritime agents. The round resumed from GEN after the v1.34 fixes; RES and UPDATER were not re-run.
 - **Review / steps:** round summary read in full; the Python transition rejected 0 changes; 3 consequences are pending for round 3.

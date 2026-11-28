@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r3-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2282,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round is framed as rehearsal. Outcomes are tagged [SIMULATED] and likelihoods are given as judgments."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "6.2M, 23%, 400 h tripwire, 60% bonus weighting and fiscal-year-start rule all match the case data. HR -27% is flagged month-to-date. Overtime 12-16 h is tagged as an assumption."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customers, Harbor Ridge, Brno/Tampere and Tallgrass act on stated incentives. Tallgrass is not given separator capability."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses information it could not plausibly have. Tampere's European load is marked unknown."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "Engine and transition are consistent (401-8=393, low 366-30=336). Updater and GEN low cases ignore the accumulated 336 low bound."
+   },
+   {
+    "area": "causality",
+    "ok": false,
+    "note": "GEN treats the Tampere recall as realised, but the base shift is -8 h, not the -30 h full-recall tail."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Protection 0.553+0.05=0.603, renewal 82+1=83 (80-87), Brno 393 (336-426). Pending ACT-2, C2-2 and C2-5 matured once."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "C3-2 and C3-3 are moved to round 4 with reasons. ACT-3 hires and the GEN bridge are delayed to round 4."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "The agency cost range (7-13k/month), the 4-8 week placement and the 0-15 h contribution are tagged with a basis."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "The bridge is funded from operations, stays within the ~520 cap and states its ramp-up and fatigue risks."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "No reserve or renewal benefit is added beyond ACT-2. Residual-only HR and Tallgrass effects are justified."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "Repeats the round-2 condition type: the Brno low case is again misstated (371/393 vs engine 336)."
+   },
+   {
+    "area": "preservation of consequences",
+    "ok": true,
+    "note": "Pending C3-2, C3-3 and ACT-3 are carried forward. Commitments from rounds 1-3 are preserved."
+   },
+   {
+    "area": "future actions not realised",
+    "ok": true,
+    "note": "The assembly study, bridge and top-up are treated as proposals or gated, not as realised."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "Round-4 Brno downside is understated by using the round-3 base (393) as the low case.",
+    "evidence": "'round-4 low case stays at 393 h/week (393 + 0)'; 'Delay... 393-428'; '393 + [0,23,50] = 393-443'. World low is 336.",
+    "correction": "Restate round-4 ranges from the engine bounds: low ≈336 (+0), base 416 with the bridge versus 408 without. Recompare the alternatives on this basis.",
+    "uncertainty": "The engine's exact range propagation in round 4 is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The recall is presented as having happened, and the bridge is justified as replacing hours already removed.",
+    "evidence": "'because the Tampere fitter was recalled'; C3-4 base is -8 h, with the full recall (-30) only in the low tail.",
+    "correction": "Describe the recall as a partial or possible event. Note that the bridge is additive if Tampere keeps its fitter.",
+    "uncertainty": "Tampere's European load is not in the data."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The C3-4 low-case arithmetic ignores the accumulated range.",
+    "evidence": "'The low case of about 371 h [CALC]'. World low is 366-30=336.",
+    "correction": "Restate the low case as ≈336 h/week in the rationale and the risks.",
+    "uncertainty": "None. This is arithmetic."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The alternatives are not compared on a common financial method, and the top-up threshold is misstated.",
+    "evidence": "Local assembly has no cost or value range. The monitoring line says 'Above 85% releases', while the action says 'at least 85%'.",
+    "correction": "Add assumed cost and value ranges for local assembly through round 5. Align the threshold to ≥85%.",
+    "uncertainty": "Local-assembly economics wait on the study."
+   }
+  ],
+  "conditions": [
+   "GEN and updater: restate the Brno low cases from the engine bounds (round 3 ≈336; round 4 ≈336 plus 0) and recompare the alternatives.",
+   "GEN: treat the Tampere recall as uncertain (base -8 h), and state that the bridge is additive if no recall occurs.",
+   "GEN: give local assembly cost and value ranges on the same horizon and method, and fix the ≥85% top-up wording."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": false
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": false
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

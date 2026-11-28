@@ -1,0 +1,200 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r3-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.186,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "action_tested": "Adapt and harden: keep the 12% surcharge, sunset and CFO-only waivers (cap of 1 new waiver a month, 100% audit, reversal clause); close 2 Brno fitter hires for June with overtime held and a conditional Tampere loan; written Harbor Ridge commission exclusion with firm-date Brno sequencing and the rebate logged for December; no further reserve, top-up only if renewals reach at least 85%; local-assembly study by end of round 3.",
+  "reactions": [
+   {
+    "id": "R3-1",
+    "actor": "us_customers",
+    "category": "pricing / contract leverage",
+    "objective": "Minimise landed cost and delivery risk on open separator orders, and keep service leverage.",
+    "trigger": "The waiver cap (1 a month) and the reversal clause tie any waiver to a firm date plus a signed multi-year renewal. Brno credits are now promised for missed dates.",
+    "reaction": "The remaining unprotected customers compete for the few capped slots. The likely winner in the period is one account that signs a renewal to lock its waiver. Customers that miss out accept the surcharge but hold service renewals open as leverage, and some let them lapse.",
+    "motivation": "With slots scarce, signing a renewal is the cheapest way to secure protection. For those who cannot qualify, withholding the renewal is their remaining lever.",
+    "alternatives": [
+     "Customers pull firm dates forward to qualify, then later push them back. This triggers reversals and disputes.",
+     "No new waivers are granted because the 100% audit deters marginal applications."
+    ],
+    "timing": "Waiver applications Jun-Aug 2027. Lapses show at the next quarterly renewal reading.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.05,
+      0.18
+     ],
+     "us_renewal_rate_pct": [
+      -1.5,
+      -0.5,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_renewal_rate_pct",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv: 11 orders, EUR 6.2M, 4 protection requests",
+     "us_service_renewals_quarterly.csv: 94.4% -> 84.2%",
+     "events_log.csv 2026-10-22"
+    ],
+    "assumptions": [
+     "[CALC] The unprotected share is 1 - 0.553 = 0.447, about EUR 2.77M. At about 0.09 share per account (3.95M / 7 / 6.2M), that is about 5 accounts.",
+     "[ASSUMPTION] The cap allows up to 3 waivers in the period. The base case expects 0-1 because of the audit, so the high case is 2 accounts (0.18).",
+     "[ASSUMPTION] The renewal downside is incremental to ACT-2's +[0,1,3] and comes only from customers that fail to qualify. Basis: 3 of 19 lapsed after discount requests."
+    ],
+    "uncertainty": "Medium. Waiver demand under the cap and the mix of renewal lapses are judgments.",
+    "interactions": [
+     "Brno misses (R3-3) trigger service credits, which may offset lapses.",
+     "Tallgrass targets accounts that lapse (R3-4)."
+    ],
+    "prior_refs": [
+     "C1-1",
+     "C1-3",
+     "C2-1",
+     "ACT-2-us_renewal_rate_pct"
+    ]
+   },
+   {
+    "id": "R3-2",
+    "actor": "harbor_ridge",
+    "category": "channel negotiation",
+    "objective": "Protect commission income and the 3% growth rebate.",
+    "trigger": "Vireon asks Harbor Ridge to sign the exclusion in writing, which removes the surcharge from the 23% commission base. Its two asks were refused or deferred: priority slots go by firm date, and the rebate request is only logged for December.",
+    "reaction": "Harbor Ridge signs the exclusion, but only after negotiating a written commitment that the rebate will be reviewed in December 2027. Until then it quietly gives priority to lines with commission on the full list price, and it lobbies to route its four protection accounts' dates into early Brno slots.",
+    "motivation": "The exclusion lowers its commission base. With no rebate relief before fiscal-year start, Harbor Ridge has little reason to push separator volume.",
+    "alternatives": [
+     "Harbor Ridge delays signing until the December review, keeping the commission-base dispute open.",
+     "Harbor Ridge co-invests in a US recovery if the local-assembly study signals a long-term US commitment."
+    ],
+    "timing": "Signature in Jun-Jul 2027. The effort effect shows in bookings a quarter later.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -0.8,
+      -0.2,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (month-to-date at the 2026-11-23 case date)",
+     "incentive_plan_2027.csv: Distributor rebate; changes only at fiscal-year start",
+     "company_profile.csv: Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] This is a residual effect on top of pending C1-4 and C2-2. It is small because the main effort shift is already counted.",
+     "[ASSUMPTION] Harbor Ridge prefers a signed review commitment to open conflict, because Vireon is a major line."
+    ],
+    "uncertainty": "Medium. The timing of the signature is unknown, and the data has no Harbor Ridge figures for 2027.",
+    "interactions": [
+     "Firm-date sequencing may favour Harbor Ridge accounts if their dates are earliest (R3-3).",
+     "The sales director's incentive is tied to Harbor Ridge US bookings, so he aligns with its lobbying."
+    ],
+    "prior_refs": [
+     "R2-2",
+     "C1-4",
+     "C2-2"
+    ]
+   },
+   {
+    "id": "R3-3",
+    "actor": "brno_ops",
+    "category": "operations capacity",
+    "objective": "Hold US hours above the 400 h tripwire without burning out the crew or harming Tampere.",
+    "trigger": "The action sets a June start for 2 hires, holds overtime flat, and makes the Tampere loan conditional on European orders being unaffected.",
+    "reaction": "The COO onboards the hires in June, but they need ramp-up time under the remaining staff. Tampere is likely to recall its loaned fitter part-way through the period because of its European summer load. US hours dip slightly below 401 until the hires become productive.",
+    "motivation": "The condition on the loan gives Tampere an easy exit. The flat overtime leaves no buffer.",
+    "alternatives": [
+     "Tampere confirms its European orders are unaffected and keeps the fitter, so hours stay at about 401.",
+     "One hire slips to July or later. This case is already covered by the action's low case of 0, so it is not added here."
+    ],
+    "timing": "Tampere decision in Jun-Jul 2027. The hire ramp is captured in the action's round-4 shift.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -30.0,
+      -8.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23: 368-376 h, overtime 12-16 h/week (per the actor brief citing this file)",
+     "decisions.csv: brno-assembly tripwire 400 h"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] One loaned fitter adds about 25-35 h/week, so a recall costs up to about -30 h. Tampere's European load is not in the data.",
+     "[ASSUMPTION] Overtime stays at the round-2 level. The 12-16 h figure is pre-case data, and the round-2 increase is in the world state."
+    ],
+    "uncertainty": "Medium-high. Tampere's European order load is unknown.",
+    "interactions": [
+     "Missed dates trigger customer service credits (R3-1).",
+     "A Brno slip opens the C2-5 Tallgrass tail (R3-4)."
+    ],
+    "prior_refs": [
+     "R2-3",
+     "C2-3",
+     "ACT-2-brno_us_hours_weekly"
+    ]
+   },
+   {
+    "id": "R3-4",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Win US pump and service business through its lead-time advantage.",
+    "trigger": "Service lapses among customers that cannot get a waiver, and Brno hours wobbling around the tripwire.",
+    "reaction": "Tallgrass keeps steady outreach to irritated pump buyers using its 8-week lead times. It does not escalate, and it does not attack separators.",
+    "motivation": "Lead time is its proven edge. The data shows no separator wins and no separator capability.",
+    "alternatives": [
+     "Tallgrass offers pump price matching to accounts whose Vireon service has lapsed. Whether it can serve them is an [ASSUMPTION]."
+    ],
+    "timing": "Ongoing, Jun-Aug 2027.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_share_gain_pts",
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "us_pipeline_deals.csv: Tallgrass 52 pump wins, 29 on price",
+     "events_log.csv 2026-05-14: second plant, 8-week lead times"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No new shift is added. Pending C1-6, C1-7 and C2-5 already carry the effect, and adding more would double count."
+    ],
+    "uncertainty": "Low-medium. The downside depends on how far Brno slips.",
+    "interactions": [
+     "Its effect is amplified by the Brno slip (R3-3) and the renewal lapses (R3-1)."
+    ],
+    "prior_refs": [
+     "R2-5",
+     "C1-6",
+     "C1-7",
+     "C2-5"
+    ]
+   }
+  ],
+  "limitations": [
+   "[CALC] The renewal base case is 82 + 1 (ACT-2) - 0.5 (R3-1) = 82.5%, and the high case is 85%. The ≥85% reserve top-up condition is therefore unlikely to trigger.",
+   "The sales org's response to the waiver cap and to the local-assembly study is omitted. Its volume effect overlaps C2-4, and the study's outcome is not yet known. The sales director's US-office bonus may bias his input to the study.",
+   "Overtime of 12-16 h is cited from the actor brief (brno_assembly_hours_weekly.csv). The Harbor Ridge -27% figure is month-to-date for November 2026.",
+   "All 2027 reactions are [SIMULATED]. Likelihoods are judgments, not calibrated probabilities."
+  ]
+ }
+}
