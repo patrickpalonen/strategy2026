@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r4-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1617,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 4,
+  "action_tested": "Adapt, bridge Brno, hold the rest: an additive agency fitter (July-September), unchanged surcharge, sunset and waiver cap, no top-up at 83%, COO+CFO firm-date sequencing with the sales director recused, a Harbor Ridge letter limiting the December review to process with a monthly pipeline review, and a local-assembly go/no-go gate in round 4.",
+  "reactions": [
+   {
+    "id": "R4-1",
+    "actor": "brno_ops",
+    "category": "execution",
+    "objective": "Hit the 420 h target and protect committed dates without burning out a fatigued crew.",
+    "trigger": "The agency fitter contract runs July-September, but the period is Sep-Nov 2027, and the action's shift lands one round later.",
+    "reaction": "The COO onboards the agency fitter, who covers at most the September tail of the contract unless it is extended. The June hires carry the base. Overtime stays flat, so hours sit near the pending ACT-3 base of 408 h, not the 416 h assumed.",
+    "motivation": "The COO will not raise overtime given fatigue, and an agency fitter needs supervision from the same thin trained staff.",
+    "alternatives": [
+     "The COO extends the agency contract into Oct-Nov from the operations budget, which recovers most of the +8 h.",
+     "Tampere keeps its fitter because European load eases, so the bridge is fully additive."
+    ],
+    "timing": "The shortfall shows when the contract ends, at the end of September, and in the next quarter's hours.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -8.0,
+      -3.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv ~520 h cap",
+     "decisions.csv brno-assembly tripwire 400 h"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The agency fitter yields only 0-100% of the +8 h base because the contract window overlaps one of three months. Basis: the contract dates against the period.",
+     "[FACT: brno_assembly_hours_weekly.csv] Overtime was 12-16 h a week at the case date. This is carried as flat, per the action."
+    ],
+    "uncertainty": "Medium. The outcome depends on contract extension and the Tampere recall. The recall is treated as uncertain (base -8 h, already in C3-4), and the bridge is additive if no recall occurs. The engine round-4 low remains ≈336 h, and the bridge does not lift it.",
+    "interactions": [
+     "A shortfall raises orders_at_risk and feeds the customers' delivery-proof judgement (R4-2).",
+     "COO+CFO sequencing limits Harbor Ridge pressure on slots."
+    ],
+    "prior_refs": [
+     "ACT-3-brno_us_hours_weekly",
+     "C3-4",
+     "C2-3"
+    ]
+   },
+   {
+    "id": "R4-2",
+    "actor": "us_customers",
+    "category": "commercial",
+    "objective": "Secure price protection or leverage on service terms while the 15% duty persists.",
+    "trigger": "Three new monthly waiver slots in the period, no top-up release at 83% renewals, and Brno delivery proof now visible.",
+    "reaction": "Unprotected accounts again compete for the three capped slots. About one wins by locking a firm date or a renewal. Other customers tie service renewal decisions to whether Brno meets committed dates.",
+    "motivation": "The waiver remains the only route to relief. With no list discounts and no top-up, customers keep renewal timing as leverage.",
+    "alternatives": [
+     "If Brno visibly hits its dates, more customers renew at list.",
+     "If dates slip, the service credits are drawn and lapses rise."
+    ],
+    "timing": "Waivers land within the period. The renewal effect lands at the next quarterly reading.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.05,
+      0.12
+     ],
+     "us_renewal_rate_pct": [
+      -0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv price_protection_requested",
+     "us_service_renewals_quarterly.csv 94.4% to 84.2%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] 0 to about 1.3 account-equivalents of waivers in this period, a new period's slots not counted in C3-1. Basis: the 1-a-month cap and the audit.",
+     "[ASSUMPTION] The renewal effect is symmetric around 0 because pending C3-2 and ACT-2 already carry lapse and benefit. The renewal range lands in round 5."
+    ],
+    "uncertainty": "Medium. The 0.397 unprotected share limits the upside. The renewal direction depends on R4-1.",
+    "interactions": [
+     "Brno execution (R4-1) drives the renewal sign.",
+     "Harbor Ridge may route date changes through the waiver-reversal clause."
+    ],
+    "prior_refs": [
+     "C3-1",
+     "C3-2",
+     "C2-1"
+    ]
+   },
+   {
+    "id": "R4-3",
+    "actor": "harbor_ridge",
+    "category": "partner",
+    "objective": "Restore its growth rebate and commission income after its US volume fell 27% YoY.",
+    "trigger": "The letter confines the December review to process, with any rebate change only from fiscal 2028, offset by a monthly joint pipeline review.",
+    "reaction": "Harbor Ridge accepts the letter without escalating and uses the pipeline reviews to press for slot priority and an FY2028 rebate formula excluding tariff loss. It keeps favouring full-commission lines through December, then partly returns effort if the FY2028 terms look credible.",
+    "motivation": "A fixed FY2028 date reduces uncertainty, and the reviews give it visibility. It has no lever before the fiscal year starts.",
+    "alternatives": [
+     "Harbor Ridge reads the letter as a rebuff and deepens its shift to local brands, which takes the downside case."
+    ],
+    "timing": "Effort shifts show in bookings a quarter later.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -0.4,
+      0.0,
+      0.2
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (month-to-date at the case date)",
+     "incentive_plan_2027.csv Review: changed only at fiscal-year start"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The residual beyond pending C3-3 is about 0 in the base case. Basis: C3-3 already carries the favouring through December, and the letter removes ambiguity without changing economics."
+    ],
+    "uncertainty": "Medium. Harbor Ridge's reading of the letter is a judgement.",
+    "interactions": [
+     "The sales director's recusal removes Harbor Ridge's informal channel into Brno sequencing.",
+     "This reaction links to the sales_org lobbying in R4-4."
+    ],
+    "prior_refs": [
+     "C3-3",
+     "C2-2",
+     "R3-2"
+    ]
+   },
+   {
+    "id": "R4-4",
+    "actor": "sales_org",
+    "category": "internal incentive",
+    "objective": "Protect the 60%-US-bookings bonus, the US office bonus and the North America accelerator.",
+    "trigger": "The recusal from Brno sequencing, the round-4 local-assembly go/no-go gate and the December incentive review.",
+    "reaction": "The sales director accepts the recusal but lobbies at the gate for a 'go' and for keeping US weighting in the December review. Sellers continue to underweight SEA.",
+    "motivation": "A local-assembly 'go' supports the US entry story and US bookings. SEA pays no accelerator.",
+    "alternatives": [
+     "The sales director backs a 'no-go' if the study's break-even looks weak, to stay credible."
+    ],
+    "timing": "The gate falls in this period and the December review at its end. Bookings effects come later.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "local_assembly_share (not controlled by this actor)",
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv all rows"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No quantified volume shift without a basis. This is flagged as a governance risk to the gate's objectivity."
+    ],
+    "uncertainty": "High on gate influence. Low on volume.",
+    "interactions": [
+     "This affects the local-assembly decision and the FY2028 Harbor Ridge rebate (R4-3)."
+    ],
+    "prior_refs": [
+     "R2-4"
+    ]
+   }
+  ],
+  "limitations": [
+   "Tallgrass is omitted: it shows no new trigger, and C1-6 and C2-5 carry its effect. Its upside rises only if R4-1's shortfall widens.",
+   "The agency contract window versus the period timing is inferred from the action text. Whether the contract extends is unknown.",
+   "No actor in the list controls local_assembly_share, so the gate outcome is not quantified here.",
+   "All likelihoods are judgements, not calibrated probabilities. Everything after 2026-11-23 is [SIMULATED]."
+  ]
+ }
+}

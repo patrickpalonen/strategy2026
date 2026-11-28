@@ -245,7 +245,7 @@ def payload(stage: str, cfg: dict, n: int, action: dict, start: dict, saved: dic
                  updater=saved["updater"], transition=saved["transition"], company_response=saved["gen"],
                  case_context=case_context())
     elif stage == "coach":
-        p.update(world=sw.brief(provisional), transition={k: saved["transition"][k] for k in ("metric_changes", "deferred", "flags")},
+        p.update(world=sw.brief(provisional, compact=True), transition={k: saved["transition"][k] for k in ("metric_changes", "deferred", "flags")},
                  company_response=saved["gen"], verification=saved["ver"], company_levers=sw.cfg()["company_levers"])
     return p
 

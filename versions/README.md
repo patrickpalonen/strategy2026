@@ -10,7 +10,13 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.36: Current
+## 1.37: Current
+- **Patch notes:** round 4 of `srs-20261128T185910Z`, approved in chat. Verdict PASS WITH CONDITIONS; round cost $0.89, total $3.32. Brno is back above its tripwire (408 h/week). Awaiting approval for round 5.
+  - Fix: COACH now gets the compact world view too (`agents/sim.py`). The `fit()` check from v1.34 refused its round 4 input at ~$0.301 of $0.30 before anything was sent; it now fits at ~$0.295.
+- **Method:** `python -m agents.sim approve` / `run`; the round resumed at COACH after the fix, with no stage repeated.
+- **Review / steps:** round summary read in full; offline `pytest`: 100 passed; the Python transition rejected 0 changes; 4 consequences are pending for round 5.
+
+## 1.36: 2026-11-28 22:20 +0200 · `01b6d01`
 - **Patch notes:** round 3 of `srs-20261128T185910Z`, approved in chat. Verdict PASS WITH CONDITIONS; round cost $0.87, total $2.43. Brno fell back below its tripwire (393 h/week) as the Tampere fitter was recalled. Awaiting approval for round 4.
 - **Method:** `python -m agents.sim approve` / `run` on the Maritime agents, in one pass with no stops.
 - **Review / steps:** round summary read in full; the Python transition rejected 0 changes; 3 consequences are pending for round 4.

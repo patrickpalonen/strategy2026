@@ -1,0 +1,97 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r4-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1608,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 4,
+  "interpretation": "The world held the line but did not improve. Brno base is 408 h/week, not the 416 h assumed, because the agency bridge lands in round 5; the round-4 low is still 336 h [SIMULATED]. Renewals slipped to 82.5% [79-87] and value_3y fell 0.33 to EUR 81.61M [75.28-83.78] [SIMULATED]. The round-4 local-assembly gate now faces sales-org lobbying, and Harbor Ridge is using the pipeline review to seek slot priority and an FY2028 rebate formula [SIMULATED].",
+  "threats_to_objective": [
+   "Brno tail risk below the 400 h tripwire. The round-5 base is 408+8-5 = 411 h [CALC], but the low is 336+0-6 = 330 h and the high is 461+15+0 = 476 h, if bounds add [CALC]. The bridge does not lift the low case [SIMULATED].",
+   "Renewals sit at 82.5%, against the 90% tripwire [FACT: decisions.csv] and the 85% top-up trigger. Customers now tie renewal to Brno meeting committed dates (R4-2), so any slip compounds into renewals and service credits [SIMULATED].",
+   "Gate objectivity is at risk. The sales director's US entry bonus and 60% US-bookings weighting pay out on a 'go' [FACT: incentive_plan_2027.csv]. The leadership LTI also vests only if the Americas reach 25% of revenue, and SEA revenue does not count [FACT: incentive_plan_2027.csv]. So the whole leadership team has a pro-US bias.",
+   "Harbor Ridge favours full-commission lines through December [SIMULATED], and SEA stays underweighted because SEA quotas carry no accelerator [FACT: incentive_plan_2027.csv]."
+  ],
+  "proposed_response": {
+   "action": "Adapt: extend the bridge, gate on evidence, set FY2028 terms.\n(1) Extend the agency fitter contract through February 2028 from the operations budget. Keep overtime flat and the 420 h target. Assign one named lead fitter to supervise, so the existing crew carries no extra load.\n(2) Local-assembly gate: record 'no-go now, re-gate at round 5'. The COO and CFO decide; the sales director is recused because of the US entry bonus. The leadership LTI conflict is minuted. The study must show cost, lead time and tariff break-even as [low, base, high] ranges over the same 3-year horizon and method as value_3y, in both a tariff-stays world and a tariff-ends world. Commit no assembly share.\n(3) Hold the 12% surcharge, the <10% duty sunset, and the cap of 1 CFO waiver a month with 100% audit. Release the 0.1-0.2 EUR M top-up only when the renewal reading is at or above 85%. At 82.5% now, none is released.\n(4) Put two FY2028 options to the December review: a Harbor Ridge rebate formula on volume net of tariff-driven loss, and an SEA accelerator. Both take effect only at fiscal-year start. Slot priority stays firm-date only, run by the COO and CFO.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      5.0,
+      6.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "The extension is a new, traceable change: it adds contract duration beyond the July-September term already in ACT-4 [0,8,15]. It offsets the C4-1 shortfall [-6,-5,0] rather than re-adding the ACT-4 hours, so nothing is counted twice. The low is 0 because supervision limits may cap the fitter's output [ASSUMPTION]. The local-assembly gate cannot pass yet: no study cost, value or lead-time figures appear in the input, so a 'go' would rest on lobbying, not evidence.",
+   "benefits": [
+    "Round-5 Brno base rises to 408+8-5+5 = 416 h [CALC], 16 h above the tripwire, which should lower orders_at_risk from EUR 0.59M [0-1.58] [EXPECTED, not simulated].",
+    "Option value is preserved. With tariffs-end probability at 27% [SIMULATED], an early assembly commitment risks stranded cost [ASSUMPTION].",
+    "FY2028 terms give Harbor Ridge a credible date, which could partly reverse its effort shift (R4-3) [EXPECTED]."
+   ],
+   "disadvantages": [
+    "The Brno low stays at about 330 h [CALC], so tail risk is not removed.",
+    "The 'no-go now' gate disappoints the sales org and delays any tariff-structural fix past the 5-round horizon.",
+    "The agency cost is an operations-budget outflow. It is not quantified in the case data; [ASSUMPTION] it is small next to EUR 0.59M of orders at risk."
+   ],
+   "quant_implications": "Round-5 Brno [CALC, bounds additive]:\n- Base: 408 + 8 - 5 + 5 = 416 h.\n- Low: 336 + 0 - 6 + 0 = 330 h.\n- High: 461 + 15 + 0 + 6 = 482 h.\nAll three sit below the ~520 h cap [FACT: brno_assembly_hours_weekly.csv].\n\nRenewals stay at 82.5% with pending C4-3 [-0.5, 0, 0.5]; no renewal shift is added, to avoid double counting. The reserve is unchanged at 0.3 EUR M, which is what the engine's spend metric reads [0.1-0.5]. Any top-up would count against the EUR 6M spearhead budget [FACT: spearhead_budget.csv]. The value_3y ranges for all options overlap, so ranking rests on downside, not midpoints.",
+   "execution": [
+    "COO: sign the agency extension within 2 weeks, name the lead-fitter supervisor and report weekly hours against 400 and 420.",
+    "CFO and COO: run the gate and the study template (ranges, common horizon, two tariff worlds), and minute the incentive conflicts.",
+    "CFO: draft the two FY2028 options for the December review; the sales director provides pipeline data only."
+   ],
+   "risks": [
+    "The agency fitter is unproductive because of supervision limits, leaving hours at the C4-1 low [ASSUMPTION].",
+    "A Brno date slip draws service credits from the reserve and tilts renewals toward 79% [SIMULATED low bound].",
+    "Tariffs stay high for longer, and the delayed gate turns a staged option into a missed window [ASSUMPTION]."
+   ],
+   "expected_reactions": [
+    "Sales director: escalates the 'no-go now' decision to the leadership team, where LTI holders share the pro-US bias [ASSUMPTION].",
+    "Harbor Ridge: engages on the FY2028 formula and keeps pressing for slots through December [ASSUMPTION].",
+    "US customers: hold renewal timing until Brno meets committed dates in round 5 [ASSUMPTION]."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours: switch to the overtime or Tampere fallback if hours fall below 400 for 2 consecutive weeks.",
+    "Monthly renewal reading: the top-up triggers at ≥85%, and a pricing review opens if the reading falls below 80%.",
+    "US duty rate and tariffs-end probability: re-gate local assembly if duty falls below 10% (the sunset) or the probability moves outside about 20-35%.",
+    "Committed-date hit rate and service credits drawn from the reserve."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Replace: local-assembly 'go' with a staged pilot share, released at round 5 on study figures.",
+    "why": "This addresses the 15% duty structurally rather than through the surcharge.",
+    "tradeoff": "Its lead time likely lands beyond the 5-round horizon, and no study cost data is in the input. It also wins mainly in the tariff-stays world (about 73%, per the 27% end probability), so it is a bet that is exposed to incentive-driven bias."
+   },
+   {
+    "action": "Reverse partly: cut the surcharge to share the duty with customers, to defend renewals and volume.",
+    "why": "It goes straight at the lost-on-price signal [FACT: instrument_readings.csv, 30% in October] and at renewal leverage.",
+    "tradeoff": "Margin on open orders (20.51% [18.01-22.45]) falls with certainty, while the renewal recovery is uncertain. It also breaks the governance line that has held for three rounds."
+   },
+   {
+    "action": "Delay the people fix: no agency extension; raise overtime temporarily and restart the Tampere loan if Tampere confirms spare capacity.",
+    "why": "It uses existing trained staff and avoids the supervision load.",
+    "tradeoff": "Crew fatigue and the Tampere recall risk (base -8 h, uncertain) make its low case worse than the extension's."
+   }
+  ],
+  "critical_assumptions": [
+   "Engine bounds add across shifts. [ASSUMPTION] Basis: the updater's round-4 low of 336+0.",
+   "The agency fitter delivers 0-6 h/week net of supervision drag. [ASSUMPTION] Basis: R4-1.",
+   "The fiscal year starts in January 2028, so December-review changes apply from round 5 onward. [ASSUMPTION] Basis: incentive_plan_2027.csv."
+  ],
+  "evidence": [
+   "[FACT: brno_assembly_hours_weekly.csv, decisions.csv] Brno gives at most ~520 h/week, and the US-orders tripwire is 400 h/week.",
+   "[FACT: incentive_plan_2027.csv] The sales director has a US entry bonus and 60% US-bookings weighting; the leadership LTI counts only the Americas, not SEA; changes take effect only at fiscal-year start.",
+   "[FACT: decisions.csv] The renewal tripwire is 90%.",
+   "[FACT: spearhead_budget.csv] The 2027 spearhead budget is EUR 6M.",
+   "[SIMULATED] Round-4 world: Brno 408 [336-461] h/week, renewals 82.5% [79-87], value_3y EUR 81.61M [75.28-83.78], orders at risk EUR 0.59M [0-1.58], tariffs-end probability 27%."
+  ]
+ }
+}

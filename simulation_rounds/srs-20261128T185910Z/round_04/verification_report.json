@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r4-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2354,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 4,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED] or [EXPECTED, not simulated], and GEN avoids forecast language."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Incentive, tripwire, cap and budget claims match the case data. Overtime 12-16 h is tagged FACT but cannot be checked here."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Sales director lobbying follows from the US entry bonus and 60% US weighting. Harbor Ridge has no lever before the fiscal year."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses information it could not plausibly hold."
+   },
+   {
+    "area": "calculations",
+    "ok": true,
+    "note": "Brno 393+15=408 [336-461], renewals 83-0.5=82.5 [79-87], volume -4.5-0.2=-4.7 [-13.6], protection 0.603+0.05=0.653 all reconcile."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each consequence has a stated trigger and mechanism."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Matured ACT-3, C3-2 and C3-3 plus new C4-2 are applied, and the deferred list matches the pending list."
+   },
+   {
+    "area": "timing",
+    "ok": false,
+    "note": "ACT-4's July-Sep contract lands in round 5 (Dec-Feb), so it has zero overlap. C4-1 assumes one month of overlap and keeps a net +3 h base."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": false,
+    "note": "C4-1 is labelled basis CALC, but the -6/-5/0 range is a judgemental assumption."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "Every case stays below the ~520 h cap. The agency cost is flagged as unquantified and funded from operations."
+   },
+   {
+    "area": "double counting",
+    "ok": false,
+    "note": "GEN's extension high case of +6 overlaps C4-1's high case of 0, which already covers an extension."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "The open condition to compare alternatives on a common horizon and method is still unaddressed."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "C3-4, C2-3, ACT-2 and C1-6 remain carried, and the reserve stays at 0.3M in spend."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "Extension benefits are tagged [EXPECTED, not simulated]. The gate is recorded as a proposal."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "C4-1 and ACT-4 use inconsistent timing. A July-September 2027 contract cannot overlap the round-5 window (Dec 2027-Feb 2028), yet C4-1 keeps about 3 h of base bridge hours.",
+    "evidence": "C4-1: 'overlaps only about one of the three months in that window… base therefore loses about 8 × 2/3 ≈ 5 h'.",
+    "correction": "Either offset the ACT-4 bridge fully in round 5 (base -8, high -15, with only an extension as upside), or document why the delayed effect carries over. Relabel the basis as ASSUMPTION.",
+    "uncertainty": "Whether the engine's one-round delay is meant to represent the contract period itself."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The alternatives are still not compared on a common horizon and method. 'Ranges overlap' is asserted without value_3y figures for each option, which repeats an open condition from rounds 2 and 3.",
+    "evidence": "'The value_3y ranges for all options overlap, so ranking rests on downside, not midpoints.'",
+    "correction": "Give [low, base, high] value_3y or round-5 Brno and renewal ranges for each alternative, using the same engine method and horizon. Include agency and overtime cost ranges.",
+    "uncertainty": "The agency fitter cost is absent from the case data."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The extension shift [0,5,6] partly double counts. Its high case adds +6 while C4-1's high case of 0 already covers an extension. Its base also depends on the flawed C4-1 offset.",
+    "evidence": "C4-1: 'The high case is 0, which covers an extension'. GEN high: 461+15+0+6 = 482.",
+    "correction": "Restate the extension shift against the corrected C4-1, and cap the high case so the extension is not counted twice.",
+    "uncertainty": "How many hours the extended fitter actually delivers net of supervision."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Naming a lead fitter to supervise means drawing from the same thin trained crew. The claim that the crew 'carries no extra load' is unsupported.",
+    "evidence": "'Assign one named lead fitter to supervise, so the existing crew carries no extra load.'",
+    "correction": "Tag the claim as an [ASSUMPTION] and net the lead fitter's lost assembly hours against the shift.",
+    "uncertainty": "Brno crew composition is not in the case data."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The overtime figure of 12-16 h is now tagged FACT. It is not visible in the reference data, so this traceability gap from round 2 is not verifiable.",
+    "evidence": "'[FACT: brno_assembly_hours_weekly.csv] Overtime was 12-16 h a week at the case date.'",
+    "correction": "Confirm that the figure appears in brno_assembly_hours_weekly.csv, or retag it as an ASSUMPTION.",
+    "uncertainty": "The file contents were not supplied."
+   }
+  ],
+  "conditions": [
+   "Updater: correct C4-1 so the July-September contract has no overlap with round 5 (or justify the carry-over), and relabel its basis as ASSUMPTION.",
+   "GEN: compare all alternatives on a common horizon and method with value or hours ranges and cost ranges, closing the condition open since round 2.",
+   "GEN: re-derive the extension shift against the corrected C4-1 without double counting the high case, and net the lead fitter's supervision hours.",
+   "RES: verify the source of the 12-16 h overtime figure or retag it."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": false
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": false
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

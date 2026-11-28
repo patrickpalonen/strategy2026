@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r4-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1792,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 4,
+  "assessment": "The response holds the objective but does not advance it. value_3y fell 0.33 to EUR 81.61M [75.28-83.78] and renewals fell to 82.5% [SIMULATED]. The extension and the evidence-gated no-go are proportionate. However, the extension shift double counts against C4-1's high case, the lead-fitter claim is unsupported, and the alternatives comparison, open since round 2, is still missing. The refinement fixes all three and trims the governance wording.",
+  "refined_response": {
+   "action": "Adapt: keep the bridge on site, gate on evidence, set FY2028 terms.\n(1) Extend the agency fitter through February 2028 from the operations budget, so the delayed ACT-4 bridge actually covers the round-5 window. Keep overtime flat and the 420 h target. The existing shift lead supervises; no fitter is pulled off assembly. If US hours fall below 400 for 2 consecutive weeks, use the overtime or Tampere fallback.\n(2) Local-assembly gate: no-go now, with a final re-gate in round 5. The COO and CFO decide and the sales director is recused. The study must give cost, lead time and break-even as [low, base, high] over the value_3y horizon, in both a tariff-stays and a tariff-ends world. Commit no share.\n(3) Hold the 12% surcharge, the <10% duty sunset and the cap of 1 CFO waiver a month with 100% audit. Release the top-up only at ≥85% renewals (none at 82.5%). Open a pricing review if renewals fall below 80%.\n(4) Bring two FY2028 options to the December review: a Harbor Ridge rebate on volume net of tariff-driven loss, and an SEA accelerator. Slot priority stays firm-date only.",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      -2.0,
+      3.0,
+      3.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "Base +3 offsets C4-1's base loss of 5 h, net of about 2 h of supervision drag on the shift lead [ASSUMPTION, 1-3 h; basis: R4-1 notes a thin trained crew]. The high is capped at base because C4-1's high of 0 already assumes an extension, so no further upside is claimed. The residual of up to 3 h overlap is flagged for the updater's C4-1 correction. The low is -2 because supervision drag could exceed the fitter's net output. Round-5 Brno, if bounds add [CALC]: base 408+8-5+3 = 414, low 336+0-6-2 = 328, high 461+15+0+3 = 479. All three are below the ~520 h cap."
+  },
+  "strengths": [
+   "The no-go gate rests on missing study evidence, not lobbying, and recusing the sales director addresses a documented incentive conflict [FACT: incentive_plan_2027.csv].",
+   "Surcharge, waiver and reserve discipline holds. No renewal or reserve shift is added, so C4-3 and ACT-2 are not double counted."
+  ],
+  "weaknesses": [
+   "On a common method (round-5 Brno, additive engine bounds) [CALC], the alternatives compare as follows. Refined extension: 328/414/479 h. No extension: 330/411/476 h. Overtime+Tampere: per-hour gain is not in the data, and the recall risk (base -8 h) [SIMULATED] is centred below the no-extension case. Surcharge cut and assembly pilot: no Brno effect, and their value_3y cannot be computed from the input. The engine should run them before ranking.",
+   "The bridge narrows the base gap but leaves the 328-330 h tail below the 400 h tripwire [CALC]."
+  ],
+  "risks": [
+   "A Brno date slip feeds renewals through R4-2 and draws service credits from the reserve. The renewal low is 79% [SIMULATED].",
+   "If the updater corrects C4-1 to a full offset (base -8), round-5 base without the extension falls to about 400 h [CALC], right at the tripwire.",
+   "The round-5 re-gate is the last in the horizon, so a late study turns the assembly option into an untested default."
+  ],
+  "opportunities": [
+   "An SEA accelerator for FY2028 targets a market growing 10.4% with 0.0 share gain [SIMULATED], where the current plan carries no accelerator [FACT: incentive_plan_2027.csv].",
+   "A Harbor Ridge rebate formula on volume net of tariff loss could reverse its effort shift toward full-commission lines at low cost [ASSUMPTION]."
+  ],
+  "uncertainties": [
+   "Whether the engine's one-round delay represents the contract period itself, which decides how C4-1 should be corrected.",
+   "The agency fitter cost and its net output after supervision. Neither is in the case data [ASSUMPTION]."
+  ],
+  "decision_points": [
+   "Round 5: final local-assembly go/no-go, only on study ranges in both tariff worlds.",
+   "December review: adopt or reject the FY2028 Harbor Ridge and SEA options. They apply from fiscal-year start, assumed January 2028 [ASSUMPTION]."
+  ],
+  "signals": [
+   "Weekly Brno US hours against 400 and 420, and the committed-date hit rate.",
+   "Monthly renewal reading against the 80%, 85% and 90% thresholds, plus service credits drawn from the reserve.",
+   "US duty below 10% (the sunset), and the tariffs-end probability moving outside about 20-35%."
+  ],
+  "new_factual_claims": [
+   "The round-5 window is Dec 2027-Feb 2028, so a July-September 2027 contract does not overlap it [CALC from period Sep-Nov 2027]."
+  ],
+  "leadership_summary": "We are holding the line, not gaining ground. Margin slipped slightly and renewals sit at 82.5%. Keep the agency fitter through February so the Brno bridge actually covers the next period. That lifts base hours to about 414, but the downside stays near 328. Keep pricing and waiver discipline. Say no to local assembly until the study shows real numbers, with a final decision next round. Prepare Harbor Ridge and Southeast Asia incentive changes for fiscal 2028."
+ }
+}
