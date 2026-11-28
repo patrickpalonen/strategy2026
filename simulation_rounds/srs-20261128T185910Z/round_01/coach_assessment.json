@@ -1,0 +1,84 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r1-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1258,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 1,
+  "assessment": "[SIMULATED] Keeping the 12% surcharge advances the margin objective: value_3y rose 0.76 EUR M and open-order margin went from 18.01% to 21.8%. The gain is fragile because Brno sits at 376 h/week, under the 400 tripwire, and three volume and share hits are pending for round 2. Corrected per the verifier, recovery on the post-round unprotected base of about 3.33 EUR M is roughly 0.40 EUR M gross and 0.31 EUR M net of commission [CALC], about 80% of duty. The GEN plan is directionally right but too broad. The coach narrows it to delivery capacity, waiver discipline and one renewal channel.",
+  "refined_response": {
+   "action": "Adapt, simplified. (1) Keep the 12% surcharge as a tariff pass-through with a written sunset if US duty falls below 10%. (2) The CFO alone grants waivers, and only for firm delivery dates or multi-year renewals; a weekly log tracks them. (3) Restore Brno US hours above 400 within the period through overtime and 1–2 loaned Tampere fitters, if Tampere confirms spare capacity, and open 2 fitter requisitions. Fund this from the operations budget, not the EUR 6M spearhead budget. (4) Ring-fence a small US retention reserve for service credits and response-time guarantees, with no list discounts. The reserve is the cost entry and the renewal shift is the only benefit channel. (5) Negotiate with Harbor Ridge to treat the surcharge as duty pass-through outside the 23% commission base, rather than imposing it unilaterally. Defer local assembly to a quantified study.",
+   "param_shifts": {
+    "brno_us_hours_weekly": [
+     10,
+     30,
+     50
+    ],
+    "reserve_released_m": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "Delivery reliability is what makes customers accept the surcharge, so capacity comes first. The reserve is trimmed and the renewal uplift narrowed to 0–3 pts so that retention is counted once, given the uncertain non-price effect on discount-driven lapses. Negotiating the commission base, instead of imposing it, limits Harbor Ridge pushing C1-4 toward its low end."
+  },
+  "strengths": [
+   "[SIMULATED] The surcharge is value-positive so far: value_3y is 83.62 EUR M (range 81.04–84.92).",
+   "Tying waivers to firm dates or renewals turns customer leverage into commitment instead of margin leakage.",
+   "The sunset clause links the price to the tariff, which reduces the relationship grievance."
+  ],
+  "weaknesses": [
+   "[CALC] Recovery covers only about 80% of duty on the unprotected base (0.40 vs about 0.50 EUR M), and only about 0.31 EUR M if commission applies.",
+   "[CALC] If the verifier's C1-1 correction holds the other way (about 0.18 share for 2 accounts), the unprotected base falls to about 2.85 EUR M and gross recovery to about 0.34 EUR M.",
+   "The renewal uplift from non-price retention is weakly grounded, because the 3 lapses followed discount requests [FACT: instrument_readings.csv]."
+  ],
+  "risks": [
+   "[ASSUMPTION] Loaned fitters ramp slowly, leaving Brno near 386 h/week (low case) and still under the tripwire.",
+   "[ASSUMPTION] Sales escalates waivers past the CFO, given the 60% booking-weighted bonus [FACT: incentive_plan_2027.csv].",
+   "[SIMULATED] Pending C1-4, C1-6 and C1-7 together could take up to -3.5 pts of volume and -0.2 pts of share in round 2."
+  ],
+  "opportunities": [
+   "Use the firm-date offer to convert protection-seekers into confirmed orders, which also firms up the Brno load plan.",
+   "Pair the service retention package with a lead-time guarantee on pumps to blunt Tallgrass's 8-week pitch [FACT: us_pipeline_deals.csv].",
+   "Keep the EUR 6M spearhead budget intact for SEA, where market growth is 10.4% [SIMULATED world]."
+  ],
+  "uncertainties": [
+   "Whether the 23% commission applies to the surcharge is unknown [FACT: harbor_ridge_monthly.csv shows 23% on US revenue only].",
+   "[ASSUMPTION] Overtime costs about EUR 50–90 per hour for roughly 390 extra hours over 13 weeks, about EUR 20–35k in total [CALC]. Basis: generic loaded overtime rates; Tampere spare capacity is unknown.",
+   "Tariff-end probability is 27% in the world model against a 31% market reading [FACT: instrument_readings.csv], an open conflict.",
+   "Local assembly capex and lead time are not in the data, so that option remains unquantified."
+  ],
+  "decision_points": [
+   "31 Jan 2027: if Brno is still below 400 h/week, offer firm-date-backed waivers more selectively or slow surcharge enforcement on at-risk orders.",
+   "Next renewal reading: if below 80%, run a pricing review; if at or above 84%, release no more reserve.",
+   "If tariff-end probability exceeds 50%, trigger the sunset review and stop any local assembly work.",
+   "End of round 2: decide whether to fund a local assembly study, scored on the same value_3y basis."
+  ],
+  "signals": [
+   "Weekly Brno US hours and on-time delivery of the 11 open orders.",
+   "Waiver count and EUR value against firm orders and renewals obtained.",
+   "Harbor Ridge selling-effort mix and response to the commission-base proposal.",
+   "Tallgrass pump wins at Vireon accounts.",
+   "US duty news and instrument readings."
+  ],
+  "new_factual_claims": [
+   "Total US separator open-order value is about EUR 6.2M, implied by the verifier's (1−0.463)×6.2 ≈ 3.33M; needs verification against case data.",
+   "The 11 open US orders carry about 8,120 planned Brno hours, per the verifier. [CALC] That is about 21.6 weeks at 376 h/week and about 20.0 weeks at 406 h/week; check against delivery dates.",
+   "Brno ran at 480 h/week when fully staffed in Sep 2026 [FACT: instrument_readings.csv]; needs confirmation."
+  ],
+  "leadership_summary": "Keep the 12% surcharge. It is adding value but recovers only about 80% of the duty, less if Harbor Ridge takes commission on it. The real risk is delivery: Brno is below its 400-hour tripwire. Fix capacity first with overtime and loaned fitters, let only the CFO grant waivers in exchange for firm commitments, spend a small reserve on service retention, and negotiate the commission treatment. Review at end-January against Brno hours, renewals and tariff signals."
+ }
+}

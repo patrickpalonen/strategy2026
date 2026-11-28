@@ -10,7 +10,14 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.32: Current
+## 1.33: Current
+- **Patch notes:** round 1 of the first paid simulation, `srs-20261128T185910Z` (12% US separator surcharge), plus one fix.
+  - `simulation_rounds/srs-20261128T185910Z/`: config, initial world, round 1 records. Verdict PASS WITH CONDITIONS; cost $0.71. Awaiting human approval for round 2.
+  - Fix: the verifier's conditions and major findings from the last two rounds now reach the next round's agents (`history[].open_verifier_conditions` in `agents/sim.py`, plus a rule in `agents/srs_instructions/common.md`), so a questioned value can't be built on silently.
+- **Method:** `python -m agents.sim run` on the five Maritime agents (Opus 5.5). The fix was found by reviewing round 1's verification report.
+- **Review / steps:** round summary read in full; offline `pytest`: 99 passed. The VMs are redeployed so they get the instruction change before round 2.
+
+## 1.32: 2026-11-28 20:25 +0200 · `ca673c1`
 - **Patch notes:** a six-agent, five-round Strategic Response Simulation with one authoritative world state.
   - `agents/sim.py`: the orchestrator. `start` / `run` (one round: RES → UPDATER → Python transition → GEN → VER → one bounded correction → COACH → save) / `approve` / `stop` / `compare` / `status`. There is a human approval gate after every round and before COMP. Every stage is checkpointed, records are write-once, and decisions go to `decisions.jsonl`.
   - `core/srs_world.py`: `W(r+1) = T(W(r), A(r), R(r))` on the existing engine. Agents only propose changes. Python validates them (actor levers, unique ids, one change per source and parameter, action effects applied once), caps them, defers delayed effects to `pending` and recomputes every metric. It also produces `quantitative_results.json`, which reconciles initial to final.

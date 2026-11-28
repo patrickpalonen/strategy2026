@@ -209,6 +209,10 @@ def history(sim_id: str, upto: int) -> list[dict]:
                                for x in (upd or {}).get("transition", {}).get("deferred", [])]
             row["metric_changes"] = [f"{x['label']}: {x['before']} -> {x['after']} {x['unit']}"
                                      for x in (upd or {}).get("transition", {}).get("metric_changes", [])]
+            v = (ver or {}).get("output", {})  # carried forward so the next round resolves them
+            row["open_verifier_conditions"] = list(v.get("conditions", [])) + [
+                f"[{f.get('severity')}] {f.get('agent')}: {f.get('issue')}" for f in v.get("findings", [])
+                if isinstance(f, dict) and f.get("severity") in ("critical", "major")]
         out.append(row)
     return out
 
