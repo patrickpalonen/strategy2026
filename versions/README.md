@@ -10,7 +10,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.41: Current
+## 1.42: Current
+- **Patch notes:** A leadership Streamlit UI ("Strategic Insight") for the six-agent SRS workflow.
+  - One search bar ("What strategic move are you weighing?") and a blue **Get insight** button. There are example moves and an Options popover with live agents vs free rehearsal, an optional objective, the tariff-deal surprise and Maritime status.
+  - Routed exactly like `agent-run "<action>"` in Claude Code: it starts `python -m agents.sim auto "<action>"` in the background and reads `simulation_rounds/<id>/` and `outputs/<id>/`. Live runs need a confirmation click (about $5, $15 cap). It stops for a person on the same events: PAUSED (accept and continue, or stop), INTERRUPTED (resume) and the spend cap (allow $25).
+  - Progress: a round stepper, the current stage, spend so far and each finished round's summary. It refreshes every 3 s, and the URL keeps the run across page reloads.
+  - Insight page: the move, the headline insight, 4 KPIs with their change, the 3-year value trajectory with its low–high band, and tabs for the summary, recommendations, action plan, risks, signals and round by round. Recent insights open from the home page.
+  - Blue light theme in `.streamlit/config.toml`. `MARITIME_TOKEN` added to `.env.example`, so the `maritime` CLI works without an interactive login. `.claude/launch.json` previews on port 8503.
+  - Supersedes the unmerged `b/srs-ui` branch (the earlier three-tab UI).
+- **Method:** Rewrote `app/streamlit_app.py` with Claude Code (Streamlit and Altair, no new requirements). The UI imports only `core.config`. The CLI auth (`MARITIME_TOKEN`, `maritime whoami --json`) was taken from https://maritime.sh/docs/cli.md.
+- **Review / steps:** `tests/test_ui.py` covers the home page, a recorded insight and a free rehearsal from Get insight to the insight page (it cleans up its records). 107 offline tests passed. Checked the home, options, progress (staged half-finished run) and insight pages in the browser at 1440×900, with no console errors. No live run was started and no paid calls were made.
+
+## 1.41: 2026-11-28 23:10 +0200 · `393e4af`
 - **Patch notes:** a general rule for all six agents: when a call's input would exceed a cost limit, the agent compacts the input step by step and calls as soon as it fits, instead of stopping.
   - `agents/common.py`: `fit_prompt()` runs inside every `ask_json` (the loop's gen, ver and coach cycles too). Steps: the original, then lossless whitespace compaction, then the caller's own steps. The output token cap and every budget stay unchanged.
   - `agents/srs.py`: `compact_levels()` gives simulation stages pivotal-data-safe steps: older history → all history to pivotal fields; world values only; secondary case sections dropped; long free text shortened. The action, objective, constraints, ids, numbers, parameters, metrics, pending consequences, decisions and the verifier's open conditions are never cut. The steps used are recorded in `meta.input_compaction`.
