@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.07: Current
+## 1.08: Current
+- **Patch notes:** challenge pick and case research (workspace files only, no code changes).
+  - `resources/atenos-brief.md`, `resources/viran-brief.md`, `resources/maritime-brief.md`: the three challenge briefs, saved word for word with prize and judges' notes.
+  - `drafts/pp-challenge-analysis.md`: the three challenges scored on 5 criteria (Atenos 21, Viran 18, Maritime 14), with a one-screen brief for Atenos.
+  - `drafts/pp-vireon-findings.md`: the Vireon case findings (eight hidden traps, with sources) and the recommended demo setup: the €6M Southeast Asia spearhead move, 3 alternatives, 6 actors, 3 rounds, and the value metric.
+  - `drafts/pp-coordination.md`: decisions D3 (Atenos is the main challenge) and D4 (the demo move), both waiting for vk to confirm; task statuses updated.
+- **Method:** Briefs and team status read from the prompthack MCP (read-only). The Vireon PDFs and mock data were downloaded from the organisers' links into `data/raw/vireon/` (gitignored, not committed), then read and analysed with shell tools.
+- **Review / steps:** Checked that `data/raw/` is gitignored; pre-commit hook ran; only workspace files and this log changed. No paid API calls.
+
+## 1.07: 2026-11-28 10:04 +0200 · `e23c22d`
 - **Patch notes:**
   - **Model and effort:** all three agents are configured for `anthropic/claude-opus-5.5` with **high reasoning effort**, sent as OpenRouter's `reasoning.effort`.
     - The effort is set per agent with `AGENT_REASONING_EFFORT`.
