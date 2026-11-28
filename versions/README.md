@@ -10,7 +10,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.42: Current
+## 1.43: Current
+- **Patch notes:** The Strategy Room UI now runs the real agents and has a new look.
+  - **Live by default:** Get insight now runs the six live Maritime agents. Before, it followed `USE_MOCK=1` in `.env` and silently ran a mock. The free mock is an explicit "Rehearsal mode" switch in Settings. A live run still needs one "Start live simulation" click on a confirmation screen showing about $5, the $15 cap and 45–75 min.
+  - **Dark blue tech design**, inspired by a smart-home app reference: a navy gradient background, Plus Jakarta Sans, cyan-to-blue gradient buttons, glowing status dot ("6 agents online") and a spinning "drum" on the progress and confirmation screens.
+  - **More personal:** a "Vireon Strategy Room" brand, a time-of-day greeting for the leadership team, a "Vireon today" card (3-year margin €82.9M, US duty, renewals, Brno hours), "Frequently tested moves" tiles and "Your recent insights" cards with their 3-year value change.
+  - **Insight page:** the move with its final value and % change, the insight banner, a 3-year value chart with green (rose) and red (fell) segments, "Coach's next move" and "About this run" cards, 4 KPI tiles and the deliverable tabs.
+  - **Laptop web:** a wide layout up to 1240 px that reflows below 900 px. Visible keyboard focus rings, the spin stops with reduced motion, and the colours keep readable contrast.
+  - Replaced the deprecated `use_container_width` with `width="stretch"`.
+- **Method:** Rewrote `app/streamlit_app.py` and `.streamlit/config.toml` (dark theme) with Claude Code. Same agent-run route and stops as 1.42, and no new requirements.
+- **Review / steps:** `tests/test_ui.py` now checks that live is the default, that live Get insight shows the confirmation and starts nothing, a recorded insight, and a rehearsal end to end. 108 offline tests passed. Checked the home, settings, confirmation (then Cancel) and insight pages in the browser at 1440×900, with no console errors. No live run was started.
+
+## 1.42: 2026-11-28 23:36 +0200 · `1529497`
 - **Patch notes:** A leadership Streamlit UI ("Strategic Insight") for the six-agent SRS workflow.
   - One search bar ("What strategic move are you weighing?") and a blue **Get insight** button. There are example moves and an Options popover with live agents vs free rehearsal, an optional objective, the tariff-deal surprise and Maritime status.
   - Routed exactly like `agent-run "<action>"` in Claude Code: it starts `python -m agents.sim auto "<action>"` in the background and reads `simulation_rounds/<id>/` and `outputs/<id>/`. Live runs need a confirmation click (about $5, $15 cap). It stops for a person on the same events: PAUSED (accept and continue, or stop), INTERRUPTED (resume) and the spend cap (allow $25).

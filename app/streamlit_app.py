@@ -1,12 +1,15 @@
-"""Leadership UI: type a strategic move, press "Get insight".
+"""Vireon Strategy Room: type a strategic move, press "Get insight".
 
 Routes the request exactly like `agent-run "<action>"` in Claude Code (.claude/skills/srs-simulation):
 it starts `python -m agents.sim auto "<action>"` in the background (six Maritime agents, five rounds,
 then COMP-AGENT) and reads the records it writes to simulation_rounds/<id>/ and outputs/<id>/.
+Live agents are the default; the free mock rehearsal is an explicit opt-in switch.
 It stops for a person on the same events: PAUSED (verifier failed twice), INTERRUPTED, or the spend cap.
 
 Owned by Workstream B. Imports nothing from core except config. Never displays a key.
 """
+import datetime as dt
+import html
 import json
 import os
 import re
@@ -22,56 +25,132 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from core import config
+from core import config  # noqa: F401  (loads .env, so MARITIME_TOKEN reaches the agent process)
 
 SIM_DIR, OUT_DIR, RUN_DIR = ROOT / "simulation_rounds", ROOT / "outputs", ROOT / "data" / "cache" / "agent-run"
-ROUNDS = 5
+ROUNDS, CAP_USD = 5, 15
 STAGES = [  # (file the stage writes, what the leader sees while it runs)
-    ("stakeholder_responses.json", "Stakeholders are reacting"),
+    ("stakeholder_responses.json", "Customers, rivals and partners are reacting"),
     ("world_state_update.json", "Updating the world state"),
-    ("company_response.json", "Drafting the company response"),
-    ("verification_report.json", "Verifying the numbers"),
-    ("coach_assessment.json", "Coaching the response"),
+    ("company_response.json", "Drafting Vireon's response"),
+    ("verification_report.json", "Verifying every number"),
+    ("coach_assessment.json", "Coaching the next move"),
 ]
-EXAMPLES = {
-    "US tariff surcharge": "Introduce a 12% surcharge on US separator orders to offset the new US import tariffs.",
-    "Southeast Asia push": "Commit the EUR 6M 2027 spearhead budget to Southeast Asia while US prices stay on hold.",
-    "US final assembly": "Move US separator final assembly from Brno to the United States during 2027.",
-}
-KPIS = ["value_3y", "annual_margin", "orders_at_risk", "us_renewal_rate_pct"]
+EXAMPLES = [  # (icon, title, the move)
+    ("◈", "US tariff surcharge", "Introduce a 12% surcharge on US separator orders to offset the new US import tariffs."),
+    ("◎", "Southeast Asia push", "Commit the EUR 6M 2027 spearhead budget to Southeast Asia while US prices stay on hold."),
+    ("⬡", "US final assembly", "Move US separator final assembly from Brno to the United States during 2027."),
+]
+TODAY = [("us_duty_rate_pct", "US duty"), ("us_renewal_rate_pct", "US renewals"), ("brno_us_hours_weekly", "Brno, US hours")]
+KPIS = ["annual_margin", "orders_at_risk", "us_renewal_rate_pct", "brno_us_hours_weekly"]
 LOWER_IS_BETTER = {"orders_at_risk"}
+GREEN, RED, BLUE, MUTED = "#34D399", "#F87171", "#2AA8FF", "#8B98AB"
 
-st.set_page_config(page_title="Strategic Insight", page_icon="◆", layout="centered", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Vireon Strategy Room", page_icon="◆", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+html, body, [class*="st-"], button, input, textarea {font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;}
+[data-testid="stIconMaterial"], .material-symbols-rounded {font-family: 'Material Symbols Rounded' !important;}
 #MainMenu, footer, [data-testid="stAppDeployButton"], [data-testid="stSidebarCollapsedControl"] {display: none;}
 header[data-testid="stHeader"] {background: transparent;}
-.block-container {max-width: 920px; padding-top: 3.2rem; padding-bottom: 4rem;}
-.eyebrow {color: #2563EB; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;}
-.hero h1 {font-size: 2.55rem; line-height: 1.15; font-weight: 750; color: #0B1F3A; margin: .35rem 0 .5rem; padding: 0;}
-.hero p {color: #475A7A; font-size: 1.08rem; margin: 0 0 1.4rem;}
-div[data-testid="stForm"] [data-testid="stTextInputRootElement"] {height: 3.45rem; border-radius: 14px;
-    border: 1px solid #C9D6EE; background: #FFFFFF; box-shadow: 0 8px 28px rgba(29, 78, 216, .08);}
-div[data-testid="stForm"] [data-testid="stTextInputRootElement"]:focus-within {border-color: #1D4ED8;}
-div[data-testid="stForm"] [data-testid="stTextInputField"] {height: 100%; font-size: 1.08rem; padding-left: 1.1rem;}
-button[data-testid^="stBaseButton-primary"] {height: 3.45rem; border-radius: 14px; border: 0; font-weight: 650;
-    font-size: 1.02rem; background: linear-gradient(135deg, #1D4ED8, #3B82F6); box-shadow: 0 8px 22px rgba(29, 78, 216, .28);}
-button[data-testid^="stBaseButton-primary"]:hover {background: linear-gradient(135deg, #1E40AF, #2563EB);}
-[data-testid="stMetric"] {background: #FFFFFF; border: 1px solid #E1E8F5; border-radius: 14px; padding: 14px 16px;}
-[data-testid="stMetricLabel"] p {color: #5B6B88; font-size: .82rem;}
-.card {background: #FFFFFF; border: 1px solid #E1E8F5; border-radius: 16px; padding: 18px 22px; margin-bottom: 14px;}
-.card .label {color: #5B6B88; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;}
-.card .text {color: #0B1F3A; font-size: 1.04rem; margin-top: 4px;}
-.insight {background: linear-gradient(135deg, #0B1F3A 0%, #1E3A8A 55%, #2563EB 100%); color: #FFFFFF;
-    border-radius: 18px; padding: 26px 30px; margin: 6px 0 18px; box-shadow: 0 14px 40px rgba(11, 31, 58, .25);}
-.insight .label {color: #BFD3FF; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
-.insight .text {font-size: 1.32rem; line-height: 1.45; font-weight: 600; margin-top: 8px;}
-.steps {display: flex; gap: 8px; margin: 10px 0 6px;}
-.step {flex: 1; text-align: center; border-radius: 10px; padding: 9px 4px; font-size: .8rem; font-weight: 600;
-    background: #EEF2FA; color: #7A8AA6; border: 1px solid #E1E8F5;}
-.step.done {background: #DBE7FF; color: #1E3A8A; border-color: #BFD3FF;}
-.step.now {background: #1D4ED8; color: #FFFFFF; border-color: #1D4ED8;}
-.muted {color: #6B7A94; font-size: .86rem;}
+[data-testid="stAppViewContainer"] {background: radial-gradient(1200px 600px at 85% -10%, #12324F 0%, rgba(14,19,25,0) 60%),
+    radial-gradient(900px 500px at -10% 110%, #0F2A44 0%, rgba(14,19,25,0) 55%), #0E1319;}
+.block-container {max-width: 1240px; padding: 2.2rem 2.5rem 4rem;}
+p, li {font-size: 1rem; line-height: 1.6;}
+.muted {color: #8B98AB; font-size: .9rem;}
+
+/* top bar */
+.brand {display: flex; align-items: center; gap: 14px;}
+.logo {width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff;
+    background: radial-gradient(circle at 30% 30%, #4FC3FF, #1565C0 70%); box-shadow: 0 0 24px rgba(42,168,255,.45);}
+.brand .name {font-weight: 700; font-size: 1.15rem; color: #F2F6FB;}
+.brand .sub {color: #8B98AB; font-size: .88rem;}
+.pill {display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: .85rem;
+    background: #151C25; border: 1px solid #243042; color: #C9D4E3;}
+.dot {width: 9px; height: 9px; border-radius: 50%; background: #34D399; box-shadow: 0 0 10px #34D399;}
+.dot.off {background: #F87171; box-shadow: 0 0 10px #F87171;}
+
+/* hero */
+.greet {color: #8B98AB; font-size: 1.02rem; margin-top: 1.6rem;}
+.hero h1 {font-size: 2.7rem; line-height: 1.12; font-weight: 800; color: #F5F8FC; margin: .3rem 0 .7rem; padding: 0; letter-spacing: -.02em;}
+.hero p {color: #9AA7B9; font-size: 1.05rem; margin: 0 0 1.3rem; max-width: 640px;}
+
+/* search bar + button */
+div[data-testid="stForm"] {border: 0; padding: 0;}
+div[data-testid="stForm"] [data-testid="stTextInputRootElement"] {height: 3.6rem; border-radius: 16px; background: #151C25;
+    border: 1px solid #263345; box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 10px 30px rgba(0,0,0,.25);}
+div[data-testid="stForm"] [data-testid="stTextInputRootElement"]:focus-within {border-color: #2AA8FF; box-shadow: 0 0 0 3px rgba(42,168,255,.25);}
+div[data-testid="stForm"] [data-testid="stTextInputField"] {height: 100%; font-size: 1.08rem; padding-left: 1.2rem; color: #F2F6FB;}
+button[data-testid^="stBaseButton-primary"] {min-height: 3.6rem; border-radius: 16px; border: 0; font-weight: 700; font-size: 1.05rem;
+    color: #fff; background: linear-gradient(180deg, #2AA8FF 0%, #1677D2 100%); box-shadow: 0 10px 28px rgba(42,168,255,.35);}
+button[data-testid^="stBaseButton-primary"]:hover {background: linear-gradient(180deg, #47B6FF 0%, #1A84E6 100%); color: #fff;}
+button[data-testid^="stBaseButton-secondary"] {border-radius: 12px; background: #151C25; border: 1px solid #263345; color: #DCE5F0;}
+button[data-testid^="stBaseButton-secondary"]:hover {border-color: #2AA8FF; color: #fff;}
+button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !important; outline-offset: 2px;}
+
+/* cards */
+.card {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B; border-radius: 20px; padding: 22px 24px;}
+.card .label, .eyebrow {color: #8B98AB; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
+.eyebrow {margin: 2.2rem 0 .8rem;}
+div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-gradient(180deg, #171F29 0%, #131A22 100%);
+    border: 1px solid #222D3B !important; border-radius: 18px;}
+.tile .icon {width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; color: #2AA8FF;
+    background: #10263A; border: 1px solid #1D3E5C;}
+.tile .title {font-weight: 700; color: #F2F6FB; margin-top: 12px;}
+.tile .meta {color: #8B98AB; font-size: .85rem;}
+.today .big {font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
+.today .big small {font-size: 1rem; font-weight: 500; color: #8B98AB;}
+.today .name {color: #2AA8FF; font-weight: 700; font-size: 1.2rem; margin-top: 4px;}
+.today .row {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;}
+.today .kpi {flex: 1 1 90px; background: #0F151C; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px 12px;}
+.today .kpi b {display: block; color: #F2F6FB; font-size: 1.15rem; white-space: nowrap;}
+.today .kpi span {color: #8B98AB; font-size: .8rem;}
+.orb {width: 92px; height: 92px; border-radius: 50%; float: right; margin-left: 12px;
+    background: radial-gradient(circle at 35% 30%, #3A4656 0%, #12171E 55%, #07090C 100%);
+    box-shadow: inset 0 0 0 3px #2A3442, inset 0 0 18px #000, 0 0 30px rgba(42,168,255,.15);}
+
+/* insight */
+.insight {background: linear-gradient(135deg, #0C3A66 0%, #1268B3 60%, #2AA8FF 100%); border-radius: 20px; padding: 26px 30px;
+    box-shadow: 0 18px 50px rgba(18,104,179,.35);}
+.insight .label {color: #CFE8FF; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
+.insight .text {color: #fff; font-size: 1.4rem; line-height: 1.45; font-weight: 700; margin-top: 8px;}
+.move {display: flex; align-items: center; gap: 16px;}
+.move .icon {width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #2AA8FF;
+    background: #10263A; border: 1px solid #1D3E5C; font-size: 1.3rem;}
+.move .text {color: #F2F6FB; font-weight: 600; font-size: 1.1rem;}
+.move .value {margin-left: auto; text-align: right; white-space: nowrap;}
+.move .value b {display: block; color: #F5F8FC; font-size: 1.7rem; font-weight: 800;}
+.up {color: #34D399; font-weight: 700;} .down {color: #F87171; font-weight: 700;}
+.tip {background: #121922; border: 1px solid #222D3B; border-radius: 18px; padding: 20px 22px;}
+.tip .head {color: #F2F6FB; font-weight: 700; margin-bottom: 6px;}
+.tip .hl {color: #2AA8FF; font-weight: 600; margin-top: 10px;}
+[data-testid="stMetric"] {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B;
+    border-radius: 18px; padding: 16px 18px;}
+[data-testid="stMetricLabel"] p {color: #8B98AB; font-size: .85rem;}
+[data-testid="stMetricValue"] {color: #F5F8FC; font-weight: 800;}
+[data-testid="stExpander"] details {background: #131A22; border: 1px solid #222D3B; border-radius: 16px;}
+[role="tab"] p {font-size: 1rem;}
+
+/* progress: the spinning drum */
+.drum {width: 210px; height: 210px; margin: 10px auto 6px; border-radius: 50%; position: relative;
+    background: radial-gradient(circle at 38% 32%, #2E3846 0%, #10151C 55%, #05070A 100%);
+    box-shadow: inset 0 0 0 5px #2A3442, inset 0 0 40px #000, 0 0 60px rgba(42,168,255,.18);}
+.drum::after {content: ""; position: absolute; inset: 14px; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(42,168,255,0) 0deg, rgba(42,168,255,.9) 70deg, rgba(42,168,255,0) 72deg);
+    -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%);
+    animation: spin 2.4s linear infinite;}
+@keyframes spin {to {transform: rotate(360deg);}}
+@media (prefers-reduced-motion: reduce) {.drum::after {animation: none;}}
+.center {text-align: center;}
+.center h2 {color: #F5F8FC; font-size: 2rem; font-weight: 800; margin: .6rem 0 .2rem; padding: 0;}
+.steps {display: flex; gap: 8px; margin: 18px 0 8px;}
+.step {flex: 1; text-align: center; border-radius: 12px; padding: 10px 4px; font-size: .85rem; font-weight: 600;
+    background: #131A22; color: #6F7C8F; border: 1px solid #222D3B;}
+.step.done {background: #10263A; color: #8FD3FF; border-color: #1D3E5C;}
+.step.now {background: linear-gradient(180deg, #2AA8FF, #1677D2); color: #fff; border-color: transparent;}
+
+@media (max-width: 900px) {.hero h1 {font-size: 2rem;} .block-container {padding: 1.4rem 1.1rem 3rem;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -111,9 +190,23 @@ def has_insight(sim: str) -> bool:
     return (OUT_DIR / sim / "executive_summary.md").exists()
 
 
-def recent_insights(limit: int = 4) -> list[str]:
+def recent_insights(limit: int = 3) -> list[str]:
     sims = sorted((p.name for p in SIM_DIR.glob("srs-*") if has_insight(p.name)), reverse=True)
-    return (sorted(sims, key=lambda s: s.endswith("-mock")))[:limit]  # live runs before rehearsals
+    return sorted(sims, key=lambda s: s.endswith("-mock"))[:limit]  # live runs before rehearsals
+
+
+def today_metrics() -> dict:
+    """Vireon's starting position (every simulation starts from the same accepted world, W1)."""
+    for p in sorted(SIM_DIR.glob("srs-*/initial_world_state.json"), reverse=True):
+        w = read_json(p)
+        if w:
+            return {m["key"]: m for m in w.get("metrics", [])}
+    return {}
+
+
+def headline(sim: str) -> str:
+    first = read_md(OUT_DIR / sim / "executive_summary.md").split("\n\n")[0]
+    return re.sub(r"\s*\[[A-Z_]+[^\]]*\]|\*\*", "", first).strip()
 
 
 def progress(sim: str) -> tuple[int, str, int]:
@@ -168,6 +261,11 @@ def log_text(name: str) -> str:
         return ""
 
 
+def sim_of(name: str) -> str | None:
+    m = re.search(r"Simulation (srs-\S+) initialised", log_text(name))
+    return m.group(1) if m else st.query_params.get("sim")
+
+
 def run_state(name: str) -> str:
     """running | done | stopped | error."""
     text = log_text(name)
@@ -184,11 +282,6 @@ def run_state(name: str) -> str:
     return "error"
 
 
-def sim_of(name: str) -> str | None:
-    m = re.search(r"Simulation (srs-\S+) initialised", log_text(name))
-    return m.group(1) if m else st.query_params.get("sim")
-
-
 def reset() -> None:
     st.query_params.clear()
     st.session_state.pop("confirm", None)
@@ -197,46 +290,109 @@ def reset() -> None:
 def fmt(value: float, unit: str) -> str:
     if unit == "EUR M":
         return f"€{value:,.1f}M"
-    return f"{value:,.1f}%" if unit == "%" else f"{value:,.4g} {unit}"
+    if unit == "%":
+        return f"{value:,.1f}%"
+    return f"{value:,.0f} h/wk" if unit == "h/week" else f"{value:,.4g} {unit}"
+
+
+def esc(text: str) -> str:
+    return html.escape(text or "")
 
 
 # ── Views ───────────────────────────────────────────────────────────────────────────────────
 
-def hero() -> None:
-    st.markdown("""<div class="hero"><div class="eyebrow">Vireon · Strategic Response Simulation</div>
-<h1>What strategic move are you weighing?</h1>
-<p>Six AI agents rehearse how customers, rivals, partners and your own organisation respond over five quarters,
-check every number, and tell you what to do next.</p></div>""", unsafe_allow_html=True)
+def top_bar() -> None:
+    online = maritime_connected()
+    left, right = st.columns([3, 2], vertical_alignment="center")
+    left.markdown("""<div class="brand"><div class="logo">V</div><div><div class="name">Vireon Strategy Room</div>
+<div class="sub">Strategic Response Simulation</div></div></div>""", unsafe_allow_html=True)
+    with right:
+        a, b = st.columns([2, 1], vertical_alignment="center")
+        a.markdown(f'<div style="text-align:right"><span class="pill"><span class="dot{"" if online else " off"}"></span>'
+                   f'{"6 agents online" if online else "Agents offline"}</span></div>', unsafe_allow_html=True)
+        with b.popover("Settings", width="stretch"):
+            st.toggle("Rehearsal mode (free mock replies, no agents)", key="rehearsal",
+                      help="Off = the real six-agent run on Maritime. On = a free local rehearsal with placeholder text.")
+            st.text_input("Objective (optional)", key="objective", placeholder="Default: protect 3-year margin and position")
+            st.toggle("Include the scripted US–EU tariff-deal surprise", key="surprise")
+            st.caption("Maritime: connected" if online else "Maritime: not connected. Set MARITIME_TOKEN in .env and restart.")
 
 
-def ask() -> None:
-    with st.form("ask", border=False):
-        left, right = st.columns([5, 1.25], vertical_alignment="bottom")
-        left.text_input("Strategic move", key="q", label_visibility="collapsed",
-                        placeholder="e.g. Introduce a 12% surcharge on US separator orders to offset tariffs")
-        submitted = right.form_submit_button("Get insight", type="primary", use_container_width=True)
+def greeting() -> str:
+    h = dt.datetime.now().hour
+    return "Good morning" if h < 12 else "Good afternoon" if h < 18 else "Good evening"
 
-    c1, c2 = st.columns([5, 1.25])
-    with c1:
-        st.pills("Try", list(EXAMPLES), key="example", label_visibility="collapsed",
-                 on_change=lambda: st.session_state.update(q=EXAMPLES.get(st.session_state.example) or st.session_state.q))
-    with c2.popover("Options", use_container_width=True):
-        st.radio("Mode", ["Live agents", "Free rehearsal"], key="mode", index=1 if config.USE_MOCK else 0,
-                 captions=["Six Maritime agents · about $5, capped at $15 · 45–75 min", "Mock replies · free · seconds"])
-        st.text_input("Objective (optional)", key="objective", placeholder="Default: protect 3-year margin and position")
-        st.toggle("Include the scripted tariff-deal surprise", key="surprise")
-        st.caption(("🟢 Maritime connected" if maritime_connected() else "🔴 Maritime not connected: set MARITIME_TOKEN in .env"))
 
-    if submitted:
-        move = st.session_state.q.strip()
-        if len(move.split()) < 5:
-            st.warning("Describe the move in one sentence: who does what, and why.")
-        elif st.session_state.mode == "Free rehearsal":
-            start(move, mock=True)
-        elif not maritime_connected():
-            st.error("Maritime isn't connected, so the live agents can't run. Add MARITIME_TOKEN to .env, or use Free rehearsal.")
-        else:
-            st.session_state.confirm = move
+def home() -> None:
+    left, right = st.columns([1.55, 1], gap="large")
+    with left:
+        st.markdown(f"""<div class="hero"><div class="greet">{greeting()}, Vireon leadership team</div>
+<h1>What strategic move<br>are you weighing?</h1>
+<p>Six AI agents play your customers, rivals, partners and your own organisation over five quarters,
+check every euro, and tell you what to do next.</p></div>""", unsafe_allow_html=True)
+        with st.form("ask", border=False):
+            a, b = st.columns([4, 1.25], vertical_alignment="bottom")
+            a.text_input("Your strategic move", key="q", label_visibility="collapsed",
+                         placeholder="Describe the move, e.g. raise US separator prices by 8% to offset tariffs")
+            submitted = b.form_submit_button("Get insight", type="primary", width="stretch")
+        live = not st.session_state.get("rehearsal")
+        st.markdown(f'<p class="muted" style="margin-top:.4rem">'
+                    f'{"Live run on six Maritime agents · about $5 (cap $15) · 45–75 min" if live else "Rehearsal mode: free mock replies, no agents"}'
+                    f'</p>', unsafe_allow_html=True)
+        if submitted:
+            submit(st.session_state.q.strip(), live)
+    with right:
+        today_card()
+
+    st.markdown('<div class="eyebrow">Frequently tested moves</div>', unsafe_allow_html=True)
+    for col, (icon, title, move) in zip(st.columns(3, gap="medium"), EXAMPLES):
+        with col.container(border=True):
+            st.markdown(f'<div class="tile"><div class="icon">{icon}</div><div class="title">{title}</div>'
+                        f'<div class="meta">5 rounds · 6 agents · ~60 min</div></div>', unsafe_allow_html=True)
+            st.button("Use this move", key=f"ex-{title}", width="stretch",
+                      on_click=lambda m=move: st.session_state.update(q=m))
+
+    sims = recent_insights()
+    if sims:
+        st.markdown('<div class="eyebrow">Your recent insights</div>', unsafe_allow_html=True)
+        for col, sim in zip(st.columns(3, gap="medium"), sims):
+            with col.container(border=True):
+                v = next((x for x in (read_json(OUT_DIR / sim / "quantitative_results.json") or {}).get("metrics", [])
+                          if x["key"] == "value_3y"), None)
+                change = (f'<span class="{"up" if v["cumulative_change"] >= 0 else "down"}">{v["cumulative_change"]:+.2f} €M</span>'
+                          f' 3-year value' if v else "")
+                when = re.sub(r"srs-(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*", r"\3.\2.\1 · \4:\5 UTC", sim)
+                st.markdown(f'<div class="tile"><div class="meta">{when}{" · rehearsal" if sim.endswith("-mock") else ""}</div>'
+                            f'<div class="title" style="margin-top:6px">{esc(action_of(sim))}</div>'
+                            f'<div class="meta" style="margin-top:8px">{change}</div></div>', unsafe_allow_html=True)
+                if st.button("Open insight", key=f"open-{sim}", width="stretch"):
+                    st.query_params.clear()
+                    st.query_params["sim"] = sim
+                    st.rerun()
+
+
+def today_card() -> None:
+    m = today_metrics()
+    v = m.get("value_3y")
+    kpis = "".join(f'<div class="kpi"><b>{fmt(m[k]["value"], m[k]["unit"])}</b><span>{label}</span></div>' for k, label in TODAY if k in m)
+    st.markdown(f"""<div class="card today" style="margin-top:1.6rem"><div class="orb"></div>
+<div class="label">Vireon today</div><div class="name">Starting position</div>
+<div class="big">{fmt(v["value"], v["unit"]) if v else "–"} <small>3-year margin</small></div>
+<div class="muted">Net of spend, touched businesses · the baseline every rehearsal starts from</div>
+<div class="row">{kpis}</div></div>""", unsafe_allow_html=True)
+
+
+def submit(move: str, live: bool) -> None:
+    if len(move.split()) < 5:
+        st.warning("Describe the move in one sentence: who does what, and why.")
+    elif not live:
+        start(move, mock=True)
+    elif not maritime_connected():
+        st.error("The agents are offline: Maritime isn't connected. Set MARITIME_TOKEN in .env and restart, "
+                 "or switch on rehearsal mode in Settings.")
+    else:
+        st.session_state.confirm = move
+        st.rerun()
 
 
 def start(move: str, mock: bool) -> None:
@@ -252,16 +408,22 @@ def start(move: str, mock: bool) -> None:
 
 
 def confirm(move: str) -> None:
-    st.markdown(f"""<div class="card"><div class="label">Ready to run the live agents</div>
-<div class="text">{move}</div><p class="muted" style="margin:.6rem 0 0">Five rounds on six Maritime agents, then a final
-comparison. Typically about $5 of model spend, hard cap $15, 45–75 minutes. You can close this page; the run continues.</p></div>""",
-                unsafe_allow_html=True)
-    a, b, _ = st.columns([1.4, 1, 2.6])
-    if a.button("Start simulation", type="primary", use_container_width=True):
-        start(move, mock=False)
-    if b.button("Cancel", use_container_width=True):
-        st.session_state.pop("confirm")
-        st.rerun()
+    _, mid, _ = st.columns([1, 2, 1])
+    with mid:
+        st.markdown(f"""<div class="center"><div class="drum" style="width:150px;height:150px"></div>
+<h2>Ready to rehearse your move</h2></div>
+<div class="card" style="margin-top:1rem"><div class="label">Strategic move</div>
+<div style="color:#F2F6FB;font-size:1.1rem;font-weight:600;margin-top:6px">{esc(move)}</div>
+<p class="muted" style="margin:.8rem 0 0">Five rounds on six live Maritime agents, then a final comparison.
+Typically about $5 of model spend, hard cap ${CAP_USD}, 45–75 minutes. You can close this page; the run continues.</p></div>""",
+                    unsafe_allow_html=True)
+        st.write("")
+        a, b = st.columns([2, 1])
+        if a.button("Start live simulation", type="primary", width="stretch"):
+            start(move, mock=False)
+        if b.button("Cancel", width="stretch"):
+            st.session_state.pop("confirm")
+            st.rerun()
 
 
 def steps_html(current: int, sim: str) -> str:
@@ -284,29 +446,33 @@ def tracking(name: str) -> None:
         st.rerun()
 
     action = action_of(sim) if sim else st.session_state.get("q", "")
-    st.markdown(f'<div class="card"><div class="label">Simulating</div><div class="text">{action}</div></div>', unsafe_allow_html=True)
-    if not sim:
-        if state == "error":
-            st.error("The simulation could not start.")
-            st.code("\n".join(log_text(name).strip().splitlines()[-6:]) or "(no output)")
-        else:
-            st.progress(0.0, text="Starting the agents…")
-        return
-
-    done, now, current = progress(sim)
-    m = manifest(sim)
-    st.markdown(steps_html(current, sim), unsafe_allow_html=True)
-    st.progress(min(done / (ROUNDS * len(STAGES) + 1), 1.0), text=now if state == "running" else None)
-    st.markdown(f'<p class="muted">Spend so far ${m.get("cost_usd", 0):.2f} · cap $15 · {sim}</p>', unsafe_allow_html=True)
-
-    if state in ("stopped", "error"):
-        needs_person(name, sim, m)
-
-    for n in range(current - 1, 0, -1):
-        summary = round_md(sim, n)
-        if summary:
-            with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}", expanded=n == current - 1):
-                st.markdown(summary)
+    done, now, current = progress(sim) if sim else (0, "Starting the agents", 1)
+    spinning = state == "running"
+    _, mid, _ = st.columns([1, 2.4, 1])
+    with mid:
+        st.markdown(f"""<div class="center">{'<div class="drum"></div>' if spinning else ''}
+<h2>{"Rehearsing your move" if spinning else "The rehearsal needs you"}</h2>
+<p class="muted" style="font-size:1rem">{esc(action)}</p></div>""", unsafe_allow_html=True)
+        if not sim:
+            if state == "error":
+                st.error("The simulation could not start.")
+                st.code("\n".join(log_text(name).strip().splitlines()[-6:]) or "(no output)")
+            else:
+                st.progress(0.0, text="Starting the agents…")
+            return
+        m = manifest(sim)
+        st.markdown(steps_html(current, sim), unsafe_allow_html=True)
+        st.progress(min(done / (ROUNDS * len(STAGES) + 1), 1.0), text=now if spinning else None)
+        mode = "rehearsal (mock replies)" if sim.endswith("-mock") else "six live Maritime agents"
+        st.markdown(f'<p class="muted center">{mode} · spend so far ${m.get("cost_usd", 0):.2f} of ${CAP_USD} · '
+                    f'you can close this page, the run continues</p>', unsafe_allow_html=True)
+        if state in ("stopped", "error"):
+            needs_person(name, sim, m)
+        for n in range(current - 1, 0, -1):
+            summary = round_md(sim, n)
+            if summary:
+                with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}", expanded=n == current - 1):
+                    st.markdown(summary)
 
 
 def needs_person(name: str, sim: str, m: dict) -> None:
@@ -320,62 +486,112 @@ def needs_person(name: str, sim: str, m: dict) -> None:
                    "Accept the findings and continue, or stop here.")
         for f in ver.get("findings", [])[:5]:
             st.markdown(f"- **{f.get('severity', '')}** {f.get('agent', '')}: {f.get('issue', '')}")
-        a, b, _ = st.columns([1.6, 1, 2.4])
-        if a.button("Accept and continue", type="primary", use_container_width=True):
+        a, b = st.columns(2)
+        if a.button("Accept and continue", type="primary", width="stretch"):
             launch("-c", f"from agents.sim import run_round, auto; print(run_round({sim!r}, accept_failed=True), flush=True); "
                          f"print(auto({sim!r}), flush=True)")
             st.rerun()
-        if b.button("Stop", use_container_width=True):
+        if b.button("Stop", width="stretch"):
             subprocess.run([sys.executable, "-m", "agents.sim", "stop", sim, "--note", "stopped from the Streamlit UI"], cwd=ROOT)
             reset()
             st.rerun()
     elif "cap" in last:
-        st.warning(f"**Spend reached the $15 cap** (${m.get('cost_usd', 0):.2f}). Allow up to $25 to finish the run?")
-        if st.button("Allow $25 and resume", type="primary"):
+        st.warning(f"**Spend reached the ${CAP_USD} cap** (${m.get('cost_usd', 0):.2f}). Allow up to $25 to finish the run?")
+        if st.button("Allow $25 and resume", type="primary", width="stretch"):
             agent_run(sim, "--max-cost", "25")
             st.rerun()
     else:
         st.error("**The run was interrupted** (for example a Maritime timeout or a spending limit). "
                  "Finished stages are kept and not paid for twice." + (" Resuming makes paid calls." if live else ""))
         st.code("\n".join(log_text(name).strip().splitlines()[-4:]) or "(no output)")
-        if st.button("Resume", type="primary"):
+        if st.button("Resume", type="primary", width="stretch"):
             agent_run(sim)
             st.rerun()
+
+
+def trajectory(v: dict):
+    """3-year value per round: green segments where it rose, red where it fell, blue low–high band."""
+    pts = [("Start", v["initial"], v["initial"], v["initial"])] + [(f"R{p['round']}", p["value"], p["low"], p["high"]) for p in v["per_round"]]
+    order = [p[0] for p in pts]
+    band = pd.DataFrame([{"x": x, "low": lo, "high": hi} for x, _, lo, hi in pts])
+    segs = pd.DataFrame([{"x": pts[i + j][0], "y": pts[i + j][1], "seg": i, "c": GREEN if pts[i + 1][1] >= pts[i][1] else RED}
+                         for i in range(len(pts) - 1) for j in (0, 1)])
+    dots = pd.DataFrame([{"x": x, "y": y, "low": lo, "high": hi} for x, y, lo, hi in pts])
+    xenc = alt.X("x:N", sort=order, title=None, axis=alt.Axis(labelAngle=0))
+    chart = alt.Chart(band).mark_area(color=BLUE, opacity=.14).encode(x=xenc, y=alt.Y("low:Q", scale=alt.Scale(zero=False), title="€M"), y2="high:Q") + \
+        alt.Chart(segs).mark_line(strokeWidth=3.5).encode(x=xenc, y="y:Q", detail="seg:N", color=alt.Color("c:N", scale=None)) + \
+        alt.Chart(dots).mark_circle(size=80, color="#F2F6FB").encode(x=xenc, y="y:Q", tooltip=[
+            alt.Tooltip("x:N", title="Round"), alt.Tooltip("y:Q", title="Base €M"), alt.Tooltip("low:Q", title="Low"), alt.Tooltip("high:Q", title="High")])
+    return chart.properties(height=300, background="transparent").configure_axis(
+        labelColor=MUTED, titleColor=MUTED, gridColor="#1E2833", domainColor="#1E2833", tickColor="#1E2833", labelFontSize=12
+    ).configure_view(stroke=None)
+
+
+def run_date(sim: str) -> str:
+    created = (read_json(SIM_DIR / sim / "simulation_config.json") or {}).get("created", "")
+    try:
+        d = dt.datetime.fromisoformat(created)
+        return f"{d.day} {d:%B %Y · %H:%M} UTC"
+    except ValueError:
+        return sim
 
 
 def insight(sim: str) -> None:
     out = OUT_DIR / sim
     m, quant = manifest(sim), read_json(out / "quantitative_results.json") or {}
     metrics = {x["key"]: x for x in quant.get("metrics", [])}
+    v = metrics.get("value_3y")
 
-    st.markdown(f'<div class="card"><div class="label">Strategic move tested</div><div class="text">{action_of(sim)}</div></div>',
+    st.write("")
+    back, title = st.columns([1, 8], vertical_alignment="center")
+    if back.button("←  Back", width="stretch"):
+        reset()
+        st.rerun()
+    title.markdown(f'<div style="color:#F5F8FC;font-weight:700;font-size:1.25rem">{run_date(sim)}'
+                   f'{" · rehearsal" if sim.endswith("-mock") else ""}</div>', unsafe_allow_html=True)
+
+    value_html = ""
+    if v:
+        pct = v["cumulative_change"] / v["initial"] * 100 if v["initial"] else 0
+        value_html = (f'<div class="value"><b>{fmt(v["final"], v["unit"])}</b><span class="{"up" if pct >= 0 else "down"}">'
+                      f'({pct:+.2f}%) {"↗" if pct >= 0 else "↘"}</span><div class="muted">3-year margin after 5 rounds</div></div>')
+    st.markdown(f'<div class="card move" style="margin-top:1rem"><div class="icon">◆</div><div><div class="label">'
+                f'Strategic move tested</div><div class="text">{esc(action_of(sim))}</div></div>{value_html}</div>',
                 unsafe_allow_html=True)
-    summary = read_md(out / "executive_summary.md")
-    headline = re.sub(r"\s*\[[A-Z_]+[^\]]*\]|\*\*", "", summary.split("\n\n")[0]).strip()
-    st.markdown(f'<div class="insight"><div class="label">The insight</div><div class="text">{headline}</div></div>',
+    st.write("")
+    st.markdown(f'<div class="insight"><div class="label">The insight</div><div class="text">{esc(headline(sim))}</div></div>',
                 unsafe_allow_html=True)
+    st.write("")
+
+    chart_col, side = st.columns([1.7, 1], gap="large")
+    with chart_col:
+        if v and v.get("per_round"):
+            st.markdown('<div style="color:#F2F6FB;font-weight:700;font-size:1.1rem">3-year value, round by round</div>'
+                        '<div class="muted"><span class="up">green</span> = rose · <span class="down">red</span> = fell · '
+                        'band = low–high range</div>', unsafe_allow_html=True)
+            st.altair_chart(trajectory(v), width="stretch")
+    with side:
+        coach = (m.get("next_action") or {}).get("text", "")
+        first = coach.strip().splitlines()[0] if coach.strip() else ""
+        st.markdown(f"""<div class="tip"><div class="head">Coach's next move</div>
+<div class="muted" style="font-size:.95rem">After five rounds, the coach proposes this as the next strategic action.</div>
+<div class="hl">{esc(first) or "No further action proposed."}</div></div>""", unsafe_allow_html=True)
+        st.write("")
+        verdicts = [r.get("verdict", "") for r in m.get("rounds", {}).values()]
+        mode = "Rehearsal (mock replies)" if sim.endswith("-mock") else "Six live Maritime agents"
+        st.markdown(f"""<div class="tip"><div class="head">About this run</div>
+<div class="muted" style="font-size:.95rem">{mode} · {len(verdicts)} rounds verified ({esc(", ".join(sorted(set(verdicts))))}) ·
+model spend ${m.get("cost_usd", 0):.2f}. A simulated rehearsal, not a forecast.</div></div>""", unsafe_allow_html=True)
 
     shown = [metrics[k] for k in KPIS if k in metrics]
     for col, x in zip(st.columns(len(shown) or 1), shown):
         change = x.get("cumulative_change", 0)
-        col.metric(x["label"], fmt(x["final"], x["unit"]),
-                   delta=f"{change:+.2f}{' €M' if x['unit'] == 'EUR M' else ' pts' if x['unit'] == '%' else ''}",
+        unit = " €M" if x["unit"] == "EUR M" else " pts" if x["unit"] == "%" else f" {x['unit']}"
+        col.metric(x["label"], fmt(x["final"], x["unit"]), delta=f"{change:+.2f}{unit}",
                    delta_color="off" if not round(change, 2) else "inverse" if x["key"] in LOWER_IS_BETTER else "normal",
                    help=x.get("method", ""))
 
-    v = metrics.get("value_3y")
-    if v and v.get("per_round"):
-        rows = [{"Round": "Start", "base": v["initial"], "low": v["initial"], "high": v["initial"]}] + \
-               [{"Round": f"R{p['round']}", "base": p["value"], "low": p["low"], "high": p["high"]} for p in v["per_round"]]
-        df = pd.DataFrame(rows)
-        enc = alt.Chart(df).encode(x=alt.X("Round:N", sort=None, title=None, axis=alt.Axis(labelAngle=0)))
-        chart = enc.mark_area(color="#93B4F5", opacity=.35).encode(y=alt.Y("low:Q", scale=alt.Scale(zero=False), title="€M"), y2="high:Q") + \
-            enc.mark_line(color="#1D4ED8", strokeWidth=3, point=alt.OverlayMarkDef(color="#1D4ED8", size=70)).encode(
-                y="base:Q", tooltip=["Round", "base", "low", "high"])
-        st.markdown("**3-year margin net of spend, round by round** <span class='muted'>· line = base case, band = low–high</span>",
-                    unsafe_allow_html=True)
-        st.altair_chart(chart.properties(height=230).configure_view(stroke=None), use_container_width=True)
-
+    st.write("")
     tabs = st.tabs(["Summary", "Recommendations", "Action plan", "Risks", "Signals to watch", "Round by round"])
     for tab, f in zip(tabs, ["executive_summary", "strategic_recommendations", "action_plan", "contingencies_and_risks", "monitoring_signals"]):
         tab.markdown(read_md(out / f"{f}.md") or "_Not available._")
@@ -385,47 +601,19 @@ def insight(sim: str) -> None:
             if text:
                 with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}"):
                     st.markdown(text)
-
-    mode = "free rehearsal (mock replies)" if sim.endswith("-mock") else "six Maritime agents"
-    st.markdown(f'<p class="muted">Simulated rehearsal, not a forecast · {mode} · model spend ${m.get("cost_usd", 0):.2f} · '
-                f'{sim}</p>', unsafe_allow_html=True)
-
-
-def recent() -> None:
-    sims = recent_insights()
-    if not sims:
-        return
-    st.markdown('<div class="eyebrow" style="margin-top:2.2rem">Recent insights</div>', unsafe_allow_html=True)
-    for sim in sims:
-        with st.container(border=True):
-            a, b = st.columns([5, 1], vertical_alignment="center")
-            when = re.sub(r"srs-(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*", r"\3.\2.\1 \4:\5 UTC", sim)
-            a.markdown(f"**{action_of(sim)}**  \n<span class='muted'>{when}{' · rehearsal' if sim.endswith('-mock') else ''}</span>",
-                       unsafe_allow_html=True)
-            if b.button("Open", key=f"open-{sim}", use_container_width=True):
-                st.query_params.clear()
-                st.query_params["sim"] = sim
-                st.rerun()
+    st.markdown(f'<p class="muted" style="margin-top:1.5rem">Simulated rehearsal, not a forecast · {sim}</p>', unsafe_allow_html=True)
 
 
 # ── Page ────────────────────────────────────────────────────────────────────────────────────
 
 run, sim = st.query_params.get("run"), st.query_params.get("sim")
+top_bar()
 
 if run and run_state(run) in ("running", "stopped", "error") and not (sim and has_insight(sim)):
-    if st.button("← New question"):
-        reset()
-        st.rerun()
     st.fragment(run_every=3 if run_state(run) == "running" else None)(tracking)(run)
 elif sim and has_insight(sim):
-    if st.button("← New question"):
-        reset()
-        st.rerun()
     insight(sim)
+elif st.session_state.get("confirm"):
+    confirm(st.session_state.confirm)
 else:
-    hero()
-    if st.session_state.get("confirm"):
-        confirm(st.session_state.confirm)
-    else:
-        ask()
-        recent()
+    home()
