@@ -10,7 +10,19 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.12: Current
+## 1.13: Current
+- **Patch notes:** the Strategic Response Simulation backend (tasks T3–T5 from the blueprint).
+  - `core/engine.py`: deterministic engine (parameters in, € out): open-order margin, US separators/pumps/service, SEA, Harbor Ridge rebate, Brno delivery risk, 3-year value, break-even scan.
+  - `core/vireon.py`: the data pack loader (config, constants, starting state, the fact sheet the AI roles see).
+  - `core/simulation.py`: the orchestrator. Alternatives run in parallel threads, rounds in sequence: surprise → GEN → VER (Python checks + LLM, medium effort) → engine → COACH; then COMPARE explains the engine's ranking. JSON is checked with one retry, the per-run spend cap is enforced, and failures become errors, never crashes. Can record live replies for replay.
+  - `prompts/srs_gen.md`, `srs_ver.md`, `srs_coach.md`, `srs_compare.md`: the four role prompts.
+  - `core/mock.py`: `simulate()` replays `data/fixtures/vireon_srs_script.json` (hand-written replies) through the real engine, with no API calls.
+  - `core/llm.py`: `thread_usage()`, per-thread usage, so cost tracking works with parallel calls.
+  - `tests/test_core_srs.py`: 12 tests (README facts, 31% → 18% margin, break-even, mock shape, 3×3 rounds with a stubbed LLM, VER rules, reserve trigger, spend cap, role settings).
+- **Method:** built from `drafts/pp-srs-quant-spec.md` and `data/vireon/srs_config.json`. Reuses `llm.ask_json`, `prompts.load` and the reasoning-effort pattern from `agents/common.py`. No new dependencies.
+- **Review / steps:** offline `pytest` (all pass). The mock replay ranks B ≈ C > A with the tariff deal and C > B > A without it; the on-paper break-even (B beats A below about 5.5% duty) matches the proposal's own tripwire (5%). No paid calls.
+
+## 1.12: 2026-11-28 11:35 +0200 · `c7623ae`
 - **Patch notes:** shared interface for the Strategic Response Simulation (shared files; Veikka to review).
   - `core/contract.py`: new types `Metric` (with a `kind` label: FACT / DERIVED / ASSUMPTION / AI_HYPOTHESIS / SIMULATED), `Reaction`, `Round`, `AlternativeRun`, `SimulationRequest`, `SimulationResult`, and `get_simulator()` (mock replay or live). `Query`/`Result`/`get_runner` are unchanged.
   - `core/config.py` + `.env.example`: `SRS_MODEL_GEN/VER/COACH/COMPARE` (empty = `OPENROUTER_MODEL`) and `SRS_MAX_COST_USD` (per-run spend cap, default 3).

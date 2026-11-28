@@ -1,0 +1,801 @@
+{
+ "A:1:gen": {
+  "reactions": [
+   {
+    "actor": "sales_org",
+    "action": "The sales director presents the SEA plan but keeps the team's attention on US bookings, where the 2027 bonus and the 1.5x accelerator pay. New SEA hires start without commission and two experienced Singapore sellers ask to move to the North America team.",
+    "stance": -2,
+    "intensity": 3,
+    "because": "incentive_plan_2027.csv: bonus 60% on US bookings, 1.5x accelerator only in North America, SEA new hires no commission for 6 months",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.4,
+      -0.25,
+      -0.1
+     ]
+    }
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Reads the SEA decision as Vireon giving up on the US and starts listing a local US pump brand next to Vireon's range.",
+    "stance": -2,
+    "intensity": 2,
+    "because": "harbor_ridge_monthly.csv: US volume -27% YoY in Nov 2026, so the 3% growth rebate is zero",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      -8,
+      -5,
+      -2
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Two more separator customers ask for price protection, and three service contracts due in Q4 ask for a discount before renewing.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "events_log.csv 2026-10-22: 4 of 11 open orders ask for price protection; us_service_renewals_quarterly.csv Q3 84%",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      -6,
+      -4,
+      -1
+     ],
+     "price_protection_share": [
+      0.05,
+      0.1,
+      0.15
+     ]
+    }
+   },
+   {
+    "actor": "brno_ops",
+    "action": "Brno runs at 368-376 US hours a week with 12-16 h of overtime; no replacement fitters are hired because the growth budget is committed to SEA.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "brno_assembly_hours_weekly.csv: 376 h planned for the week of 2026-11-23, both fitters left",
+    "param_shifts": {
+     "brno_us_hours_weekly": [
+      -20,
+      -8,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "The regional rival answers Vireon's SEA push with price matching in Vietnam, using its Ho Chi Minh City service centre.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "events_log.csv 2026-02: regional pump maker opens a service centre in Ho Chi Minh City",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "us_trade_policy",
+    "action": "No change: the 15% tariff holds; the prediction market drifts up slightly on talk of US-EU negotiations.",
+    "stance": 0,
+    "intensity": 1,
+    "because": "us_tariffs_end_probability_daily.csv: 27-31% in November 2026",
+    "param_shifts": {
+     "tariffs_end_probability_pct": [
+      0,
+      4,
+      8
+     ]
+    }
+   }
+  ]
+ },
+ "A:1:ver": {
+  "verdicts": [
+   {
+    "actor": "sales_org",
+    "verdict": "ok",
+    "note": "Directly supported by four rows of the incentive plan."
+   },
+   {
+    "actor": "harbor_ridge",
+    "verdict": "qualified",
+    "note": "Listing a rival brand is plausible but not evidenced; volume effect counted at half weight."
+   },
+   {
+    "actor": "brno_ops",
+    "verdict": "ok",
+    "note": "Tripwire already below 400 h."
+   }
+  ],
+  "flags": [
+   "Load-bearing but unstated assumption: the sales organisation will execute an SEA plan its own incentives penalise."
+  ]
+ },
+ "A:1:coach": {
+  "action": "Add a 6% tariff surcharge on US separators for customers without price protection, to recover part of the duty.",
+  "rationale": "Answers the margin squeeze (18% on open orders) while honouring the four price-protection requests; budget cannot move under policy A.",
+  "param_shifts": {
+   "sep_surcharge_pct": [
+    4,
+    6,
+    8
+   ]
+  }
+ },
+ "A:2:gen": {
+  "reactions": [
+   {
+    "actor": "us_trade_policy",
+    "action": "The tariff deal removes the 15% duty: Vireon's US price gap to local makers disappears.",
+    "stance": 2,
+    "intensity": 3,
+    "because": "README (scripted event): tariff deal Jan 2027, tariffs end Feb 2027",
+    "param_shifts": {}
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Demand returns and Harbor Ridge pushes volume again, but splits it with the local brand it added in round 1.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "incentive_plan_2027.csv: Harbor Ridge rebate on US volume growth; round 1 listing of a local brand",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      4,
+      8,
+      12
+     ]
+    }
+   },
+   {
+    "actor": "sales_org",
+    "action": "With tariffs gone, the sales director argues the US is now the better market; SEA execution stalls while leadership debates.",
+    "stance": -2,
+    "intensity": 3,
+    "because": "assumptions.csv us-tariffs-stay-high: load-bearing for the SEA proposal; incentive plan pays for US growth",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.3,
+      -0.2,
+      -0.1
+     ]
+    }
+   },
+   {
+    "actor": "tallgrass",
+    "action": "Loses its price edge and competes on lead time, targeting Vireon customers whose Brno orders are late.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "events_log.csv 2026-05-14: Tallgrass offers 8-week lead times; Brno below 400 h",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      -4,
+      -2,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Price-protection requests fall away; service customers renew more readily at list price.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "decisions.csv renew-service-contracts: renewals held at 94% before the tariff",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      2,
+      4,
+      6
+     ],
+     "price_protection_share": [
+      -0.2,
+      -0.15,
+      -0.1
+     ]
+    }
+   }
+  ]
+ },
+ "A:2:ver": {
+  "verdicts": [
+   {
+    "actor": "sales_org",
+    "verdict": "ok",
+    "note": "The proposal's own premise (US tariffs stay high) no longer holds."
+   }
+  ],
+  "flags": [
+   "Spearhead premise broken: the SEA case rested on US tariffs staying high, and they have ended."
+  ]
+ },
+ "A:2:coach": {
+  "action": "Drop the US separator surcharge back to zero to protect the recovering Harbor Ridge pipeline.",
+  "rationale": "With no duty the surcharge only costs share to Tallgrass; budget stays locked in SEA under policy A.",
+  "param_shifts": {
+   "sep_surcharge_pct": [
+    -8,
+    -6,
+    -4
+   ]
+  }
+ },
+ "A:3:gen": {
+  "reactions": [
+   {
+    "actor": "sea_rival",
+    "action": "Turns the price match into a regional price war for utility tenders in Vietnam and Indonesia.",
+    "stance": -2,
+    "intensity": 2,
+    "because": "spearhead_market_comparison.csv: price position at par; events_log.csv HCMC service centre",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Two separator customers whose March deliveries slipped move their next order to Tallgrass.",
+    "stance": -2,
+    "intensity": 2,
+    "because": "us_separator_orders_open.csv: last ship date 2027-03-26; Brno hours below plan",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      -5,
+      -3,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "brno_ops",
+    "action": "Brno finally hires two fitters, but they need training: hours recover only partly.",
+    "stance": 1,
+    "intensity": 1,
+    "because": "brno_assembly_hours_weekly.csv: fitters 26 -> 24 in November",
+    "param_shifts": {
+     "brno_us_hours_weekly": [
+      10,
+      25,
+      40
+     ]
+    }
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Keeps growing US volume and claims its 3% rebate from the international growth budget that funds SEA.",
+    "stance": 0,
+    "intensity": 2,
+    "because": "incentive_plan_2027.csv: rebate paid from the international growth budget",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      1,
+      3,
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "A:3:ver": {
+  "verdicts": [],
+  "flags": []
+ },
+ "A:3:coach": {
+  "action": "Offer a one-year renewal price lock to US service customers to stop further lapses.",
+  "rationale": "Renewals are the steadiest US margin and below the 90% tripwire.",
+  "param_shifts": {
+   "us_renewal_rate_pct": [
+    2,
+    3,
+    5
+   ]
+  }
+ },
+ "B:1:gen": {
+  "reactions": [
+   {
+    "actor": "sales_org",
+    "action": "The sales team is energised: the plan pays exactly what they are rewarded for (US bookings, US office bonus).",
+    "stance": 2,
+    "intensity": 2,
+    "because": "incentive_plan_2027.csv: 60% of the director's bonus on US bookings; one-off US office bonus",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      1,
+      3,
+      5
+     ]
+    }
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Welcomes the US investment but asks for written assurance that the new Vireon office will not take its key accounts.",
+    "stance": 0,
+    "intensity": 2,
+    "because": "company_profile.csv: Harbor Ridge earns 23% commission on all US list value",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      0,
+      2,
+      4
+     ]
+    }
+   },
+   {
+    "actor": "tallgrass",
+    "action": "Cuts list prices on dosing pumps by 3% in the Midwest to blunt the new Vireon office.",
+    "stance": -2,
+    "intensity": 2,
+    "because": "us_pipeline_deals.csv: Tallgrass is a named competitor in lost deals",
+    "param_shifts": {
+     "us_share_gain_pts": [
+      -0.1,
+      -0.05,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "With no new Vireon push in SEA, the regional rival quietly wins two Singapore utility accounts.",
+    "stance": -1,
+    "intensity": 1,
+    "because": "dosing_pump_market_annual.csv: SEA growing ~10%, Vireon share 2.9%",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.3,
+      -0.15,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "The four price-protection customers hold their requests open, waiting to see US-assembled pricing.",
+    "stance": 0,
+    "intensity": 1,
+    "because": "events_log.csv 2026-10-22",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      -3,
+      -1,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "B:1:ver": {
+  "verdicts": [
+   {
+    "actor": "sea_rival",
+    "verdict": "qualified",
+    "note": "Plausible, but no SEA customer data supports two specific losses."
+   }
+  ],
+  "flags": []
+ },
+ "B:1:coach": {
+  "action": "Bring forward US final assembly for separators (lease a small US bay) to cut duty on new orders.",
+  "rationale": "Directly reduces the 15% duty exposure that took open-order margin from 31% to 18%.",
+  "param_shifts": {
+   "local_assembly_share": [
+    0.05,
+    0.1,
+    0.15
+   ]
+  }
+ },
+ "B:2:gen": {
+  "reactions": [
+   {
+    "actor": "us_trade_policy",
+    "action": "The tariff deal ends the 15% duty: the US local-assembly rationale weakens, but the US office now meets a recovering market.",
+    "stance": 2,
+    "intensity": 3,
+    "because": "README (scripted event)",
+    "param_shifts": {}
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Volume rebounds strongly; Harbor Ridge co-markets with the new office.",
+    "stance": 2,
+    "intensity": 3,
+    "because": "harbor_ridge_monthly.csv: rebate pays on growth",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      8,
+      12,
+      15
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Renewals recover at list price as price pressure eases.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "us_service_renewals_quarterly.csv: 94% before the tariff",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      3,
+      5,
+      7
+     ]
+    }
+   },
+   {
+    "actor": "tallgrass",
+    "action": "Loses its price edge; Vireon's US presence wins head-to-head deals.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "us_lost_deals_price_share_monthly.csv: price share already fell to 30% in Oct",
+    "param_shifts": {
+     "us_share_gain_pts": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "Keeps taking SEA share while Vireon looks elsewhere.",
+    "stance": -1,
+    "intensity": 1,
+    "because": "events_log.csv HCMC service centre",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "B:2:ver": {
+  "verdicts": [],
+  "flags": [
+   "Local-assembly investment loses most of its duty rationale after the tariff deal."
+  ]
+ },
+ "B:2:coach": {
+  "action": "Pause the second phase of US local assembly; redirect the team to Harbor Ridge joint selling.",
+  "rationale": "Duty is gone, so further local assembly adds cost without margin benefit.",
+  "param_shifts": {}
+ },
+ "B:3:gen": {
+  "reactions": [
+   {
+    "actor": "harbor_ridge",
+    "action": "Pushes for a higher commission now that Vireon's own office competes for the same accounts.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "company_profile.csv: 23% commission model",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      -3,
+      -1,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "tallgrass",
+    "action": "Answers with 6-week lead times from its second plant.",
+    "stance": -1,
+    "intensity": 1,
+    "because": "events_log.csv 2026-05-14",
+    "param_shifts": {
+     "us_share_gain_pts": [
+      -0.1,
+      -0.05,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "Consolidates its lead in Vietnamese utility tenders.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "dosing_pump_market_annual.csv SEA",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.3,
+      -0.2,
+      -0.1
+     ]
+    }
+   },
+   {
+    "actor": "brno_ops",
+    "action": "With part of US assembly local, Brno pressure eases.",
+    "stance": 1,
+    "intensity": 1,
+    "because": "decisions.csv brno-assembly",
+    "param_shifts": {
+     "brno_us_hours_weekly": [
+      10,
+      20,
+      30
+     ]
+    }
+   }
+  ]
+ },
+ "B:3:ver": {
+  "verdicts": [],
+  "flags": []
+ },
+ "B:3:coach": {
+  "action": "Launch a US service renewal programme tied to the new office.",
+  "rationale": "Locks in the renewal recovery.",
+  "param_shifts": {
+   "us_renewal_rate_pct": [
+    1,
+    3,
+    4
+   ]
+  }
+ },
+ "C:1:gen": {
+  "reactions": [
+   {
+    "actor": "sales_org",
+    "action": "The December review moves the 1.5x accelerator to SEA and pays SEA hires from month one; the sales director objects to losing the US office bonus but commits.",
+    "stance": 1,
+    "intensity": 3,
+    "because": "incentive_plan_2027.csv Review: changed only at the start of a fiscal year, reviewed each December",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      0,
+      0.1,
+      0.2
+     ]
+    }
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Hears that a EUR 2M US reserve exists and keeps Vireon as its lead brand while it waits.",
+    "stance": 0,
+    "intensity": 1,
+    "because": "incentive_plan_2027.csv: rebate paid from the international growth budget",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      -4,
+      -2,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Renewals keep slipping while the tariff holds.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "us_service_renewals_quarterly.csv Q3 84%",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      -5,
+      -3,
+      -1
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "Price-matches in Vietnam.",
+    "stance": -1,
+    "intensity": 2,
+    "because": "events_log.csv HCMC service centre",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0
+     ]
+    }
+   },
+   {
+    "actor": "brno_ops",
+    "action": "Gets approval to hire two fitters and keep overtime until they are trained.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "brno_assembly_hours_weekly.csv: below the 400 h tripwire",
+    "param_shifts": {
+     "brno_us_hours_weekly": [
+      0,
+      5,
+      10
+     ]
+    }
+   }
+  ]
+ },
+ "C:1:ver": {
+  "verdicts": [
+   {
+    "actor": "sales_org",
+    "verdict": "ok",
+    "note": "The December review is the one window to change the plan."
+   }
+  ],
+  "flags": []
+ },
+ "C:1:coach": {
+  "action": "Add two Brno fitters on a fast-track contract to protect the March US deliveries.",
+  "rationale": "Brno is below the 400 h tripwire; EUR 1M of open orders is at delivery risk.",
+  "param_shifts": {
+   "brno_us_hours_weekly": [
+    20,
+    40,
+    60
+   ]
+  }
+ },
+ "C:2:gen": {
+  "reactions": [
+   {
+    "actor": "us_trade_policy",
+    "action": "Tariff deal: duty falls to the pre-tariff level and the tariffs-end signal crosses 70%.",
+    "stance": 2,
+    "intensity": 3,
+    "because": "README (scripted event)",
+    "param_shifts": {}
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Volume rebounds; Harbor Ridge asks Vireon to back the recovery.",
+    "stance": 2,
+    "intensity": 2,
+    "because": "harbor_ridge_monthly.csv",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      6,
+      10,
+      13
+     ]
+    }
+   },
+   {
+    "actor": "us_customers",
+    "action": "Renewals recover.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "us_service_renewals_quarterly.csv",
+    "param_shifts": {
+     "us_renewal_rate_pct": [
+      2,
+      4,
+      6
+     ],
+     "price_protection_share": [
+      -0.2,
+      -0.15,
+      -0.1
+     ]
+    }
+   },
+   {
+    "actor": "sales_org",
+    "action": "With the realigned plan, SEA sellers keep their focus despite the US news.",
+    "stance": 1,
+    "intensity": 2,
+    "because": "incentive_plan_2027.csv (as realigned in round 1)",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      0,
+      0.1,
+      0.15
+     ]
+    }
+   }
+  ]
+ },
+ "C:2:ver": {
+  "verdicts": [],
+  "flags": [
+   "Trigger fired: tariffs-end probability >= 70%: reserve release allowed."
+  ]
+ },
+ "C:2:coach": {
+  "action": "Release the EUR 2M reserve to a US recovery push with Harbor Ridge.",
+  "rationale": "The pre-agreed trigger fired; this is the decision point C was built for.",
+  "param_shifts": {
+   "reserve_released_m": [
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "C:3:gen": {
+  "reactions": [
+   {
+    "actor": "sales_org",
+    "action": "SEA pipeline builds with paid new hires; first utility tenders won in Indonesia.",
+    "stance": 2,
+    "intensity": 2,
+    "because": "spearhead_budget.csv: application engineering for local water utilities",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      0.05,
+      0.15,
+      0.25
+     ]
+    }
+   },
+   {
+    "actor": "harbor_ridge",
+    "action": "Co-invests in demand generation with the released reserve.",
+    "stance": 2,
+    "intensity": 2,
+    "because": "incentive_plan_2027.csv rebate",
+    "param_shifts": {
+     "us_volume_change_pct": [
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   {
+    "actor": "sea_rival",
+    "action": "Continues price competition in Vietnam.",
+    "stance": -1,
+    "intensity": 1,
+    "because": "events_log.csv HCMC",
+    "param_shifts": {
+     "sea_share_gain_pts": [
+      -0.15,
+      -0.05,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "C:3:ver": {
+  "verdicts": [],
+  "flags": []
+ },
+ "C:3:coach": {
+  "action": "Keep the extra Brno capacity until local demand settles.",
+  "rationale": "Protects delivery as US volume grows.",
+  "param_shifts": {
+   "brno_us_hours_weekly": [
+    10,
+    20,
+    30
+   ]
+  }
+ },
+ "compare": {
+  "summary_md": "- **A, the proposal as written, comes last in both futures**: with the tariff deal (3-year value ≈ €112M vs €121M for B and C) and without it (≈ €81M vs €87–88M). On paper it is the best of the three; in the simulation its own organisation works against it.\n- **The turning point is inside the company, in round 1.** The 2027 incentive plan pays the sales director and the teams for US growth (60% US bonus, 1.5x accelerator only in North America, no commission for new SEA hires). Sellers drift to the US, and SEA share gains shrink before any competitor has moved.\n- **Brno is a silent risk.** The 400 h tripwire has already fired (376 h planned), but `decisions.csv` still says Armed. Without new fitters, about €0.8M of the March US deliveries are at risk. Tallgrass, with 8-week lead times, takes the late customers in round 3.\n- **The round-2 tariff deal breaks the proposal's main premise** (US tariffs stay high). After it, the US is worth about 1.8× more per € of share, and B gains most.\n- **C is the robust choice.** It is within 0.3% of B if the tariff deal comes, and the best of the three if it does not (€87.9M vs €86.8M). It also has the lowest delivery risk (€0.1M). On paper, B overtakes A once US duty falls below about 5.5%, which is close to the proposal's own tripwire (5%).",
+  "recommendation_md": "**Recommendation: alternative C: staged SEA, incentive fix, and a US option.**\n\n**Strengthen it:**\n1. **Fix the 2027 incentive plan at the December review**, the only window before fiscal 2028. Move the accelerator to SEA, pay SEA hires from month one, and count SEA in the executive LTI.\n2. **Hire two Brno fitters now**, before the March 2027 US ship dates.\n3. **Pre-agree the release of the €2M US reserve** with a named trigger, and tell Harbor Ridge it exists.\n4. **Decide the 10 open Q4 US service renewals** before they lapse.\n\n**Decision points:**\n- **December 2026:** incentive plan review.\n- **When a trigger fires:** reserve release.\n- **End of Q1 2027:** Brno delivery check.\n\n**Signals to watch:**\n- `tariffs-end-probability`: 70% or more → release the reserve to the US.\n- `us-duty-rate`: below 6% → re-open the spearhead decision.\n- `brno-assembly-hours`: below 400 (already fired) → add capacity or move assembly to Tampere.\n- `renewals`: below 90% (already fired) → set renewal pricing.\n- `lost-on-price`: below 25% → compete on lead time and service, not price.",
+  "contingencies": {
+   "A": [
+    "If SEA bookings lag the plan after Q1 2027, change the incentive plan at the next fiscal year rather than adding budget.",
+    "If the tariffs-end probability passes 70%, re-open the spearhead decision; A has no reserve to respond with.",
+    "If Brno stays below 400 h, move US separator assembly to Tampere for the March orders."
+   ],
+   "B": [
+    "If the tariff stays at 15% through 2027, accelerate local final assembly to 30%.",
+    "If Harbor Ridge pushes for a higher commission, define account ownership between the US office and the distributor before Q3.",
+    "If SEA share falls, protect the Singapore team's key utility accounts with service contracts."
+   ],
+   "C": [
+    "If the tariffs-end probability passes 70% or duty falls below 6%, release the €2M reserve to a Harbor Ridge recovery push within 30 days.",
+    "If the incentive change is blocked in December, fall back to a one-year SEA bonus pool funded from the reserve.",
+    "If renewals stay below 90%, offer a one-year price lock on the 10 open Q4 contracts."
+   ]
+  }
+ }
+}

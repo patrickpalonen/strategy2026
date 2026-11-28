@@ -5,6 +5,7 @@ The model comes from OPENROUTER_MODEL in .env, and every function also takes
 without code changes. All failures raise LLMError with a short, key-free message.
 """
 import json
+import threading
 
 import openai
 from openai import OpenAI
@@ -13,6 +14,12 @@ from core import config
 
 _client: OpenAI | None = None
 last_usage = None  # token usage of the most recent chat() call (used by agents/ for budget tracking)
+_local = threading.local()  # per-thread copy, for callers that run chat() in parallel threads
+
+
+def thread_usage():
+    """Usage of the most recent chat() call made in the current thread (None if unknown)."""
+    return getattr(_local, "usage", None)
 
 
 class LLMError(RuntimeError):
@@ -72,9 +79,9 @@ def chat(
     """Send a message list ([{"role": "system"|"user"|"assistant", "content": ...}]); return the reply text."""
     global last_usage
     model = model or config.OPENROUTER_MODEL
-    last_usage = None
+    last_usage = _local.usage = None
     response = _create(model, messages, temperature, max_tokens, **kwargs)
-    last_usage = getattr(response, "usage", None)
+    last_usage = _local.usage = getattr(response, "usage", None)
     if not getattr(response, "choices", None):
         raise LLMError(f"OpenRouter returned no answer for model '{model}'.")
     choice = response.choices[0]
