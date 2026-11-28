@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.24: Current
+## 1.25: Current
+- **Patch notes:** CoachAgent promotes the generator prompt to version 3 (cycle `20261128T143923Z`, draft `drafts/agent-20261128T143923Z.md`). Changes: Removed the Version line as instructed; kept rules 1-8 unchanged.; Added rule 9: date each baseline fact to its snapshot, tag post-snapshot developments SIMULATED, keep similar-looking series separate, and surface data conflicts instead of resolving them silently.; Added rule 10: give uncertain outcomes as ranges, state the basis of probabilities and thresholds, turn break-evens into dated switch conditions, and name actions that are robust across alternatives.
+- **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
+- **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `e4d6f2a`.
+
+## 1.24: 2026-11-28 16:59 +0200 · `efc2c00`
 - **Patch notes:** The coach no longer sees the answer key.
   - `agents/coach.py` used to send coach-agent each criterion's full text (the answer key) alongside the verifier's evidence. The first live promotion (branch `agent/coach-20261128T143923Z`, prompt v3) proposed a rule 9 that echoed the wording of answer-key criterion 4 ("final, flash or month-to-date").
   - The coach now gets only the verifier's quotes from the draft, without the approval-rule row.
