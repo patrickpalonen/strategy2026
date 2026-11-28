@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.25: Current
+## 1.26: Current
+- **Patch notes:** CoachAgent promotes the generator prompt to version 4 (cycle `20261128T151757Z`, draft `drafts/agent-20261128T151757Z.md`). Changes: Added rule 11: test every alternative across the base world and at least one materially different world drawn from the data. Report results per world, and rank on downside and robustness when ranges overlap.; Added rule 12: show the inputs and arithmetic for each CALC and break-even inline, and state whether each cost is inside or outside the budget.; Rules 1-10 kept unchanged in substance. Rule 5 was split into two sentences for readability.
+- **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
+- **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `1515c02`.
+
+## 1.25: 2026-11-28 15:10 +0000 · `7fa05ae`
 - **Patch notes:** CoachAgent promotes the generator prompt to version 3 (cycle `20261128T143923Z`, draft `drafts/agent-20261128T143923Z.md`). Changes: Removed the Version line as instructed; kept rules 1-8 unchanged.; Added rule 9: date each baseline fact to its snapshot, tag post-snapshot developments SIMULATED, keep similar-looking series separate, and surface data conflicts instead of resolving them silently.; Added rule 10: give uncertain outcomes as ranges, state the basis of probabilities and thresholds, turn break-evens into dated switch conditions, and name actions that are robust across alternatives.
 - **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
 - **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `e4d6f2a`.
