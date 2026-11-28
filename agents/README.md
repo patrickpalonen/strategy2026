@@ -114,7 +114,7 @@ Add `--mock` to `start` for a free local run (no keys, no Maritime).
 | 3 GEN | gen-agent (`generator`) | The company's counter-response to the updated world (coached `prompt.md` still applies) |
 | 4 VER | ver-agent (`verifier`) | Verifies the whole round: PASS / PASS WITH CONDITIONS / FAIL (existing rules + answer key, cited by number) |
 | 5 COACH | coach-agent (`coach`) | Leadership view; refines the response that, once a human approves it, becomes the next round's action |
-| 6 COMP | comp-agent (`comparison`) | After round 5 and an approval: independent analysis of the whole trajectory → `outputs/<sim_id>/` |
+| 6 COMP | comp-agent (`comparison`) | After round 5 and an approval: independent analysis of the whole trajectory → `outputs/<sim_id>/`: executive summary, recommendations, round comparison, action plan, contingencies and risks, **opportunities** (evaluated like the risks: evidence, value, what it takes, what could stop it, trigger to act), monitoring signals, quantitative results |
 
 **Method.** `W(r+1) = T(W(r), A(r), R(r))` and `A(r+1) = HumanApproval(Coach(Verify(Gen(W(r+1)))))`.
 - **One authoritative state.** Only the orchestrator ([agents/sim.py](sim.py)) accepts and saves the world ([core/srs_world.py](../core/srs_world.py)). Agents return proposals as JSON. A shift is rejected (and recorded) when it targets a parameter its actor doesn't control, repeats a (source, parameter) pair, reuses an applied id, or carries the action's effect a second time. Shifts are capped at each parameter's `max_shift`.

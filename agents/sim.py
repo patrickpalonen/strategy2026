@@ -592,7 +592,7 @@ def compare(sim_id: str, transport=None) -> str:
     head = f"<!-- {sim_id}: simulated rehearsal, not a forecast. Source: simulation_rounds/{sim_id} -->\n\n"
     for name, key in (("executive_summary", "executive_summary_md"), ("strategic_recommendations", "strategic_recommendations_md"),
                       ("simulation_comparison", "simulation_comparison_md"), ("action_plan", "action_plan_md"),
-                      ("contingencies_and_risks", "contingencies_and_risks_md")):
+                      ("contingencies_and_risks", "contingencies_and_risks_md"), ("opportunities", "opportunities_md")):
         write_new(out_dir / f"{name}.md", head + out[key].strip() + "\n")
     sig = ["# Monitoring signals", ""]
     for s in out["monitoring_signals"]:

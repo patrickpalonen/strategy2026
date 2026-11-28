@@ -43,6 +43,7 @@ FORMATS = {
               '"decision_points": [str], "signals": [str], "new_factual_claims": [str], "leadership_summary": str}'),
     "comp": ('{"simulation_id": str, "executive_summary_md": str, "strategic_recommendations_md": str, '
              '"simulation_comparison_md": str, "action_plan_md": str, "contingencies_and_risks_md": str, '
+             '"opportunities_md": str, '
              '"monitoring_signals": [{"indicator": str, "relevance": str, "data_source": str, "baseline": str, '
              '"threshold": str, "frequency": str, "action": str, "assumptions": str}], "turning_points": [str], '
              '"agent_blind_spots": [str]}'),
@@ -266,7 +267,7 @@ def _mock_coach(job):
 def _mock_comp(job):
     return {"simulation_id": job["simulation_id"], **{k: f"Mock {k}" for k in (
         "executive_summary_md", "strategic_recommendations_md", "simulation_comparison_md", "action_plan_md",
-        "contingencies_and_risks_md")},
+        "contingencies_and_risks_md", "opportunities_md")},
         "monitoring_signals": [{"indicator": "US duty rate", "relevance": "mock", "data_source": "tariff_schedule.csv",
                                 "baseline": "15%", "threshold": "< 6%", "frequency": "monthly", "action": "mock",
                                 "assumptions": "mock"}], "turning_points": [], "agent_blind_spots": []}

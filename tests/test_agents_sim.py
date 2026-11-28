@@ -67,7 +67,7 @@ def test_full_simulation_and_feedback_loop(env):
     assert all(m["reconciles"] for m in q["metrics"])
     assert {p.name for p in (sim.OUT_DIR / sid).iterdir()} >= {
         "executive_summary.md", "strategic_recommendations.md", "simulation_comparison.md", "action_plan.md",
-        "contingencies_and_risks.md", "monitoring_signals.md", "quantitative_results.json"}
+        "contingencies_and_risks.md", "opportunities.md", "monitoring_signals.md", "quantitative_results.json"}
 
 
 def test_pending_consequences_survive_and_apply_once(env):

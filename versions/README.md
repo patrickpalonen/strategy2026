@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.45: Current
+## 1.46: Current
+- **Patch notes:** COMP-AGENT now delivers **opportunities** next to risks: a new `outputs/<sim_id>/opportunities.md` (field `opportunities_md`).
+  - It's evaluated like `contingencies_and_risks.md`, as its mirror image: the 3-6 most favourable opportunities the trajectory revealed or left unused (from reactions, feedback loops, alternatives not taken, its own recommendations, delayed consequences). Each one gives its evidence (round, reaction or event id); its potential value (engine figures where they exist, otherwise a provisional range tagged [ASSUMPTION], never invented numbers); what it takes to capture (prerequisites, owner, timing); what could stop it; and the trigger to act. They're ranked by value and feasibility, with no-regret moves named.
+  - Changed: `agents/srs_instructions/comp.md`, the COMP output format (`agents/srs.py`), output validation (`core/srs_world.py`), deliverable writing (`agents/sim.py`), the test, and the COMP row in `agents/README.md`.
+  - For Veikka: the Strategy Room UI shows deliverable tabs (`app/streamlit_app.py`); an "Opportunities" tab reading `opportunities.md` would show it. Not changed here (Workstream B).
+- **Method:** the new field mirrors the existing risks deliverable end to end; comp-agent redeployed.
+- **Review / steps:** offline `pytest` passed (a full mock run now checks for `opportunities.md`). Simulations already run (`srs-20261128T185910Z`) keep their 7 files; deliverables are never overwritten.
+
+## 1.45: 2026-11-29 00:06 +0200 · `db1f047`
 - **Patch notes:** The app is named **InsightLabs** (page title, brand and an "IL" logo). The subtitle is now "Our AI agents run simulations for your decision making." The insight tabs get more reading room: 1.9 line height, with larger gaps between paragraphs, bullets and lists.
 - **Method:** Edited `app/streamlit_app.py` (copy and CSS). Also deleted a local mock rehearsal (`srs-20261128T213915Z-mock`: its records, outputs and run log) at Patrick's request. It was never committed.
 - **Review / steps:** 4 UI tests passed. Checked the home page and the Summary tab in the browser: 31 px line height on 16 px text.

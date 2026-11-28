@@ -55,7 +55,7 @@ REQUIRED = {
     "ver": {"verdict": str, "findings": list, "checks": list},
     "coach": {"assessment": str, "refined_response": dict, "leadership_summary": str},
     "comp": {"executive_summary_md": str, "strategic_recommendations_md": str, "simulation_comparison_md": str,
-             "action_plan_md": str, "contingencies_and_risks_md": str, "monitoring_signals": list},
+             "action_plan_md": str, "contingencies_and_risks_md": str, "opportunities_md": str, "monitoring_signals": list},
 }
 
 
