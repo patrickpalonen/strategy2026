@@ -6,6 +6,8 @@
     python -m agents.sim stop <sim_id> [--note "..."]
     python -m agents.sim compare <sim_id>        # COMP-AGENT, after round 5 and an approval
     python -m agents.sim status <sim_id>
+    python -m agents.sim auto "<action>" [--max-cost 15]   # agent-run: all 5 rounds + COMP, no gates
+    python -m agents.sim auto <sim_id>                     # resume an agent-run that stopped
 
 Each round: RES -> UPDATER -> (Python transition) -> GEN -> VER -> [one bounded correction] -> COACH -> SAVE.
 Every stage output is saved the moment it arrives (checkpoint), so `run` resumes without paying twice.
@@ -496,10 +498,11 @@ def round_summary(sim_id: str, n: int) -> str:
     return "\n".join(lines) + "\n"
 
 
-def approve(sim_id: str, action: str | None = None, note: str = "", assume: list[str] | None = None) -> str:
+def approve(sim_id: str, action: str | None = None, note: str = "", assume: list[str] | None = None,
+            by: str = "human") -> str:
     m = read(sim_path(sim_id) / "manifest.json")
     if m["status"] == "awaiting_compare_approval":
-        add_decision(sim_id, {"type": "approve_compare", "round": sw.ROUNDS, "note": note})
+        add_decision(sim_id, {"type": "approve_compare", "round": sw.ROUNDS, "note": note, "approved_by": by})
         m["status"] = "complete"
         save_manifest(sim_id, m)
         return "Approved: COMP-AGENT may run. Next: python -m agents.sim compare " + sim_id
@@ -518,7 +521,7 @@ def approve(sim_id: str, action: str | None = None, note: str = "", assume: list
         if k not in spec or v not in ("low", "base", "high"):
             raise SimError(f"--assume must be key=low|base|high with key in {sorted(spec)}")
         changes[k] = v
-    add_decision(sim_id, {"type": "approve", "round": n, "next_round": n + 1, "action": nxt,
+    add_decision(sim_id, {"type": "approve", "round": n, "next_round": n + 1, "action": nxt, "approved_by": by,
                           "modified": nxt.get("source", "").startswith("human"), "assumption_changes": changes, "note": note})
     m.update(status="ready", next_action=nxt)
     m.setdefault("assumption_changes", {}).update(changes)
@@ -595,6 +598,52 @@ def compare(sim_id: str, transport=None) -> str:
     return f"COMP-AGENT done. Deliverables in outputs/{sim_id}/. Total simulation cost ${m['cost_usd']:.2f}."
 
 
+AUTO_MAX_USD = 15.0  # agent-run's whole-simulation spend cap (5 rounds at their caps + one correction + COMP fit under it)
+
+
+def auto(action_or_id: str, objective: str | None = None, surprise: bool = False, mock: bool = False,
+         max_cost: float = AUTO_MAX_USD, transport=None) -> str:
+    """`agent-run`: start (or resume) and run all five rounds AND COMP-AGENT with a standing approval.
+
+    Each gate is still recorded as a decision event (approved_by "agent-run"), so the record shows who approved.
+    It stops for a human only when it must: the verifier failed a round twice (PAUSED), a stage could not finish
+    (INTERRUPTED), or the whole-simulation spend reached `max_cost`. `auto <sim_id>` resumes from where it stopped.
+    """
+    if re.fullmatch(r"srs-[0-9TZ]+(-[a-z0-9]+)*", action_or_id.strip()):
+        sim_id = action_or_id.strip()
+        if not (sim_path(sim_id) / "manifest.json").exists():
+            raise SimError(f"{sim_id} not found")
+    else:
+        msg = start(action_or_id, objective, surprise, mock)
+        print(msg, flush=True)
+        sim_id = re.match(r"Simulation (\S+) initialised", msg).group(1)
+    by = "agent-run (standing approval)"
+    m = read(sim_path(sim_id) / "manifest.json")
+    m["approval_mode"] = "agent-run"
+    save_manifest(sim_id, m)
+    for _ in range(3 * sw.ROUNDS + 3):  # bounded: run + approve per round, then COMP (resumes need a few more)
+        m = read(sim_path(sim_id) / "manifest.json")
+        st = m["status"]
+        if st == "compared":
+            return f"AGENT-RUN DONE: {sim_id}, all {sw.ROUNDS} rounds and COMP-AGENT complete. Total ${m['cost_usd']:.2f}."
+        if st in ("stopped", "needs_human"):
+            return f"AGENT-RUN STOPPED: {sim_id} is {st}; it needs a person. See `python -m agents.sim status {sim_id}`."
+        if m["cost_usd"] >= max_cost:
+            return f"AGENT-RUN STOPPED: spend ${m['cost_usd']:.2f} reached the ${max_cost:.2f} cap. Resume with `auto {sim_id}`."
+        if st == "awaiting_approval":
+            print(approve(sim_id, note="auto-approved by agent-run", by=by), flush=True)
+        elif st == "awaiting_compare_approval":
+            print(approve(sim_id, note="auto-approved by agent-run", by=by), flush=True)
+        elif st == "complete":
+            print(compare(sim_id, transport=transport), flush=True)
+        else:  # ready / interrupted / running: run (or resume) the current round
+            out = run_round(sim_id, transport=transport)
+            print(out, flush=True)
+            if out.startswith(("PAUSED", "INTERRUPTED")):
+                return f"AGENT-RUN STOPPED in round {m['current_round']}: {out.splitlines()[0]}\nResume with `auto {sim_id}` once fixed."
+    return f"AGENT-RUN STOPPED: {sim_id} did not finish in the expected number of steps (status {read(sim_path(sim_id) / 'manifest.json')['status']})."
+
+
 def status(sim_id: str) -> str:
     m = read(sim_path(sim_id) / "manifest.json")
     return json.dumps({k: m[k] for k in ("simulation_id", "status", "current_round", "rounds", "cost_usd", "next_action")}, indent=1)
@@ -616,6 +665,12 @@ def main(argv=None):
     a.add_argument("--action")
     a.add_argument("--note", default="")
     a.add_argument("--assume", action="append")
+    u = sub.add_parser("auto", help="agent-run: all 5 rounds + COMP with a standing approval")
+    u.add_argument("action_or_id", help="the strategic action, or a simulation id to resume")
+    u.add_argument("--objective")
+    u.add_argument("--surprise", action="store_true")
+    u.add_argument("--mock", action="store_true")
+    u.add_argument("--max-cost", type=float, default=AUTO_MAX_USD)
     for name in ("stop", "compare", "status"):
         x = sub.add_parser(name)
         x.add_argument("sim_id")
@@ -627,6 +682,8 @@ def main(argv=None):
             print(start(args.action, args.objective, args.surprise, args.mock))
         elif args.cmd == "run":
             print(run_round(args.sim_id, args.accept_failed))
+        elif args.cmd == "auto":
+            print(auto(args.action_or_id, args.objective, args.surprise, args.mock, args.max_cost))
         elif args.cmd == "approve":
             print(approve(args.sim_id, args.action, args.note, args.assume))
         elif args.cmd == "stop":

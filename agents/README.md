@@ -71,7 +71,19 @@ Read the Maritime CLI docs first (rule 15 in [CLAUDE.md](../CLAUDE.md)).
 
 ## Strategic Response Simulation (six agents, five rounds)
 "See the response before you move": one strategic action played forward over five rounds, each building on the
-last. Start it in Claude Code with `agent: "<strategic action>"` (skill `.claude/skills/srs-simulation/`), or:
+last. Start it in Claude Code (skill `.claude/skills/srs-simulation/`) with one of two commands:
+
+| Command | Mode |
+|---|---|
+| `agent-run "<strategic action>"` | **No gates:** rounds 1-5 and COMP-AGENT run back to back, with one standing approval. Each gate is still recorded in `decisions.jsonl` (`approved_by: "agent-run (standing approval)"`). It stops for a person only on a verifier FAIL after its correction, an interruption, or the $15 whole-simulation spend cap. |
+| `agent-run permissions "<strategic action>"` | **Gated:** it stops after every round for approval (approve, modify the action, adjust assumptions, more verification or stop) and asks again before COMP-AGENT. `agent: "<action>"` still works as the old name. |
+
+From the shell:
+```bash
+python -m agents.sim auto "Vireon introduces a 12% surcharge on US separator orders."   # = agent-run
+python -m agents.sim auto <sim_id>                                                       # resume an agent-run
+```
+Gated, step by step (= agent-run permissions):
 ```bash
 python -m agents.sim start "Vireon introduces a 12% surcharge on US separator orders in response to increased import tariffs."
 python -m agents.sim run <sim_id>        # one round; then it stops and asks for approval

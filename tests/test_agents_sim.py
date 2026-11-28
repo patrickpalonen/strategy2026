@@ -205,3 +205,34 @@ def test_fit_trims_then_refuses_oversized_jobs():
     job["payload"]["blob"] = "b" * 60000
     with pytest.raises(sim.SimError, match="nothing was sent"):
         sim.fit(job)
+
+
+def test_agent_run_completes_all_rounds_and_comp_without_gates(env):
+    out = sim.auto(ACTION, mock=True)
+    sid = sorted(p.name for p in sim.SIM_DIR.iterdir())[-1]
+    assert out.startswith("AGENT-RUN DONE")
+    assert (sim.OUT_DIR / sid / "executive_summary.md").exists()
+    ds = sim.decisions(sid)
+    assert [d["type"] for d in ds] == ["approve"] * 4 + ["approve_compare"]
+    assert all(d["approved_by"].startswith("agent-run") for d in ds)  # the record shows who approved
+    for n in range(2, 6):  # the feedback loop is the same as with manual gates
+        assert sim.read(sim.rdir(sid, n) / "initial_world_state.json")["params"] == final(sid, n - 1)["params"]
+
+
+def test_agent_run_stops_for_a_human_and_resumes(env):
+    def fail(stage, job, out):
+        if stage == "ver" and job["round"] == 2:
+            out.update(verdict="FAIL", findings=[{"agent": "gen", "severity": "major", "issue": "x"}])
+
+    out = sim.auto(ACTION, mock=True, transport=Counting(alter=fail))
+    sid = sorted(p.name for p in sim.SIM_DIR.iterdir())[-1]
+    assert out.startswith("AGENT-RUN STOPPED in round 2") and "PAUSED" in out
+    assert sim.read(sim.sim_path(sid) / "manifest.json")["status"] == "needs_human"
+    assert "needs a person" in sim.auto(sid)  # a resume never skips the human decision
+    sim.run_round(sid, accept_failed=True, transport=Counting())
+    assert sim.auto(sid).startswith("AGENT-RUN DONE")
+
+
+def test_agent_run_spend_cap(env):
+    out = sim.auto(ACTION, mock=True, max_cost=0)  # the cap is checked before every step, so nothing runs
+    assert "reached the $0.00 cap" in out

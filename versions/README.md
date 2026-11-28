@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.39: Current
+## 1.40: Current
+- **Patch notes:** two commands to run the Strategic Response Simulation:
+  - **`agent-run "<strategic action>"`**: no gates. Rounds 1-5 and COMP-AGENT run back to back under one standing approval (`python -m agents.sim auto "<action>"`). Every gate is still written to `decisions.jsonl` with `approved_by: "agent-run (standing approval)"`. It stops for a person only when the verifier fails a round after its one correction (PAUSED), a stage can't finish (INTERRUPTED), or whole-simulation spend reaches the cap (`--max-cost`, default $15; typical full run ≈ $5). `python -m agents.sim auto <sim_id>` resumes; a resume never skips a pending human decision.
+  - **`agent-run permissions "<strategic action>"`**: gated, as before. It stops after every round for approval (approve, modify, assumptions, more verification or stop) and asks again before COMP-AGENT. `agent: "<action>"` still works as its old name.
+  - `agents/sim.py`: the new `auto` command; `approve(..., by=)` records who approved. The skill (`.claude/skills/srs-simulation/`) and `agents/README.md` document both commands.
+- **Method:** `auto` drives the existing `start` / `run_round` / `approve` / `compare` functions from the manifest status, so the feedback loop, checkpoints and write-once records are unchanged.
+- **Review / steps:** offline `pytest`: 103 passed, with 3 new tests (full no-gate run with recorded approvals and round inheritance; stop on a verifier FAIL and resume after a human accepts; spend cap). A mock `agent-run` through the command line completed all 5 rounds and COMP. No paid calls.
+
+## 1.39: 2026-11-28 22:49 +0200 · `e13e487`
 - **Patch notes:** COMP-AGENT's final analysis of `srs-20261128T185910Z` (approved in chat): 7 leadership deliverables in `outputs/srs-20261128T185910Z/`, plus `final_comparison.json`. COMP cost $0.35; total simulation cost $5.36 for 5 rounds + COMP. Headline: the surcharge held its governance but 3-year value fell EUR 82.86M → 81.40M; price protection rose 0.363 → 0.703, halving the surcharge recovery (EUR 0.47M → 0.22M); Brno stayed at the tripwire (376 → 379 h/week); SEA was untouched.
 - **Method:** `python -m agents.sim approve` / `compare` on comp-agent's own VM. `quantitative_results.json` is computed by the engine, not by the model.
 - **Review / steps:** COMP's headline figures checked against the final world state and engine metrics (all match); every metric's per-round changes reconcile with initial → final.
