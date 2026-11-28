@@ -5,7 +5,7 @@ Three agents, each on its own Maritime VM, built from the same image ([Dockerfil
 
 | Agent | Reads | Writes (own branch only) |
 |---|---|---|
-| `gen-agent` (generator) | `agents/generator/prompt.md` + `task.md` on `main` | `drafts/agent-<cycle>.md` → `agent/generator` |
+| `gen-agent` (generator) | `agents/generator/rulebook.md` (fixed scope and guidelines) + `prompt.md` (coached) + `task.md` on `main` | `drafts/agent-<cycle>.md` → `agent/generator` |
 | `ver-agent` (verifier) | newest draft + `/data/answer_key.md` (its VM only, never in git). Approves when the key's "Approval rule" threshold is met | `draft-results/draft-results.md` → `agent/verifier` |
 | `coach-agent` (coach) | the verifier result + the exact draft it judged | new prompt + `versions/README.md` entry → `agent/coach-<cycle>` + a **pull request** |
 
@@ -21,15 +21,15 @@ After a merge, the next generator cycle uses the new prompt.
 
 | Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
 |---|---|---|---|
-| gen-agent | 8000 | 0.30 | 3 |
-| ver-agent | 7000 | 0.75 | 3 |
-| coach-agent | 8000 | 0.30 | 2 |
+| gen-agent | 13500 | 0.30 | 3 |
+| ver-agent | 10000 | 0.75 | 3 |
+| coach-agent | 12000 | 0.30 | 2 |
 
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.
 - `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24).
 - `AGENT_MAX_TOKENS` (default 1000) caps each reply.
-- `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted.
+- `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted. All three VMs use OpenRouter's Opus 5.5 price: 4 / 20.
 - Create a file `/data/STOP` on a VM to halt it: `maritime files write <agent_id> ...` or `maritime exec`.
 - A cycle uses at most 1 call (generator), 3 calls (verifier) or 1 call (coach).
   - The verifier stops after the first run that fails a criterion, since approval is then impossible.
@@ -54,7 +54,7 @@ AGENT_MOCK=1 GIT_REMOTE=/path/to/origin.git AGENT_DATA_DIR=/tmp/vm-coach python 
 `pytest tests/test_agents.py` runs a full mock cycle the same way.
 
 ## On Maritime
-Each VM needs `AGENT_ROLE`, `OPENROUTER_API_KEY`, `GIT_TOKEN` (its own fine-grained token; the coach's needs *Pull requests: write*) and `AGENT_MOCK=0` for real calls. Then:
+Each VM needs `AGENT_ROLE`, `OPENROUTER_API_KEY`, `GIT_TOKEN` (its own fine-grained token; the coach's needs *Pull requests: write*) and `AGENT_MOCK=0` for real calls (when it's unset, the agents run in mock mode). Set each variable on its own, one `KEY=value` per variable, and redeploy after env changes: `maritime env set --reload` doesn't reach the running server. Then:
 ```bash
 maritime deploy gen-agent --wait
 maritime chat gen-agent "run one cycle"

@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.18: Current
+## 1.19: Current
+- **Patch notes:** Sturdier JSON parsing in `core/llm.py`, after a live gen-agent cycle failed with "did not return valid JSON".
+  - `ask_json()` now also accepts a JSON object with text before or after it.
+  - A reply that stops partway through because of the token limit is now reported as "cut off … before the JSON was complete". Before, it was reported as invalid JSON. The new `last_finish_reason` records why the reply stopped.
+  - `agents/README.md` lists the new token caps (gen 13,500, ver 10,000, coach 12,000), notes that the VMs use the real Opus 5.5 price of $4/$20 per million tokens, and adds two setup notes: an unset `AGENT_MOCK` means mock mode, and env changes need a redeploy (`--reload` doesn't reach the running server).
+  - Not in git: the Maritime env on all three agents was fixed (`AGENT_MOCK=0`, the five model settings set separately, the new token caps).
+- **Method:** Small change in `core/llm.py` (Workstream A). The SRS app also uses it, and replies that were already valid parse as before. No new dependencies.
+- **Review / steps:** Offline `pytest`: 71 passed, including 2 new tests (text around the JSON, a cut-off reply). The token caps fit the cycle caps: gen ~$0.29 of $0.30, ver ~$0.71 of $0.75, coach ~$0.27 of $0.30.
+
+## 1.18: 2026-11-28 13:59 +0200 · `ffcebd4`
 - **Patch notes:** Fixed rulebook for gen-agent: `agents/generator/rulebook.md` sets its scope (one simulation of the task's move and alternatives, case data only, JSON only) and guidelines for speed (brief reasoning, reuse the task's figures, 2-3 actors per alternative per round, ~1,800 words, what to cut first) and effectiveness (priority order when short of tokens, a pre-return quality check). `agents/generator.py` sends it before the coached `prompt.md`; the CoachAgent can't change it (it still edits only `prompt.md`). If they conflict, the rulebook wins on scope and format, the task on facts.
 - **Method:** One new file, one constant (`RULEBOOK_PATH` in `agents/common.py`), 3 lines in the generator. Missing rulebook falls back to the prompt alone. No new dependencies. ~380 words added to the system prompt.
 - **Review / steps:** Offline `pytest`: 69 passed, including a new test that the rulebook is sent first. No paid calls; effect on draft quality and verifier pass rate not yet measured.

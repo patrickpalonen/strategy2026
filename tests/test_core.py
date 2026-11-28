@@ -136,3 +136,21 @@ def test_prompts_load_and_fill():
     text = prompts.load("user", question="Q?", data="D")
     assert "Q?" in text and "D" in text
     assert prompts.load("system")
+
+
+def test_ask_json_tolerates_text_around_the_object(monkeypatch):
+    from core import llm
+    monkeypatch.setattr(llm, "ask", lambda *a, **k: 'Here is the simulation:\n{"a": {"b": 1}}\nDone.')
+    assert llm.ask_json("x") == {"a": {"b": 1}}
+
+
+def test_ask_json_reports_a_cut_off_reply(monkeypatch):
+    import pytest
+    from core import llm
+
+    def cut(*a, **k):
+        llm.last_finish_reason = "length"
+        return '{"a": {"b": 1'
+    monkeypatch.setattr(llm, "ask", cut)
+    with pytest.raises(llm.LLMError, match="cut off"):
+        llm.ask_json("x")

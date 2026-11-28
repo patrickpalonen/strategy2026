@@ -14,6 +14,7 @@ from core import config
 
 _client: OpenAI | None = None
 last_usage = None  # token usage of the most recent chat() call (used by agents/ for budget tracking)
+last_finish_reason = None  # "stop", "length", ... of the most recent chat() call
 _local = threading.local()  # per-thread copy, for callers that run chat() in parallel threads
 
 
@@ -77,15 +78,16 @@ def chat(
     **kwargs,
 ) -> str:
     """Send a message list ([{"role": "system"|"user"|"assistant", "content": ...}]); return the reply text."""
-    global last_usage
+    global last_usage, last_finish_reason
     model = model or config.OPENROUTER_MODEL
-    last_usage = _local.usage = None
+    last_usage = _local.usage = last_finish_reason = None
     response = _create(model, messages, temperature, max_tokens, **kwargs)
     last_usage = _local.usage = getattr(response, "usage", None)
     if not getattr(response, "choices", None):
         raise LLMError(f"OpenRouter returned no answer for model '{model}'.")
     choice = response.choices[0]
     text = choice.message.content or ""
+    last_finish_reason = choice.finish_reason
     if not text and choice.finish_reason == "length":
         raise LLMError("The reply was cut off by the token limit. Raise LLM_MAX_TOKENS or max_tokens=.")
     return text
@@ -106,7 +108,16 @@ def ask_json(prompt: str, system: str = "", model: str | None = None, **kwargs) 
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        raise LLMError("The model did not return valid JSON.") from None
+        pass
+    start, end = text.find("{"), text.rfind("}")  # tolerate a sentence before or after the object
+    if 0 <= start < end:
+        try:
+            return json.loads(text[start:end + 1])
+        except json.JSONDecodeError:
+            pass
+    if last_finish_reason == "length":
+        raise LLMError("The reply was cut off by the token limit before the JSON was complete. Raise max_tokens.")
+    raise LLMError("The model did not return valid JSON.")
 
 
 def check_connection(model: str | None = None) -> dict:
