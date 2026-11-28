@@ -10,7 +10,13 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.08: Current
+## 1.09: Current
+- **Patch notes:** the Vireon mock dataset is now in the repo at `data/vireon/`: 31 CSV files plus the README (data dictionary) that came with them, so both teammates and the app read the same files.
+  - `data/README.md`: dataset log row with the source.
+- **Method:** Copied unchanged from the organisers' Vireon mock data ZIP (already downloaded to the gitignored `data/raw/vireon/`). 324 KB in total, under the 5 MB limit in `data/README.md`. Mock data (the ECB FX file is public), and the repo is private.
+- **Review / steps:** Checked the file count (31 CSVs) and size; pre-commit hook ran; offline `pytest` run before the push.
+
+## 1.08: 2026-11-28 10:50 +0200 · `b586d45`
 - **Patch notes:** challenge pick and case research (workspace files only, no code changes).
   - `resources/atenos-brief.md`, `resources/viran-brief.md`, `resources/maritime-brief.md`: the three challenge briefs, saved word for word with prize and judges' notes.
   - `drafts/pp-challenge-analysis.md`: the three challenges scored on 5 criteria (Atenos 21, Viran 18, Maritime 14), with a one-screen brief for Atenos.

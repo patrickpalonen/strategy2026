@@ -13,3 +13,4 @@ Datasets used for analysis or by the app: partner datasets, API response samples
 ## Dataset log
 | File | Source | Notes |
 |---|---|---|
+| `vireon/*.csv` (31 files) + `vireon/README.md` | Atenos challenge, Vireon mock data ZIP (organisers' link in `resources/atenos-brief.md`), downloaded 2026-11-28 | Fictional case company, mock data except `fx_usd_eur_ecb.csv` (real ECB rates). Unmodified. `vireon/README.md` is the data dictionary from the ZIP |
