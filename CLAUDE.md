@@ -72,7 +72,8 @@ We are a two-person team in a two-day strategy hackathon. Our primary objective 
 | `drafts/` | Work in progress, one file per person per topic: `<initials>-<topic>.md` |
 | `outputs/` | Agreed, final deliverables for the submission |
 | `versions/` | Version log of every committed change (see rule 14) |
-| `agents/` | Self-improving agent loop on Maritime: Generator, Verifier, Coach (see `agents/README.md`) |
+| `agents/` | Six Maritime agents: the self-improving loop (Generator, Verifier, Coach) and the five-round Strategic Response Simulation (+ Responder, Updater, Comparison). See `agents/README.md` |
+| `simulation_rounds/` | Write-once records of each simulation, by id and round (see its README) |
 | `draft-results/` | The Verifier's verdicts (on branch `agent/verifier`, not `main`) |
 
 Each folder has a README with its own rules.

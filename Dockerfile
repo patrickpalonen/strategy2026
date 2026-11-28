@@ -1,4 +1,4 @@
-# Image for the three Maritime agents (gen-agent, ver-agent, coach-agent).
+# Image for all six Maritime agents (gen, ver, coach, res, updater, comp).
 # The same image runs every role; AGENT_ROLE (set per agent on Maritime) picks the job.
 # Only core/ and agents/ are copied in: no .env, data/, drafts or answer key ever enter the image.
 FROM python:3.15-slim

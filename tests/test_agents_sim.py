@@ -1,0 +1,196 @@
+"""Offline tests for the five-round SRS orchestrator (agents/sim.py) and its world state (core/srs_world.py).
+No network, no keys: every stage runs in-process with mock replies."""
+import json
+
+import pytest
+
+from agents import server, sim, srs
+from core import srs_world as sw
+
+ACTION = "Vireon introduces a 12% surcharge on US separator orders in response to increased import tariffs."
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    monkeypatch.setattr(sim, "SIM_DIR", tmp_path / "simulation_rounds")
+    monkeypatch.setattr(sim, "OUT_DIR", tmp_path / "outputs")
+    return tmp_path
+
+
+class Counting(sim.LocalMock):
+    """Local mock transport that counts calls, and can fail or alter a stage's reply."""
+
+    def __init__(self, fail_at=None, alter=None):
+        super().__init__()
+        self.calls, self.fail_at, self.alter = [], fail_at, alter
+
+    def run(self, stage, job):
+        self.calls.append((job["round"], stage))
+        if self.fail_at == (job["round"], stage):
+            raise sim.SimError("simulated outage")
+        res = super().run(stage, job)
+        if self.alter:
+            self.alter(stage, job, res["output"])
+        return res
+
+
+def new_sim():
+    sim.start(ACTION, mock=True)
+    return sorted(p.name for p in sim.SIM_DIR.iterdir())[-1]
+
+
+def full_run(sid, t=None):
+    for n in range(1, 6):
+        assert "complete" in sim.run_round(sid, transport=t)
+        sim.approve(sid)
+
+
+def final(sid, n):
+    return sim.read(sim.rdir(sid, n) / "final_world_state.json")
+
+
+def test_full_simulation_and_feedback_loop(env):
+    sid = new_sim()
+    full_run(sid)
+    assert "Deliverables" in sim.compare(sid)
+    # Each round starts from the previous round's accepted world, and tests the approved coach response.
+    for n in range(2, 6):
+        start, prev = sim.read(sim.rdir(sid, n) / "initial_world_state.json"), final(sid, n - 1)
+        assert start["params"] == prev["params"] and start["ledger"] == prev["ledger"] and start["round"] == n
+        coach = sim.read(sim.rdir(sid, n - 1) / "coach_assessment.json")["output"]
+        assert sim.read(sim.rdir(sid, n) / "action.json")["text"] == coach["refined_response"]["action"]
+    # Every change applied exactly once over the whole trajectory.
+    ledger = final(sid, 5)["ledger"]
+    assert len(ledger) == len(set(ledger))
+    # Per-round changes reconcile with initial -> final.
+    q = json.loads((sim.OUT_DIR / sid / "quantitative_results.json").read_text(encoding="utf-8"))
+    assert all(m["reconciles"] for m in q["metrics"])
+    assert {p.name for p in (sim.OUT_DIR / sid).iterdir()} >= {
+        "executive_summary.md", "strategic_recommendations.md", "simulation_comparison.md", "action_plan.md",
+        "contingencies_and_risks.md", "monitoring_signals.md", "quantitative_results.json"}
+
+
+def test_pending_consequences_survive_and_apply_once(env):
+    sid = new_sim()
+    sim.run_round(sid)
+    pend = final(sid, 1)["pending"]
+    assert pend and pend[0]["effective_round"] == 2  # Tallgrass's move lands next round
+    sim.approve(sid)
+    sim.run_round(sid)
+    upd = sim.read(sim.rdir(sid, 2) / "world_state_update.json")["transition"]
+    assert [x["id"] for x in upd["applied"] if x.get("matured")] == [pend[0]["id"]]
+    assert pend[0]["id"] not in [p["id"] for p in final(sid, 2)["pending"]]
+
+
+def test_proposed_response_is_not_realised_until_next_round(env):
+    sid = new_sim()
+    sim.run_round(sid)
+    w1 = final(sid, 1)
+    coach = sim.read(sim.rdir(sid, 1) / "coach_assessment.json")["output"]
+    assert coach["refined_response"]["param_shifts"]["sep_surcharge_pct"] != [0, 0, 0]
+    assert w1["params"]["base"]["sep_surcharge_pct"] == 12  # the round-1 action only, not the coach's proposal
+    sim.approve(sid)
+    sim.run_round(sid)
+    assert final(sid, 2)["params"]["base"]["sep_surcharge_pct"] == 9  # applied once, in round 2
+
+
+def test_earlier_change_alters_later_trajectory(env):
+    base_sid = new_sim()
+    sim.run_round(base_sid), sim.approve(base_sid), sim.run_round(base_sid)
+
+    def milder(stage, job, out):  # round 1: the action is a 4% surcharge instead of 12%
+        if stage == "updater" and job["round"] == 1:
+            out["action_effects"][0]["shift"] = [4, 4, 4]
+
+    alt_sid = new_sim()
+    t = Counting(alter=milder)
+    sim.run_round(alt_sid, transport=t), sim.approve(alt_sid), sim.run_round(alt_sid, transport=t)
+    a1 = sim.read(sim.rdir(base_sid, 2) / "action.json")["text"]
+    b1 = sim.read(sim.rdir(alt_sid, 2) / "action.json")["text"]
+    assert a1 != b1  # a different round-1 world leads to a different company response
+    assert final(base_sid, 2)["metrics"] != final(alt_sid, 2)["metrics"]
+
+
+def test_approval_gate_and_no_duplicate_rounds(env):
+    sid = new_sim()
+    sim.run_round(sid)
+    with pytest.raises(sim.SimError, match="approval"):
+        sim.run_round(sid)
+    with pytest.raises(sim.SimError, match="overwrite"):
+        sim.write_new(sim.rdir(sid, 1) / "final_world_state.json", {})
+    with pytest.raises(sim.SimError, match="five accepted rounds"):
+        sim.compare(sid)
+
+
+def test_human_modification_is_recorded_and_requantified(env):
+    sid = new_sim()
+    sim.run_round(sid)
+    sim.approve(sid, action="Keep the surcharge but cap it at 8% for utilities", note="CFO view")
+    ev = sim.decisions(sid)[-1]
+    assert ev["modified"] and ev["action"]["param_shifts"] == {} and ev["action"]["original"]
+    sim.run_round(sid)
+    assert sim.read(sim.rdir(sid, 2) / "action.json")["text"].startswith("Keep the surcharge")
+
+
+def test_resume_after_interruption_does_not_repeat_stages(env):
+    sid = new_sim()
+    out = sim.run_round(sid, transport=Counting(fail_at=(1, "gen")))
+    assert "INTERRUPTED" in out
+    t = Counting()
+    assert "complete" in sim.run_round(sid, transport=t)
+    assert t.calls == [(1, "gen"), (1, "ver"), (1, "coach")]
+
+
+def test_verifier_fail_gets_one_correction_then_pauses(env):
+    def fail(stage, job, out):
+        if stage == "ver":
+            out.update(verdict="FAIL", findings=[{"agent": "updater", "severity": "major", "issue": "double counted"}])
+
+    sid = new_sim()
+    t = Counting(alter=fail)
+    out = sim.run_round(sid, transport=t)
+    assert "PAUSED" in out and sim.read(sim.sim_path(sid) / "manifest.json")["status"] == "needs_human"
+    assert t.calls == [(1, s) for s in ("res", "updater", "gen", "ver", "updater", "gen", "ver")]
+    assert not (sim.rdir(sid, 1) / "final_world_state.json").exists()  # nothing invalid propagates
+    with pytest.raises(sim.SimError, match="accept-failed"):
+        sim.run_round(sid)
+    assert "complete" in sim.run_round(sid, accept_failed=True, transport=Counting())
+    assert sim.decisions(sid)[-1]["type"] == "accept_failed_verification"
+
+
+def test_transition_rejects_double_counting_and_foreign_levers():
+    w = sw.initial_world("srs-1")
+    res = {"reactions": [{"id": "R1-1", "actor": "tallgrass"}]}
+    upd = {"changes": [
+        {"id": "C1", "source": "R1-1", "param": "us_share_gain_pts", "shift": [-0.1, -0.1, -0.1]},
+        {"id": "C2", "source": "R1-1", "param": "us_share_gain_pts", "shift": [-0.1, -0.1, -0.1]},  # same pair
+        {"id": "C3", "source": "R1-1", "param": "us_duty_rate_pct", "shift": [1, 1, 1]},  # not Tallgrass's lever
+        {"id": "C4", "source": "ACT-1", "param": "sep_surcharge_pct", "shift": [5, 5, 5]},  # action effect in changes
+    ]}
+    new, tr = sw.apply_transition(w, {"text": "x", "param_shifts": {"sep_surcharge_pct": [12, 12, 12]}}, res, upd)
+    assert [x["id"] for x in tr["rejected"]] == ["C2", "C3", "C4"]
+    assert new["params"]["base"]["sep_surcharge_pct"] == 12
+    # Re-applying the same proposal to the new world changes nothing: the ids are in the ledger.
+    w2 = sw.advance(new)
+    w2["round"] = 2
+    _, tr2 = sw.apply_transition(w2, {"text": "y", "param_shifts": {}}, res, {"changes": upd["changes"][:1]})
+    assert tr2["rejected"][0]["reason"].startswith("missing id, or already applied")
+
+
+def test_validate_stamps_and_rejects_wrong_ids():
+    out = {"reactions": [{"id": "R1-1"}]}
+    assert sw.validate("res", out, "srs-1", 1) is None and out["simulation_id"] == "srs-1"
+    assert "expected" in sw.validate("res", {"simulation_id": "srs-2", "reactions": [{"id": "a"}]}, "srs-1", 1)
+    assert "unique id" in sw.validate("res", {"reactions": [{"id": "a"}, {"id": "a"}]}, "srs-1", 1)
+
+
+def test_server_routes_srs_jobs(monkeypatch, tmp_path):
+    monkeypatch.setattr(server.c, "ROLE", "responder")
+    monkeypatch.setattr(server.c, "DATA_DIR", tmp_path)
+    assert "SRS unknown" in server.handle_message("srs-status abc-1")  # not the cycle 'status' path
+    assert "SRS jobs only" in server.handle_message("run one cycle")
+    assert "bad job id" in server.handle_message("srs ../etc")
+    _, out, _ = srs.job_paths("abc-1")
+    out.parent.mkdir(parents=True)
+    out.write_text("{}")
+    assert "SRS done" in server.handle_message("srs abc-1")  # an existing output is never paid for twice

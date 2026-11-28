@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.31: Current
+## 1.32: Current
+- **Patch notes:** a six-agent, five-round Strategic Response Simulation with one authoritative world state.
+  - `agents/sim.py`: the orchestrator. `start` / `run` (one round: RES → UPDATER → Python transition → GEN → VER → one bounded correction → COACH → save) / `approve` / `stop` / `compare` / `status`. There is a human approval gate after every round and before COMP. Every stage is checkpointed, records are write-once, and decisions go to `decisions.jsonl`.
+  - `core/srs_world.py`: `W(r+1) = T(W(r), A(r), R(r))` on the existing engine. Agents only propose changes. Python validates them (actor levers, unique ids, one change per source and parameter, action effects applied once), caps them, defers delayed effects to `pending` and recomputes every metric. It also produces `quantitative_results.json`, which reconciles initial to final.
+  - `agents/srs.py` + `agents/srs_instructions/`: the stage jobs that run on each VM (`srs <job_id>` / `srs-status <job_id>` in `agents/server.py`). There are three new roles: `responder`, `updater` and `comparison`. gen, ver and coach keep their existing loop and instructions; VER also keeps its answer key, cited by number only.
+  - `simulation_rounds/` (record layout), `.claude/skills/srs-simulation/` (`agent: "<action>"`), and updates to the docs in `agents/README.md` and `CLAUDE.md`.
+- **Method:** reused `core/engine.py`, `srs_config.json`, `simulation.apply_shifts`/tripwires, and the agents' budget and LLM helpers. Agents talk over Maritime files and chat; GitHub holds only the record. GEN gets compact inputs, so its existing $0.45 job cap still fits.
+- **Review / steps:** offline `pytest`: 99 passed, including 11 new tests in `tests/test_agents_sim.py`. They cover a full 5-round + COMP run, inheritance between rounds, pending effects that apply once, proposals that aren't realised early, a changed round 1 that changes round 2, the approval gate, no overwrite, resume without repeated stages, VER FAIL → one correction → pause, and double-counting rejection. No paid calls.
+
+## 1.31: 2026-11-28 17:25 +0000 · `6161c15`
 - **Patch notes:** CoachAgent promotes the generator prompt to version 6 (cycle `20261128T171854Z`, draft `drafts/agent-20261128T171854Z.md`). Changes: Tightened: shortened the job line and trimmed wording in rules 1-4, 6 and 7 without dropping any requirement or reason.; Tightened: merged rule 5's two sentences on internal actors into one and shortened its reason.; Tightened: compressed rule 8 into a single list of anchoring steps and shortened rule 11's reason.; Tightened rules 9 and 10 (rule 10 is the ending list) by cutting filler words.; Added to rule 5: flag any actor whose pay depends on which option wins (conflict of interest).; Added rule 12: when a key uncertainty may resolve within the horizon, test a staged alternative with a dated, observable release trigger that has a stated basis.; Added rule 13: rank on what differs. Name outcomes common to all options, and score the fixed variant of any option that fails on a fixable flaw.
 - **Method:** Automated by coach-agent from a Verifier-APPROVED draft (11 of 15 criteria passed in all 3 runs (needs 10)).
 - **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `f2e03d3`.
