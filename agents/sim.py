@@ -252,30 +252,36 @@ def payload(stage: str, cfg: dict, n: int, action: dict, start: dict, saved: dic
     return p
 
 
-def job_chars(job: dict) -> int:
-    """Roughly what the VM will send: instructions + payload + corrections + output format."""
-    return (len(srs.instructions(job["stage"])) + len(json.dumps(job["payload"], indent=1, ensure_ascii=False))
-            + len(json.dumps(job.get("corrections"), indent=1)) + len(srs.FORMATS[job["stage"]]) + 600)
+STANDARDS_MARGIN = 3000  # ver-agent adds its answer key on the VM; the orchestrator never sees it
+
+
+def job_cost(job: dict, payload: dict, compact_json: bool) -> float:
+    """The same worst-case estimate the VM checks before its call (agents/common.Budget.estimate)."""
+    chars = len(c.compact_text(srs.instructions(job["stage"]))) + len(c.compact_text(srs.build_prompt(job, payload, compact_json)))
+    chars += STANDARDS_MARGIN if job["stage"] == "ver" else 0
+    return (chars / 3 * PRICE_IN + MAX_TOKENS[job["stage"]] * PRICE_OUT) / 1e6
 
 
 def fit(job: dict):
-    """Keep a job under its VM's cycle cap (checked there before the call, at a worst-case estimate).
-    Trims the oldest history detail first, then the case fact sheet; refuses before uploading if it still won't fit."""
-    stage, p = job["stage"], job["payload"]
-
-    def cost():
-        return (job_chars(job) / 3 * PRICE_IN + MAX_TOKENS[stage] * PRICE_OUT) / 1e6
-
-    limit = CYCLE_CAP[stage] - 0.002
-    for row in p.get("history", []):
-        if cost() <= limit:
+    """The general compaction rule, applied before upload: the first variant that fits the VM's per-call cap is
+    sent (original, lossless JSON compaction, then srs.compact_levels, which keeps pivotal data). The VM applies
+    the same rule again, so a job is never refused for size if any compaction fits."""
+    cap = CYCLE_CAP[job["stage"]] - 0.002
+    if job_cost(job, job["payload"], False) <= cap:
+        job["input_compaction"] = []
+        return
+    steps = ["JSON whitespace removed"]
+    if job_cost(job, job["payload"], True) <= cap:
+        job["input_compaction"] = steps
+        return
+    for name, p in srs.compact_levels(job["payload"]):
+        steps.append(name)
+        if job_cost(job, p, True) <= cap:
+            job["payload"], job["input_compaction"] = p, steps
+            log(f"{job['stage']}: input compacted to fit ${CYCLE_CAP[job['stage']]:.2f}: {'; '.join(steps)}")
             return
-        for k in ("reactions", "applied", "deferred", "metric_changes"):
-            row.pop(k, None)
-    if cost() > limit and "case_context" in p:
-        p["case_context"] = "(omitted to fit the budget; cite the files named in earlier rounds)"
-    if cost() > limit:
-        raise SimError(f"{stage} input too large for its ${CYCLE_CAP[stage]:.2f} job cap (~${cost():.3f}); nothing was sent")
+    raise SimError(f"{job['stage']} input exceeds its ${CYCLE_CAP[job['stage']]:.2f} cap even after every compaction step "
+                   f"(~${job_cost(job, p, True):.3f}); nothing was sent")
 
 
 def estimate(stage: str, chars: int) -> float:
@@ -330,7 +336,8 @@ def _stage(t, cfg, n, stage, action, start_w, saved, provisional, m, attempt=1, 
     if problem:
         raise SimError(f"Round {n} {stage} output rejected: {problem}")
     m["cost_usd"] = round(m["cost_usd"] + float(res.get("cost_usd", 0)), 4)
-    meta = {k: res.get(k) for k in ("job_id", "model", "effort", "max_tokens", "cost_usd", "mock")}
+    meta = {k: res.get(k) for k in ("job_id", "model", "effort", "max_tokens", "cost_usd", "mock", "input_compaction")}
+    meta["orchestrator_compaction"] = job.get("input_compaction", [])
     return out, meta
 
 
@@ -573,6 +580,7 @@ def compare(sim_id: str, transport=None) -> str:
                        "initial_world": sw.brief(init), "rounds": rounds, "decisions": decisions(sim_id),
                        "quantitative_results": quant, "final_world": sw.brief(finals[-1]),
                        "pending_beyond_horizon": finals[-1]["pending"]}}
+    fit(job)
     log("COMP-AGENT: final comparison")
     res = t.run("comp", job)
     out = res["output"]

@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.40: Current
+## 1.41: Current
+- **Patch notes:** a general rule for all six agents: when a call's input would exceed a cost limit, the agent compacts the input step by step and calls as soon as it fits, instead of stopping.
+  - `agents/common.py`: `fit_prompt()` runs inside every `ask_json` (the loop's gen, ver and coach cycles too). Steps: the original, then lossless whitespace compaction, then the caller's own steps. The output token cap and every budget stay unchanged.
+  - `agents/srs.py`: `compact_levels()` gives simulation stages pivotal-data-safe steps: older history → all history to pivotal fields; world values only; secondary case sections dropped; long free text shortened. The action, objective, constraints, ids, numbers, parameters, metrics, pending consequences, decisions and the verifier's open conditions are never cut. The steps used are recorded in `meta.input_compaction`.
+  - `agents/sim.py`: the orchestrator's `fit()` uses the same steps before upload and the VM's own estimate, so a job is refused only when no compaction fits (nothing is spent). COMP-AGENT is now covered too.
+- **Method:** replayed the paid run's round 5 inputs: only GEN needed compaction ($0.451 → $0.446 of $0.45), by dropping older history detail.
+- **Review / steps:** offline `pytest`: 105 passed, with new tests for least-harmful-first compaction that keeps pivotal data, refusal only when nothing fits, and the agent-level whitespace step. VMs redeployed.
+
+## 1.40: 2026-11-28 23:03 +0200 · `fa283e3`
 - **Patch notes:** two commands to run the Strategic Response Simulation:
   - **`agent-run "<strategic action>"`**: no gates. Rounds 1-5 and COMP-AGENT run back to back under one standing approval (`python -m agents.sim auto "<action>"`). Every gate is still written to `decisions.jsonl` with `approved_by: "agent-run (standing approval)"`. It stops for a person only when the verifier fails a round after its one correction (PAUSED), a stage can't finish (INTERRUPTED), or whole-simulation spend reaches the cap (`--max-cost`, default $15; typical full run ≈ $5). `python -m agents.sim auto <sim_id>` resumes; a resume never skips a pending human decision.
   - **`agent-run permissions "<strategic action>"`**: gated, as before. It stops after every round for approval (approve, modify, assumptions, more verification or stop) and asks again before COMP-AGENT. `agent: "<action>"` still works as its old name.

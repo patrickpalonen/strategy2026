@@ -196,15 +196,43 @@ def test_server_routes_srs_jobs(monkeypatch, tmp_path):
     assert "SRS done" in server.handle_message("srs abc-1")  # an existing output is never paid for twice
 
 
-def test_fit_trims_then_refuses_oversized_jobs():
-    hist = [{"round": 1, "action": "a", "reactions": ["x" * 4000], "applied": [], "deferred": [], "metric_changes": []}]
-    job = {"stage": "gen", "corrections": None,
-           "payload": {"history": hist, "case_context": "c" * 6000, "world": {}, "blob": "b" * 25000}}
-    sim.fit(job)  # fits after dropping the history detail
-    assert "reactions" not in job["payload"]["history"][0] and len(job["payload"]["case_context"]) == 6000
-    job["payload"]["blob"] = "b" * 60000
-    with pytest.raises(sim.SimError, match="nothing was sent"):
+def _job(stage, payload):
+    return {"job_id": "x", "simulation_id": "srs-1", "round": 3, "stage": stage, "corrections": None, "payload": payload}
+
+
+def test_fit_compacts_least_harmful_first_and_keeps_pivotal_data():
+    hist = [{"round": n, "action": f"action {n}", "verdict": "PASS", "next_action": "a",
+             "open_verifier_conditions": [f"condition {n}"], "reactions": ["x" * 3000]} for n in (1, 2)]
+    payload = {"objective": "o" * 50, "action": {"text": "A" * 900}, "history": hist,
+               "case_context": "## Open decisions\nkeep\n## Recent events\n" + "e" * 4000, "blob": "b" * 22000}
+    job = _job("gen", payload)
+    sim.fit(job)
+    p, steps = job["payload"], job["input_compaction"]
+    assert steps[0] == "JSON whitespace removed" and len(steps) >= 2
+    assert sim.job_cost(job, p, True) <= sim.CYCLE_CAP["gen"]
+    # pivotal data survives every step
+    assert p["action"]["text"] == "A" * 900 and [r["open_verifier_conditions"] for r in p["history"]] == [["condition 1"], ["condition 2"]]
+    assert "reactions" not in p["history"][0]  # older detail goes first
+
+
+def test_fit_refuses_only_when_nothing_fits():
+    job = _job("gen", {"action": {"text": "A" * 60000}})  # pivotal and too big: never cut, so refuse
+    with pytest.raises(sim.SimError, match="even after every compaction step"):
         sim.fit(job)
+
+
+def test_agent_llm_call_compacts_instead_of_stopping(monkeypatch, tmp_path):
+    from agents import common as c
+    monkeypatch.setattr(c, "MOCK", True)
+    monkeypatch.setattr(c, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(c, "MAX_TOKENS", 1000)
+    monkeypatch.setattr(c, "CYCLE_BUDGET_USD", (30000 / 3 * c.PRICE_IN + 1000 * c.PRICE_OUT) / 1e6)
+    b = c.Budget("generator")
+    big = json.dumps({"k": ["v" * 50] * 400}, indent=40)  # ~38k chars; ~22k without indentation
+    assert c.ask_json(b, "sys", big, {"ok": 1}) == {"ok": 1}
+    assert c.last_compaction == ["whitespace"]
+    with pytest.raises(c.BudgetExceeded, match="after every compaction step"):
+        c.ask_json(b, "sys", "z" * 40000, {"ok": 1})
 
 
 def test_agent_run_completes_all_rounds_and_comp_without_gates(env):

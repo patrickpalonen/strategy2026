@@ -39,6 +39,20 @@ After a merge, the next generator cycle uses the new prompt.
   - The verifier and coach spend nothing when there's no new draft or nothing approved.
 - `AGENT_MAX_TOKENS` covers reasoning plus the answer. Reasoning tokens are billed as output.
 
+## General rule: compact the input instead of stopping
+If a call's input would break a cost limit, the agent compacts the input step by step and makes the call as soon as
+it fits (`fit_prompt` in [common.py](common.py), used by every agent's LLM call). It never lowers the output token cap
+and never raises a limit; the limits stay exactly as set.
+1. Whitespace compaction: indentation, trailing spaces and blank lines (lossless; JSON stays valid).
+2. Simulation stages only ([srs.py](srs.py) `compact_levels`, also applied by the orchestrator before upload):
+   older history to pivotal fields → all history to pivotal fields → world values only (labels and event log go;
+   changes are in the transition) → secondary case sections (recent events, instrument readings, spearhead proposal)
+   → free text over 400, then 200 characters shortened.
+3. Never cut: the action, objective, constraints, ids, numbers, parameters, metrics, pending consequences,
+   decisions and the verifier's open conditions.
+4. Only if even the most compact input won't fit does the call stop (BudgetExceeded, nothing spent). The steps
+   used are recorded in each stage's `meta.input_compaction`.
+
 ## Avoiding false positives
 - The Verifier fails closed: no answer key, or no numbered criteria, means no verdict.
 - An answer is approved only if every criterion passes in all `VERIFIER_RUNS` (default 3) independent runs, each covering every criterion once with evidence.

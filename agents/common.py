@@ -109,16 +109,60 @@ class Budget:
         self._save()
 
 
+def compact_text(text: str) -> str:
+    """Lossless for meaning: drops indentation, trailing spaces and extra blank lines (JSON stays valid)."""
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n[ \t]+", "\n", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+last_compaction: list[str] = []  # which compaction steps the last ask_json needed (for the record)
+
+
+def fit_prompt(budget: Budget, system: str, prompt: str, shrink=None) -> tuple[str, str, float]:
+    """GENERAL RULE for every agent: if a call's input would break a cost limit, compact the input step by step,
+    most harmless first, and call as soon as it fits. Never cuts the output token cap, never raises a limit.
+
+    Steps: 1) the original; 2) whitespace compaction (lossless); 3) `shrink()` variants, if the caller gives them:
+    an iterable of (step name, prompt) ordered from least to most compact, each keeping the pivotal data.
+    Returns (system, prompt, estimate). Raises BudgetExceeded only if even the most compact input won't fit.
+    """
+    global last_compaction
+    floor = Budget.estimate(0, MAX_TOKENS)
+    remaining = min(CYCLE_BUDGET_USD - budget.spent, DAILY_BUDGET_USD - budget.state["spent"])
+    if floor > remaining:  # the output cap alone doesn't fit: no compaction can help
+        budget.check(floor)
+    tried, last_error = [], None
+
+    def variants():
+        yield "original", system, prompt
+        yield "whitespace", compact_text(system), compact_text(prompt)
+        for name, p in (shrink() if shrink else ()):
+            yield name, compact_text(system), compact_text(p)
+
+    for name, sys_text, p in variants():
+        tried.append(name)
+        est = Budget.estimate(len(sys_text) + len(p), MAX_TOKENS)
+        try:
+            budget.check(est)
+        except BudgetExceeded as e:
+            last_error = e
+            continue
+        last_compaction = tried[1:]  # empty when the original fitted
+        return sys_text, p, est
+    raise BudgetExceeded(f"{last_error} Input is still too large after every compaction step ({', '.join(tried[1:])}).")
+
+
 def ask_json(budget: Budget, system: str, prompt: str, mock_reply: dict,
-             model: str | None = None, effort: str | None = None) -> dict:
+             model: str | None = None, effort: str | None = None, shrink=None) -> dict:
     """One budgeted LLM call that must return a JSON object. In mock mode returns mock_reply for free.
 
+    The input is compacted until it fits the cost limits (fit_prompt), so an oversized input doesn't stop the agent.
     Sends reasoning.effort (AGENT_REASONING_EFFORT, or `effort`) and no temperature: Claude Opus 5.5
     doesn't support temperature, so it is omitted rather than relying on OpenRouter to drop it.
     """
     chosen_effort = reasoning_effort(effort)  # validate even in mock mode, so bad settings show up early
-    est = Budget.estimate(len(system) + len(prompt), MAX_TOKENS)
-    budget.check(est)
+    system, prompt, est = fit_prompt(budget, system, prompt, shrink)
     if MOCK:
         budget.record(0.0)
         return json.loads(json.dumps(mock_reply))  # deep copy
