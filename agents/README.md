@@ -6,7 +6,7 @@ Three agents, each on its own Maritime VM, built from the same image ([Dockerfil
 | Agent | Reads | Writes (own branch only) |
 |---|---|---|
 | `gen-agent` (generator) | `agents/generator/prompt.md` + `task.md` on `main` | `drafts/agent-<cycle>.md` → `agent/generator` |
-| `ver-agent` (verifier) | newest draft + `/data/answer_key.md` (its VM only, never in git) | `draft-results/draft-results.md` → `agent/verifier` |
+| `ver-agent` (verifier) | newest draft + `/data/answer_key.md` (its VM only, never in git). Approves when the key's "Approval rule" threshold is met | `draft-results/draft-results.md` → `agent/verifier` |
 | `coach-agent` (coach) | the verifier result + the exact draft it judged | new prompt + `versions/README.md` entry → `agent/coach-<cycle>` + a **pull request** |
 
 **A human merging the pull request is the promotion and the permission to commit.**
@@ -21,9 +21,9 @@ After a merge, the next generator cycle uses the new prompt.
 
 | Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
 |---|---|---|---|
-| gen-agent | 8000 | 0.25 | 3 |
-| ver-agent | 7000 | 0.60 | 3 |
-| coach-agent | 8000 | 0.25 | 2 |
+| gen-agent | 8000 | 0.30 | 3 |
+| ver-agent | 7000 | 0.75 | 3 |
+| coach-agent | 8000 | 0.30 | 2 |
 
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.

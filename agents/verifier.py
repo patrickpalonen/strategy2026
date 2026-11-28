@@ -150,7 +150,7 @@ def run_cycle() -> str:
 
     status = "APPROVED" if approved else "REJECTED"
     result = {"status": status, "cycle": cycle, "draft_path": draft_path, "draft_commit": draft_commit,
-              "runs": RUNS, "criteria": rows, "problems": problems, "eevo": eevo_scores,
+              "runs": RUNS, "passed": passed, "judged": len(criteria), "min_pass": min_pass, "criteria": rows, "problems": problems, "eevo": eevo_scores,
               "cost_usd": round(budget.spent, 4)}
     table = "\n".join(f"| {r['id']} | {r['criterion']} | {r['passes']}/{r['runs']} | "
                       f"{(r['evidence'] or r['fail_note']).replace('|', '/')[:160]} |" for r in rows)

@@ -50,6 +50,9 @@ def run_cycle() -> str:
     current = c.read_file(base, c.PROMPT_PATH) or ""
     m = re.search(r"^Version:\s*(\d+)", current, re.M)
     version = int(m.group(1)) if m else 1
+    tally = (f"{result['passed']} of {result['judged']} criteria passed in all {result['runs']} runs "
+             f"(needs {result['min_pass']})" if "min_pass" in result
+             else f"every criterion passed in all {result['runs']} runs")
     evidence = "\n".join(f"- Criterion {r['id']} ({r['criterion']}): {r['evidence']}" for r in result["criteria"] if r["evidence"])
 
     mock = {"new_prompt": current.split("\n", 1)[-1].strip() + f"\n\n- Mock lesson from cycle {cycle}.",
@@ -88,7 +91,7 @@ def run_cycle() -> str:
              f"(cycle `{cycle}`, draft `{result['draft_path']}`). Changes: "
              + "; ".join(changes or ["see diff"]) + "\n"
              f"- **Method:** Automated by coach-agent from a Verifier-APPROVED draft "
-             f"(all {result['runs']} runs passed every answer-key criterion).\n"
+             f"({tally}).\n"
              f"- **Review / steps:** Pull request reviewed and merged by a human. "
              f"Verifier result commit `{result['draft_commit'][:7]}`.\n\n")
     readme = readme.replace("---\n\n", "---\n\n" + entry, 1)
@@ -98,7 +101,7 @@ def run_cycle() -> str:
     sha = c.commit_and_push(branch, [c.PROMPT_PATH, "versions/README.md"], title)
     body = (f"**Promotion request from coach-agent.** Merging this promotes the generator prompt.\n\n"
             f"- Approved draft: `{result['draft_path']}` (commit `{result['draft_commit'][:7]}`)\n"
-            f"- Verifier: APPROVED, every criterion passed in all {result['runs']} runs\n"
+            f"- Verifier: APPROVED, {tally}\n"
             f"- Rationale: {proposal.get('rationale', '')}\n\n"
             "Changes:\n" + "\n".join(f"- {x}" for x in changes) +
             "\n\nOnly `agents/generator/prompt.md` and `versions/README.md` change. Review the diff before merging.")

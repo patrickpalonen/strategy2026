@@ -10,7 +10,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.15: Current
+## 1.16: Current
+- **Patch notes:** The generator agent now works on the Atenos/Vireon challenge, not the pre-challenge placeholder.
+  - `agents/generator/task.md`: the Strategic Response Simulation task. It has the same move, alternatives A/B/C, actors and 3 rounds as `data/vireon/srs_config.json`, the reference figures for the US separator book, the starting state, output rules (FACT/CALC/ASSUMPTION/SIMULATED tags, break-evens, limitations, a length cap) and the case fact sheet. The figures, starting state and fact sheet are generated from `core/vireon.py` (`initial_state()` and `fact_sheet()`).
+  - `agents/generator/prompt.md`: Version 2, with 8 rules (each with its reason) matched to the verifier's 15 criteria.
+  - `agents/generator.py`: new draft format (move, baseline, alternatives, rounds per alternative, comparison, sensitivities, recommendation, signals, limitations) and a readable markdown renderer. The verifier still reads the JSON block.
+  - `agents/common.py`: `valid_idea()` checks the new shape: at least 2 alternatives and 2 rounds, plus a comparison, sensitivities and limitations. Old drafts that are just a list of rules fail it.
+  - Cycle budgets on the Maritime VMs (`CYCLE_BUDGET_USD`): gen-agent $0.25 → $0.30, ver-agent $0.60 → $0.75, coach-agent $0.25 → $0.30. The `agents/README.md` table is updated to match.
+  - `agents/verifier.py` and `agents/coach.py`: the result records how many criteria passed, and the Coach's pull request and version-log text now say "N of 15 passed (needs 10)" instead of "every criterion passed".
+- **Method:** Reused `core/vireon.py` and `srs_config.json` so the agent and the SRS app test the same move. No new dependencies.
+- **Review / steps:** Offline `pytest`: 64 passed. The full mock cycle runs through to a promotion request, and a new test checks that old drafts that are just a list of rules are rejected. Worst-case budget estimates: generator $0.22 per cycle against a $0.25 cap; verifier $0.22 per run against $0.75 for 3 runs. New env values confirmed with `maritime env list`. No paid calls.
+
+## 1.15: 2026-11-28 11:56 +0200 · `b3238ae`
 - **Patch notes:** Verifier approval threshold. The answer key can now contain one "Approval rule" line ("N. Approval rule: ... at least K of ..."). With that line, a draft is approved when at least K of the judged criteria pass, instead of all of them. A criterion still counts as passed only when it passes in every run. The verifier code computes the rule; the model never judges it. The rule shows up as its own row in the result table. Early stopping now halts once fewer than K criteria can still pass. Without the line, every criterion must pass, as before. The Coach now quotes only the criteria that passed. The answer key on ver-agent (outside git) now has 15 verification criteria plus rule 16: approval needs at least 10 of criteria 1–15.
 - **Method:** `split_approval_rule()` added to `agents/verifier.py`; small filter in `agents/coach.py`; 3 tests added to `tests/test_agents.py`. No new dependencies.
 - **Review / steps:** offline `pytest`: 63 passed. Parsed the real answer key: 15 judged criteria, threshold 10, rule id 16. No paid calls.

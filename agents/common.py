@@ -210,13 +210,24 @@ def load_instructions(name: str) -> str:
 
 
 def valid_idea(idea) -> str | None:
-    """Returns a reason if the idea doesn't match the required shape, else None."""
-    if not isinstance(idea, dict) or not str(idea.get("title", "")).strip():
-        return "missing title"
-    rules = idea.get("rules")
-    if not isinstance(rules, list) or not rules:
-        return "missing rules"
-    for i, r in enumerate(rules, 1):
-        if not isinstance(r, dict) or not all(str(r.get(k, "")).strip() for k in ("rule", "reason", "job")):
-            return f"rule {i} needs a non-empty rule, reason and job"
+    """Returns a reason if the simulation draft doesn't match the required shape, else None."""
+    if not isinstance(idea, dict):
+        return "not a JSON object"
+    for k in ("title", "move", "recommendation"):
+        if not str(idea.get(k, "")).strip():
+            return f"missing {k}"
+    for k in ("alternatives", "rounds", "comparison", "sensitivities", "limitations"):
+        if not isinstance(idea.get(k), list) or not idea[k]:
+            return f"missing {k}"
+    for k in ("alternatives", "rounds", "comparison", "sensitivities", "baseline"):
+        if not all(isinstance(x, dict) for x in idea.get(k) or []):
+            return f"every entry in {k} must be an object"
+    if len(idea["alternatives"]) < 2 or not all(isinstance(a, dict) and a.get("id") for a in idea["alternatives"]):
+        return "needs at least 2 alternatives, each with an id"
+    if len(idea["rounds"]) < 2:
+        return "needs at least 2 rounds"
+    for r in idea["rounds"]:
+        b = r.get("by_alternative")
+        if not isinstance(b, list) or not b or not all(isinstance(x, dict) for x in b):
+            return f"round {r.get('round')} needs by_alternative objects"
     return None

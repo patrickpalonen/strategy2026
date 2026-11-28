@@ -68,14 +68,15 @@ def test_full_cycle_ends_in_promotion_request(origin, tmp_path, monkeypatch):
     assert "Promotion request saved" in out
     branch = f"agent/coach-{result['cycle']}"
     prompt = show(origin, branch, "agents/generator/prompt.md")
-    assert prompt.startswith("Version: 2")
+    v = int((REPO_ROOT / "agents/generator/prompt.md").read_text(encoding="utf-8").split()[1])
+    assert prompt.startswith(f"Version: {v + 1}")
     log = show(origin, branch, "versions/README.md")
     assert log.count(": Current") == 1  # exactly one Current entry, the new one
     changed = sh("git", "diff", "--name-only", "main", branch, cwd=origin).splitlines()
     assert sorted(changed) == ["agents/generator/prompt.md", "versions/README.md"]  # nothing else touched
     assert list((coach_data / "promotion-requests").glob("*.md"))
     assert "already exists" in coach.run_cycle()  # never opens the same request twice
-    assert show(origin, "main", "agents/generator/prompt.md").startswith("Version: 1")  # main untouched
+    assert show(origin, "main", "agents/generator/prompt.md").startswith(f"Version: {v}\n")  # main untouched
 
 
 def test_verifier_refuses_without_answer_key(origin, tmp_path, monkeypatch):
@@ -256,3 +257,11 @@ def test_approval_rule_rejects_below_threshold_and_stops_early(origin, tmp_path,
     _threshold_key(tmp_path, monkeypatch, 2)
     out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p2=False), _vote(), _vote()])
     assert out.startswith("REJECTED") and result["criteria"][0]["runs"] == 1  # stopped after run 1
+
+
+def test_shape_check_rejects_old_rule_list_drafts():
+    assert generator.MOCK_IDEA and common.valid_idea(generator.MOCK_IDEA) is None
+    old = {"title": "t", "rules": [{"rule": "r", "reason": "r", "job": "j"}]}
+    assert common.valid_idea(old) == "missing move"
+    one_round = {**generator.MOCK_IDEA, "rounds": generator.MOCK_IDEA["rounds"][:1]}
+    assert "2 rounds" in common.valid_idea(one_round)
