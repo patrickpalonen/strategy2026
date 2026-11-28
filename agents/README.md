@@ -30,7 +30,7 @@ After a merge, the next generator cycle uses the new prompt.
 
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.
-- `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24).
+- `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24; set to **60** on all six VMs, because every simulation stage job counts as one cycle and a full run takes 5-7 each from gen-agent and ver-agent). The counters reset at 00:00 UTC.
 - `AGENT_MAX_TOKENS` (default 1000) caps each reply.
 - `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted. All three VMs use OpenRouter's Opus 5.5 price: 4 / 20.
 - Create a file `/data/STOP` on a VM to halt it: `maritime files write <agent_id> ...` or `maritime exec`.

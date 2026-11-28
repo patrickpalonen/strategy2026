@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.47: Current
+## 1.50: Current
+- **Patch notes:** `MAX_CYCLES_PER_DAY` raised from 24 to **60** on all six agents. The agent-run `srs-20261128T233124Z` stopped in round 3 when gen-agent reached 24 calls for the day (13 loop cycles + 11 simulation jobs). The dollar limits are unchanged ($8 a day on gen, ver and coach; $5 on res, updater and comp), so spending stays capped; only the call count was limiting. `agents/README.md` is updated.
+- **Method:** `maritime env set <agent> MAX_CYCLES_PER_DAY=60 --no-secret`, then a redeploy of all six. Only the README and this log change in git. (Numbered 1.50 because 1.48-1.49 are on `b/insight-ui`, not merged yet; on merge they go below this entry.)
+- **Review / steps:** the new value was read back inside each running VM (`agents.common.MAX_CYCLES_PER_DAY`). No paid calls.
+
+## 1.47: 2026-11-29 00:20 +0200 · `5ad9b99`
 - **Patch notes:** Professional polish for the InsightLabs UI, plus an Opportunities tab.
   - **Vireon today orb:** a glossy ball with a reflection highlight, a breathing blue glow, a slow float and a light ring orbiting its edge. The 3-year value no longer wraps next to it.
   - **Surfaces:** a light hairline along the top edge of every card, KPI tile and move tile, plus soft depth shadows. On hover, cards lift with a blue edge and tile icons glow.
