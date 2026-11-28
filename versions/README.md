@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.05: Current
+## 1.06: Current
+- **Patch notes:** PM kit for the day of the challenge reveal (workspace files only, no code changes).
+  - `drafts/pp-coordination.md`: coordination board with the timeline and internal deadlines (EET), the default task split, a decision log (D1–D2) and a task board.
+  - `workflows/analyse-challenge.md`: 45-minute process to save the briefs, score the challenges on 5 criteria, pick one and log the decision.
+  - `templates/submission-checklist.md`: write-up fields from the platform's guide, final checks and a 5-minute demo script.
+- **Method:** Planned in the PM session (plan mode). The schedule, team, credit status and write-up guide were read from the prompthack MCP (read-only).
+- **Review / steps:** Offline `pytest` run; pre-commit hook ran; only workspace files and this log changed.
+
+## 1.05: 2026-11-27 23:23 +0200 · `7fba3e2`
 - **Patch notes:**
   - **README:** the project is now documented as cross-platform macOS + Windows.
     - Separate **macOS (Terminal)** and **Windows (PowerShell)** setup sections: install, venv, dependencies, git hook, `.env`, keys, connection check.
