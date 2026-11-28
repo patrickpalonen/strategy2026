@@ -84,7 +84,7 @@ def run_job(job: dict, check_role: bool = True) -> dict:
     if job.get("corrections"):
         prompt += "\n\nREQUIRED CORRECTIONS from the verifier (fix these, keep everything else):\n" + json.dumps(job["corrections"], indent=1)
     prompt += f"\n\nsimulation_id: {job['simulation_id']}, round: {job.get('round')}\nReturn JSON: {FORMATS[stage]}"
-    out = c.ask_json(budget, system=instructions(stage), prompt=prompt, mock_reply=MOCKS[stage](job))
+    out = c.ask_json(budget, system=instructions(stage), prompt=prompt, mock_reply=MOCKS[stage](job) if c.MOCK else {})
     return {"job_id": job["job_id"], "stage": stage, "output": out, "cost_usd": round(budget.spent, 4),
             "model": config.OPENROUTER_MODEL, "effort": c.reasoning_effort(), "max_tokens": c.MAX_TOKENS,
             "mock": c.MOCK}
@@ -132,7 +132,8 @@ def job_status(job_id: str, running: bool) -> str:
 # round produces a different later round (the feedback-loop tests rely on that).
 
 def _now(job, key):
-    return job["payload"]["world"]["parameters"][key]["now"]
+    w = job["payload"]["world"]
+    return w["parameters_now"][key] if "parameters_now" in w else w["parameters"][key]["now"]
 
 
 def _mock_res(job):

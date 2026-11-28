@@ -194,3 +194,14 @@ def test_server_routes_srs_jobs(monkeypatch, tmp_path):
     out.parent.mkdir(parents=True)
     out.write_text("{}")
     assert "SRS done" in server.handle_message("srs abc-1")  # an existing output is never paid for twice
+
+
+def test_fit_trims_then_refuses_oversized_jobs():
+    hist = [{"round": 1, "action": "a", "reactions": ["x" * 4000], "applied": [], "deferred": [], "metric_changes": []}]
+    job = {"stage": "gen", "corrections": None,
+           "payload": {"history": hist, "case_context": "c" * 6000, "world": {}, "blob": "b" * 25000}}
+    sim.fit(job)  # fits after dropping the history detail
+    assert "reactions" not in job["payload"]["history"][0] and len(job["payload"]["case_context"]) == 6000
+    job["payload"]["blob"] = "b" * 60000
+    with pytest.raises(sim.SimError, match="nothing was sent"):
+        sim.fit(job)

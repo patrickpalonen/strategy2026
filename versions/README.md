@@ -10,7 +10,14 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.33: Current
+## 1.34: Current
+- **Patch notes:** fixes for two stops in round 2 of `srs-20261128T185910Z`. Neither cost anything; both were refused before the LLM call.
+  - gen-agent's input (37.8k characters) hit its $0.45 job cap. GEN now gets a compact world view (`srs_world.brief(compact=True)`). A new `fit()` in `agents/sim.py` trims old history detail, then the fact sheet, to keep any job under its VM's cap, and refuses before uploading if it still won't fit. The caps are unchanged.
+  - `agents/srs.py` built the mock reply even in real mode, so a mock-helper error could stop a paid job. Mocks are now built only in mock mode.
+- **Method:** measured the round 2 GEN input by section: about $0.441 of $0.45 with full detail after the change.
+- **Review / steps:** offline `pytest`: 100 passed, including a new test for `fit()`. VMs redeployed before round 2 resumes.
+
+## 1.33: 2026-11-28 21:07 +0200 · `b377bae`
 - **Patch notes:** round 1 of the first paid simulation, `srs-20261128T185910Z` (12% US separator surcharge), plus one fix.
   - `simulation_rounds/srs-20261128T185910Z/`: config, initial world, round 1 records. Verdict PASS WITH CONDITIONS; cost $0.71. Awaiting human approval for round 2.
   - Fix: the verifier's conditions and major findings from the last two rounds now reach the next round's agents (`history[].open_verifier_conditions` in `agents/sim.py`, plus a rule in `agents/srs_instructions/common.md`), so a questioned value can't be built on silently.

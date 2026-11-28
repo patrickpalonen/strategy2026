@@ -230,7 +230,7 @@ def payload(stage: str, cfg: dict, n: int, action: dict, start: dict, saved: dic
                  actor_params={a["id"]: a["params"] for a in sw.cfg()["actors"]}, case_context=case_context())
     elif stage == "gen":  # compact views: gen-agent's job cap ($0.45 at 20k output tokens) leaves ~35k characters of input
         tr, upd = saved["transition"], saved["updater"]
-        p.update(world=sw.brief(provisional), company_levers=sw.cfg()["company_levers"],
+        p.update(world=sw.brief(provisional, compact=True), company_levers=sw.cfg()["company_levers"],
                  stakeholder_responses=[{k: x.get(k) for k in ("id", "actor", "reaction", "motivation", "effective_round",
                                                                 "interactions")} for x in saved["res"]["reactions"]],
                  transition={"metric_changes": tr["metric_changes"], "flags": tr["flags"],
@@ -248,6 +248,32 @@ def payload(stage: str, cfg: dict, n: int, action: dict, start: dict, saved: dic
         p.update(world=sw.brief(provisional), transition={k: saved["transition"][k] for k in ("metric_changes", "deferred", "flags")},
                  company_response=saved["gen"], verification=saved["ver"], company_levers=sw.cfg()["company_levers"])
     return p
+
+
+def job_chars(job: dict) -> int:
+    """Roughly what the VM will send: instructions + payload + corrections + output format."""
+    return (len(srs.instructions(job["stage"])) + len(json.dumps(job["payload"], indent=1, ensure_ascii=False))
+            + len(json.dumps(job.get("corrections"), indent=1)) + len(srs.FORMATS[job["stage"]]) + 600)
+
+
+def fit(job: dict):
+    """Keep a job under its VM's cycle cap (checked there before the call, at a worst-case estimate).
+    Trims the oldest history detail first, then the case fact sheet; refuses before uploading if it still won't fit."""
+    stage, p = job["stage"], job["payload"]
+
+    def cost():
+        return (job_chars(job) / 3 * PRICE_IN + MAX_TOKENS[stage] * PRICE_OUT) / 1e6
+
+    limit = CYCLE_CAP[stage] - 0.002
+    for row in p.get("history", []):
+        if cost() <= limit:
+            return
+        for k in ("reactions", "applied", "deferred", "metric_changes"):
+            row.pop(k, None)
+    if cost() > limit and "case_context" in p:
+        p["case_context"] = "(omitted to fit the budget; cite the files named in earlier rounds)"
+    if cost() > limit:
+        raise SimError(f"{stage} input too large for its ${CYCLE_CAP[stage]:.2f} job cap (~${cost():.3f}); nothing was sent")
 
 
 def estimate(stage: str, chars: int) -> float:
@@ -294,6 +320,7 @@ def _stage(t, cfg, n, stage, action, start_w, saved, provisional, m, attempt=1, 
     sim_id = cfg["simulation_id"]
     job = {"job_id": f"{sim_id}-r{n}-{stage}-a{attempt}", "simulation_id": sim_id, "round": n, "stage": stage,
            "payload": payload(stage, cfg, n, action, start_w, saved, provisional), "corrections": corrections}
+    fit(job)
     log(f"Round {n}: {stage} ({AGENT[stage]}){' correction' if corrections else ''}")
     res = t.run(stage, job)
     out = res["output"]

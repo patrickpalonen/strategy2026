@@ -233,9 +233,18 @@ def advance(world: dict) -> dict:
 
 # ── Compact views for prompts and for the frontend ──────────────────────────────────────────
 
-def brief(world: dict) -> dict:
-    """What an agent needs to know about the world, without the full history."""
+def brief(world: dict, compact: bool = False) -> dict:
+    """What an agent needs to know about the world, without the full history.
+    compact=True drops labels and the event log (for agents that get the transition separately)."""
     spec = cfg(world.get("company", "vireon"))["params"]
+    if compact:
+        return {"round": world["round"], "period": world["period"],
+                "parameters_now": {k: round(v, 3) for k, v in world["params"]["base"].items()},
+                "metrics": {m["key"]: [m["value"], m["unit"], m["low"], m["high"]] for m in world["metrics"]},
+                "metric_format": "key: [base, unit, low, high]",
+                "pending_consequences": [f"{p['id']} ({p.get('source')}) {p['param']} {p['shift']} in round {p['effective_round']}"
+                                         for p in world["pending"]],
+                "commitments": world["commitments"][-2:]}
     return {
         "round": world["round"], "period": world["period"],
         "parameters": {k: {"label": spec[k]["label"], "unit": spec[k]["unit"], "now": round(v, 3),
