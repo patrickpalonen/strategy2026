@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.17: Current
+## 1.18: Current
+- **Patch notes:** CoachAgent promotes the generator prompt to version 3 (cycle `20261128T112958Z`, draft `drafts/agent-20261128T112958Z.md`). Changes: Mock change
+- **Method:** Automated by coach-agent from a Verifier-APPROVED draft (15 of 15 criteria passed in all 3 runs (needs 10)).
+- **Review / steps:** Pull request reviewed and merged by a human. Verifier result commit `d00a3b8`.
+
+## 1.17: 2026-11-28 13:27 +0200 · `8e98d3d`
 - **Patch notes:** One command runs a whole agent iteration. Typing "gen-agent: run one cycle" to Claude Code (the project skill `.claude/skills/agent-cycle/`) runs `python -m agents.loop`:
   - gen-agent runs, and its new draft must be on `agent/generator`;
   - ver-agent then judges that draft, and its verdict for that draft must be on `agent/verifier`;
