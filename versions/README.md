@@ -10,7 +10,18 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.30: Current
+## 1.31: Current
+- **Patch notes:** The Streamlit UI is now the Strategic Response Simulation app, in three tabs that read `core.contract.get_simulator()`:
+  - **① Setup:** the move, today's KPI tiles with FACT/DERIVED labels, the A/B/C alternatives, low/base/high assumption selectors, the round-2 surprise toggle and Run.
+  - **② Rehearsal:** a round timeline per alternative, with the surprise banner, actor cards (stance, intensity, `because`, verifier verdict), Vireon's response, KPI deltas and tripwire flags.
+  - **③ Compare & decide:** the ranking and summary, a 3-year € dot-and-range chart, the recommendation, break-evens, outcomes, broken assumptions, contingencies and the trigger table.
+  - Replay mode runs on load (free, about 0.3 s), so the demo opens with numbers on screen. Live mode shows a paid-call warning.
+  - `.claude/launch.json` previews the app on port 8503.
+  - Patrick took over Workstream B (UI) on Sat 28 Nov.
+- **Method:** Rewrote `app/streamlit_app.py` with Claude Code, using Streamlit and Altair (Altair is already a Streamlit dependency). No new requirements, and no `core/` changes. Assumption labels come from `data/vireon/srs_config.json`.
+- **Review / steps:** Rewrote `tests/test_ui.py`: all three tabs render from the replay, and a re-run without the surprise drops the banner. 89 offline tests passed. Checked all three tabs in the browser preview at 1440×900, with no console errors. No paid calls.
+
+## 1.30: 2026-11-28 16:09 +0000 · `5d061f6`
 - **Patch notes:** CoachAgent promotes the generator prompt to version 5 (cycle `20261128T160618Z`, draft `drafts/agent-20261128T160618Z.md`). Changes: Tightened: merged old rule 12 (inline arithmetic, inside/outside budget) into rule 4 (money recalculation), since both guard against wrong or hidden figures.; Tightened: merged the range and probability-basis part of old rule 10 into rule 9 (multi-world, overlap ranking), because they cover the same uncertainty handling.; Tightened: folded old rule 8 (break-evens, signals, limitations) and the switch-condition and no-regret parts of old rule 10 into one closing-output rule (new rule 10).; Tightened: shortened wording in rules 1-3 and 5-9 without dropping any intent or reason.; Added: extended rule 5 so actors include the company's own staff, executives and partners, whose incentives can oppose the move.; Added: new rule 11 on realistic lead times and fixed change windows, with effects shown in the round where they actually land.
 - **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
 - **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `002d819`.
