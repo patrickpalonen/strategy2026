@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.29: Current
+## 1.30: Current
+- **Patch notes:** CoachAgent promotes the generator prompt to version 5 (cycle `20261128T160618Z`, draft `drafts/agent-20261128T160618Z.md`). Changes: Tightened: merged old rule 12 (inline arithmetic, inside/outside budget) into rule 4 (money recalculation), since both guard against wrong or hidden figures.; Tightened: merged the range and probability-basis part of old rule 10 into rule 9 (multi-world, overlap ranking), because they cover the same uncertainty handling.; Tightened: folded old rule 8 (break-evens, signals, limitations) and the switch-condition and no-regret parts of old rule 10 into one closing-output rule (new rule 10).; Tightened: shortened wording in rules 1-3 and 5-9 without dropping any intent or reason.; Added: extended rule 5 so actors include the company's own staff, executives and partners, whose incentives can oppose the move.; Added: new rule 11 on realistic lead times and fixed change windows, with effects shown in the round where they actually land.
+- **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
+- **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `002d819`.
+
+## 1.29: 2026-11-28 18:01 +0200 · `1497e59`
 - **Patch notes:** Daily spending limits (`DAILY_BUDGET_USD`) raised to $8 on all three agents: gen-agent from $3, ver-agent from $3, coach-agent from $2. ver-agent had used most of its $3 for the day. Cycle caps are unchanged (gen $0.45, ver $0.90, coach $0.30). At those caps, $8 is about 17 gen cycles, 8 verifications or 26 coach runs a day; `MAX_CYCLES_PER_DAY` (24) still applies. The `agents/README.md` table is updated.
 - **Method:** `maritime env set`, then a redeploy of all three agents. Only the README changes in git.
 - **Review / steps:** The new values were confirmed with `maritime env list` and inside each running agent after the redeploy.
