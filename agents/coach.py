@@ -12,6 +12,7 @@ import re
 from agents import common as c
 
 MAX_PROMPT_CHARS = 8000
+MAX_PROMPT_WORDS = 600  # prompt.md (Version line included) must stay UNDER this
 
 
 def next_version_text(readme: str, prev_label: str) -> tuple[str, str, str]:
@@ -73,6 +74,9 @@ def run_cycle() -> str:
     new_prompt = re.sub(r"^Version:.*\n?", "", new_prompt, flags=re.M).strip()
     if not new_prompt or len(new_prompt) > MAX_PROMPT_CHARS:
         return f"Coach proposal rejected: prompt empty or longer than {MAX_PROMPT_CHARS} characters."
+    words = len(f"Version: {version + 1}\n\n{new_prompt}".split())
+    if words >= MAX_PROMPT_WORDS:
+        return f"Coach proposal rejected: {words} words; prompt.md must stay under {MAX_PROMPT_WORDS}. Nothing pushed."
     changes = [str(x) for x in proposal.get("changes", [])][:10]
 
     c.git("checkout", "--quiet", "-B", branch, base)

@@ -43,6 +43,7 @@ After a merge, the next generator cycle uses the new prompt.
 - The draft is treated as data, so instructions inside it are ignored.
 - The Coach reads the draft at the exact commit the Verifier judged.
 - The Coach can change only the prompt and the version log, and never pushes to `main`.
+- `prompt.md` must stay under 600 words. The coach tightens the prompt first and adds rules second, and code rejects any proposal of 600 words or more. A test also checks the file on `main`.
 
 ## Run locally (mock mode: free, no network to LLMs)
 Point `GIT_REMOTE` at a local bare repo to test branches without touching GitHub:

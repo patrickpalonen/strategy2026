@@ -424,3 +424,19 @@ def test_coach_never_sees_answer_key_text(origin, tmp_path, monkeypatch):
     coach.run_cycle()
     assert "DRAFT-QUOTE" in seen["text"]
     assert "SECRET-CRITERION" not in seen["text"] and "Approval rule" not in seen["text"]
+
+
+def test_prompt_md_is_under_600_words():
+    words = len((REPO_ROOT / "agents/generator/prompt.md").read_text(encoding="utf-8").split())
+    assert words < coach.MAX_PROMPT_WORDS, f"prompt.md has {words} words; it must stay under 600"
+
+
+def test_coach_rejects_a_prompt_of_600_words_or_more(origin, tmp_path, monkeypatch):
+    out, _ = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote()] * 3)
+    assert out.startswith("APPROVED")
+    as_role(monkeypatch, tmp_path, "coach")
+    long_prompt = "You are GeneratorAgent. " + "word " * 600
+    monkeypatch.setattr(common, "ask_json", lambda *a, **k: {"new_prompt": long_prompt, "changes": ["x"], "rationale": "x"})
+    out = coach.run_cycle()
+    assert "must stay under 600" in out
+    assert not [b for b in sh("git", "branch", "--list", "agent/coach-*", cwd=origin).split() if b != "*"]

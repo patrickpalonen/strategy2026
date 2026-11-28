@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.26: Current
+## 1.27: Current
+- **Patch notes:** `agents/generator/prompt.md` must always stay under 600 words.
+  - `agents/coach_instructions.md` now tells the coach to tighten first: shorten and merge without losing meaning. Only then may it add at most two rules, and only if they're worth the words. Its change list must show what it tightened, then what it added.
+  - `agents/coach.py` rejects any proposal of 600 words or more, counting the Version line, before it creates or pushes a branch.
+  - A test checks that `prompt.md` on `main` is under 600 words, so hand edits are covered too.
+  - The prompt is at 543 words (v4).
+- **Method:** Rewrote the coach instructions; added a word check and `MAX_PROMPT_WORDS = 600` in `agents/coach.py`.
+- **Review / steps:** Offline `pytest`: 88 passed, including 2 new tests (the current prompt is under 600 words; a 600+ word proposal is rejected and no branch is pushed).
+
+## 1.26: 2026-11-28 15:21 +0000 · `c2875fc`
 - **Patch notes:** CoachAgent promotes the generator prompt to version 4 (cycle `20261128T151757Z`, draft `drafts/agent-20261128T151757Z.md`). Changes: Added rule 11: test every alternative across the base world and at least one materially different world drawn from the data. Report results per world, and rank on downside and robustness when ranges overlap.; Added rule 12: show the inputs and arithmetic for each CALC and break-even inline, and state whether each cost is inside or outside the budget.; Rules 1-10 kept unchanged in substance. Rule 5 was split into two sentences for readability.
 - **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
 - **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `1515c02`.
