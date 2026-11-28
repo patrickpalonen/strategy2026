@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.43: Current
+## 1.44: Current
+- **Patch notes:** A simpler, more spacious UI with less text.
+  - Removed the greeting, the live-run cost and time line under the search bar, the "5 rounds · 6 agents · ~60 min" tile labels, the cost and time paragraph on the confirmation screen, and several explanatory sub-lines (Vireon today card, progress caption, chart legend, coach card, footer).
+  - "Frequently tested moves" is now "Suggested moves", and "Your recent insights" is now "Recent insights". The hero subtitle is one short sentence.
+  - More whitespace: larger section gaps, roomier cards and tiles, and spacers between the insight page's blocks.
+  - The confirmation click before a live run stays (rule: paid requests need a person's OK).
+- **Method:** Edited `app/streamlit_app.py` (copy and CSS only). The agent-run route is unchanged.
+- **Review / steps:** 4 UI tests passed. Checked the home and insight pages in the browser, with no console errors.
+
+## 1.43: 2026-11-28 23:51 +0200 · `8cec608`
 - **Patch notes:** The Strategy Room UI now runs the real agents and has a new look.
   - **Live by default:** Get insight now runs the six live Maritime agents. Before, it followed `USE_MOCK=1` in `.env` and silently ran a mock. The free mock is an explicit "Rehearsal mode" switch in Settings. A live run still needs one "Start live simulation" click on a confirmation screen showing about $5, the $15 cap and 45–75 min.
   - **Dark blue tech design**, inspired by a smart-home app reference: a navy gradient background, Plus Jakarta Sans, cyan-to-blue gradient buttons, glowing status dot ("6 agents online") and a spinning "drum" on the progress and confirmation screens.

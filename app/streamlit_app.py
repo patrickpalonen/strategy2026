@@ -56,7 +56,8 @@ html, body, [class*="st-"], button, input, textarea {font-family: 'Plus Jakarta 
 header[data-testid="stHeader"] {background: transparent;}
 [data-testid="stAppViewContainer"] {background: radial-gradient(1200px 600px at 85% -10%, #12324F 0%, rgba(14,19,25,0) 60%),
     radial-gradient(900px 500px at -10% 110%, #0F2A44 0%, rgba(14,19,25,0) 55%), #0E1319;}
-.block-container {max-width: 1240px; padding: 2.2rem 2.5rem 4rem;}
+.block-container {max-width: 1200px; padding: 2.4rem 3rem 6rem;}
+.space {height: 2.4rem;}
 p, li {font-size: 1rem; line-height: 1.6;}
 .muted {color: #8B98AB; font-size: .9rem;}
 
@@ -72,9 +73,8 @@ p, li {font-size: 1rem; line-height: 1.6;}
 .dot.off {background: #F87171; box-shadow: 0 0 10px #F87171;}
 
 /* hero */
-.greet {color: #8B98AB; font-size: 1.02rem; margin-top: 1.6rem;}
-.hero h1 {font-size: 2.7rem; line-height: 1.12; font-weight: 800; color: #F5F8FC; margin: .3rem 0 .7rem; padding: 0; letter-spacing: -.02em;}
-.hero p {color: #9AA7B9; font-size: 1.05rem; margin: 0 0 1.3rem; max-width: 640px;}
+.hero h1 {font-size: 2.9rem; line-height: 1.12; font-weight: 800; color: #F5F8FC; margin: 4rem 0 1rem; padding: 0; letter-spacing: -.02em;}
+.hero p {color: #9AA7B9; font-size: 1.1rem; margin: 0 0 2.4rem;}
 
 /* search bar + button */
 div[data-testid="stForm"] {border: 0; padding: 0;}
@@ -90,19 +90,19 @@ button[data-testid^="stBaseButton-secondary"]:hover {border-color: #2AA8FF; colo
 button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !important; outline-offset: 2px;}
 
 /* cards */
-.card {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B; border-radius: 20px; padding: 22px 24px;}
+.card {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B; border-radius: 20px; padding: 28px 30px;}
 .card .label, .eyebrow {color: #8B98AB; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
-.eyebrow {margin: 2.2rem 0 .8rem;}
+.eyebrow {margin: 5rem 0 1.2rem;}
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-gradient(180deg, #171F29 0%, #131A22 100%);
-    border: 1px solid #222D3B !important; border-radius: 18px;}
+    border: 1px solid #222D3B !important; border-radius: 18px; padding: 8px 6px;}
 .tile .icon {width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; color: #2AA8FF;
     background: #10263A; border: 1px solid #1D3E5C;}
-.tile .title {font-weight: 700; color: #F2F6FB; margin-top: 12px;}
+.tile .title {font-weight: 700; color: #F2F6FB; margin: 18px 0 10px;}
 .tile .meta {color: #8B98AB; font-size: .85rem;}
 .today .big {font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
 .today .big small {font-size: 1rem; font-weight: 500; color: #8B98AB;}
 .today .name {color: #2AA8FF; font-weight: 700; font-size: 1.2rem; margin-top: 4px;}
-.today .row {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;}
+.today .row {display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;}
 .today .kpi {flex: 1 1 90px; background: #0F151C; border: 1px solid #1F2A38; border-radius: 14px; padding: 10px 12px;}
 .today .kpi b {display: block; color: #F2F6FB; font-size: 1.15rem; white-space: nowrap;}
 .today .kpi span {color: #8B98AB; font-size: .8rem;}
@@ -111,7 +111,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
     box-shadow: inset 0 0 0 3px #2A3442, inset 0 0 18px #000, 0 0 30px rgba(42,168,255,.15);}
 
 /* insight */
-.insight {background: linear-gradient(135deg, #0C3A66 0%, #1268B3 60%, #2AA8FF 100%); border-radius: 20px; padding: 26px 30px;
+.insight {background: linear-gradient(135deg, #0C3A66 0%, #1268B3 60%, #2AA8FF 100%); border-radius: 20px; padding: 32px 36px;
     box-shadow: 0 18px 50px rgba(18,104,179,.35);}
 .insight .label {color: #CFE8FF; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
 .insight .text {color: #fff; font-size: 1.4rem; line-height: 1.45; font-weight: 700; margin-top: 8px;}
@@ -122,7 +122,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 .move .value {margin-left: auto; text-align: right; white-space: nowrap;}
 .move .value b {display: block; color: #F5F8FC; font-size: 1.7rem; font-weight: 800;}
 .up {color: #34D399; font-weight: 700;} .down {color: #F87171; font-weight: 700;}
-.tip {background: #121922; border: 1px solid #222D3B; border-radius: 18px; padding: 20px 22px;}
+.tip {background: #121922; border: 1px solid #222D3B; border-radius: 18px; padding: 24px 26px; margin-bottom: 18px;}
 .tip .head {color: #F2F6FB; font-weight: 700; margin-bottom: 6px;}
 .tip .hl {color: #2AA8FF; font-weight: 600; margin-top: 10px;}
 [data-testid="stMetric"] {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B;
@@ -143,14 +143,15 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 @keyframes spin {to {transform: rotate(360deg);}}
 @media (prefers-reduced-motion: reduce) {.drum::after {animation: none;}}
 .center {text-align: center;}
-.center h2 {color: #F5F8FC; font-size: 2rem; font-weight: 800; margin: .6rem 0 .2rem; padding: 0;}
-.steps {display: flex; gap: 8px; margin: 18px 0 8px;}
+.center h2 {color: #F5F8FC; font-size: 2rem; font-weight: 800; margin: 1.6rem 0 .6rem; padding: 0;}
+.steps {display: flex; gap: 8px; margin: 2rem 0 1rem;}
 .step {flex: 1; text-align: center; border-radius: 12px; padding: 10px 4px; font-size: .85rem; font-weight: 600;
     background: #131A22; color: #6F7C8F; border: 1px solid #222D3B;}
 .step.done {background: #10263A; color: #8FD3FF; border-color: #1D3E5C;}
 .step.now {background: linear-gradient(180deg, #2AA8FF, #1677D2); color: #fff; border-color: transparent;}
 
-@media (max-width: 900px) {.hero h1 {font-size: 2rem;} .block-container {padding: 1.4rem 1.1rem 3rem;}}
+@media (max-width: 900px) {.hero h1 {font-size: 2.1rem; margin-top: 2rem;} .block-container {padding: 1.4rem 1.1rem 3rem;}
+    .eyebrow {margin-top: 3rem;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -318,53 +319,49 @@ def top_bar() -> None:
             st.caption("Maritime: connected" if online else "Maritime: not connected. Set MARITIME_TOKEN in .env and restart.")
 
 
-def greeting() -> str:
-    h = dt.datetime.now().hour
-    return "Good morning" if h < 12 else "Good afternoon" if h < 18 else "Good evening"
+def space(rem: float = 2.4) -> None:
+    st.markdown(f'<div style="height:{rem}rem"></div>', unsafe_allow_html=True)
 
 
 def home() -> None:
     left, right = st.columns([1.55, 1], gap="large")
     with left:
-        st.markdown(f"""<div class="hero"><div class="greet">{greeting()}, Vireon leadership team</div>
-<h1>What strategic move<br>are you weighing?</h1>
-<p>Six AI agents play your customers, rivals, partners and your own organisation over five quarters,
-check every euro, and tell you what to do next.</p></div>""", unsafe_allow_html=True)
+        st.markdown("""<div class="hero"><h1>What strategic move<br>are you weighing?</h1>
+<p>Six AI agents rehearse it and tell you what to do next.</p></div>""", unsafe_allow_html=True)
         with st.form("ask", border=False):
             a, b = st.columns([4, 1.25], vertical_alignment="bottom")
             a.text_input("Your strategic move", key="q", label_visibility="collapsed",
-                         placeholder="Describe the move, e.g. raise US separator prices by 8% to offset tariffs")
+                         placeholder="e.g. Raise US separator prices by 8% to offset tariffs")
             submitted = b.form_submit_button("Get insight", type="primary", width="stretch")
         live = not st.session_state.get("rehearsal")
-        st.markdown(f'<p class="muted" style="margin-top:.4rem">'
-                    f'{"Live run on six Maritime agents · about $5 (cap $15) · 45–75 min" if live else "Rehearsal mode: free mock replies, no agents"}'
-                    f'</p>', unsafe_allow_html=True)
+        if not live:
+            st.markdown('<p class="muted" style="margin-top:.8rem">Rehearsal mode</p>', unsafe_allow_html=True)
         if submitted:
             submit(st.session_state.q.strip(), live)
     with right:
         today_card()
 
-    st.markdown('<div class="eyebrow">Frequently tested moves</div>', unsafe_allow_html=True)
-    for col, (icon, title, move) in zip(st.columns(3, gap="medium"), EXAMPLES):
+    st.markdown('<div class="eyebrow">Suggested moves</div>', unsafe_allow_html=True)
+    for col, (icon, title, move) in zip(st.columns(3, gap="large"), EXAMPLES):
         with col.container(border=True):
-            st.markdown(f'<div class="tile"><div class="icon">{icon}</div><div class="title">{title}</div>'
-                        f'<div class="meta">5 rounds · 6 agents · ~60 min</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="tile"><div class="icon">{icon}</div><div class="title">{title}</div></div>',
+                        unsafe_allow_html=True)
             st.button("Use this move", key=f"ex-{title}", width="stretch",
                       on_click=lambda m=move: st.session_state.update(q=m))
 
     sims = recent_insights()
     if sims:
-        st.markdown('<div class="eyebrow">Your recent insights</div>', unsafe_allow_html=True)
-        for col, sim in zip(st.columns(3, gap="medium"), sims):
+        st.markdown('<div class="eyebrow">Recent insights</div>', unsafe_allow_html=True)
+        for col, sim in zip(st.columns(3, gap="large"), sims):
             with col.container(border=True):
                 v = next((x for x in (read_json(OUT_DIR / sim / "quantitative_results.json") or {}).get("metrics", [])
                           if x["key"] == "value_3y"), None)
                 change = (f'<span class="{"up" if v["cumulative_change"] >= 0 else "down"}">{v["cumulative_change"]:+.2f} €M</span>'
-                          f' 3-year value' if v else "")
+                          if v else "")
                 when = re.sub(r"srs-(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*", r"\3.\2.\1 · \4:\5 UTC", sim)
                 st.markdown(f'<div class="tile"><div class="meta">{when}{" · rehearsal" if sim.endswith("-mock") else ""}</div>'
-                            f'<div class="title" style="margin-top:6px">{esc(action_of(sim))}</div>'
-                            f'<div class="meta" style="margin-top:8px">{change}</div></div>', unsafe_allow_html=True)
+                            f'<div class="title">{esc(action_of(sim))}</div>'
+                            f'<div class="meta">{change}</div></div>', unsafe_allow_html=True)
                 if st.button("Open insight", key=f"open-{sim}", width="stretch"):
                     st.query_params.clear()
                     st.query_params["sim"] = sim
@@ -375,10 +372,10 @@ def today_card() -> None:
     m = today_metrics()
     v = m.get("value_3y")
     kpis = "".join(f'<div class="kpi"><b>{fmt(m[k]["value"], m[k]["unit"])}</b><span>{label}</span></div>' for k, label in TODAY if k in m)
-    st.markdown(f"""<div class="card today" style="margin-top:1.6rem"><div class="orb"></div>
-<div class="label">Vireon today</div><div class="name">Starting position</div>
-<div class="big">{fmt(v["value"], v["unit"]) if v else "–"} <small>3-year margin</small></div>
-<div class="muted">Net of spend, touched businesses · the baseline every rehearsal starts from</div>
+    st.markdown(f"""<div class="card today" style="margin-top:4rem"><div class="orb"></div>
+<div class="label">Vireon today</div>
+<div class="big" style="margin-top:14px">{fmt(v["value"], v["unit"]) if v else "–"}</div>
+<div class="muted">3-year margin</div>
 <div class="row">{kpis}</div></div>""", unsafe_allow_html=True)
 
 
@@ -412,12 +409,10 @@ def confirm(move: str) -> None:
     with mid:
         st.markdown(f"""<div class="center"><div class="drum" style="width:150px;height:150px"></div>
 <h2>Ready to rehearse your move</h2></div>
-<div class="card" style="margin-top:1rem"><div class="label">Strategic move</div>
-<div style="color:#F2F6FB;font-size:1.1rem;font-weight:600;margin-top:6px">{esc(move)}</div>
-<p class="muted" style="margin:.8rem 0 0">Five rounds on six live Maritime agents, then a final comparison.
-Typically about $5 of model spend, hard cap ${CAP_USD}, 45–75 minutes. You can close this page; the run continues.</p></div>""",
+<div class="card" style="margin-top:2rem"><div class="label">Strategic move</div>
+<div style="color:#F2F6FB;font-size:1.15rem;font-weight:600;margin-top:10px">{esc(move)}</div></div>""",
                     unsafe_allow_html=True)
-        st.write("")
+        space(1.6)
         a, b = st.columns([2, 1])
         if a.button("Start live simulation", type="primary", width="stretch"):
             start(move, mock=False)
@@ -463,9 +458,8 @@ def tracking(name: str) -> None:
         m = manifest(sim)
         st.markdown(steps_html(current, sim), unsafe_allow_html=True)
         st.progress(min(done / (ROUNDS * len(STAGES) + 1), 1.0), text=now if spinning else None)
-        mode = "rehearsal (mock replies)" if sim.endswith("-mock") else "six live Maritime agents"
-        st.markdown(f'<p class="muted center">{mode} · spend so far ${m.get("cost_usd", 0):.2f} of ${CAP_USD} · '
-                    f'you can close this page, the run continues</p>', unsafe_allow_html=True)
+        st.markdown(f'<p class="muted center">${m.get("cost_usd", 0):.2f} spent</p>', unsafe_allow_html=True)
+        space(1.2)
         if state in ("stopped", "error"):
             needs_person(name, sim, m)
         for n in range(current - 1, 0, -1):
@@ -542,7 +536,7 @@ def insight(sim: str) -> None:
     metrics = {x["key"]: x for x in quant.get("metrics", [])}
     v = metrics.get("value_3y")
 
-    st.write("")
+    space(1.6)
     back, title = st.columns([1, 8], vertical_alignment="center")
     if back.button("←  Back", width="stretch"):
         reset()
@@ -554,44 +548,42 @@ def insight(sim: str) -> None:
     if v:
         pct = v["cumulative_change"] / v["initial"] * 100 if v["initial"] else 0
         value_html = (f'<div class="value"><b>{fmt(v["final"], v["unit"])}</b><span class="{"up" if pct >= 0 else "down"}">'
-                      f'({pct:+.2f}%) {"↗" if pct >= 0 else "↘"}</span><div class="muted">3-year margin after 5 rounds</div></div>')
-    st.markdown(f'<div class="card move" style="margin-top:1rem"><div class="icon">◆</div><div><div class="label">'
+                      f'({pct:+.2f}%) {"↗" if pct >= 0 else "↘"}</span></div>')
+    space(1.4)
+    st.markdown(f'<div class="card move"><div class="icon">◆</div><div><div class="label">'
                 f'Strategic move tested</div><div class="text">{esc(action_of(sim))}</div></div>{value_html}</div>',
                 unsafe_allow_html=True)
-    st.write("")
+    space(1.6)
     st.markdown(f'<div class="insight"><div class="label">The insight</div><div class="text">{esc(headline(sim))}</div></div>',
                 unsafe_allow_html=True)
-    st.write("")
+    space(3)
 
     chart_col, side = st.columns([1.7, 1], gap="large")
     with chart_col:
         if v and v.get("per_round"):
-            st.markdown('<div style="color:#F2F6FB;font-weight:700;font-size:1.1rem">3-year value, round by round</div>'
-                        '<div class="muted"><span class="up">green</span> = rose · <span class="down">red</span> = fell · '
-                        'band = low–high range</div>', unsafe_allow_html=True)
+            st.markdown('<div style="color:#F2F6FB;font-weight:700;font-size:1.1rem;margin-bottom:1rem">3-year value</div>',
+                        unsafe_allow_html=True)
             st.altair_chart(trajectory(v), width="stretch")
     with side:
         coach = (m.get("next_action") or {}).get("text", "")
         first = coach.strip().splitlines()[0] if coach.strip() else ""
         st.markdown(f"""<div class="tip"><div class="head">Coach's next move</div>
-<div class="muted" style="font-size:.95rem">After five rounds, the coach proposes this as the next strategic action.</div>
 <div class="hl">{esc(first) or "No further action proposed."}</div></div>""", unsafe_allow_html=True)
-        st.write("")
-        verdicts = [r.get("verdict", "") for r in m.get("rounds", {}).values()]
-        mode = "Rehearsal (mock replies)" if sim.endswith("-mock") else "Six live Maritime agents"
+        mode = "Rehearsal" if sim.endswith("-mock") else "Live agents"
         st.markdown(f"""<div class="tip"><div class="head">About this run</div>
-<div class="muted" style="font-size:.95rem">{mode} · {len(verdicts)} rounds verified ({esc(", ".join(sorted(set(verdicts))))}) ·
-model spend ${m.get("cost_usd", 0):.2f}. A simulated rehearsal, not a forecast.</div></div>""", unsafe_allow_html=True)
+<div class="muted">{mode} · {len(m.get("rounds", {}))} rounds · ${m.get("cost_usd", 0):.2f}<br>A rehearsal, not a forecast.</div></div>""",
+                    unsafe_allow_html=True)
 
+    space(2)
     shown = [metrics[k] for k in KPIS if k in metrics]
-    for col, x in zip(st.columns(len(shown) or 1), shown):
+    for col, x in zip(st.columns(len(shown) or 1, gap="medium"), shown):
         change = x.get("cumulative_change", 0)
         unit = " €M" if x["unit"] == "EUR M" else " pts" if x["unit"] == "%" else f" {x['unit']}"
         col.metric(x["label"], fmt(x["final"], x["unit"]), delta=f"{change:+.2f}{unit}",
                    delta_color="off" if not round(change, 2) else "inverse" if x["key"] in LOWER_IS_BETTER else "normal",
                    help=x.get("method", ""))
 
-    st.write("")
+    space(3)
     tabs = st.tabs(["Summary", "Recommendations", "Action plan", "Risks", "Signals to watch", "Round by round"])
     for tab, f in zip(tabs, ["executive_summary", "strategic_recommendations", "action_plan", "contingencies_and_risks", "monitoring_signals"]):
         tab.markdown(read_md(out / f"{f}.md") or "_Not available._")
@@ -601,7 +593,6 @@ model spend ${m.get("cost_usd", 0):.2f}. A simulated rehearsal, not a forecast.<
             if text:
                 with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}"):
                     st.markdown(text)
-    st.markdown(f'<p class="muted" style="margin-top:1.5rem">Simulated rehearsal, not a forecast · {sim}</p>', unsafe_allow_html=True)
 
 
 # ── Page ────────────────────────────────────────────────────────────────────────────────────
