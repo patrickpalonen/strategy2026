@@ -10,7 +10,25 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.19: Current
+## 1.20: Current
+- **Patch notes:**
+  - `agents/generator/task.md` has a new "Lessons from verifier rejections" section, based on the first live rejection: draft `agent-20261128T121927Z`, 3 of 15 criteria passed in run 1, verdict commit `9159e3b`. The lessons:
+    - cite the file for every figure, since the reviewer can't see the datasets;
+    - give a basis for probabilities;
+    - play the rounds in the world where tariffs stay, and state how each alternative fares if they end;
+    - treat the alternatives alike, compared over 3 years with one method;
+    - show actors who lose pay pushing back;
+    - give every revenue change a trigger, a mechanism and a basis for its size;
+    - shipped orders keep their duty in later rounds;
+    - say who, when and what it costs for any capacity increase;
+    - label each figure's time status;
+    - list what wasn't simulated.
+  - `agents/verifier.py`: the pass count is now taken over the runs that actually happened. An early stop used to show "0 of 15" even when the run passed 3. Approval still needs all 3 runs.
+  - `agents/README.md`: gen-agent runs at `medium` effort. At `high`, its reasoning used up the 13,500-token cap before the draft was done (the Maritime env was changed this session).
+- **Method:** Edited the task, which is the team-owned input; the rulebook and the coached prompt are unchanged. Made a small fix in the verifier tally.
+- **Review / steps:** Offline `pytest`: 72 passed, including a new test for the early-stop pass count. The generator's worst-case cost is $0.294 of its $0.30 cap, leaving room for about 4,100 more prompt characters. No paid calls for this change.
+
+## 1.19: 2026-11-28 14:00 +0200 · `3b11d6a`
 - **Patch notes:** Sturdier JSON parsing in `core/llm.py`, after a live gen-agent cycle failed with "did not return valid JSON".
   - `ask_json()` now also accepts a JSON object with text before or after it.
   - A reply that stops partway through because of the token limit is now reported as "cut off … before the JSON was complete". Before, it was reported as invalid JSON. The new `last_finish_reason` records why the reply stopped.

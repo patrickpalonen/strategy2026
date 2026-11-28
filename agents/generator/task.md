@@ -60,6 +60,18 @@ Horizon: 3 years. Spend is a one-off in 2027; revenue and margin effects are ass
 - State the draft's own limitations and open questions.
 - Stay compact: one or two sentences per field, at most about 1,800 words in total.
 
+## Lessons from verifier rejections (the reviewer can't see the datasets, only your draft)
+- Cite the file for every figure, even well-known ones: group revenue about EUR 520M (company_profile.csv), the US 12% surcharge (spearhead_market_comparison.csv). Anything not in the case data is an [ASSUMPTION] with a one-line basis. Never tag something FACT from a source you say you didn't read.
+- Probabilities and thresholds (for example a tariff-persistence flip point) need a stated basis: a case figure or a CALC shown once.
+- Play the rounds in the world where US tariffs stay. That's the base case: the market prices a 27% chance they end (us_tariffs_end_probability_daily.csv). In the comparison, also state how each alternative changes if the tariff-end surprise happens. Claim robustness across both worlds only if you show both.
+- Treat the alternatives alike. A fix that doesn't depend on the budget split (such as re-aligning incentives at the December review) is either available to every alternative, or you say why it isn't. Compare all of them with the same simple method over the 3-year horizon: incremental gross margin minus spend, as a [SIMULATED] range.
+- Actors who lose pay, commission or status push back. Sales teams paid on US bookings resist a shift away from the US, and Harbor Ridge resists losing commission. Show the reaction and its cost.
+- Every revenue or margin change needs a trigger, a mechanism and a basis for its size (case growth rates, pipeline, price position). No "both channels grow" without a mechanism.
+- Keep the book consistent across rounds. Orders shipped in an earlier round keep the duty they shipped at, and later changes apply only to what's left.
+- Any capacity increase (Brno fitters, hours) needs who, when and the cost, or the alternative carries the shortfall as a risk.
+- Label time status: historical figures with their date, estimates such as 2026E as estimates, and everything after 2026-11-23 as [SIMULATED].
+- Under limitations, list what you didn't simulate and any inconsistency you know of.
+
 ## Case data (generated from data/vireon by core/vireon.py fact_sheet())
 # Company: Vireon (fictional industrial pump and separator maker, ~EUR 520M revenue)
 Case date: 2026-11-23

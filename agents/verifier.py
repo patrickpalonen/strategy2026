@@ -131,12 +131,14 @@ def run_cycle() -> str:
         fail_note = next((r.get("note", "") for r in results if r and not r["pass"]), "")
         rows.append({"id": n, "criterion": text, "passes": passes, "runs": len(votes),
                      "evidence": evidence, "fail_note": fail_note})
-    passed = sum(1 for r in rows if r["passes"] == RUNS)
-    approved = not problems and bool(votes) and passed >= min_pass
+    # Counted over the runs that actually happened (an early stop leaves fewer than RUNS);
+    # approval still needs all RUNS, which an early stop rules out via `problems`.
+    passed = sum(1 for r in rows if votes and r["passes"] == len(votes))
+    approved = not problems and len(votes) == RUNS and passed >= min_pass
+    tally = f"{passed} of {len(criteria)} judged criteria passed in all {len(votes)} completed run(s) (needs {min_pass})"
     if rule:
         rows.append({"id": rule[0], "criterion": rule[1], "passes": RUNS if approved else 0, "runs": RUNS,
-                     "evidence": f"{passed} of {len(criteria)} judged criteria passed (needs {min_pass})" if approved else "",
-                     "fail_note": f"{passed} of {len(criteria)} judged criteria passed (needs {min_pass})"})
+                     "evidence": tally if approved else "", "fail_note": tally})
 
     eevo_scores = {}
     if approved and USE_EEVO and not c.MOCK:

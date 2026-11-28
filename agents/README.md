@@ -14,7 +14,7 @@ After a merge, the next generator cycle uses the new prompt.
 
 ## Model and reasoning effort (per VM, in its env)
 - `OPENROUTER_MODEL`: all three use `anthropic/claude-opus-5.5`.
-- `AGENT_REASONING_EFFORT` (default `high`): sent to OpenRouter as `reasoning.effort`, which OpenRouter maps to Anthropic's effort setting. Opus 5.5 accepts `low`, `medium`, `high`, `xhigh` and `max`.
+- `AGENT_REASONING_EFFORT` (default `high`): sent to OpenRouter as `reasoning.effort`, which OpenRouter maps to Anthropic's effort setting. Opus 5.5 accepts `low`, `medium`, `high`, `xhigh` and `max`. gen-agent runs at `medium`: at `high`, its reasoning used up the token cap before the draft was finished.
 - `xhigh` and `max` also need `AGENT_ALLOW_EFFORT_ESCALATION=1` (explicit opt-in). When you use them, raise `AGENT_MAX_TOKENS` and the budgets too.
 - No temperature is sent, because Opus 5.5 doesn't support it.
 - Instruction files are sent as-is as the system prompt. Any header lines (YAML or otherwise) are **not** parsed as settings; only the env vars above configure the agents.

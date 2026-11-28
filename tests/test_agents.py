@@ -333,3 +333,10 @@ def test_loop_wait_done_handles_identical_result_text(monkeypatch):
         ("status", "[generator] Last result: same"),
     ])
     assert loop.wait_done("gen-agent", "[generator] Last result: same") == "same"
+
+
+def test_early_stop_reports_passes_from_completed_runs(origin, tmp_path, monkeypatch):
+    _threshold_key(tmp_path, monkeypatch, 2)
+    out, result = _verify_with_votes(origin, tmp_path, monkeypatch, [_vote(p2=False), _vote(), _vote()])
+    assert out.startswith("REJECTED") and result["passed"] == 1  # criterion 1 passed its 1 completed run
+    assert "1 of 2 judged criteria passed in all 1 completed run(s)" in result["criteria"][-1]["fail_note"]
