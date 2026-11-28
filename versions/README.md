@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.30: Current
+## 1.31: Current
+- **Patch notes:** CoachAgent promotes the generator prompt to version 6 (cycle `20261128T171854Z`, draft `drafts/agent-20261128T171854Z.md`). Changes: Tightened: shortened the job line and trimmed wording in rules 1-4, 6 and 7 without dropping any requirement or reason.; Tightened: merged rule 5's two sentences on internal actors into one and shortened its reason.; Tightened: compressed rule 8 into a single list of anchoring steps and shortened rule 11's reason.; Tightened rules 9 and 10 (rule 10 is the ending list) by cutting filler words.; Added to rule 5: flag any actor whose pay depends on which option wins (conflict of interest).; Added rule 12: when a key uncertainty may resolve within the horizon, test a staged alternative with a dated, observable release trigger that has a stated basis.; Added rule 13: rank on what differs. Name outcomes common to all options, and score the fixed variant of any option that fails on a fixable flaw.
+- **Method:** Automated by coach-agent from a Verifier-APPROVED draft (11 of 15 criteria passed in all 3 runs (needs 10)).
+- **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `f2e03d3`.
+
+## 1.30: 2026-11-28 16:09 +0000 · `5d061f6`
 - **Patch notes:** CoachAgent promotes the generator prompt to version 5 (cycle `20261128T160618Z`, draft `drafts/agent-20261128T160618Z.md`). Changes: Tightened: merged old rule 12 (inline arithmetic, inside/outside budget) into rule 4 (money recalculation), since both guard against wrong or hidden figures.; Tightened: merged the range and probability-basis part of old rule 10 into rule 9 (multi-world, overlap ranking), because they cover the same uncertainty handling.; Tightened: folded old rule 8 (break-evens, signals, limitations) and the switch-condition and no-regret parts of old rule 10 into one closing-output rule (new rule 10).; Tightened: shortened wording in rules 1-3 and 5-9 without dropping any intent or reason.; Added: extended rule 5 so actors include the company's own staff, executives and partners, whose incentives can oppose the move.; Added: new rule 11 on realistic lead times and fixed change windows, with effects shown in the round where they actually land.
 - **Method:** Automated by coach-agent from a Verifier-APPROVED draft (10 of 15 criteria passed in all 3 runs (needs 10)).
 - **Review / steps:** Pull request reviewed and merged by a human. Judged draft commit `002d819`.
