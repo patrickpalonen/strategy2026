@@ -1,0 +1,298 @@
+{
+ "simulation_id": "srs-20261128T185910Z",
+ "company": "vireon",
+ "round": 2,
+ "period": "Mar - May 2027",
+ "assumptions": {},
+ "params": {
+  "low": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 12.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": -8.0,
+   "us_renewal_rate_pct": 80.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 8.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "base": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 12.0,
+   "price_protection_share": 0.46299999999999997,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": -3.0,
+   "us_renewal_rate_pct": 82.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 10.4,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "high": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 12.0,
+   "price_protection_share": 0.613,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 1.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 11.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  }
+ },
+ "pending": [
+  {
+   "id": "C1-4",
+   "source": "R1-2",
+   "param": "us_volume_change_pct",
+   "shift": [
+    -2.0,
+    -0.5,
+    0.0
+   ],
+   "effective_round": 2,
+   "rationale": "Harbor Ridge shifts selling effort to easier lines, which shows in Q1 2027. The impact is reduced from the RES range because its waiver lobbying largely channels the same customer delays as C1-2, which would otherwise be double counted.",
+   "evidence": "harbor_ridge_monthly.csv 2026-11",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  },
+  {
+   "id": "C1-6",
+   "source": "R1-4",
+   "param": "us_share_gain_pts",
+   "shift": [
+    -0.2,
+    -0.05,
+    0.0
+   ],
+   "effective_round": 2,
+   "rationale": "Tallgrass targets irritated accounts on pumps and service using 8-week lead times. The data shows no Tallgrass separator wins, so the effect is small.",
+   "evidence": "us_pipeline_deals.csv; events_log.csv 2026-05-14",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  },
+  {
+   "id": "C1-7",
+   "source": "R1-4",
+   "param": "us_volume_change_pct",
+   "shift": [
+    -1.5,
+    -0.5,
+    0.0
+   ],
+   "effective_round": 2,
+   "rationale": "Some pump volume is lost to Tallgrass. The range is narrowed from RES because the surcharge applies to separators, not pumps, and the pump tariff was already in place.",
+   "evidence": "tariff_schedule.csv; us_pipeline_deals.csv",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  }
+ ],
+ "ledger": [
+  "A1-1",
+  "C1-1",
+  "C1-2",
+  "C1-3",
+  "C1-4",
+  "C1-5",
+  "C1-6",
+  "C1-7"
+ ],
+ "commitments": [
+  {
+   "round": 1,
+   "action": "Vireon introduces a 12% surcharge on US separator orders in response to increased import tariffs."
+  }
+ ],
+ "events": [
+  {
+   "id": "A1-1",
+   "round": 1,
+   "source": "ACT-1",
+   "param": "sep_surcharge_pct",
+   "shift": [
+    12.0,
+    12.0,
+    12.0
+   ],
+   "why": "Vireon applies the announced 12% surcharge to US separator orders. This is a direct company lever, and its 12-point cap equals the action. Waivers and price protection are modelled separately through "
+  },
+  {
+   "id": "C1-1",
+   "round": 1,
+   "source": "R1-1",
+   "param": "price_protection_share",
+   "shift": [
+    0.0,
+    0.1,
+    0.25
+   ],
+   "why": "The surcharge prompts more of the 7 unprotected customers (EUR 3.95M of list) to seek protection. The base case is about 2 more accounts, adding roughly 0.1 of book value. The high case is about 4 acc"
+  },
+  {
+   "id": "C1-2",
+   "round": 1,
+   "source": "R1-1",
+   "param": "us_volume_change_pct",
+   "shift": [
+    -8.0,
+    -4.0,
+    -1.0
+   ],
+   "why": "Customers delay or re-tender uncontracted separator demand in reaction to the price rise. The October pull-forward and the zero November shipments are already in the baseline, so they are not counted "
+  },
+  {
+   "id": "C1-3",
+   "round": 1,
+   "source": "R1-1",
+   "param": "us_renewal_rate_pct",
+   "shift": [
+    -4.0,
+    -2.0,
+    0.0
+   ],
+   "why": "Customers use service renewals as leverage, adding to the 84% reading. Basis: 3 of 19 contracts lapsed after discount requests."
+  },
+  {
+   "id": "C1-5",
+   "round": 1,
+   "source": "R1-3",
+   "param": "us_volume_change_pct",
+   "shift": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "why": "Sellers save some deals through exceptions and extra US effort, partly offsetting C1-2. The margin dilution from those waivers is not modelled through this parameter."
+  }
+ ],
+ "metrics": [
+  {
+   "key": "value_3y",
+   "label": "3-year margin net of spend",
+   "value": 83.62,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 81.04,
+   "high": 84.92,
+   "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+  },
+  {
+   "key": "annual_margin",
+   "label": "Annual margin (touched businesses)",
+   "value": 27.87,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 27.01,
+   "high": 28.32,
+   "source": "engine.annual"
+  },
+  {
+   "key": "us_margin",
+   "label": "US margin (equipment + service)",
+   "value": 15.54,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 14.95,
+   "high": 15.92,
+   "source": "engine.annual"
+  },
+  {
+   "key": "sea_margin",
+   "label": "SEA margin",
+   "value": 12.33,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 12.06,
+   "high": 12.4,
+   "source": "engine.annual"
+  },
+  {
+   "key": "open_orders_margin_pct",
+   "label": "Margin on the 11 open US orders",
+   "value": 21.8,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": 20.79,
+   "high": 22.45,
+   "source": "us_separator_orders_open.csv + duty/commission formula"
+  },
+  {
+   "key": "orders_at_risk",
+   "label": "Open US orders at delivery risk (Brno)",
+   "value": 1.03,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+  },
+  {
+   "key": "us_renewal_rate_pct",
+   "label": "US service renewal rate",
+   "value": 82.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": 80.0,
+   "high": 84.0,
+   "source": "param"
+  },
+  {
+   "key": "us_duty_rate_pct",
+   "label": "US duty rate",
+   "value": 15.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_volume_change_pct",
+   "label": "US equipment volume change",
+   "value": -3.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": -8.0,
+   "high": 1.0,
+   "source": "param"
+  },
+  {
+   "key": "brno_us_hours_weekly",
+   "label": "Brno hours a week for US orders",
+   "value": 376.0,
+   "unit": "h/week",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "sea_share_gain_pts",
+   "label": "SEA share gain",
+   "value": 0.0,
+   "unit": "pts",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param + spend effect"
+  },
+  {
+   "key": "spend",
+   "label": "Spearhead spend",
+   "value": 0.0,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "alternative levers"
+  }
+ ]
+}

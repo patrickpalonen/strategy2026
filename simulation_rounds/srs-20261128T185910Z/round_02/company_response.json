@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r2-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1505,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 2,
+  "interpretation": "The adapted action held pricing governance and lifted Brno to 401 h/week, only just above the 400 tripwire, with a low case of 366 [SIMULATED]. Price protection still rose to 0.553 and US volume fell to -4.5%, so 3-year value dropped 83.62 -> 82.01 EUR M [SIMULATED]. The renewal benefit has not landed yet; it arrives only through the pending ACT-2 shift [0, 1, 3] in round 3.",
+  "threats_to_objective": [
+   "Brno resilience: the low case (366 h) breaks the tripwire and the firm-date waivers that depend on it. The requisitions have not filled, so recovery rests on overtime that already runs at 12-16 h/week [SIMULATED].",
+   "Waiver creep: protection is now 0.553, above the ≈0.36 that the four named accounts imply [FACT: events_log.csv, verifier], so seller gaming and renewal timing (R2-1, R2-4) are leaking margin [SIMULATED].",
+   "Harbor Ridge counter-asks: it wants the rebate redefined and Brno priority. The rebate cannot change before the fiscal-year reset [FACT: incentive_plan_2027.csv], and Brno priority competes with firm-date sequencing [SIMULATED].",
+   "Renewals sit at 82%, below the 90% tripwire [FACT: decisions.csv; SIMULATED level], and Tallgrass's pump pressure (C2-5) is pending for round 3."
+  ],
+  "proposed_response": {
+   "action": "Adapt and harden. (1) Keep the 12% surcharge, the sunset and CFO-only waivers. Add a monthly cap of 1 new waiver and audit 100% of logged waivers against delivered firm dates; a missed date reverses the waiver. (2) Make Brno robust: hires from the open requisitions land in round 3. Run Brno at a 420 h target with overtime as a bridge only. (3) Answer Harbor Ridge: give priority Brno slots only to firm-date orders, sequenced by delivery date rather than by account. Put the rebate redefinition on the December 2027 incentive review, with no change now. Close the commission exclusion in writing. (4) Release no further reserve. Any top-up of 0.1-0.2 EUR M happens only if the round-3 renewal reading is at least 85%. (5) Keep the local-assembly study and report it by the end of round 3.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      15.0,
+      35.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "Delivery reliability gates the waivers, renewals and the Tallgrass defence, and the base case of 401 has almost no buffer. Hires are the only durable fix, so the shift is delayed one round, because that is when the hires can land. The shift is a new, traceable change and does not repeat the round-2 overtime/loan shift. Renewal benefit stays only in the pending ACT-2 shift, with no new renewal or reserve shift, so nothing is counted twice.",
+   "benefits": [
+    "Lifts expected Brno hours toward ≈416 base (401 + 15) and ≈401 low [CALC]. This stays within the ~520 h cap [FACT: brno_assembly_hours_weekly.csv].",
+    "The waiver cap and audit target the leakage behind the protection rise from 0.463 to 0.553 [SIMULATED].",
+    "Excluding the surcharge from commission keeps ≈23% of surcharge revenue, roughly 0.08 EUR M on the current unprotected base (see quant) [CALC]."
+   ],
+   "disadvantages": [
+    "No immediate benefit, because the Brno gain lands in round 3. Round-3 delivery risk remains if hiring slips.",
+    "Refusing account-based priority and deferring the rebate may cool Harbor Ridge's selling effort.",
+    "A stricter waiver policy may lose a few borderline deals that sellers would otherwise save."
+   ],
+   "quant_implications": "On the open-order base, the base itself is inferred, not taken from case data [ASSUMPTION]. Unprotected orders were 3.95 EUR M at the prior protection share and ≈3.33 EUR M at 0.463 [verifier], which implies an open-order base of ≈3.33/0.537 ≈ 6.2 EUR M [CALC]. At protection 0.553: unprotected ≈ 6.2 × 0.447 ≈ 2.77 EUR M, and surcharge recovery ≈ 12% × 2.77 ≈ 0.33 EUR M [CALC]. Commission saved by the exclusion ≈ 23% × 0.33 ≈ 0.08 EUR M [CALC]. Each further 0.05 of protection costs ≈ 6.2 × 0.05 × 12% ≈ 0.04 EUR M of recovery [CALC]. Brno costs are funded from the operations budget, outside the EUR 6M spearhead [FACT: spearhead_budget.csv]. Overtime bridge: 20-40 h/week × 13 weeks × EUR 45-65/h ≈ EUR 12-34k [ASSUMPTION: loaded CZ overtime rates]. Two hires ≈ EUR 25-40k per quarter [ASSUMPTION]. The engine does not model these costs.",
+   "execution": [
+    "COO: close the 2 fitter hires with a June start, set the 420 h target and track weekly hours. Keep the Tampere loan only if Tampere confirms its European orders are unaffected.",
+    "CFO: apply the 1-waiver-per-month cap, run the weekly log and audit, and apply the reversal clause on missed dates.",
+    "Sales director and CFO: sign the Harbor Ridge commission-base exclusion. Log the rebate request for the December 2027 review.",
+    "Strategy: deliver the local-assembly study with cost, lead time and tariff break-even by the end of round 3."
+   ],
+   "risks": [
+    "Brno hiring may slip past round 3 [ASSUMPTION: 2-4 month CZ fitter hiring lag], leaving hours near 366-401 [SIMULATED].",
+    "The sales director has a conflict of interest: 60% of the bonus rides on US bookings through Harbor Ridge [FACT: incentive_plan_2027.csv], so they may soften the waiver cap.",
+    "Harbor Ridge may shift effort to easier lines if the rebate is deferred, deepening the volume loss [ASSUMPTION]."
+   ],
+   "expected_reactions": [
+    "Harbor Ridge accepts delivery-date sequencing but presses on the rebate, possibly with reduced effort on borderline accounts [ASSUMPTION].",
+    "Sellers escalate more cases to the CFO and the waiver count falls, but some deals are lost [ASSUMPTION].",
+    "Customers wait for Brno proof. If round-3 dates hold, firm-date commitments rise [ASSUMPTION].",
+    "Tallgrass's pump push continues but is blunted by response-time guarantees if Brno and service hold [ASSUMPTION]."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours against 400 and 420, plus the hire start dates.",
+    "Weekly waiver count and protection share; trigger a review if protection exceeds 0.60.",
+    "Round-3 renewal rate; a reading of at least 85% gates any reserve top-up.",
+    "US duty rate and tariff-end probability (27% now); a duty below 10% triggers the sunset."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Cut the surcharge to 8% with a hard 6-month review, and stop granting waivers entirely.",
+    "why": "A lower, uniform price may cut protection demand and the lost-on-price share (30% in Oct) [FACT: instrument_readings.csv].",
+    "tradeoff": "Recovery on the unprotected ≈2.77 EUR M falls by about 4% × 2.77 ≈ 0.11 EUR M [CALC]. It only pays if protection or volume recovers by more than that."
+   },
+   {
+    "action": "Bring a US final-assembly pilot forward, for a small share of separators, ahead of the study.",
+    "why": "It removes Brno and duty exposure structurally if tariffs persist (tariff-end probability only 27%).",
+    "tradeoff": "Capex and lead time are unknown in the case data [ASSUMPTION]. It is wasted if tariffs end, and it may strain the EUR 6M budget."
+   },
+   {
+    "action": "Staged retention push: release a further 0.2 EUR M of reserve now, tied strictly to multi-year renewals.",
+    "why": "It attacks the 82% renewal rate directly before the pending uplift lands.",
+    "tradeoff": "There is a high risk of funding renewals that would happen anyway (R2-1), and it risks double counting with the ACT-2 renewal shift."
+   }
+  ],
+  "critical_assumptions": [
+   "The open-order base is ≈6.2 EUR M, inferred from the verifier's 3.33 EUR M at 0.463 protection [ASSUMPTION]. The C1-1 mapping (0.553 against ≈0.36 for the four named accounts) is still unresolved, and this response does not rely on the 0.553 share beyond showing its sensitivity.",
+   "Brno hires land in round 3, adding 0-35 h/week [ASSUMPTION: 2-4 month hiring lag].",
+   "Renewal benefit comes only through the pending ACT-2 shift [0, 1, 3]; no other channel adds to it.",
+   "Harbor Ridge's -27% YoY decline comes from the stakeholder input and is unverified [ASSUMPTION]. Tallgrass's service capability is an assumption."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Tripwires: tariff 10% (fired at 15%), Brno 400 h, renewals 90% (84% on 2026-10-16).",
+   "[FACT: brno_assembly_hours_weekly.csv] Brno maximum is ~520 h/week; two fitters left in November (events_log.csv).",
+   "[FACT: incentive_plan_2027.csv] The plan changes only at the fiscal-year start; the sales bonus is 60% US bookings; Harbor Ridge has a 3% growth rebate.",
+   "[FACT: harbor_ridge_monthly.csv] Harbor Ridge takes 23% commission on US revenue.",
+   "[FACT: spearhead_budget.csv] The 2027 spearhead budget is EUR 6M; Brno costs are funded outside it.",
+   "[SIMULATED] World state: protection 0.553, volume -4.5%, Brno 401 h (366-426), value_3y 82.01 EUR M."
+  ]
+ }
+}

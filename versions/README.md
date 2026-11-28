@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.34: Current
+## 1.35: Current
+- **Patch notes:** round 2 of `srs-20261128T185910Z`, approved in chat (`decisions.jsonl`). Verdict PASS WITH CONDITIONS; round cost $0.86, total $1.56. Round 1's open condition on the price-protection share was picked up and resolved by the updater (the verifier confirms the decomposition). Awaiting approval for round 3.
+- **Method:** `python -m agents.sim approve` / `run` on the Maritime agents. The round resumed from GEN after the v1.34 fixes; RES and UPDATER were not re-run.
+- **Review / steps:** round summary read in full; the Python transition rejected 0 changes; 3 consequences are pending for round 3.
+
+## 1.34: 2026-11-28 21:37 +0200 · `4520752`
 - **Patch notes:** fixes for two stops in round 2 of `srs-20261128T185910Z`. Neither cost anything; both were refused before the LLM call.
   - gen-agent's input (37.8k characters) hit its $0.45 job cap. GEN now gets a compact world view (`srs_world.brief(compact=True)`). A new `fit()` in `agents/sim.py` trims old history detail, then the fact sheet, to keep any job under its VM's cap, and refuses before uploading if it still won't fit. The caps are unchanged.
   - `agents/srs.py` built the mock reply even in real mode, so a mock-helper error could stop a paid job. Mocks are now built only in mock mode.
