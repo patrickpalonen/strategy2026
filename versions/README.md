@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.48: Current
+## 1.49: Current
+- **Patch notes:** Hid Streamlit's "Press Enter to submit form" hint that appeared in the strategic-move search bar. Pressing Enter and clicking Get insight both still submit.
+- **Method:** One CSS rule in `app/streamlit_app.py`: `[data-testid="InputInstructions"] {display: none}`. The element stays in the page, so form behaviour is unchanged.
+- **Review / steps:** In the browser, the hint element is present with `display: none`, and pressing Enter in the search bar opened the live confirmation screen (cancelled, no run started). 109 offline tests passed (Get insight via the button).
+
+## 1.48: 2026-11-29 01:25 +0200 · `0e2f78d`
 - **Patch notes:** A clear journey from Get insight to the finished insight.
   - **Obtaining insight box:** after Get insight (and, in live mode, Start live simulation) a box pops up smoothly. It holds the spinning drum with three ripple rings pulsing out from it, and "Obtaining insight" with looping dots (none → . → .. → ...). The box is drawn once, outside the 3-second refresh, so it never re-pops. The round steps, progress bar, spend and round summaries update underneath it.
   - **Notify me button:** asks the browser for desktop-notification permission (shows "blocked" or "not supported" when that applies).

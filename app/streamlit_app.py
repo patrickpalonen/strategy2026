@@ -212,6 +212,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 ::-webkit-scrollbar-thumb {background: #243042; border-radius: 10px; border: 2px solid #0E1319;}
 ::-webkit-scrollbar-thumb:hover {background: #2F4A66;}
 input::placeholder {color: #66758A !important;}
+[data-testid="InputInstructions"] {display: none !important;}  /* hide "Press Enter to submit form"; Enter still submits */
 
 /* a light hairline along the top edge of every surface */
 .card, .tip, [data-testid="stMetric"], div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {
