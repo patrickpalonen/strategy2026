@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.44: Current
+## 1.45: Current
+- **Patch notes:** The app is named **InsightLabs** (page title, brand and an "IL" logo). The subtitle is now "Our AI agents run simulations for your decision making." The insight tabs get more reading room: 1.9 line height, with larger gaps between paragraphs, bullets and lists.
+- **Method:** Edited `app/streamlit_app.py` (copy and CSS). Also deleted a local mock rehearsal (`srs-20261128T213915Z-mock`: its records, outputs and run log) at Patrick's request. It was never committed.
+- **Review / steps:** 4 UI tests passed. Checked the home page and the Summary tab in the browser: 31 px line height on 16 px text.
+
+## 1.44: 2026-11-28 23:57 +0200 · `8e3d746`
 - **Patch notes:** A simpler, more spacious UI with less text.
   - Removed the greeting, the live-run cost and time line under the search bar, the "5 rounds · 6 agents · ~60 min" tile labels, the cost and time paragraph on the confirmation screen, and several explanatory sub-lines (Vireon today card, progress caption, chart legend, coach card, footer).
   - "Frequently tested moves" is now "Suggested moves", and "Your recent insights" is now "Recent insights". The hero subtitle is one short sentence.

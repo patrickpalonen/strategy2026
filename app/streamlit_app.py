@@ -1,4 +1,4 @@
-"""Vireon Strategy Room: type a strategic move, press "Get insight".
+"""InsightLabs: type a strategic move, press "Get insight".
 
 Routes the request exactly like `agent-run "<action>"` in Claude Code (.claude/skills/srs-simulation):
 it starts `python -m agents.sim auto "<action>"` in the background (six Maritime agents, five rounds,
@@ -46,7 +46,7 @@ KPIS = ["annual_margin", "orders_at_risk", "us_renewal_rate_pct", "brno_us_hours
 LOWER_IS_BETTER = {"orders_at_risk"}
 GREEN, RED, BLUE, MUTED = "#34D399", "#F87171", "#2AA8FF", "#8B98AB"
 
-st.set_page_config(page_title="Vireon Strategy Room", page_icon="◆", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="InsightLabs", page_icon="◆", layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -63,7 +63,7 @@ p, li {font-size: 1rem; line-height: 1.6;}
 
 /* top bar */
 .brand {display: flex; align-items: center; gap: 14px;}
-.logo {width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff;
+.logo {width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .95rem; letter-spacing: .02em;
     background: radial-gradient(circle at 30% 30%, #4FC3FF, #1565C0 70%); box-shadow: 0 0 24px rgba(42,168,255,.45);}
 .brand .name {font-weight: 700; font-size: 1.15rem; color: #F2F6FB;}
 .brand .sub {color: #8B98AB; font-size: .88rem;}
@@ -131,6 +131,11 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 [data-testid="stMetricValue"] {color: #F5F8FC; font-weight: 800;}
 [data-testid="stExpander"] details {background: #131A22; border: 1px solid #222D3B; border-radius: 16px;}
 [role="tab"] p {font-size: 1rem;}
+[role="tabpanel"] p, [role="tabpanel"] li {line-height: 1.9; font-size: 1.02rem;}
+[role="tabpanel"] p {margin-bottom: 1.1rem;}
+[role="tabpanel"] li {margin-bottom: .7rem;}
+[role="tabpanel"] ul, [role="tabpanel"] ol {margin-bottom: 1.2rem;}
+[role="tabpanel"] {padding-top: 1rem;}
 
 /* progress: the spinning drum */
 .drum {width: 210px; height: 210px; margin: 10px auto 6px; border-radius: 50%; position: relative;
@@ -305,7 +310,7 @@ def esc(text: str) -> str:
 def top_bar() -> None:
     online = maritime_connected()
     left, right = st.columns([3, 2], vertical_alignment="center")
-    left.markdown("""<div class="brand"><div class="logo">V</div><div><div class="name">Vireon Strategy Room</div>
+    left.markdown("""<div class="brand"><div class="logo">IL</div><div><div class="name">InsightLabs</div>
 <div class="sub">Strategic Response Simulation</div></div></div>""", unsafe_allow_html=True)
     with right:
         a, b = st.columns([2, 1], vertical_alignment="center")
@@ -327,7 +332,7 @@ def home() -> None:
     left, right = st.columns([1.55, 1], gap="large")
     with left:
         st.markdown("""<div class="hero"><h1>What strategic move<br>are you weighing?</h1>
-<p>Six AI agents rehearse it and tell you what to do next.</p></div>""", unsafe_allow_html=True)
+<p>Our AI agents run simulations for your decision making.</p></div>""", unsafe_allow_html=True)
         with st.form("ask", border=False):
             a, b = st.columns([4, 1.25], vertical_alignment="bottom")
             a.text_input("Your strategic move", key="q", label_visibility="collapsed",
