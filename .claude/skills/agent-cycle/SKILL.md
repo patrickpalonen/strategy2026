@@ -18,7 +18,7 @@ Don't start it twice, and don't send `run one cycle` to any agent by hand while 
 | status | What to tell the user |
 |---|---|
 | `GENERATOR_FAILED` | gen-agent produced no usable draft. Quote `detail`. A cut-off reply usually means `AGENT_MAX_TOKENS` is too low. |
-| `VERIFIER_FAILED` | ver-agent didn't leave a verdict for this draft. Quote `detail`, for example a spending-limit stop. |
+| `VERIFIER_FAILED` | ver-agent didn't leave a verdict for this draft. Quote `detail`, for example a spending-limit stop or a cut-off reply. After the cause is fixed, `python -m agents.loop --skip-gen` re-verifies the same draft without paying for a new one. |
 | `REJECTED` | The draft failed. Give `passed`/`judged` (needs `min_pass`) and the failed criteria from `criteria`, and link `verdict_url`. That commit on GitHub is the failure record. Stop here. |
 | `COACH_SKIPPED` / `COACH_FAILED` | The draft was approved, but there's no promotion. Quote `detail`. |
 | `PROMOTION_PROPOSED` | Go to step 3. |

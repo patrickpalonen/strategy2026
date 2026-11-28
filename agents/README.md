@@ -14,15 +14,15 @@ After a merge, the next generator cycle uses the new prompt.
 
 ## Model and reasoning effort (per VM, in its env)
 - `OPENROUTER_MODEL`: all three use `anthropic/claude-opus-5.5`.
-- `AGENT_REASONING_EFFORT` (default `high`): sent to OpenRouter as `reasoning.effort`, which OpenRouter maps to Anthropic's effort setting. Opus 5.5 accepts `low`, `medium`, `high`, `xhigh` and `max`. gen-agent runs at `medium`: at `high`, its reasoning used up the token cap before the draft was finished.
+- `AGENT_REASONING_EFFORT` (default `high`): sent to OpenRouter as `reasoning.effort`, which OpenRouter maps to Anthropic's effort setting. Opus 5.5 accepts `low`, `medium`, `high`, `xhigh` and `max`. gen-agent and ver-agent run at `medium`, coach-agent at `high`. At `high`, gen-agent's reasoning used up the token cap before the draft was finished.
 - `xhigh` and `max` also need `AGENT_ALLOW_EFFORT_ESCALATION=1` (explicit opt-in). When you use them, raise `AGENT_MAX_TOKENS` and the budgets too.
 - No temperature is sent, because Opus 5.5 doesn't support it.
 - Instruction files are sent as-is as the system prompt. Any header lines (YAML or otherwise) are **not** parsed as settings; only the env vars above configure the agents.
 
 | Agent | `AGENT_MAX_TOKENS` | `CYCLE_BUDGET_USD` | `DAILY_BUDGET_USD` |
 |---|---|---|---|
-| gen-agent | 13500 | 0.30 | 3 |
-| ver-agent | 10000 | 0.75 | 3 |
+| gen-agent | 20000 | 0.45 | 3 |
+| ver-agent | 12000 | 0.90 | 3 |
 | coach-agent | 12000 | 0.30 | 2 |
 
 ## Spending limits (per VM, in its env)
@@ -60,7 +60,7 @@ maritime deploy gen-agent --wait
 maritime chat gen-agent "run one cycle"
 maritime chat gen-agent "status"
 ```
-**One whole iteration with one command:** tell Claude Code "gen-agent: run one cycle" (skill `.claude/skills/agent-cycle/`), or run `python -m agents.loop` yourself. It runs gen → ver → coach, checking GitHub between steps. It stops at a rejection, and it never merges without your OK.
+**One whole iteration with one command:** tell Claude Code "gen-agent: run one cycle" (skill `.claude/skills/agent-cycle/`), or run `python -m agents.loop` yourself. `--skip-gen` re-verifies the newest draft without a new gen-agent cycle. It runs gen → ver → coach, checking GitHub between steps. It stops at a rejection, and it never merges without your OK.
 
 The answer key goes only to the verifier: `maritime files upload <ver-agent-id> data/private/answer_key.md --dest-dir /data`.
 Read the Maritime CLI docs first (rule 15 in [CLAUDE.md](../CLAUDE.md)).

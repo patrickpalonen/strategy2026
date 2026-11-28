@@ -396,3 +396,12 @@ def test_staged_extra_file_is_refused(origin, tmp_path, monkeypatch):
     common.git("add", "versions/README.md")  # something staged behind the agent's back
     with pytest.raises(common.GitError, match="read-only"):
         common.commit_and_push("agent/generator", ["drafts/agent-x.md"], "x")
+
+
+def test_loop_skip_gen_uses_newest_draft_without_calling_gen(monkeypatch):
+    from agents import loop
+    started = []
+    monkeypatch.setattr(loop, "newest_draft", lambda: None)
+    monkeypatch.setattr(loop, "start_cycle", lambda a: started.append(a))
+    out = loop.run(skip_gen=True)
+    assert out["status"] == "GENERATOR_FAILED" and started == []

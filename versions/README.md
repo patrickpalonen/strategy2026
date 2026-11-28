@@ -10,7 +10,17 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.22: Current
+## 1.23: Current
+- **Patch notes:** Token and budget settings tuned after live runs were cut off, plus two small fixes.
+  - gen-agent: 20,000 tokens and a $0.45 cycle cap, up from 13,500 and $0.30 (worst case about $0.42), still at `medium` effort. The rejection lessons made drafts longer: one draft used $0.295 of the $0.30 cap, and the next was cut off at 13,500 tokens.
+  - ver-agent: `medium` effort (was `high`), 12,000 tokens and a $0.90 cap, up from 10,000 and $0.75 (worst case about $0.87 for 3 runs). Its first verdict on draft `agent-20261128T143923Z` was cut off at 10,000 tokens, so no verdict was pushed. The verifier is now told to keep each evidence and note to at most 30 words, in its prompt and in `verifier_instructions.md`.
+  - coach-agent: unchanged (`high`, 12,000 tokens, $0.30).
+  - `python -m agents.loop --skip-gen` re-verifies the newest draft without paying for a new gen-agent cycle. The `agent-cycle` skill suggests it after a verifier failure.
+  - `agents/README.md` matches all of the above.
+- **Method:** Maritime env changes with `maritime env set`, confirmed with `maritime env list`. Code changes in `agents/verifier.py`, `agents/verifier_instructions.md`, `agents/loop.py` and the skill.
+- **Review / steps:** Offline `pytest`: 85 passed, including a new test that `--skip-gen` never starts gen-agent. gen-agent's new settings were confirmed inside the running agent, and its first draft at 20,000 tokens completed for $0.352.
+
+## 1.22: 2026-11-28 16:18 +0200 · `daec7be`
 - **Patch notes:** Case data, sources and the answer key are read-only for every agent. `agents/common.py` has a write allowlist, checked in `commit_and_push()` before `git add` and again on everything staged:
   - gen-agent may commit only `drafts/agent-*.md` on `agent/generator`;
   - ver-agent only `draft-results/draft-results.md` on `agent/verifier`;

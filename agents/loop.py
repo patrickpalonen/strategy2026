@@ -1,6 +1,7 @@
 """One full agent iteration from your laptop: gen-agent -> ver-agent -> (coach-agent if approved).
 
-    python -m agents.loop
+    python -m agents.loop              # gen -> ver -> coach
+    python -m agents.loop --skip-gen   # ver -> coach on the newest draft (e.g. after a verifier failure)
 
 PAID: up to the three cycle caps (gen $0.30 + ver $0.75 + coach $0.30). Needs the `maritime` CLI
 (logged in) and git access to the repo. It never merges anything: a merge needs a person's OK.
@@ -117,17 +118,31 @@ def json_block(text: str) -> dict | None:
     return json.loads(m.group(1)) if m else None
 
 
-def run() -> dict:
+def newest_draft() -> str | None:
+    if not fetch("agent/generator"):
+        return None
+    drafts = sorted(p for p in git("ls-tree", "--name-only", "origin/agent/generator", "drafts/").splitlines()
+                    if re.match(r"drafts/agent-.*\.md$", p))
+    return drafts[-1] if drafts else None
+
+
+def run(skip_gen: bool = False) -> dict:
     out = {"stage": "generator"}
 
-    # 1. Generator
-    before = start_cycle("gen-agent")
-    gen_result = wait_done("gen-agent", before)
-    log(f"gen-agent: {gen_result}")
-    m = re.search(r"Draft (drafts/agent-\S+\.md) pushed", gen_result)
-    if not m:
-        return {**out, "status": "GENERATOR_FAILED", "detail": gen_result}
-    draft = m.group(1)
+    # 1. Generator (or, with --skip-gen, the newest existing draft)
+    if skip_gen:
+        draft = newest_draft()
+        if not draft:
+            return {**out, "status": "GENERATOR_FAILED", "detail": "no draft on agent/generator"}
+        log(f"Skipping gen-agent; verifying the newest draft {draft}")
+    else:
+        before = start_cycle("gen-agent")
+        gen_result = wait_done("gen-agent", before)
+        log(f"gen-agent: {gen_result}")
+        m = re.search(r"Draft (drafts/agent-\S+\.md) pushed", gen_result)
+        if not m:
+            return {**out, "status": "GENERATOR_FAILED", "detail": gen_result}
+        draft = m.group(1)
     gen_sha = fetch("agent/generator")
     if not gen_sha or not exists(gen_sha, draft):
         return {**out, "status": "GENERATOR_FAILED", "detail": f"{draft} is not on agent/generator"}
@@ -172,7 +187,7 @@ def run() -> dict:
 
 def main():
     try:
-        out = run()
+        out = run(skip_gen="--skip-gen" in sys.argv)
     except LoopError as e:
         out = {"status": "ERROR", "detail": str(e)}
     for k in ("prompt_diff", "version_entry"):
