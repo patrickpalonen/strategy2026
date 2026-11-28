@@ -363,3 +363,36 @@ def test_verifier_prompt_includes_reference_data(origin, tmp_path, monkeypatch):
     verifier.run_cycle()
     p = seen["prompt"]
     assert p.index("ANSWER KEY") < p.index("REFERENCE CASE DATA") < p.index("DRAFT TO JUDGE")
+
+
+@pytest.mark.parametrize("branch,path", [
+    ("agent/generator", "data/vireon/decisions.csv"),
+    ("agent/generator", "resources/atenos-brief.md"),
+    ("agent/generator", "agents/generator/task.md"),
+    ("agent/generator", "drafts/../data/vireon/x.csv"),
+    ("agent/verifier", "drafts/agent-1.md"),
+    ("agent/coach-1", "agents/generator/rulebook.md"),
+    ("agent/coach-1", "data/vireon/srs_config.json"),
+    ("main", "drafts/agent-1.md"),
+])
+def test_agents_cannot_write_read_only_files(branch, path):
+    with pytest.raises(common.GitError):
+        common.check_write_allowed(branch, [path])
+
+
+def test_agents_can_write_their_own_files():
+    common.check_write_allowed("agent/generator", ["drafts/agent-20261128T1.md"])
+    common.check_write_allowed("agent/verifier", ["draft-results/draft-results.md"])
+    common.check_write_allowed("agent/coach-20261128T1", ["agents/generator/prompt.md", "versions/README.md"])
+
+
+def test_staged_extra_file_is_refused(origin, tmp_path, monkeypatch):
+    as_role(monkeypatch, tmp_path, "generator")
+    common.sync("generator")
+    common.start_branch("agent/generator")
+    (common.WORKDIR / "drafts").mkdir(exist_ok=True)
+    (common.WORKDIR / "drafts/agent-x.md").write_text("x", encoding="utf-8")
+    (common.WORKDIR / "versions/README.md").write_text("tampered", encoding="utf-8")
+    common.git("add", "versions/README.md")  # something staged behind the agent's back
+    with pytest.raises(common.GitError, match="read-only"):
+        common.commit_and_push("agent/generator", ["drafts/agent-x.md"], "x")

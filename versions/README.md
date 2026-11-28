@@ -10,7 +10,17 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.21: Current
+## 1.22: Current
+- **Patch notes:** Case data, sources and the answer key are read-only for every agent. `agents/common.py` has a write allowlist, checked in `commit_and_push()` before `git add` and again on everything staged:
+  - gen-agent may commit only `drafts/agent-*.md` on `agent/generator`;
+  - ver-agent only `draft-results/draft-results.md` on `agent/verifier`;
+  - coach-agent only `agents/generator/prompt.md` and `versions/README.md` on `agent/coach-*`.
+  
+  `data/`, `resources/`, `agents/generator/task.md` and `agents/generator/rulebook.md` are always refused, as are paths containing `..` and any other branch, including `main`. Outside git: the answer key is now mode 444 on ver-agent's VM and locally. Its checksum matches between the two, so it is unchanged.
+- **Method:** One allowlist and check function in `agents/common.py`. The three agents already wrote only these files, so nothing changes in normal use; the check turns that convention into a hard stop.
+- **Review / steps:** Offline `pytest`: 84 passed, including 11 new tests: 8 refused writes (data/vireon, a resources brief, task.md, a `..` path, the wrong agent's file, the rulebook, data via the coach, `main`), the allowed writes, and an extra staged file being refused. The full mock gen → ver → coach cycle still passes.
+
+## 1.21: 2026-11-28 16:08 +0200 · `0341a02`
 - **Patch notes:** ver-agent now sees the case data. Alongside the answer key and the draft, it receives the facts gen-agent was given: `agents/generator/task.md` from `main`, minus gen-agent's writing guidance (the challenge intro, "Output requirements" and "Lessons"). A new instruction line tells it to check claims against that data. A claim found there isn't fabricated, but a missing citation still counts against traceability. The reason: the second live draft (verdict `e680f03`, 4 of 15) was failed partly for "unsourced" facts that are in the data, such as Tallgrass Pump Works (`events_log.csv`, `us_pipeline_deals.csv`) and SEA price parity (`spearhead_market_comparison.csv`). The verifier also misjudged the tariff-end duty, which it couldn't check.
 - **Method:** `reference_data()` in `agents/verifier.py` splits `task.md` by section and drops the guidance sections; it is one prompt block. One line added to `agents/verifier_instructions.md`. The answer key is unchanged.
 - **Review / steps:** Offline `pytest`: 74 passed, including 2 new tests (the reference data contains the facts but not the guidance; the prompt order is key → reference data → draft). Budget: about $0.251 per run worst case. A typical run 3 still fits the $0.75 cap (about $0.72), but if runs 1 and 2 both use their full allowance, run 3 would be blocked. No paid calls.

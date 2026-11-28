@@ -183,9 +183,34 @@ def start_branch(branch: str, base: str | None = None):
     git("clean", "-fdq")
 
 
+# READ-ONLY for every agent: the case data, the challenge sources and the answer key. Each agent may
+# commit ONLY the files below, on ONLY its own branch; anything else is refused before commit.
+ALLOWED_WRITES = {
+    "agent/generator": re.compile(r"drafts/agent-[^/]+\.md"),
+    "agent/verifier": re.compile(r"draft-results/draft-results\.md"),
+    "agent/coach-": re.compile(r"agents/generator/prompt\.md|versions/README\.md"),
+}
+PROTECTED = ("data/", "resources/", "agents/generator/task.md", "agents/generator/rulebook.md")
+
+
+def check_write_allowed(branch: str, paths: list[str]):
+    """Raises unless every path is on this branch's allowlist and none is protected."""
+    rule = next((rx for prefix, rx in ALLOWED_WRITES.items()
+                 if branch == prefix or (prefix.endswith("-") and branch.startswith(prefix))), None)
+    if rule is None:
+        raise GitError(f"Agents may not commit to branch '{branch}'.")
+    for p in paths:
+        p = p.replace("\\", "/")
+        if p.startswith(PROTECTED) or ".." in p.split("/") or not rule.fullmatch(p):
+            raise GitError(f"Refused: '{p}' is read-only for agents on '{branch}'.")
+
+
 def commit_and_push(branch: str, paths: list[str], message: str) -> str:
-    """Commit the given paths and push the branch (never force). Returns the commit hash."""
+    """Commit the given paths and push the branch (never force). Returns the commit hash.
+    Only allowlisted files are committed; the staged set is re-checked, so nothing else slips in."""
+    check_write_allowed(branch, paths)
     git("add", *paths)
+    check_write_allowed(branch, git("diff", "--cached", "--name-only").splitlines())
     git("commit", "--quiet", "-m", message)
     git("push", "--quiet", "origin", f"{branch}:{branch}")
     return git("rev-parse", "HEAD")
