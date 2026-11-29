@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.62: Current
+## 1.63: Current
+- **Patch notes:** Suggested-move and recent-insight cards have more inner space: content starts 23 px from the edge instead of 7 px. The three suggested-move icons are now exactly centred in their boxes.
+- **Method:** `app/streamlit_app.py`: card padding 8×6 px → 22 px. The ◈ ◎ ⬡ text glyphs (fallback fonts, off-centre shapes) are replaced by inline SVG icons drawn around the centre point (`ICONS`: diamond, target, hexagon) in the same blue.
+- **Review / steps:** Measured in the browser: content inset 23 px on all five cards; SVG offset from the icon-box centre 0 px on both axes for all three. `pytest`: 114 passed.
+
+## 1.62: 2026-11-29 12:19 +0200 · `a265e9b`
 - **Patch notes:** The Back button is now level with the run date, and Settings is level with the logo, InsightLabs and "6 agents online". Both sat 8 px too high.
 - **Method:** `app/streamlit_app.py`: Streamlit's -16 px bottom margin on markdown made the brand, pill and date blocks 16 px shorter than their text, so the rows' centre alignment was off. That margin is removed for those three blocks (`:has(> .brand)`, `:has(.pill)`, `:has(> .rundate)`); the date's inline style moved to a `.rundate` class.
 - **Review / steps:** Measured centres in the browser: Back and date both 191.4 px; logo, brand, pill and Settings all 80.4 px; arrow and text inside Back within 0.5 px. `pytest`: 114 passed.

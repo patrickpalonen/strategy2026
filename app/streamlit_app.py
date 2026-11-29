@@ -36,10 +36,18 @@ STAGES = [  # (file the stage writes, what the leader sees while it runs)
     ("verification_report.json", "Verifying every number"),
     ("coach_assessment.json", "Coaching the next move"),
 ]
+# Tile icons as SVG drawn around the centre (12, 12), so the shape sits exactly in the middle of its box
+# (text glyphs like ◈ ◎ ⬡ come from fallback fonts whose shapes sit off-centre).
+_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">{}</svg>'
+ICONS = {
+    "diamond": _SVG.format('<path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8.5 15.5 12 12 15.5 8.5 12Z" fill="currentColor" stroke="none"/>'),
+    "target": _SVG.format('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/>'),
+    "hexagon": _SVG.format('<path d="M12 3 19.8 7.5 19.8 16.5 12 21 4.2 16.5 4.2 7.5Z"/>'),
+}
 EXAMPLES = [  # (icon, title, the move)
-    ("◈", "US tariff surcharge", "Introduce a 12% surcharge on US separator orders to offset the new US import tariffs."),
-    ("◎", "Southeast Asia push", "Commit the EUR 6M 2027 spearhead budget to Southeast Asia while US prices stay on hold."),
-    ("⬡", "US final assembly", "Move US separator final assembly from Brno to the United States during 2027."),
+    (ICONS["diamond"], "US tariff surcharge", "Introduce a 12% surcharge on US separator orders to offset the new US import tariffs."),
+    (ICONS["target"], "Southeast Asia push", "Commit the EUR 6M 2027 spearhead budget to Southeast Asia while US prices stay on hold."),
+    (ICONS["hexagon"], "US final assembly", "Move US separator final assembly from Brno to the United States during 2027."),
 ]
 TODAY = [("us_duty_rate_pct", "US duty"), ("us_renewal_rate_pct", "US renewals"), ("brno_us_hours_weekly", "Brno, US hours")]
 KPIS = ["annual_margin", "orders_at_risk", "us_renewal_rate_pct", "brno_us_hours_weekly"]
@@ -99,9 +107,10 @@ button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !im
 .card .label, .eyebrow {color: #8B98AB; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
 .eyebrow {margin: 5rem 0 1.2rem;}
 [class*="st-key-tile-"] {background: linear-gradient(180deg, #171F29 0%, #131A22 100%);
-    border: 1px solid #222D3B !important; border-radius: 18px; padding: 8px 6px;}
+    border: 1px solid #222D3B !important; border-radius: 18px; padding: 22px 22px 22px;}
 .tile .icon {width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; color: #2AA8FF;
     background: #10263A; border: 1px solid #1D3E5C;}
+.tile .icon svg {display: block;}
 .tile .title {font-weight: 700; color: #F2F6FB; margin: 18px 0 10px;}
 .tile .meta {color: #8B98AB; font-size: .85rem;}
 .today .big {white-space: nowrap; font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
