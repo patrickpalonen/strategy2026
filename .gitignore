@@ -45,3 +45,8 @@ Thumbs.db
 # ── Claude Code personal settings (shared ones stay committed) ─
 .claude/settings.local.json
 CLAUDE.local.md
+
+# ── Simulation runs: shared through the srs-records branch (agents/records.py), not main ──
+# (runs committed to main before this rule stay tracked)
+simulation_rounds/srs-*/
+outputs/srs-*/

@@ -421,6 +421,18 @@ def maritime_connected() -> bool:
         return False
 
 
+@st.cache_data(ttl=60, show_spinner=False)
+def shared_runs_synced() -> str:
+    """Adds teammates' published simulations (GitHub branch srs-records) to this checkout, at most once a minute.
+    Runs started here are published by agents.sim itself. Offline or no git: the UI just shows local runs."""
+    try:
+        p = subprocess.run([sys.executable, "-m", "agents.records", "sync"], cwd=ROOT, capture_output=True,
+                           text=True, timeout=30)
+        return p.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
 def launch(*argv: str) -> None:
     RUN_DIR.mkdir(parents=True, exist_ok=True)
     name = time.strftime("%Y%m%dT%H%M%S") + ".log"
@@ -990,6 +1002,7 @@ def insight(sim: str) -> None:
 
 # ── Page ────────────────────────────────────────────────────────────────────────────────────
 
+shared_runs_synced()  # teammates' runs appear in Recent insights (Workstream A hook, agents/records.py)
 run = st.query_params.get("run")
 sim = st.query_params.get("sim") or (sim_of(run) if run else None)
 state = run_state(run) if run else None

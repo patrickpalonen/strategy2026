@@ -21,4 +21,6 @@ Written by `python -m agents.sim` (see [agents/README.md](../agents/README.md#st
     round_summary.md                   the leadership summary shown at the approval gate
 ```
 
-Final deliverables go to `outputs/<simulation_id>/`. Mock runs (ids ending `-mock`) are for rehearsal; commit them only if they're useful.
+Final deliverables go to `outputs/<simulation_id>/`.
+
+**Shared, not committed to `main`.** New run folders here and in `outputs/` are gitignored. Each real run publishes itself to the GitHub branch `srs-records` (`agents/records.py`), and every UI syncs that branch into its own checkout, so everyone sees everyone's runs. The two runs committed before this (`srs-20261128T185910Z`, `srs-20261128T233124Z`) stay on `main` too. Mock runs (ids ending `-mock`) stay local.

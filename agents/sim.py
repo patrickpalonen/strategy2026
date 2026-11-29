@@ -28,7 +28,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from agents import common as c
-from agents import srs
+from agents import records, srs
 from core import srs_world as sw
 from core import vireon
 
@@ -155,6 +155,15 @@ def run_lock(sim_id: str):
                 p.unlink(missing_ok=True)
         except (OSError, ValueError):
             pass
+        share(sim_id)
+
+
+def share(sim_id: str):
+    """Push this run's records to GitHub (branch srs-records) so every UI can show it. Never raises."""
+    if SIM_DIR == ROOT / "simulation_rounds":  # not for tests or other temporary folders
+        msg = records.publish_quietly(sim_id)
+        if msg:
+            log(msg)
 
 
 def unlock(sim_id: str, force: bool = False) -> str:
@@ -622,6 +631,14 @@ def round_summary(sim_id: str, n: int) -> str:
 
 def approve(sim_id: str, action: str | None = None, note: str = "", assume: list[str] | None = None,
             by: str = "human") -> str:
+    out = _approve(sim_id, action, note, assume, by)
+    if not _held.get(sim_id):  # inside an agent-run, the run shares everything when it ends
+        share(sim_id)
+    return out
+
+
+def _approve(sim_id: str, action: str | None = None, note: str = "", assume: list[str] | None = None,
+             by: str = "human") -> str:
     m = read(sim_path(sim_id) / "manifest.json")
     if m["status"] == "awaiting_compare_approval":
         add_decision(sim_id, {"type": "approve_compare", "round": sw.ROUNDS, "note": note, "approved_by": by})
@@ -656,6 +673,8 @@ def stop(sim_id: str, note: str = "") -> str:
     add_decision(sim_id, {"type": "stop", "round": m["current_round"], "note": note})
     m["status"] = "stopped"
     save_manifest(sim_id, m)
+    if not _held.get(sim_id):
+        share(sim_id)
     return f"{sim_id} stopped. Its records stay in simulation_rounds/{sim_id}."
 
 

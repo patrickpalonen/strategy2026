@@ -10,7 +10,20 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.68: Current
+## 1.69: Current
+- **Patch notes:** UI runs are now shared with every UI user through GitHub. Before this, a run started from InsightLabs existed only on the machine that ran it, so Patrick's run `srs-20261129T104606Z` didn't appear in Veikka's Recent insights.
+  - `agents/records.py` (new): `publish` pushes a run's `simulation_rounds/<id>/` and `outputs/<id>/` to the branch **`srs-records`**; `sync` adds everyone's published runs to the local checkout.
+    - Publishing builds the commit in a temporary index, so nobody's checkout, branch or staged files change. It runs the pre-commit secret check on exactly what it pushes, and retries if someone else pushed first.
+    - Syncing only adds missing files. It moves a run's manifest and decision log forward in time only, and never touches a run that is live on this machine.
+    - Mock runs stay local.
+  - `agents/sim.py`: every real run shares itself when it releases its run lock (a round done, stopped or interrupted; COMP done; a whole agent-run), and after `approve`/`stop`. A failed publish never affects the run; it is retried with the next update.
+  - `app/streamlit_app.py` (Workstream B, one marked hook): `shared_runs_synced()` runs `agents.records sync` at most once a minute, so teammates' runs appear in Recent insights.
+  - `.gitignore`: new run folders (`simulation_rounds/srs-*/`, `outputs/srs-*/`) are ignored, so synced runs don't clutter `git status` or get committed to `main`. The two runs committed earlier stay tracked.
+  - The skill and READMEs say records are shared automatically, no longer committed to `main`.
+- **Method:** git plumbing (`read-tree`, `add -f`, `write-tree`, `commit-tree`, fast-forward push) on a dedicated branch, like the agents' own branches. No new dependencies.
+- **Review / steps:** offline `pytest`: 119 passed, with 5 new tests on a local bare "GitHub" and two clones: publish then sync shows the run on the other machine, with the publisher's checkout untouched; both publish and nothing is lost; sync moves progress forward but never back or over a live run; mock runs stay local and failures never raise; the secret check blocks a leaked key.
+
+## 1.68: 2026-11-29 12:42 +0200 · `b55f2d5`
 - **Patch notes:** Home heading changed from "What strategic move are you weighing?" to "Simulate your next business decision."
 - **Method:** `app/streamlit_app.py`: hero `<h1>` text, kept on two lines.
 - **Review / steps:** Browser check of the home hero. `pytest`: 114 passed.
