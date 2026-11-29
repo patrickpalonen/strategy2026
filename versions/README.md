@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.64: Current
+## 1.65: Current
+- **Patch notes:** New InsightLabs logo: a custom IL mark, an I with its foot sliced off and an L with its stem top sliced, along one diagonal with a thin gap. It's white on the blue gradient circle and exactly centred, replacing the typed "IL".
+- **Method:** `app/streamlit_app.py`: `LOGO_MARK` inline SVG (two paths on a 100×100 grid, bounding box centred on 50,50, rounded joins), with `role="img"` and `aria-label="InsightLabs"` on the logo.
+- **Review / steps:** Browser check with an enlarged preview; mark offset from the circle centre 0 px on both axes. `pytest`: 114 passed.
+
+## 1.64: 2026-11-29 12:25 +0200 · `fe6bf66`
 - **Patch notes:** Recent insights cards: smaller titles (15 px, at most three lines with the full text on hover), equal card heights, and the € change as a red or green pill labelled "3-year value" with room above the button. The ready-screen ✓ is now an exactly centred vector icon. A site-wide check found no other cramped or off-centre boxes.
 - **Method:** `app/streamlit_app.py`: `.tile.recent .title` uses a line clamp with min-height, `.tile .stat` pill styles, and a `title` attribute for the full move; inline SVG check path drawn around the centre point.
 - **Review / steps:** Measured in the browser: both recent cards 254 px tall, 18 px title→pill→button, the pill fits inside the card; check offset 0 px on a staged ready screen (log deleted afterwards). Insets on the insight page are 19–36 px; logo and info "i" within 0.4 px of centre. `pytest`: 114 passed.

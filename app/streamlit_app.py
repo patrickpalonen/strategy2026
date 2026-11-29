@@ -519,10 +519,18 @@ def esc(text: str) -> str:
 
 # ── Views ───────────────────────────────────────────────────────────────────────────────────
 
+# IL mark: an I with its foot sliced off and an L with its stem top sliced, along one diagonal with a thin gap.
+# Drawn on a 100x100 grid with its bounding box centred on (50, 50), so it sits exactly in the middle of the circle.
+LOGO_MARK = ('<svg viewBox="0 0 100 100" width="28" height="28" aria-hidden="true">'
+             '<g fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" transform="translate(0 -1.5)">'
+             '<path d="M22 12 34 12 34 63 17 91 22 79Z"/>'
+             '<path d="M45 57 65 23 57 44 57 79 83 79 83 91 45 91Z"/></g></svg>')
+
+
 def top_bar() -> None:
     online = maritime_connected()
     left, right = st.columns([3, 2], vertical_alignment="center")
-    left.markdown("""<div class="brand"><div class="logo">IL</div><div><div class="name">InsightLabs</div>
+    left.markdown("""<div class="brand"><div class="logo" role="img" aria-label="InsightLabs">""" + LOGO_MARK + """</div><div><div class="name">InsightLabs</div>
 <div class="sub">Strategic Response Simulation</div></div></div>""", unsafe_allow_html=True)
     with right:
         a, b = st.columns([2, 1], vertical_alignment="center")
