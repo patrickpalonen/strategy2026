@@ -1,0 +1,16 @@
+{
+ "text": "Adapt, bridge Brno, hold the rest.\n(1) Contract one agency fitter for July-September as an additive bridge, whether or not Tampere recalls its fitter. Fund it from the operations budget. Keep overtime flat and the 420 h target.\n(2) Keep the 12% surcharge, the <10% duty sunset, and the cap of 1 CFO waiver a month with 100% audit. Release the 0.1-0.2 EUR M top-up only if renewals are at least 85%. At 83% now, none is released.\n(3) The COO and CFO jointly own the firm-date Brno sequence. The sales director is recused from sequencing. Harbor Ridge date changes go through the waiver-reversal clause.\n(4) Send Harbor Ridge a letter stating that the December review covers process only, with any rebate change taking effect at the start of fiscal 2028. Pair it with a monthly joint separator-pipeline review so the letter does not read as a rebuff.\n(5) Present the local-assembly study at the end of round 3, with a go/no-go gate in round 4. Commit no assembly share now.",
+ "param_shifts": {
+  "brno_us_hours_weekly": {
+   "shift": [
+    0.0,
+    8.0,
+    15.0
+   ],
+   "delay_rounds": 1
+  }
+ },
+ "source": "coach round 3",
+ "dropped_shifts": [],
+ "rationale": "The bridge adds to the pending ACT-3 hires [0, 15, 35]. It is not a replacement for hours assumed lost, so nothing is counted twice. Round-4 Brno is base 393+15+8 = 416 h/week (408 without the bridge) [CALC]. If bounds propagate additively, the range is about 336-476 [CALC], inside the ~520 h cap [FACT: brno_assembly_hours_weekly.csv]. The bridge does not lift the 336 low case, so it narrows the base-case gap but not the tail. No renewal or reserve shift is added, because ACT-2 and pending C3-2 already carry those effects."
+}

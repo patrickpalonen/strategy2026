@@ -1,0 +1,536 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r1-updater-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1212,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "updater": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "action_effects": [],
+  "changes": [
+   {
+    "id": "C1-1",
+    "source": "R1-1",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     0.0,
+     0.05,
+     0.12
+    ],
+    "effective_round": 2,
+    "rationale": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high end is trimmed from 0.15 because Singapore hiring lags.",
+    "evidence": "incentive_plan_2027.csv (SEA quotas, SEA new hires, Review row); events_log.csv 2026-11-16",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C1-2",
+    "source": "R1-4",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The rival defends utility accounts once Vireon's SEA build-up is visible. Given slow hiring, that is later than round 2. The shift is scaled down so it offsets only part of C1-1's small gain and does not exceed it.",
+    "evidence": "events_log.csv 2026-02 HCMC service centre; spearhead_market_comparison.csv price at par; dosing_pump_market_annual.csv SEA share 2.9%",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C1-3",
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -5.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 -27%; incentive_plan_2027.csv Distributor rebate; spearhead_market_comparison.csv 40-45% lost on price",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C1-4",
+    "source": "R1-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.15,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed from -0.2 for that overlap.",
+    "evidence": "us_pipeline_deals.csv (52 won, 29 on price); events_log.csv 2026-05-14 second plant",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C1-5",
+    "source": "R1-3",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse this.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; instrument_readings.csv 2026-10-16 (3 of 19 lapsed); decisions.csv renew-service-contracts tripwire met",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C1-6",
+    "source": "R1-3",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.15
+    ],
+    "effective_round": 2,
+    "rationale": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are added.",
+    "evidence": "us_separator_orders_open.csv (4 of 11 orders, EUR 2.25M of EUR 6.2M); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION"
+   }
+  ],
+  "qualitative_changes": [
+   {
+    "source": "R1-1",
+    "dimension": "internal incentives",
+    "description": "The SEA spearhead conflicts with the 2027 plan (60% US bookings weight, NA-only accelerator, executive LTI excluding SEA). The sales director also forfeits the US entry bonus. This creates passive resistance unless the plan is amended in the December review."
+   },
+   {
+    "source": "R1-2",
+    "dimension": "partner relationship",
+    "description": "Harbor Ridge's trust and commitment weaken. It may ask for co-funding or a rebate guarantee, and these terms are unknown."
+   },
+   {
+    "source": "R1-3",
+    "dimension": "customer relationship",
+    "description": "US customers' switching leverage rises. Some may delay orders until Vireon's US stance is clear."
+   },
+   {
+    "source": "R1-4",
+    "dimension": "competitor position",
+    "description": "The SEA rival is alerted and may lock in utility accounts through its HCMC service centre. Its capabilities beyond that centre are unknown."
+   },
+   {
+    "source": "R1-5",
+    "dimension": "competitor position",
+    "description": "Tallgrass gains an opening on lapsed and price-sensitive US pump customers. It has no separator presence in the data."
+   }
+  ],
+  "risks": [
+   "US erosion through renewals, distributor effort and pump share lands in round 2, while SEA gains stay small until incentives change.",
+   "Open tripwire responses (hold-us-prices at 15% duty, renewal pricing below 90%) remain unresolved and amplify the US-customer reaction.",
+   "Brno sits at 376 h/week, already below the 400 h tripwire, after two fitters left. Delivery risk on the 11 open orders persists regardless of the SEA choice."
+  ],
+  "opportunities": [
+   "Amending the incentive plan at the fiscal-year start (SEA accelerator, LTI counting SEA) could speed up SEA share gain from round 2.",
+   "Harbor Ridge's possible offer to co-invest in US price protection could limit the US downside cheaply.",
+   "Addressing the open renewal-pricing and price-protection decisions now could cap the US-customer reaction before it lands."
+  ],
+  "assumptions": [
+   "[ASSUMPTION] No action_effects are proposed. Choosing SEA does not move any company lever directly: no reserve is released to the US and assembly and surcharge are unchanged. SEA spend and benefits are not recognised before hiring and the plan change justify them.",
+   "[ASSUMPTION] Rounds are quarterly. Incentive changes adopted in December affect behaviour from round 2 at the earliest.",
+   "[ASSUMPTION] US volume effects from Harbor Ridge and Tallgrass overlap. Volume is carried once (C1-3), and Tallgrass is carried as share loss (C1-4)."
+  ],
+  "strategic_position": "[SIMULATED] The SEA proposal trades small, slow and incentive-blocked SEA gains for near-term US erosion across renewals, distributor effort and pump share. Its value depends on amending the 2027 plan and on resolving the open US pricing and renewal decisions."
+ },
+ "transition": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "applied": [],
+  "deferred": [
+   {
+    "id": "C1-1",
+    "source": "R1-1",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     0.0,
+     0.05,
+     0.12
+    ],
+    "effective_round": 2,
+    "rationale": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high end is trimmed from 0.15 because Singapore hiring lags.",
+    "evidence": "incentive_plan_2027.csv (SEA quotas, SEA new hires, Review row); events_log.csv 2026-11-16",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-2",
+    "source": "R1-4",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The rival defends utility accounts once Vireon's SEA build-up is visible. Given slow hiring, that is later than round 2. The shift is scaled down so it offsets only part of C1-1's small gain and does not exceed it.",
+    "evidence": "events_log.csv 2026-02 HCMC service centre; spearhead_market_comparison.csv price at par; dosing_pump_market_annual.csv SEA share 2.9%",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-3",
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -5.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 -27%; incentive_plan_2027.csv Distributor rebate; spearhead_market_comparison.csv 40-45% lost on price",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-4",
+    "source": "R1-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.15,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed from -0.2 for that overlap.",
+    "evidence": "us_pipeline_deals.csv (52 won, 29 on price); events_log.csv 2026-05-14 second plant",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-5",
+    "source": "R1-3",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse this.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; instrument_readings.csv 2026-10-16 (3 of 19 lapsed); decisions.csv renew-service-contracts tripwire met",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-6",
+    "source": "R1-3",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.15
+    ],
+    "effective_round": 2,
+    "rationale": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are added.",
+    "evidence": "us_separator_orders_open.csv (4 of 11 orders, EUR 2.25M of EUR 6.2M); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   }
+  ],
+  "rejected": [],
+  "notes": [],
+  "metric_changes": [],
+  "flags": [
+   "Brno tripwire: 376 h/week for US orders (< 400)",
+   "Renewal tripwire: 84% (< 90%)",
+   "Tariff tripwire: US duty 15.0% (>= 10%)"
+  ],
+  "broken_assumptions": [
+   "us-tariff: US tariff on EU process equipment stays below 10%",
+   "brno-hours: Brno gives at least 400 h a week to US orders",
+   "renewal-rate: At least 90% of US service contracts renew"
+  ]
+ },
+ "provisional_world": {
+  "simulation_id": "srs-20261129T104606Z",
+  "company": "vireon",
+  "round": 1,
+  "period": "Dec 2026 - Feb 2027",
+  "assumptions": {},
+  "params": {
+   "low": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.363,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 0.0,
+    "us_renewal_rate_pct": 84.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 8.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   },
+   "base": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.363,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 0.0,
+    "us_renewal_rate_pct": 84.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 10.4,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   },
+   "high": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.363,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 0.0,
+    "us_renewal_rate_pct": 84.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 11.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   }
+  },
+  "pending": [
+   {
+    "id": "C1-1",
+    "source": "R1-1",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     0.0,
+     0.05,
+     0.12
+    ],
+    "effective_round": 2,
+    "rationale": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high end is trimmed from 0.15 because Singapore hiring lags.",
+    "evidence": "incentive_plan_2027.csv (SEA quotas, SEA new hires, Review row); events_log.csv 2026-11-16",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-2",
+    "source": "R1-4",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The rival defends utility accounts once Vireon's SEA build-up is visible. Given slow hiring, that is later than round 2. The shift is scaled down so it offsets only part of C1-1's small gain and does not exceed it.",
+    "evidence": "events_log.csv 2026-02 HCMC service centre; spearhead_market_comparison.csv price at par; dosing_pump_market_annual.csv SEA share 2.9%",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-3",
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -5.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 -27%; incentive_plan_2027.csv Distributor rebate; spearhead_market_comparison.csv 40-45% lost on price",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-4",
+    "source": "R1-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.15,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed from -0.2 for that overlap.",
+    "evidence": "us_pipeline_deals.csv (52 won, 29 on price); events_log.csv 2026-05-14 second plant",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-5",
+    "source": "R1-3",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse this.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; instrument_readings.csv 2026-10-16 (3 of 19 lapsed); decisions.csv renew-service-contracts tripwire met",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "C1-6",
+    "source": "R1-3",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.15
+    ],
+    "effective_round": 2,
+    "rationale": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are added.",
+    "evidence": "us_separator_orders_open.csv (4 of 11 orders, EUR 2.25M of EUR 6.2M); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   }
+  ],
+  "ledger": [
+   "C1-1",
+   "C1-2",
+   "C1-3",
+   "C1-4",
+   "C1-5",
+   "C1-6"
+  ],
+  "commitments": [
+   {
+    "round": 1,
+    "action": "What will happen inside the company and how will partners react to proposition to invest in Singapore team instead of breaking into US market?"
+   }
+  ],
+  "events": [],
+  "metrics": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "value": 82.86,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 82.06,
+    "high": 83.06,
+    "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "value": 27.62,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 27.35,
+    "high": 27.69,
+    "source": "engine.annual"
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "value": 15.29,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "engine.annual"
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "value": 12.33,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 12.06,
+    "high": 12.4,
+    "source": "engine.annual"
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "value": 18.01,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "us_separator_orders_open.csv + duty/commission formula"
+   },
+   {
+    "key": "orders_at_risk",
+    "label": "Open US orders at delivery risk (Brno)",
+    "value": 1.03,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "value": 84.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "us_duty_rate_pct",
+    "label": "US duty rate",
+    "value": 15.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "value": 0.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "brno_us_hours_weekly",
+    "label": "Brno hours a week for US orders",
+    "value": 376.0,
+    "unit": "h/week",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "value": 0.0,
+    "unit": "pts",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param + spend effect"
+   },
+   {
+    "key": "spend",
+    "label": "Spearhead spend",
+    "value": 0.0,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "alternative levers"
+   }
+  ]
+ }
+}

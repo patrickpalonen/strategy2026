@@ -1,0 +1,176 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r3-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.165,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 3,
+  "action_tested": "ADAPT, simplified: keep the six ACT-2 elements and the held reserve. (a) Win back the 3 lapsed US service contracts by name on service-level terms within the opex cap (+0/+1/+2 pts renewal, delay 1). (b) Adopt a written separator price-protection policy that honours the existing requests (0.413) and ties new grants to delivery dates. Brno stays on the ACT-2 shift. The US assembly study is launched only if Brno reads below 400 h/week in round 3.",
+  "reactions": [
+   {
+    "id": "R3-1",
+    "actor": "us_customers",
+    "category": "customer terms and renewal",
+    "objective": "Secure reliable service and price certainty on equipment at the lowest cost while Vireon's US commitment is uncertain.",
+    "trigger": "A named win-back approach on service-level terms, plus a written policy that links any new price protection to delivery dates.",
+    "reaction": "Some of the 3 lapsed accounts re-engage, but they test whether the service-level terms are firm. Equipment customers stop open-ended protection asking and instead reserve claims for late deliveries. Under the policy, new protection appears only if Brno slips.",
+    "motivation": "A delivery-linked rule gives customers a free option on Vireon's delivery risk, and better service terms are worth taking. Asking for discounts beyond the written cap now has a lower expected payoff.",
+    "alternatives": [
+     "The lapsed accounts stay with whoever took the work, and the win-back yields 0-1 contract.",
+     "Renewing customers ask for the same service-level terms at their next renewal. That adds cost but does not move the rate."
+    ],
+    "timing": "Win-back talks run Jun-Aug 2027. Delivery-linked protection claims arise at order milestones.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.0,
+      0.03
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%",
+     "instrument_readings.csv 2026-10-16 three of 19 lapsed",
+     "us_separator_orders_open.csv price_protection_requested (4 yes)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The base is 0 because Brno's base reading of 406 h/week clears the tripwire. The high of +0.03 is the low Brno case (386 h) triggering delivery-linked claims. Basis: the policy grants protection only on delivery slippage.",
+     "[CALC] From the accepted 82%: 0.82 × 19 ≈ 15.6 contracts, so 18/19 (94.7%) needs about 2.4 more, or +12.7 pts. ACT-2's base (+2.5, round 3) gives 84.5%, and this action's base (+1, round 4) gives 85.5%. The high path is 88%, still below 17/19 (89.5%), so the round-4 target of 18/19 is not supported by the modelled ranges.",
+     "[ASSUMPTION] No customer renewal shift is added, because the company's +0/+1/+2 already carries the win-back effect."
+    ],
+    "uncertainty": "High. It is not known why the 3 lapsed or whether they signed elsewhere. The policy does not reverse C1-6 (0.413) and does not cancel C2-1 (+0.02 base, landing this round), and this reaction adds to neither.",
+    "interactions": [
+     "brno_ops reading sets whether protection claims fire",
+     "tallgrass contests the same lapsed accounts"
+    ],
+    "prior_refs": [
+     "C1-5",
+     "C1-6",
+     "C2-1",
+     "R2-1"
+    ]
+   },
+   {
+    "id": "R3-2",
+    "actor": "brno_ops",
+    "category": "internal capacity",
+    "objective": "Hold US-order hours at or above the 400 h/week tripwire without unsustainable overtime.",
+    "trigger": "No further change to the Brno shift. The round-3 reading decides whether the US assembly study is launched.",
+    "reaction": "The COO runs the existing overtime band and onboards trainee fitters. Brno reads about 386/406/426 h/week, which is the ACT-2 effect. The COO adds no separate shift and flags the low case early so the study can be launched.",
+    "motivation": "Clearing 400 h keeps the brno-assembly decision intact and avoids a study that would shift work away from Brno.",
+    "alternatives": [
+     "Trainee productivity lags and overtime fatigue sets in, pulling the reading toward 386 h and triggering the study."
+    ],
+    "timing": "Reading taken in Jun-Aug 2027.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire",
+     "us_separator_orders_open.csv 8,120 h planned"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The original 11 orders were due by end-March 2027. The current US backlog in hours is not in the data, so the 8,120 h load cannot be rechecked for round 3."
+    ],
+    "uncertainty": "Medium. The base clears the tripwire by only 6 h/week [CALC].",
+    "interactions": [
+     "Feeds R3-1 (delivery-linked protection)",
+     "Feeds R3-4 (Harbor Ridge delivery story)"
+    ],
+    "prior_refs": [
+     "ACT-2-brno_us_hours_weekly",
+     "R2-3"
+    ]
+   },
+   {
+    "id": "R3-3",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Convert Vireon's lapsed and price-sensitive US pump accounts using its 8-week lead time.",
+    "trigger": "Vireon's named win-back makes the lapsed accounts contested.",
+    "reaction": "Tallgrass keeps working the accounts it already targets and stresses its lead time against Vireon's tariff-exposed delivery. It does not launch a new price move.",
+    "motivation": "Its edge is lead time, not separators. A service-level offer from Vireon raises Tallgrass's cost to win, so defending what it has gained pays better than escalating.",
+    "alternatives": [
+     "Tallgrass price-matches on pump accounts that come with service contracts [ASSUMPTION]; there is no data on its pricing to these customers."
+    ],
+    "timing": "Ongoing through Jun-Aug 2027.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_share_gain_pts"
+    ],
+    "evidence": [
+     "events_log.csv 2026-05-14 second plant, 8-week lead time",
+     "us_pipeline_deals.csv Tallgrass 52 won, 29 on price"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No new shift is added, because C1-4 already carries Tallgrass's share loss. Whether the lapsed service accounts also buy pumps is not in the data."
+    ],
+    "uncertainty": "Medium. The data shows no Tallgrass presence in separators or service.",
+    "interactions": [
+     "Competes with R3-1 for the lapsed accounts"
+    ],
+    "prior_refs": [
+     "C1-4",
+     "R2-4"
+    ]
+   },
+   {
+    "id": "R3-4",
+    "actor": "harbor_ridge",
+    "category": "distributor",
+    "objective": "Restore US volume growth to earn its 3% rebate, and win co-funding.",
+    "trigger": "A written protection policy that Harbor Ridge must administer, with the reserve still held and no co-funding.",
+    "reaction": "Harbor Ridge uses the delivery-linked policy as a selling assurance on separators but keeps pressing for co-funding. Pump effort stays with local brands while the 15% pump tariff holds.",
+    "motivation": "A clear rule cuts its negotiation burden with the four requesters. Without money, it limits its effort to what its commission already rewards.",
+    "alternatives": [
+     "If Brno reads low, Harbor Ridge pushes customers to claim protection to defend its own relationships, which raises R3-1's high case."
+    ],
+    "timing": "Jun-Aug 2027.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 -27.0% (month as recorded)",
+     "incentive_plan_2027.csv Distributor rebate",
+     "events_log.csv 2026-10-22"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No new volume shift is added, because C2-2 (+1 base) lands this round and already reflects the effort Harbor Ridge brings back."
+    ],
+    "uncertainty": "Medium. Harbor Ridge's response to a policy without funding is untested.",
+    "interactions": [
+     "Administers R3-1 claims",
+     "Depends on R3-2 delivery"
+    ],
+    "prior_refs": [
+     "C1-3",
+     "C2-2",
+     "R2-2"
+    ]
+   }
+  ],
+  "limitations": [
+   "The sea_rival (C1-2) and sales_org (C2-3) effects land this round unchanged. The SEA fiscal-year start is still unsourced, so no new SEA reaction is added.",
+   "The renewal baseline is the accepted 82% world state. The gap to 18/19 is about 2.4 contracts, and a 90% rate does not equal clearing the tripwire at 19 contracts (17/19 = 89.5%).",
+   "[ASSUMPTION] The size and funding of the opex cap are not in the data. The likelihood statements are judgments, not calibrated probabilities."
+  ]
+ }
+}

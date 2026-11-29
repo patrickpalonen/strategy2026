@@ -1,0 +1,225 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r4-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1623,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 4,
+  "action_tested": "Hold and measure: surcharge stays at 5% on new US separator quotes and list is held on the 11 open orders. The gate requires lost-on-price ≤35% with quotes split by channel, and sustained trained Brno hours ≥400 with bridge hours reported separately. A joint quote review replaces the conditional letter to Harbor Ridge, Laine's capped term is final, and finance prepares a decision table. No lever shifts.",
+  "reactions": [
+   {
+    "id": "R4-1",
+    "actor": "harbor_ridge",
+    "category": "channel / commercial terms",
+    "objective": "Restore its US growth story and widen its earnings base (23% commission and 3% growth rebate) before the review sets terms.",
+    "trigger": "The channel-split quote log and the direct-inquiry control group will make any deliberate separator slowdown visible. The joint review replaces the threat with a dated forum for the commission-base discussion.",
+    "reaction": "It joins the review and reopens some separator quoting so the log does not pin the volume gap on its own slowdown. It still argues hard at the review for surcharge-inclusive commission, citing customer price resistance.",
+    "motivation": "Once its quote count is measured against Vireon-direct, slowing down weakens its negotiating case. Visible cooperation plus a pricing argument gives it a better chance of winning the commission base, and the recovering volume also feeds its 3% rebate.",
+    "alternatives": [
+     "It keeps quoting soft and contests the reason codes, arguing that direct inquiries are not a comparable control group.",
+     "It shifts more effort to local brands if the review is not scheduled firmly."
+    ],
+    "timing": "Quoting resumes during Sep-Nov 2027. The resulting orders land next period.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -0.3,
+      0.15,
+      0.4
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "us_margin",
+     "value_3y"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The recovery is partial, about 0 to +0.4 pts of total US equipment volume. Basis: separators are only part of the volume, and pending C3-3 (-0.2 in round 4) already carries the round-3 slowdown, so this partly reverses it one round later rather than repeating it."
+    ],
+    "uncertainty": "Material. The result depends on whether the review is time-boxed and whether Harbor Ridge sees the commission base as genuinely open.",
+    "interactions": [
+     "The softening it signalled in round 3 still lands in round 4 through pending C3-3.",
+     "Its pricing argument supports the CFO's push for 8% at the review (R4-3), but the two pull opposite ways on the commission base."
+    ],
+    "prior_refs": [
+     "R3-1",
+     "C3-3",
+     "R2-2",
+     "C2-3"
+    ]
+   },
+   {
+    "id": "R4-2",
+    "actor": "brno_ops",
+    "category": "capacity",
+    "objective": "Deliver the 11 open orders (8,120 hours planned) on sustained, trained capacity and control bridge cost.",
+    "trigger": "The approved recruitment lands in round 4 (pending ACT-2, +30 base), and the gate now excludes bridge hours.",
+    "reaction": "The COO winds down the overtime and contractor bridge as recruits arrive. She reports trained hours separately, with new fitters below full productivity this period.",
+    "motivation": "Bridge hours no longer count toward the gate and cost money. She also does not want to overstate capacity she owns.",
+    "alternatives": [
+     "She keeps the bridge running through Nov if order delivery dates are at risk, trading cost for the delivery commitment."
+    ],
+    "timing": "Sep-Nov 2027, alongside the new hires.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -10.0,
+      -4.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Bridge wind-down and training lag together take 0 to -10 h/week. Basis: C2-4 added +5 base (+10 high) of bridge. This is a separate effect, not a cut to ACT-2's +30.",
+     "[CALC] 381 + 30 - 4 = 407 h/week base, which only narrowly clears 400. The trained-only share may still fall below 400."
+    ],
+    "uncertainty": "High. The gate reading depends on how many hours the new hires actually deliver.",
+    "interactions": [
+     "The sales org lobbies for bridge hours to count (R4-4). The COO refuses, as in R3-4."
+    ],
+    "prior_refs": [
+     "R3-4",
+     "R2-3",
+     "C2-4",
+     "ACT-2-brno_us_hours_weekly"
+    ]
+   },
+   {
+    "id": "R4-3",
+    "actor": "finance_service",
+    "category": "pricing / service policy",
+    "objective": "The CFO wants to recover tariff cost on separators. Laine wants to defend list-price service economics.",
+    "trigger": "The CFO owns the round-4 decision table and the gate metric. Laine's capped term is declared final.",
+    "reaction": "The CFO builds the table so that 8% looks favourable outside the commission base and argues against moving the surcharge into it. Laine refuses further renewal concessions. The surcharge stays at 5% this round as the action directs, so there is no shift.",
+    "motivation": "Taking the commission out of the break-even raises net recovery per surcharge point. Laine's tripwire has already fired, so further concessions would weaken his list-price policy.",
+    "alternatives": [
+     "The CFO accepts a capped surcharge inside the commission base if the channel data show that Harbor Ridge's slowdown drives the losses."
+    ],
+    "timing": "Decision table before and at the round-4 review.",
+    "effective_round": 4,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sep_surcharge_pct",
+     "value_3y"
+    ],
+    "evidence": [
+     "assumptions.csv us-tariff",
+     "decisions.csv hold-us-prices, renew-service-contracts"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Any move to 8% would be a company action at the review, not an actor shift here."
+    ],
+    "uncertainty": "Medium. The outcome depends on what the logged lost-on-price share actually shows.",
+    "interactions": [
+     "It conflicts with Harbor Ridge's commission ask (R4-1).",
+     "Laine's firmness drives R4-5's renewal drift."
+    ],
+    "prior_refs": [
+     "R3-3",
+     "C3-2",
+     "ACT-2-sep_surcharge_pct"
+    ]
+   },
+   {
+    "id": "R4-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Keep US bookings growing under the 2027 plan, which pays 60% on US bookings and a 1.5x accelerator only in North America.",
+    "trigger": "The round-4 gate review is approaching, and the December SEA weighting draft is a standing item.",
+    "reaction": "The sales director lobbies for bridge hours to count toward the gate and for a 35% tolerance read loosely. He resists SEA weighting in the December draft. Sellers stay US-first, and no new shift is added beyond the existing SEA drift.",
+    "motivation": "His bonus and the US office bonus depend on releasing US funding. Under the current plan, SEA effort pays little.",
+    "alternatives": [
+     "He accepts SEA weighting for fiscal 2028 in exchange for an early gate release."
+    ],
+    "timing": "Through the review and into December 2027.",
+    "effective_round": 4,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The SEA drift stays as already carried in C1-6 and C2-5, so a new shift would double count."
+    ],
+    "uncertainty": "Low for 2027 behaviour. Medium for the December outcome.",
+    "interactions": [
+     "The COO rejects counting bridge hours (R4-2).",
+     "His lobbying pressures the CFO's gate."
+    ],
+    "prior_refs": [
+     "R2-5",
+     "C1-6",
+     "C2-5"
+    ]
+   },
+   {
+    "id": "R4-5",
+    "actor": "us_customers",
+    "category": "service renewals",
+    "objective": "Minimise their tariff-inflated cost of ownership.",
+    "trigger": "The next quarterly renewal cycle comes under a capped term that is now declared final.",
+    "reaction": "Most customers sign the capped multi-year term. A minority of the discount-seekers let contracts lapse or delay once the cap stops moving. Open-order customers raise no further protection demands, because the book is fully held.",
+    "motivation": "A final cap removes the reason to keep negotiating, which pushes customers to decide either way.",
+    "alternatives": [
+     "Those who delay sign late in the next period, which recovers part of the drift."
+    ],
+    "timing": "Sep-Nov 2027 renewal cycle.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "us_renewal_rate_pct": [
+      -0.8,
+      -0.2,
+      0.4
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "us_margin"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q2 94.4%, 2026-Q3 84.2%",
+     "events_log.csv 2026-10-22"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] -0.8 to +0.4 pts for a new cycle, distinct from C3-2. Basis: in 2026-Q3, three of 19 lapsed over discounts. The rate stays well below the 90% tripwire."
+    ],
+    "uncertainty": "Medium.",
+    "interactions": [
+     "It follows from Laine's stance in R4-3."
+    ],
+    "prior_refs": [
+     "R3-2",
+     "C3-2",
+     "C3-1"
+    ]
+   }
+  ],
+  "limitations": [
+   "The open round-3 RES condition is resolved here: R3-3 was finance_service (the CFO tolerance), R3-4 was brno_ops (the bridge), and C3-3 traces to R3-1 (harbor_ridge). R3-2 stated no new protection shift, and C3-1 was the verifier-mandated open-book correction.",
+   "Tariffs-end probability: 27% is the engine parameter. The latest market reading was 31% (2026-11-15). No trade-policy move is simulated this round.",
+   "Tallgrass and the SEA rival are omitted. Tallgrass competes only on pumps and the action changes nothing there, and the SEA rival has no new trigger.",
+   "All likelihoods and ranges are judgments, not calibrated probabilities, and everything after 2026-11-23 is simulated."
+  ]
+ }
+}

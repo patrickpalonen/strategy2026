@@ -1,0 +1,766 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-updater-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1195,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "updater": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "action_effects": [],
+  "changes": [
+   {
+    "id": "C2-1",
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.02,
+     0.06
+    ],
+    "effective_round": 3,
+    "rationale": "Service concessions act as precedent, so equipment customers press for protection on open separator orders. The effect spreads over the next quarter. It covers only concession-triggered requests, on top of C1-6's new requesters, so the range is kept small to avoid double counting.",
+    "evidence": "us_separator_orders_open.csv price_protection_requested (4 yes, EUR 2.25M of EUR 6.2M list); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     0.5,
+     1.5
+    ],
+    "effective_round": 3,
+    "rationale": "The briefing and the separator price hold partly restore Harbor Ridge's separator effort. Pump diversion stays because pump duty is 15% and there is no co-funding. The high end is trimmed from 2.0 so the offset stays well inside C1-3's -2 base and is not a reversal. Tallgrass volume is not counted here again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (2026-11 reading; month-to-date or final status not stated); tariff_schedule.csv pump 15% since 2025-09-01; incentive_plan_2027.csv distributor rebate unchanged",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -15.0,
+     -5.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Fatigue, rework and the training lag of replacement fitters trim the action's +10/+30/+50 overtime shift, which lands in round 3. RES's +10 high end is cut to 0 because the 'fast contract fitters' scenario is already the action's +50 high case. The net is 371-426 h/week (base ~401), under the ~520 h cap.",
+    "evidence": "brno_assembly_hours_weekly.csv 2026-11-09..23 368-376 h; us_separator_orders_open.csv 8,120 h; decisions.csv tripwire 400 h; [CALC] 18 wk × 451 h ≈ 8,120 h needed by end-March",
+    "basis": "CALC"
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-4",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.06,
+     -0.02,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tallgrass keeps targeting lapsed and price-sensitive pump accounts, using its 8-week lead time. The concessions shrink its target pool, so the effect is smaller than C1-4. It is modelled as share only, because volume sits in C1-3 and C2-2.",
+    "evidence": "us_pipeline_deals.csv Tallgrass 52 won, 29 on price (pump deals only); events_log.csv 2026-05-14 second plant, 8-week lead time",
+    "basis": "ASSUMPTION"
+   }
+  ],
+  "qualitative_changes": [
+   {
+    "source": "R2-2",
+    "dimension": "channel relationship",
+    "description": "Harbor Ridge is partly re-engaged on separators but repeats its co-funding and rebate request. The relationship stays conditional and has not been restored."
+   },
+   {
+    "source": "R2-1",
+    "dimension": "customer negotiating posture",
+    "description": "The concessions signal room to negotiate. The renewal gain may come on short terms that keep customers' switch options, so loyalty is not secured."
+   },
+   {
+    "source": "R2-3",
+    "dimension": "operational credibility",
+    "description": "The COO flags that the March delivery deadline cannot be fully met, and the hiring time for replacement fitters is unknown. The 400 h tripwire is reached at best around round 3."
+   },
+   {
+    "source": "R2-5",
+    "dimension": "incentive alignment",
+    "description": "Sales effort stays US-weighted under the 2027 plan. No SEA shift is added beyond C1-1, because the amendment is unapproved and the fiscal-year start is unsourced, so round 3 is the earliest change."
+   }
+  ],
+  "risks": [
+   "[CALC] Brno base ~401 h/week stays below the ~451 h/week needed to clear the 8,120 h by end-March, so some open orders likely slip into round 3 and feed the Tallgrass targeting and cancellations.",
+   "[CALC] Getting back to 90% renewals needs 18 of 19 contracts, i.e. 2 more than the 16 observed. The base net of the action's +2.5 and C1-5's -2.0 is only +0.5, and the low net of -3 leaves renewals below 84%.",
+   "Price protection creeps up through C1-6 plus C2-1, and each additional request erodes separator margin at 15% duty.",
+   "The concession opex cap and the overtime funding are still unspecified. This verifier condition remains open and must be sized outside the EUR 6M spearhead budget."
+  ],
+  "opportunities": [
+   "Fast hiring of experienced contract fitters moves Brno toward the action's high case, about 426 h/week, which de-risks the open orders.",
+   "A signalled, gated reserve release could turn Harbor Ridge into a co-investor and bring a larger volume recovery in rounds 3-4.",
+   "If the December review approves SEA terms, SEA effort can rise from round 3 and trigger the gated release of the remaining spearhead funds."
+  ],
+  "assumptions": [
+   "[ASSUMPTION] The renewal recovery is fully inside the action's us_renewal_rate_pct shift. No reaction adds a renewal change, so there is no double counting.",
+   "[ASSUMPTION] Pump and separator effects are kept separate. The pump lost-on-price evidence is used only for the Tallgrass and Harbor Ridge pump diversion, not for the separator price-hold reasoning.",
+   "[ASSUMPTION] The engine keeps tariffs_end_probability_pct at 27%; the observed 29-31% is noted but not applied. Staging triggers are only the approved incentive amendment or a US duty below 5%.",
+   "The Harbor Ridge 2026-11 volume figure is labelled as a reading whose month-to-date or final status is not stated in the data."
+  ],
+  "strategic_position": "[SIMULATED] 'US defended' partly holds. Concessions and the price hold slow the erosion of US service and channel effort, but Brno capacity and price-protection creep keep US margin under pressure into round 3. SEA gains stay small until the incentive amendment can take effect."
+ },
+ "transition": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "applied": [
+   {
+    "id": "C1-1",
+    "source": "R1-1",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     0.0,
+     0.05,
+     0.12
+    ],
+    "effective_round": 2,
+    "rationale": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high end is trimmed from 0.15 because Singapore hiring lags.",
+    "evidence": "incentive_plan_2027.csv (SEA quotas, SEA new hires, Review row); events_log.csv 2026-11-16",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-3",
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -5.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 -27%; incentive_plan_2027.csv Distributor rebate; spearhead_market_comparison.csv 40-45% lost on price",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-4",
+    "source": "R1-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.15,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed from -0.2 for that overlap.",
+    "evidence": "us_pipeline_deals.csv (52 won, 29 on price); events_log.csv 2026-05-14 second plant",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-5",
+    "source": "R1-3",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse this.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; instrument_readings.csv 2026-10-16 (3 of 19 lapsed); decisions.csv renew-service-contracts tripwire met",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-6",
+    "source": "R1-3",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.15
+    ],
+    "effective_round": 2,
+    "rationale": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are added.",
+    "evidence": "us_separator_orders_open.csv (4 of 11 orders, EUR 2.25M of EUR 6.2M); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "ACT-2-sep_surcharge_pct",
+    "source": "ACT-2",
+    "param": "sep_surcharge_pct",
+    "shift": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   }
+  ],
+  "deferred": [
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     1.0,
+     2.5,
+     4.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "ACT-2-brno_us_hours_weekly",
+    "source": "ACT-2",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     10.0,
+     30.0,
+     50.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-1",
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.02,
+     0.06
+    ],
+    "effective_round": 3,
+    "rationale": "Service concessions act as precedent, so equipment customers press for protection on open separator orders. The effect spreads over the next quarter. It covers only concession-triggered requests, on top of C1-6's new requesters, so the range is kept small to avoid double counting.",
+    "evidence": "us_separator_orders_open.csv price_protection_requested (4 yes, EUR 2.25M of EUR 6.2M list); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     0.5,
+     1.5
+    ],
+    "effective_round": 3,
+    "rationale": "The briefing and the separator price hold partly restore Harbor Ridge's separator effort. Pump diversion stays because pump duty is 15% and there is no co-funding. The high end is trimmed from 2.0 so the offset stays well inside C1-3's -2 base and is not a reversal. Tallgrass volume is not counted here again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (2026-11 reading; month-to-date or final status not stated); tariff_schedule.csv pump 15% since 2025-09-01; incentive_plan_2027.csv distributor rebate unchanged",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -15.0,
+     -5.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Fatigue, rework and the training lag of replacement fitters trim the action's +10/+30/+50 overtime shift, which lands in round 3. RES's +10 high end is cut to 0 because the 'fast contract fitters' scenario is already the action's +50 high case. The net is 371-426 h/week (base ~401), under the ~520 h cap.",
+    "evidence": "brno_assembly_hours_weekly.csv 2026-11-09..23 368-376 h; us_separator_orders_open.csv 8,120 h; decisions.csv tripwire 400 h; [CALC] 18 wk × 451 h ≈ 8,120 h needed by end-March",
+    "basis": "CALC",
+    "created_round": 2
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-4",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.06,
+     -0.02,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tallgrass keeps targeting lapsed and price-sensitive pump accounts, using its 8-week lead time. The concessions shrink its target pool, so the effect is smaller than C1-4. It is modelled as share only, because volume sits in C1-3 and C2-2.",
+    "evidence": "us_pipeline_deals.csv Tallgrass 52 won, 29 on price (pump deals only); events_log.csv 2026-05-14 second plant, 8-week lead time",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   }
+  ],
+  "rejected": [],
+  "notes": [],
+  "metric_changes": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "unit": "EUR M",
+    "before": 82.86,
+    "after": 81.6,
+    "change": -1.26,
+    "low": 78.07,
+    "high": 83.7
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "unit": "EUR M",
+    "before": 27.62,
+    "after": 27.2,
+    "change": -0.42,
+    "low": 26.02,
+    "high": 27.9
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "unit": "EUR M",
+    "before": 15.29,
+    "after": 14.78,
+    "change": -0.51,
+    "low": 13.96,
+    "high": 15.29
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "unit": "EUR M",
+    "before": 12.33,
+    "after": 12.42,
+    "change": 0.09,
+    "low": 12.06,
+    "high": 12.61
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "unit": "%",
+    "before": 84.0,
+    "after": 82.0,
+    "change": -2.0,
+    "low": 80.0,
+    "high": 84.0
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "unit": "%",
+    "before": 0.0,
+    "after": -2.0,
+    "change": -2.0,
+    "low": -5.0,
+    "high": 0.0
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "unit": "pts",
+    "before": 0.0,
+    "after": 0.05,
+    "change": 0.05,
+    "low": 0.0,
+    "high": 0.12
+   }
+  ],
+  "flags": [
+   "Brno tripwire: 376 h/week for US orders (< 400)",
+   "Renewal tripwire: 82% (< 90%)",
+   "Tariff tripwire: US duty 15.0% (>= 10%)"
+  ],
+  "broken_assumptions": [
+   "us-tariff: US tariff on EU process equipment stays below 10%",
+   "brno-hours: Brno gives at least 400 h a week to US orders",
+   "renewal-rate: At least 90% of US service contracts renew"
+  ]
+ },
+ "provisional_world": {
+  "simulation_id": "srs-20261129T104606Z",
+  "company": "vireon",
+  "round": 2,
+  "period": "Mar - May 2027",
+  "assumptions": {},
+  "params": {
+   "low": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.363,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": -5.0,
+    "us_renewal_rate_pct": 80.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 8.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": -0.15,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   },
+   "base": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.413,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": -2.0,
+    "us_renewal_rate_pct": 82.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 10.4,
+    "sea_share_gain_pts": 0.05,
+    "us_share_gain_pts": -0.05,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   },
+   "high": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 0.0,
+    "price_protection_share": 0.513,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 0.0,
+    "us_renewal_rate_pct": 84.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 11.0,
+    "sea_share_gain_pts": 0.12,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.0
+   }
+  },
+  "pending": [
+   {
+    "id": "C1-2",
+    "source": "R1-4",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The rival defends utility accounts once Vireon's SEA build-up is visible. Given slow hiring, that is later than round 2. The shift is scaled down so it offsets only part of C1-1's small gain and does not exceed it.",
+    "evidence": "events_log.csv 2026-02 HCMC service centre; spearhead_market_comparison.csv price at par; dosing_pump_market_annual.csv SEA share 2.9%",
+    "basis": "ASSUMPTION",
+    "created_round": 1
+   },
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     1.0,
+     2.5,
+     4.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "ACT-2-brno_us_hours_weekly",
+    "source": "ACT-2",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     10.0,
+     30.0,
+     50.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-1",
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.02,
+     0.06
+    ],
+    "effective_round": 3,
+    "rationale": "Service concessions act as precedent, so equipment customers press for protection on open separator orders. The effect spreads over the next quarter. It covers only concession-triggered requests, on top of C1-6's new requesters, so the range is kept small to avoid double counting.",
+    "evidence": "us_separator_orders_open.csv price_protection_requested (4 yes, EUR 2.25M of EUR 6.2M list); events_log.csv 2026-10-22",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     0.5,
+     1.5
+    ],
+    "effective_round": 3,
+    "rationale": "The briefing and the separator price hold partly restore Harbor Ridge's separator effort. Pump diversion stays because pump duty is 15% and there is no co-funding. The high end is trimmed from 2.0 so the offset stays well inside C1-3's -2 base and is not a reversal. Tallgrass volume is not counted here again.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (2026-11 reading; month-to-date or final status not stated); tariff_schedule.csv pump 15% since 2025-09-01; incentive_plan_2027.csv distributor rebate unchanged",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -15.0,
+     -5.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Fatigue, rework and the training lag of replacement fitters trim the action's +10/+30/+50 overtime shift, which lands in round 3. RES's +10 high end is cut to 0 because the 'fast contract fitters' scenario is already the action's +50 high case. The net is 371-426 h/week (base ~401), under the ~520 h cap.",
+    "evidence": "brno_assembly_hours_weekly.csv 2026-11-09..23 368-376 h; us_separator_orders_open.csv 8,120 h; decisions.csv tripwire 400 h; [CALC] 18 wk × 451 h ≈ 8,120 h needed by end-March",
+    "basis": "CALC",
+    "created_round": 2
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-4",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.06,
+     -0.02,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tallgrass keeps targeting lapsed and price-sensitive pump accounts, using its 8-week lead time. The concessions shrink its target pool, so the effect is smaller than C1-4. It is modelled as share only, because volume sits in C1-3 and C2-2.",
+    "evidence": "us_pipeline_deals.csv Tallgrass 52 won, 29 on price (pump deals only); events_log.csv 2026-05-14 second plant, 8-week lead time",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   }
+  ],
+  "ledger": [
+   "ACT-2-brno_us_hours_weekly",
+   "ACT-2-sep_surcharge_pct",
+   "ACT-2-us_renewal_rate_pct",
+   "C1-1",
+   "C1-2",
+   "C1-3",
+   "C1-4",
+   "C1-5",
+   "C1-6",
+   "C2-1",
+   "C2-2",
+   "C2-3",
+   "C2-4"
+  ],
+  "commitments": [
+   {
+    "round": 1,
+    "action": "What will happen inside the company and how will partners react to proposition to invest in Singapore team instead of breaking into US market?"
+   },
+   {
+    "round": 2,
+    "action": "Frame the move as 'SEA added, US defended', not a US exit. (1) Commit EUR 2-3M of the EUR 6M to SEA hiring now [ASSUMPTION]. Release the rest only when the incentive amendment is approved or the US duty rate falls below 5% (decisions.csv tripwire); do not trigger on tariff-end probability. (2) Offer capped renewal concessions to at-risk US service contracts, funded from an approved opex cap outside the spearhead budget. (3) Approve Brno overtime and replacement fitters toward ≥400 h/week. (4) Hold separator prices, with no surcharge. (5) Put SEA terms in the December incentive review, effective round 2 at the earliest. (6) Brief Harbor Ridge and US sales directly on the US commitment."
+   }
+  ],
+  "events": [
+   {
+    "id": "C1-1",
+    "round": 2,
+    "source": "R1-1",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     0.0,
+     0.05,
+     0.12
+    ],
+    "why": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high e"
+   },
+   {
+    "id": "C1-3",
+    "round": 2,
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -5.0,
+     -2.0,
+     0.0
+    ],
+    "why": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted a"
+   },
+   {
+    "id": "C1-4",
+    "round": 2,
+    "source": "R1-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.15,
+     -0.05,
+     0.0
+    ],
+    "why": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed fr"
+   },
+   {
+    "id": "C1-5",
+    "round": 2,
+    "source": "R1-3",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "why": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse th"
+   },
+   {
+    "id": "C1-6",
+    "round": 2,
+    "source": "R1-3",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.15
+    ],
+    "why": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are ad"
+   },
+   {
+    "id": "ACT-2-sep_surcharge_pct",
+    "round": 2,
+    "source": "ACT-2",
+    "param": "sep_surcharge_pct",
+    "shift": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "why": "direct effect of the approved company action"
+   }
+  ],
+  "metrics": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "value": 81.6,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 78.07,
+    "high": 83.7,
+    "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "value": 27.2,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 26.02,
+    "high": 27.9,
+    "source": "engine.annual"
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "value": 14.78,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 13.96,
+    "high": 15.29,
+    "source": "engine.annual"
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "value": 12.42,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 12.06,
+    "high": 12.61,
+    "source": "engine.annual"
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "value": 18.01,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "us_separator_orders_open.csv + duty/commission formula"
+   },
+   {
+    "key": "orders_at_risk",
+    "label": "Open US orders at delivery risk (Brno)",
+    "value": 1.03,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "value": 82.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": 80.0,
+    "high": 84.0,
+    "source": "param"
+   },
+   {
+    "key": "us_duty_rate_pct",
+    "label": "US duty rate",
+    "value": 15.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "value": -2.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": -5.0,
+    "high": 0.0,
+    "source": "param"
+   },
+   {
+    "key": "brno_us_hours_weekly",
+    "label": "Brno hours a week for US orders",
+    "value": 376.0,
+    "unit": "h/week",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "value": 0.05,
+    "unit": "pts",
+    "kind": "SIMULATED",
+    "low": 0.0,
+    "high": 0.12,
+    "source": "param + spend effect"
+   },
+   {
+    "key": "spend",
+    "label": "Spearhead spend",
+    "value": 0.0,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "alternative levers"
+   }
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1145,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "assessment": "[SIMULATED] The ADAPT response fits the objective and is proportionate: US margin fell to 14.78 and 3-year value to 81.6 (engine), and the levers already queued are the right ones. But the response over-promises on renewal. [CALC] From 82% (about 15.6 of 19 contracts), the round-3 range is 81/85.5/90%. Even the 90% high case is only about 17.1 of 19, and 17/19 (89.5%) still trips the tripwire. So renewal will very likely stay fired through round 3.",
+  "refined_response": {
+   "action": "ADAPT, simplified. Keep all six ACT-2 elements and the held reserve, and add two things.\n(a) Win back the 3 lapsed service contracts by name, using service-level terms rather than deeper discounts, within the opex cap. [ASSUMPTION] The cap is funded outside the spearhead budget and its size is not in the data.\n(b) Adopt a written separator price-protection policy. It honours the protection requests already in place (C1-6, share 0.413, unchanged) and does not reverse them. It caps any new grants by tying them to delivery dates.\nBrno stays on the ACT-2 shift (386/406/426 h/week in round 3), with no further change. The US final-assembly study is pre-scoped now but only launched if Brno reads below 400 h in round 3. SEA incentive effects stay unconfirmed until the fiscal-year start is sourced.",
+   "param_shifts": {
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "[ASSUMPTION] Winning back lapsed contracts is a different mechanism from ACT-2's concessions on at-risk renewals, so the shift stays small (0-2 pts) and is not inflated. The target is reset to 18/19 contracts (94.7%) by round 4, because a 90% modelled rate does not clear the tripwire at 19 contracts. The protection policy affects a non-company parameter, so it carries no shift. The engine keeps C1-6 and C2-1 as they are."
+  },
+  "strengths": [
+   "[SIMULATED] Holding separator prices and the reserve keeps 'US defended' credible without spending from the spearhead budget (spend EUR 0M).",
+   "[CALC] The Brno shift lifts base and high above the 400 h tripwire (406/426). The 2,856 h remaining load takes about 6.7-7.4 weeks at 386-426 h/week."
+  ],
+  "weaknesses": [
+   "[CALC] The renewal tripwire is not cleared in any round-3 case: the gap is about 2.4 contracts from 15.6 to 18 of 19, and the high case is about 17.1.",
+   "[ASSUMPTION] Brno's low case (386 h) stays below 400 h, and the contingency, US final assembly, has an unknown cost and lead time."
+  ],
+  "risks": [
+   "[ASSUMPTION] Lapsed accounts may already have gone to Tallgrass, putting the win-back at 0.",
+   "[ASSUMPTION] A firm protection policy may slow Harbor Ridge's separator recovery (C2-2 low case of 0) or cost deals, pushing US volume toward -5%.",
+   "[SIMULATED] Rival defence C1-2 (-0.03 base pts) lands in round 3 while SEA gain is only 0.05 pts."
+  ],
+  "opportunities": [
+   "[ASSUMPTION] Link any Harbor Ridge co-funding to round-3 on-time Brno delivery and separator volume, rather than offering it up front.",
+   "[ASSUMPTION] Sourcing the fiscal-year start date now could pull the SEA incentive amendment forward and unlock the reserve trigger legitimately."
+  ],
+  "uncertainties": [
+   "[ASSUMPTION] The size of the 19-contract pool after Q1 2027 renewals, and the mapping from modelled rate to contract count.",
+   "[ASSUMPTION] The opex cap size and the availability of replacement fitters. Neither is in the case data.",
+   "The fiscal-year start for the incentive amendment is unsourced."
+  ],
+  "decision_points": [
+   "End of round 3: if renewals are below 17/19, decide whether to widen the concessions or accept the tripwire and protect margin instead.",
+   "End of round 3: if any Brno week is below 400 h, launch the US final-assembly study.",
+   "Release the reserve only if the US duty falls below 5% or the incentive amendment is approved with a sourced effective date."
+  ],
+  "signals": [
+   "Renewed contracts out of 19, with a target of 18 by round 4.",
+   "Brno weekly US hours and remaining open-order hours against 2,856 h.",
+   "New price-protection requests beyond the share already applied (0.413), and open-order margin against 18.01%.",
+   "Harbor Ridge separator volume trend and US duty rate."
+  ],
+  "new_factual_claims": [
+   "3 of 19 service contracts lapsed after requesting discounts (instrument_readings.csv 2026-10-16).",
+   "Remaining Brno US load is 2,856 h (8,120 - 14×376, as recomputed by the verifier)."
+  ],
+  "leadership_summary": "Keep defending the US while SEA builds slowly. Brno should get back above 400 hours a week in most cases. Service renewals will not reach the 90% tripwire next period, even in the best case, so aim for 18 of 19 contracts by round 4. Win back the lapsed contracts with service terms, not discounts. Honour existing price-protection requests but cap new ones. Keep the reserve locked until the duty falls below 5% or the incentive change is approved."
+ }
+}

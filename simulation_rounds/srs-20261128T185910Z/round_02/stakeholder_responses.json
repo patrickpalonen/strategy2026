@@ -1,0 +1,231 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r2-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1659,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 2,
+  "action_tested": "Adapt, simplified: keep the 12% surcharge as a tariff pass-through with a sunset below 10% duty; only the CFO grants waivers, and only for firm delivery dates or multi-year renewals; restore Brno US hours above 400 with overtime and a Tampere loan, funded by operations; a small US service-credit reserve; negotiate the commission base with Harbor Ridge; defer local assembly to a study.",
+  "reactions": [
+   {
+    "id": "R2-1",
+    "actor": "us_customers",
+    "category": "pricing / contract behaviour",
+    "objective": "Minimise landed cost and keep delivery certainty on open separator orders and service.",
+    "trigger": "The CFO waiver rule now makes a waiver depend on a firm delivery date or a multi-year renewal. The written sunset makes the surcharge look temporary.",
+    "reaction": "Unprotected customers try to qualify for waivers by committing to firm dates or offering multi-year renewals. They push renewal decisions into the reserve window to capture service credits. Others accept the surcharge but wait for Brno delivery proof.",
+    "motivation": "The cheapest route is to turn renewal commitments they would partly make anyway into a waiver plus service credits. The sunset also gives them reason to wait rather than switch.",
+    "alternatives": [
+     "Hold back orders until duty news, given the 27-31% tariff-end odds, which raises volume risk.",
+     "Re-tender separators to Cobalt Creek or Northgate if Brno dates slip again."
+    ],
+    "timing": "Waiver requests arrive within weeks of the rule; renewal trades come at the next renewal dates.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.09,
+      0.18
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "open_orders_margin_pct",
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv (11 orders, EUR 6.2M; 4 protection requests EUR 2.25M)",
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%"
+    ],
+    "assumptions": [
+     "[CALC] Corrects C1-1. The unprotected book is 6.2 × (1 − 0.463) ≈ EUR 3.33M across about 6 accounts, so ≈ 0.09 share per account. The range [0, 0.09, 0.18] is 0, 1 or 2 more accounts qualifying.",
+     "[ASSUMPTION] The narrow CFO criteria cap new waivers at 0-2 accounts this period. Basis: the qualifying conditions require real commitments."
+    ],
+    "uncertainty": "Medium. Whether customers value firm dates enough to commit depends on Brno credibility.",
+    "interactions": [
+     "Depends on R2-3: Brno recovery makes a firm-date waiver credible.",
+     "No extra renewal shift is added here. The renewal benefit stays only in the action's delayed us_renewal_rate_pct [0, 1, 3], to avoid double counting with the reserve."
+    ],
+    "prior_refs": [
+     "C1-1",
+     "C1-2",
+     "C1-3"
+    ]
+   },
+   {
+    "id": "R2-2",
+    "actor": "harbor_ridge",
+    "category": "channel negotiation",
+    "objective": "Protect the commission and 3% growth rebate, and its US growth story.",
+    "trigger": "Vireon proposes to exclude the surcharge from the 23% commission base, instead of imposing it.",
+    "reaction": "Harbor Ridge accepts the exclusion conditionally. In return it asks that the 3% growth rebate be measured excluding tariff-driven volume loss, and for priority Brno slots for its four protection accounts.",
+    "motivation": "Commission on the surcharge is upside it never had. Trading it away is cheap if it shields the rebate from a weak base, given -27% YoY in November.",
+    "alternatives": [
+     "Reject the exclusion and keep shifting effort to easier or local lines, which deepens C1-4.",
+     "Co-invest in a recovery push if Brno dates are restored."
+    ],
+    "timing": "The negotiation runs through the period; any effort change shows the following quarter.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (inflated by the October pull-forward, events_log 2026-10-31)",
+     "incentive_plan_2027.csv Distributor rebate"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The impact is symmetric and small (±0.5 pts) because C1-4 already carries its effort shift. Basis: no new data on Harbor Ridge's effort allocation."
+    ],
+    "uncertainty": "High. The negotiated outcome is unknown, and the rebate change may collide with the rule that incentives change only at fiscal-year start.",
+    "interactions": [
+     "Offsets or extends pending C1-4.",
+     "Its demand for Brno priority competes with the delivery sequencing in R2-3."
+    ],
+    "prior_refs": [
+     "C1-4",
+     "R1-2"
+    ]
+   },
+   {
+    "id": "R2-3",
+    "actor": "brno_ops",
+    "category": "capacity execution",
+    "objective": "Deliver the open US book without breaking European commitments or the budget.",
+    "trigger": "The mandate to lift hours above 400 using overtime, a Tampere loan and 2 requisitions.",
+    "reaction": "The COO raises overtime and secures one Tampere fitter part-way through the period. The requisitions do not fill before the end of May.",
+    "motivation": "Overtime already runs at 12-16 h a week, and Tampere protects European orders. So the realistic gain is below the action's base until the hires land.",
+    "alternatives": [
+     "Tampere confirms 2 fitters, and hours reach about 426.",
+     "Tampere declines, overtime fatigue sets in, and hours stay below 400."
+    ],
+    "timing": "Overtime lands immediately; the loan comes mid-period; new hires come round 3 or later.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -20.0,
+      -5.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11 368-376 h",
+     "us_separator_orders_open.csv 8,120 h"
+    ],
+    "assumptions": [
+     "[CALC] With the action's +30 base and this -5, hours reach ≈ 401 h/week. The low case (+10 − 20) leaves ≈ 366 h.",
+     "[ASSUMPTION] One loaned fitter adds about 30-40 h/week. Basis: a standard full-time week.",
+     "Overtime and loan cost ranges are not in the case data and are left to the company stage."
+    ],
+    "uncertainty": "Medium-high, driven by whether Tampere has spare capacity.",
+    "interactions": [
+     "This is the gating variable for R2-1 waivers and the R2-4 Tallgrass attack.",
+     "It also sets whether the Harbor Ridge priority request can be met."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R2-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise US bookings growth under the 60% weighting and 1.5x North America accelerator.",
+    "trigger": "Waiver authority moves to the CFO alone, under narrow criteria.",
+    "reaction": "Sellers lose discretionary exceptions. They frame deals as firm-date or multi-year renewals to qualify, and escalate borderline cases. Some deals saved in round 1 are lost.",
+    "motivation": "The bonus still rewards US bookings, so sellers game the criteria rather than accept losses.",
+    "alternatives": [
+     "Lobby leadership to widen the waiver criteria.",
+     "Shift effort to pump and service bookings that carry no separator surcharge."
+    ],
+    "timing": "Immediate, within the period.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -1.0,
+      -0.5,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Sales leadership bonus, New-market accelerator"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] This partly reverses C1-5's +1 pt from exceptions, at 0-100% of its base. Basis: exceptions are now gated by the CFO."
+    ],
+    "uncertainty": "Medium. The weekly log may reveal gaming and tighten it further.",
+    "interactions": [
+     "Feeds the R2-1 waiver pipeline.",
+     "SEA effort stays secondary, unchanged from R1-3."
+    ],
+    "prior_refs": [
+     "C1-5",
+     "R1-3"
+    ]
+   },
+   {
+    "id": "R2-5",
+    "actor": "tallgrass",
+    "category": "competitive attack",
+    "objective": "Win US pump and service share on lead time.",
+    "trigger": "Vireon's service reserve and Brno recovery narrow the opening created by R1-4.",
+    "reaction": "Tallgrass keeps targeting pump buyers among irritated accounts with its 8-week lead times. It does not escalate, and it cannot attack separators.",
+    "motivation": "Its pump attack is already under way through C1-6 and C1-7. Vireon's service credits blunt any further service-led push.",
+    "alternatives": [
+     "Price-match on pumps if Vireon's Brno dates slip again, in the R2-3 low case."
+    ],
+    "timing": "Ongoing; any further effect lands next quarter.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "us_share_gain_pts": [
+      -0.1,
+      0.0,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "us_share_gain_pts"
+    ],
+    "evidence": [
+     "us_pipeline_deals.csv Tallgrass 52 pump wins, 29 on price",
+     "events_log.csv 2026-05-14 second plant, 8-week lead times"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Tallgrass's service capability is not in the case data; the downside applies only if it can serve Vireon's lapsed accounts."
+    ],
+    "uncertainty": "Low-medium. Most of the effect is already captured in the pending consequences.",
+    "interactions": [
+     "Its downside rises if R2-3 lands at its low case.",
+     "It is countered by the reserve's response-time guarantees."
+    ],
+    "prior_refs": [
+     "C1-6",
+     "C1-7",
+     "R1-4"
+    ]
+   }
+  ],
+  "limitations": [
+   "US trade policy is not modelled as reacting: no new data, and the tariff-end probability stays the engine's 27%.",
+   "The SEA rival is omitted because the action does not touch SEA.",
+   "Overtime and Tampere loan costs are unknown in the case data. The cost and funding ranges the verifier requested must come from the company or updater stage.",
+   "Renewal uplift is left solely in the action's delayed shift to avoid double counting with reserve_released_m."
+  ]
+ }
+}

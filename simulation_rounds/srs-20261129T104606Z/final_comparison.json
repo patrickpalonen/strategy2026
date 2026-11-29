@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-comp-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 15000,
+  "cost_usd": 0.3371,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "executive_summary_md": "**Bottom line:** The trajectory tested a *US defence*, not the Singapore investment the action asked about. Over five rounds the SEA move added almost nothing and the US ended slightly weaker. [SIMULATED]\n\n- **3-year value:** from EUR 82.86M to EUR 82.27M (-0.59; range 77.55-85.3).\n  - Engine spend stayed at EUR 0.0M, although EUR 2-3M of SEA hiring was committed in round 2 [ASSUMPTION, ACT-2].\n  - If that cost is unbooked, the conditional value is EUR 79.27-80.27M [CALC]. That is EUR 2.6-3.6M below the starting position.\n- **US margin:** 15.29 → 15.04. Renewal is 85.5% (target 90% unmet), volume -1%, US share -0.05 pts.\n- **Price protection:** grew from 0.363 to 0.433. Part of this was self-inflicted, because service concessions signalled that terms were negotiable (C2-1).\n- **SEA:** share gain only 0.03 pts and SEA margin +0.06. New hires earned no commission, and the incentive amendment slipped from December 2026 (outcome unknown) to December 2027.\n- **Brno:** the defence worked here. Hours went from 376 to 406 h/week and orders at risk from 1.03 to 0.62 EUR M. The low case (386) still sits below the 400 h trigger.\n\n**Judgement:** Investing in Singapore before the sales incentive plan rewards SEA selling destroyed value in this run. The binding constraint is incentive design, not the budget.\n- Decide the SEA incentive amendment first.\n- Close the spend reconciliation.\n- Only then release the held EUR 3-4M.\n\nThe US defence (no surcharge, standard renewal package, Brno overtime) is sound and should continue. It recovered about half of the round-2 drop (+0.67 of -1.26) [CALC].",
+  "strategic_recommendations_md": "1. **Make the SEA incentive amendment the gate for all further SEA spend.**\n   - *Evidence:* SEA gain stayed at 0.03 pts because new hires earn no commission for six months and quotas are flat (R1-1, R2-5, R4-4). Upside only appears if the review approves terms (C5-1, 0/0/+0.02).\n   - *Action:* No more hiring and no reserve release until the amendment is approved.\n   - *Provisional, not simulated:* pause unfilled Singapore requisitions until then.\n2. **Close the spend reconciliation before any decision uses value_3y.**\n   - This was a major verifier finding in round 3 and is still open after round 5.\n   - If unbooked, the action is value-negative versus the start [CALC].\n3. **Keep the US defence as a standing policy, not a campaign.**\n   - Hold separator prices with no surcharge.\n   - Offer one standard, capped service-level renewal package.\n   - Keep the delivery-linked protection policy.\n   - *Evidence:* C2-2 recovered volume, C3-1 added no new protection in the base case, and renewal reached 85.5%.\n   - Do not chase 18/19 renewals with bespoke discounts (R4 alternative): that reopens bargaining across all 19 contracts.\n4. **Firm Brno capacity so the low case clears 400 h.**\n   - Convert trainee fitters to permanent staff [ASSUMPTION: feasible within operations budget].\n   - The 386 h low case is the main tail driver of orders at risk (up to 0.89 EUR M).\n5. **Answer Harbor Ridge's co-funding ask explicitly.**\n   - The ask was raised in every round and never answered.\n   - *Provisional:* a separator-only, volume-conditioned offer in the 2028 terms. This would be a new decision; it is not covered by the reserve triggers.\n6. **Address the unmanaged pump flank.**\n   - Local brands and Tallgrass keep price-sensitive pump deals under the 15% pump tariff (C1-3, C1-4).\n   - No round tested a pump-specific response.",
+  "simulation_comparison_md": "**Trajectory shape: a dip, a partial recovery, then a plateau.**\n\n- **Round 2 (shock):** Announcing the SEA shift triggered undefended US reactions. Renewal fell to 82% (C1-5), volume to -2% (C1-3), US share -0.05 (C1-4) and protection rose to 0.413 (C1-6). value_3y fell -1.26 to 81.6.\n- **Round 3 (defence lands):** ACT-2 lifted renewal to 84.5% and Brno to 406 h, cutting orders at risk to 0.62. Harbor Ridge partly returned to separators (C2-2). value_3y rose +0.55.\n  - *Unintended:* concessions led to new protection requests (C2-1). The SEA rival's defence (C1-2) erased part of the small SEA gain.\n- **Rounds 4-5 (plateau):** The win-back added +1 pt of renewal, then the agents deliberately froze levers. value_3y ended at 82.27 with a wider range (77.55-85.3).\n\n**Feedback loops**\n- *Reinforcing (negative):* deprioritisation signal → distributor diverts pumps to local brands → volume -1% → no growth rebate → more co-funding pressure (R5-5).\n- *Reinforcing (negative):* concessions → 'terms negotiable' → protection creep.\n- *Mitigating:* direct briefing plus price hold → separator effort restored. Brno hours → fewer late deliveries → the protection policy holds at 0 in the base case.\n- *SEA:* visible hiring invited rival defence (C1-2), so effort without incentive gave a near-zero net result.\n\n**Agent quality**\n- The agents anchored on 'SEA added, US defended' from round 1 and never re-tested whether the SEA leg still fitted once the incentive slipped a year.\n- Assumptions were mostly disciplined about double counting.\n- Some inconsistencies:\n  - Tariff-end probability was cited as 31% against a parameter of 27%.\n  - Renewal was stated as 90% versus 18/19 contracts.\n  - The tripwire was described as both 'met' and 'unmet'.",
+  "action_plan_md": "**Next 30 days (Q1 2028)**\n- **CFO:** confirm the booking of the EUR 2-3M SEA hiring. Restate value_3y as a [CALC] adjustment beside the engine figure. Deadline before any reserve decision.\n- **Leadership team:** minute the December 2027 incentive review outcome.\n  - If approved: schedule a dated reserve-release decision for SEA, with staged tranches.\n  - If not approved: freeze further SEA hiring (provisional) and re-table the amendment with a named sponsor.\n- **Oskari Laine:** report renewal as named contracts (current 16-17 of 19). Make one service-level call to the C4-1 holdout. No bespoke discounts.\n\n**Next quarter**\n- **Aino Niemi:**\n  - Report Brno hours monthly.\n  - Propose making the trainee fitters permanent so the low case clears 400 h [ASSUMPTION: cost within operations budget].\n  - Any month below 400 h launches the pre-scoped US assembly study, and the four protection requesters get delivery dates first.\n- **Jonas Lehto:** keep 'hold, no surcharge'. Audit protection claims against the delivery-linked policy at each order milestone.\n- **Commercial lead:** prepare the Harbor Ridge 2028 position. Answer co-funding explicitly, either as a separator-only, volume-conditioned offer or as a clear no with reasons (provisional, not simulated).\n\n**Next two quarters**\n- **Pump product owner:** scope a pump response to the Tallgrass lead-time attack and the local-brand diversion. Nothing in the data quantifies it yet; it needs its own simulation before spend.\n- **Leadership team:** re-run the SRS on two options:\n  - an incentive-first SEA plan;\n  - the delay option from round 1. It was never simulated and now looks stronger.",
+  "contingencies_and_risks_md": "Ranked by impact × likelihood (subjective judgement).\n\n1. **Value overstated by unbooked spend** (open since round 3).\n   - *Impact:* EUR 2-3M [CALC]. This flips the action from roughly neutral to negative versus the start.\n   - *Trigger:* the CFO confirms the cost is unbooked.\n   - *Response:* restate value and re-decide SEA scope before releasing any reserve.\n2. **Incentive amendment fails again in December 2027.**\n   - SEA stays flat (C5-1 base 0), and Singapore hires stay idle or leave [ASSUMPTION].\n   - *Response:* pause hiring and re-table with a sponsor. Do not release the reserve.\n3. **Brno low case (386 h).**\n   - Orders at risk rise toward 0.89 EUR M, and protection can grow by +0.03 (C3-1 high).\n   - *Response:* launch the assembly study on the first month below 400 h and give the requesters delivery dates first.\n4. **Renewal downside.** The band low is 80%, and the C4-1 holdout lapsing gives -1.\n   - *Response:* stay on the standard package. A bespoke discount risks unravelling all 19 contracts.\n5. **Harbor Ridge 2028 terms escalate.** No growth rebate at -1% volume (R5-5).\n   - *Risk:* further effort shifts to local brands [ASSUMPTION].\n   - *Response:* a pre-agreed co-funding position.\n6. **Pump erosion compounds.** Tallgrass and local brands, with the 15% pump tariff unchanged. Unmodelled beyond -0.05 pts share.\n7. **Tariffs persist.** The duty stays at 15% (tariff-end probability 27%), so separator margin on open orders stays at 18.01%. The cost of holding prices persists and has not been quantified.",
+  "opportunities_md": "Ranked by value × feasibility.\n\n1. **Incentive-first SEA plan** (R1-1, R2-5, R4-4, C5-1). *Highest value, gated.*\n   - *Value:* SEA market growth of 10.4% and low SEA pump tariffs [FACT: spearhead_market_comparison.csv]. The engine shows only +0.02 pts high so far; larger gains are a provisional [ASSUMPTION].\n   - *To capture:* approved commission for new hires and accelerator parity, then staged reserve release. Owner: leadership team, Q1 2028.\n   - *Blocker:* the review fails again, or the SEA rival locks in utility accounts (C1-2).\n   - *Act-now signal:* the review minute shows approval.\n2. **Standard service-level renewal package as a product** (R3-1, R4-1). *No-regret.*\n   - *Value:* already part of the +1.5 pt renewal recovery. Priced once, it avoids precedent creep.\n   - *To capture:* owner Laine, now.\n   - *Blocker:* holdouts demanding bespoke terms.\n   - *Signal:* named renewals reach 17/19 or better.\n3. **Firming Brno capacity.** *No-regret.*\n   - *Value:* protects the move of orders at risk from 1.03 to 0.62 EUR M and removes the 386 h tail.\n   - *To capture:* owner Niemi.\n   - *Signal:* any reading below 410 h.\n4. **Harbor Ridge separator assurance turned into a performance-linked partnership** (R3-4, R4-3, R5-5). *Provisional.*\n   - *Value:* upside on the volume range (high +2%). No engine figure exists for co-funding itself.\n   - *Blocker:* the distributor wants money without volume commitments.\n   - *Signal:* 2028 terms negotiation opens.\n5. **Duty below 5% or tariff end** (27%).\n   - *Value:* unlocks the reserve and separator margin.\n   - *Prerequisite:* keep the reserve trigger ready.\n   - *Signal:* the tariff schedule changes.\n6. **Pre-scoped US assembly study as a real option.**\n   - *Value:* qualitative only.\n   - *Signal:* Brno below 400 h, or tariffs confirmed long-term.",
+  "monitoring_signals": [
+   {
+    "indicator": "Named US service renewals (of 19-contract cohort)",
+    "relevance": "Renewal recovery is the main US defence lever; the 90% target stays unmet",
+    "data_source": "Service renewal instrument (reading 84% on 2026-10-16); Laine's contract log",
+    "baseline": "85.5% simulated (about 16-17/19)",
+    "threshold": "Fewer than 16/19, or holdout C4-1 lapses",
+    "frequency": "Monthly / per quarterly cohort",
+    "action": "Review package scope; no bespoke discounts; escalate to leadership",
+    "assumptions": "Cohort size stays about 19"
+   },
+   {
+    "indicator": "Brno assembly hours for US orders",
+    "relevance": "Drives orders at risk and delivery-linked protection claims",
+    "data_source": "Brno ops weekly readings (Niemi)",
+    "baseline": "406 h/week (range 386-426)",
+    "threshold": "Any month below 400 h",
+    "frequency": "Weekly, reported monthly",
+    "action": "Launch pre-scoped US assembly study; give the four requesters delivery dates first",
+    "assumptions": "Overtime band of 12-16 h is sustainable"
+   },
+   {
+    "indicator": "Separator price-protection share",
+    "relevance": "Measures concession spillover (C2-1) and policy discipline",
+    "data_source": "Open-order register (us_separator_orders_open.csv)",
+    "baseline": "0.433",
+    "threshold": "Any new grant outside delivery-slip cases, or above 0.45",
+    "frequency": "Per order milestone",
+    "action": "Enforce written policy; review whether concessions are signalling negotiability",
+    "assumptions": "Policy is honoured by sales"
+   },
+   {
+    "indicator": "SEA incentive amendment status and SEA share gain",
+    "relevance": "Gate for all further SEA spend and reserve release",
+    "data_source": "December 2027 review minute; SEA market-share tracking",
+    "baseline": "Amendment status unknown; +0.03 pts",
+    "threshold": "Amendment approved (release), or not approved (freeze hiring)",
+    "frequency": "At the review, then quarterly",
+    "action": "Dated reserve-release decision, or SEA hiring pause",
+    "assumptions": "Calendar fiscal year"
+   },
+   {
+    "indicator": "Harbor Ridge US volume vs prior year",
+    "relevance": "Distributor effort shift is the main volume loop",
+    "data_source": "harbor_ridge_monthly (use full months only; the -27% November figure is unverified)",
+    "baseline": "-1% US equipment volume",
+    "threshold": "Below -3%, or a co-funding ultimatum in 2028 terms",
+    "frequency": "Monthly",
+    "action": "Table the prepared co-funding position",
+    "assumptions": "Separator effort stays at the C2-2 level"
+   },
+   {
+    "indicator": "Spearhead spend booking",
+    "relevance": "value_3y may be overstated by EUR 2-3M",
+    "data_source": "Finance ledger / CFO",
+    "baseline": "Engine spend EUR 0.0M",
+    "threshold": "Cost confirmed unbooked",
+    "frequency": "Once, then quarterly",
+    "action": "Restate value_3y; re-decide SEA scope",
+    "assumptions": "Committed hiring cost is EUR 2-3M"
+   },
+   {
+    "indicator": "US duty rate on EU equipment",
+    "relevance": "Reserve trigger and separator margin driver",
+    "data_source": "tariff_schedule.csv / trade notices",
+    "baseline": "15%",
+    "threshold": "Below 5%",
+    "frequency": "Monthly",
+    "action": "Dated reserve-release decision for the US",
+    "assumptions": "Do not trigger on tariff-end probability (27%)"
+   }
+  ],
+  "turning_points": [
+   "Round 1→2: the SEA announcement without a US defence cost -1.26 EUR M of value_3y. Renewal fell to 82%, volume to -2% and protection rose to 0.413.",
+   "Round 3: ACT-2 landed. Brno reached 406 h, orders at risk fell to 0.62 EUR M, renewal rose to 84.5% and value_3y recovered +0.55. But the concessions also triggered protection creep (C2-1) to 0.433.",
+   "Round 3 coach: the SEA incentive amendment was re-dated from December 2026 to December 2027 without confirming the earlier outcome, effectively losing a year of SEA impact.",
+   "Round 3 verifier: a major finding that committed SEA spend is not netted in value_3y was carried, but never closed, through round 5.",
+   "Round 4: a switch to maintain/close-out with no new levers locked in a plateau of 82.27 EUR M, renewal 85.5% and US volume -1%."
+  ],
+  "agent_blind_spots": [
+   "Anchoring: every coach kept 'SEA added, US defended' even after the SEA leg delivered only 0.03 pts. Nobody re-tested whether hiring before the incentive fix still made sense.",
+   "The unresolved major verifier condition (spend EUR 0.0M versus EUR 2-3M committed) means the headline value is not decision-grade. Conditional net value is below the starting point [CALC].",
+   "Better options were left unsimulated: delaying SEA hiring until the amendment (round 1/2 alternative) and an incentive-first plan.",
+   "Unintended consequence: service concessions raised equipment protection demands (C2-1). The agents capped it only afterwards.",
+   "The Harbor Ridge co-funding ask was repeated in every round and never answered; the pump-side losses to local brands and Tallgrass were never addressed.",
+   "Inconsistent assumptions:\n  - tariff-end probability cited as 31% against a parameter of 27%;\n  - 90% renewal treated as a contract count;\n  - the tripwire described as both 'met' and 'unmet';\n  - the flag text showed 86% against a world value of 85.5%.",
+   "Evidence hygiene: unverified figures (Harbor Ridge -27% month-to-date, 84.2% Q3 renewal) and pump lost-on-price data were initially applied to separators.",
+   "The ongoing margin cost of holding separator prices (open orders at 18.01% under a 15% duty) was never quantified against the surcharge alternative."
+  ]
+ }
+}

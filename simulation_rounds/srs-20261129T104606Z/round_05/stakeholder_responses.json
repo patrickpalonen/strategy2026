@@ -1,0 +1,215 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r5-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1811,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 5,
+  "action_tested": "MAINTAIN and close out with no new lever shift: finance confirms the SEA hiring booking, SEA terms are tabled at the Dec 2027 review, renewal closes at the standard package with a 16-17/19 floor plus one holdout call, hold with no surcharge, Brno study only below 400 h, reserve at EUR 0M, and the 30% figure stays out of separator evidence.",
+  "reactions": [
+   {
+    "id": "R5-1",
+    "actor": "finance_service",
+    "category": "internal governance / reconciliation",
+    "objective": "CFO: a defensible, netted value_3y. Service EVP: close renewal pricing without reopening discounts.",
+    "trigger": "Action items (1) and (3), plus the open verifier conditions on spend reconciliation and the 85.5% flag text.",
+    "reaction": "The CFO reports whether the EUR 2-3M SEA hiring is booked, but the booking status is not in the data. Value_3y is therefore shown as the engine's EUR 82.27M with the conditional [CALC] adjustment (base 79.27-80.27, low 74.67-75.67 EUR M) and is not used for decisions. Laine closes renew-service-contracts at the standard capped package and records the round-5 renewal at 85.5% base [SIMULATED] (84.5% if C4-1's low case hits). The tripwire stays unmet: 17/19 = 89.5% [CALC] < 90%.",
+    "motivation": "Closing with an honest caveat protects the CFO's credibility, since his tariff assumption already failed. A standard package keeps the service EVP from setting a discount precedent.",
+    "alternatives": [
+     "Finance books the EUR 2-3M late into round-5 spend, so value_3y drops into the conditional band. This is the honest close and the adjustment already covers it.",
+     "Finance leaves the reconciliation unresolved past round 5, so value_3y stays caveated in the final readout."
+    ],
+    "timing": "Dec 2027 close and Jan 2028 FY reporting.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "value_3y (reporting only)"
+    ],
+    "evidence": [
+     "decisions.csv renew-service-contracts",
+     "assumptions.csv renewal-rate",
+     "spearhead_budget.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The EUR 2-3M SEA hiring commitment comes from ACT-2. Its booking is not in the data, and engine spend reads EUR 0.0M."
+    ],
+    "uncertainty": "High on the booking status, low on renewal pricing because the package is already fixed.",
+    "interactions": [
+     "Whether the SEA spend is confirmed affects how leadership reads the sales_org review outcome (R5-3).",
+     "The holdout call interacts with C4-1 (R5-2)."
+    ],
+    "prior_refs": [
+     "ACT-2-us_renewal_rate_pct",
+     "ACT-3-us_renewal_rate_pct",
+     "C4-1"
+    ]
+   },
+   {
+    "id": "R5-2",
+    "actor": "us_customers",
+    "category": "customer retention / protection",
+    "objective": "Keep service at acceptable cost and secure delivery dates on open separator orders.",
+    "trigger": "The standard non-negotiable package, one service-level retention call to the C4-1 holdout, and the delivery-dates-first rule for the four requesters.",
+    "reaction": "Most renewers stay on the standard package. The price-focused holdout weighs the service-level call. If it lapses, C4-1's low case (-1) applies. If it stays, renewal holds at 85.5%. Equipment customers raise no new protection while Brno reads at or above 400 h, so price_protection_share stays at 0.433.",
+    "motivation": "Without bespoke discounts, the holdout's only gain is service terms. Requesters who already have dated deliveries have little reason to escalate.",
+    "alternatives": [
+     "The holdout accepts the service terms, which removes C4-1's downside. This is not added as a separate shift, to avoid double counting the same contract.",
+     "If a monthly Brno reading falls below 400 h, delivery-linked protection claims resume, within C3-1's already-applied high."
+    ],
+    "timing": "At the next renewal date and order milestones within Dec 2027 - Feb 2028.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "price_protection_share"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%",
+     "us_separator_orders_open.csv price_protection_requested (4 yes)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The holdout's decision is already captured by pending C4-1 (-1/0/0), so no new shift is proposed."
+    ],
+    "uncertainty": "The holdout's outcome is binary and is a judgment call, not a calibrated probability.",
+    "interactions": [
+     "Depends on brno_ops readings (R5-4).",
+     "Tallgrass may court a lapsed account, but no new share move is modelled."
+    ],
+    "prior_refs": [
+     "C4-1",
+     "C3-1",
+     "C2-1",
+     "R4-1"
+    ]
+   },
+   {
+    "id": "R5-3",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise pay under whatever plan applies from the FY2028 start.",
+    "trigger": "SEA terms (commission for new hires, accelerator parity) are tabled at the Dec 2027 review under a neutral sponsor. The outcome is unknown.",
+    "reaction": "If the review approves SEA terms, Singapore sellers convert the pipeline they pre-built (R4-4) into bookings from January. Only about two months remain in the simulation, so the gain is small. If the review does not approve them, sellers stay US-weighted and SEA stays flat.",
+    "motivation": "Sellers follow the money. The plan changes only at a fiscal-year start, so nothing moves before January 2028.",
+    "alternatives": [
+     "The review is deferred or rejected: base 0 and SEA stays at 0.03 pts.",
+     "An amendment is approved, which also meets the reserve release condition. Any release is a company decision after round 5."
+    ],
+    "timing": "Review in Dec 2027; any effect from Jan 2028 at the earliest.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      0.0,
+      0.0,
+      0.02
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Review row",
+     "incentive_plan_2027.csv Southeast Asia quotas",
+     "incentive_plan_2027.csv Southeast Asia new hires"
+    ],
+    "assumptions": [
+     "[ASSUMPTION: calendar FY] Changes take effect in January 2028.",
+     "[ASSUMPTION] The base is 0 because the review outcome is unknown. The high of +0.02 pts reflects at most about two months of ramp, scaled to C2-3's +0.01 base."
+    ],
+    "uncertainty": "High. The review outcome and the length of the ramp are both unknown.",
+    "interactions": [
+     "The sea_rival may defend utility accounts again, as in C1-2, but no new move is modelled within this window.",
+     "Ties to the finance spend confirmation (R5-1)."
+    ],
+    "prior_refs": [
+     "C2-3",
+     "C1-2",
+     "R4-4"
+    ]
+   },
+   {
+    "id": "R5-4",
+    "actor": "brno_ops",
+    "category": "operations capacity",
+    "objective": "Hold at least 400 h/week for US orders without unfunded new shifts.",
+    "trigger": "The study launches only on a monthly reading below 400 h, and the four requesters get their delivery dates first.",
+    "reaction": "Niemi keeps the overtime band and the trainee fitters, reports monthly readings, and flags any month below 400 h. The simulated base stays at 406 h/week (low 386, high 426), so the study is not launched in the base case.",
+    "motivation": "The tripwire and the delivery-first rule put any shortfall on her record. Reporting early protects her.",
+    "alternatives": [
+     "A low month (about 386 h) launches the study and reactivates delivery-linked protection claims. This is already within the existing band."
+    ],
+    "timing": "Monthly readings, Dec 2027 - Feb 2028.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv",
+     "decisions.csv brno-assembly tripwire"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Trainee productivity changes are not quantified in the data, so no new shift is proposed."
+    ],
+    "uncertainty": "Moderate. The low case sits below the tripwire.",
+    "interactions": [
+     "Feeds us_customers' protection behaviour (R5-2) and Harbor Ridge's sales assurance (R5-5)."
+    ],
+    "prior_refs": [
+     "ACT-2-brno_us_hours_weekly",
+     "R4-2"
+    ]
+   },
+   {
+    "id": "R5-5",
+    "actor": "harbor_ridge",
+    "category": "distributor terms",
+    "objective": "Protect its 23% commission and its growth story going into 2028 terms.",
+    "trigger": "The final 'hold, no surcharge' close, year-end rebate settlement on US volume, and the reserve staying at EUR 0M.",
+    "reaction": "Harbor Ridge keeps its separator effort at the level reached in C2-2 and uses the hold and the delivery-first rule as sales assurances. US volume sits at -1%, so it likely earns no growth rebate. It uses this to press again for co-funding in the 2028 terms, while pump effort stays with local brands under the 15% pump tariff.",
+    "motivation": "Its leverage is effort allocation. Without a rebate or co-funding, it has no reason to add Vireon effort, but the price hold gives it no reason to cut it either.",
+    "alternatives": [
+     "It shifts more separator effort to local brands if co-funding is refused outright. This is not modelled because it would land after round 5."
+    ],
+    "timing": "Year-end settlement and Q1 2028 terms talks.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Distributor rebate",
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "tariff_schedule.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The rebate pays only on positive growth, so -1% earns none."
+    ],
+    "uncertainty": "Moderate. The co-funding response is not defined in the action.",
+    "interactions": [
+     "Depends on Brno delivery reliability (R5-4).",
+     "Tallgrass keeps pressing on lead time for pump accounts."
+    ],
+    "prior_refs": [
+     "C2-2",
+     "R4-3",
+     "ACT-2-sep_surcharge_pct"
+    ]
+   }
+  ],
+  "limitations": [
+   "All round-5 outcomes are simulated. The booking status of the SEA hiring and the Dec 2027 review outcome are not in the data.",
+   "Alternatives are compared qualitatively, because study cost, surcharge elasticity and the opex cap are not in the data.",
+   "No shifts are proposed for us_trade_policy or tallgrass. There is no basis for a tariff or competitor move in this window, and tariff-end probability is not a trigger.",
+   "Round 5 is the last round. Slower effects such as a reserve release, a US assembly study or new distributor terms would land outside the simulation."
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r3-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2276,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 3,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED] and framed as rehearsal. No forecast language."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Tariffs, tripwires, owners and protection requests match the case data. The 'both pump-related' label on the 30% lost-on-price figure is unsupported."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customers, Harbor Ridge, Tallgrass and Brno act on plausible incentives and available information. The Tallgrass-versus-service overlap is acknowledged as not in the data."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses information it could not plausibly have."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "The round-4 high renewal path is 88+2=90%, not 88%. The 'high below 17/19' claim is wrong for round 4, though 18/19 stays unreachable."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Protection 0.413+0.02=0.433, volume -2+1=-1, renewal 84.5, Brno 406 and SEA 0.05-0.03+0.01=0.03 all reconcile, with ranges. The flag text shows 84% rather than 84.5%."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "Delays are respected and ACT-3 and C3-1 are deferred to round 4. The SEA effect at round 5 is labelled [ASSUMPTION]."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "No extra renewal, Brno, volume or Tallgrass shifts. C3-1 explicitly sits on top of C1-6 and C2-1."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "Spend is EUR 0M despite the committed EUR 2-3M SEA hiring. The outcome of the December 2026 incentive review (ACT-2 element 5) is unexplained."
+   },
+   {
+    "area": "proposed actions not treated as realised",
+    "ok": true,
+    "note": "GEN keeps its proposed actions as proposals with expected reactions tagged [ASSUMPTION]."
+   },
+   {
+    "area": "open verifier conditions",
+    "ok": true,
+    "note": "The 82% baseline, the 17/19 gap, the [ASSUMPTION] tag on funding and the C1-6/C2-1 interaction are all addressed."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "Wrong high renewal path for round 4.",
+    "evidence": "'the high path of 88% is still below 17/19 (89.5%)'. ACT-3's high case of +2 gives 90% in round 4.",
+    "correction": "State the round-4 high as 90%: above 17/19 as a modelled rate but still below 18/19 (94.7%). Apply the same fix in RES R3-1.",
+    "uncertainty": "The conclusion that 18/19 is unreachable is unchanged."
+   },
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "Spearhead spend stays at EUR 0M although the EUR 2-3M SEA hiring was committed in round 2, so value_3y net of spend may be overstated.",
+    "evidence": "GEN: 'engine shows spend at EUR 0.0M although ACT-2 commits EUR 2-3M'.",
+    "correction": "Reconcile the spend parameter with the ACT-2 commitment, or state explicitly why it is excluded from spend.",
+    "uncertainty": "The engine's treatment of committed versus released budget is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "GEN re-tables the SEA terms for December 2027 without stating what happened to the December 2026 review that ACT-2 committed to.",
+    "evidence": "'Table SEA incentive terms... for the December 2027 review'. ACT-2 (5) said December review, effective round 2.",
+    "correction": "State that the December 2026 amendment was not approved, or that its status is unknown, before re-dating.",
+    "uncertainty": "The fiscal-year start is still unsourced."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "GEN moves the Brno study trigger from the round-3 reading to round-4 monthly readings without reporting the round-3 outcome.",
+    "evidence": "'If any monthly reading is below 400 h/week in round 4, launch the... study'.",
+    "correction": "State that the base round-3 reading (406) does not trigger the study, then set the round-4 trigger.",
+    "uncertainty": "The low case of 386 would already have triggered the study."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Lost-on-price evidence is labelled 'both pump-related' under a [FACT] tag, and is still used against a separator surcharge.",
+    "evidence": "'30% of October lost deals and 40-45%... (conflicting sources; both pump-related) [FACT...]'.",
+    "correction": "Tag the pump-relatedness of the 30% figure as an [ASSUMPTION], or drop it from the separator surcharge reasoning.",
+    "uncertainty": "Separator-specific lost-on-price data is not in the case data."
+   }
+  ],
+  "conditions": [
+   "Correct the round-4 high renewal path to 90% in RES and UPDATER, keeping the conclusion that 18/19 is unreachable.",
+   "Reconcile spend (EUR 0M) with the committed EUR 2-3M SEA hiring, or justify the exclusion.",
+   "State the status of the December 2026 incentive review before re-dating the SEA terms.",
+   "Report the round-3 Brno trigger outcome before setting the round-4 trigger.",
+   "Retag the pump-relatedness of the 30% lost-on-price figure as an assumption."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": true
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

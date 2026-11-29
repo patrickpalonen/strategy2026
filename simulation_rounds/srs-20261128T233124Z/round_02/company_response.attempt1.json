@@ -1,0 +1,92 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1396,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "interpretation": "Pricing has replaced coverage spending. us_margin rose 15.38 to 15.62 and open-order margin rose 18.01 to 19.53% [SIMULATED], so no US margin erosion has occurred, which reconciles the round-1 erosion claim. value_3y of 82.79 is still 0.07 below the 82.86 no-action baseline [CALC: 82.79-82.86], inside an overlapping 79.26-84.58 range. Brno (376 h/week), renewals (83%) and SEA share (-0.1 pts) remain the binding weaknesses [SIMULATED].",
+  "threats_to_objective": [
+   "Brno stays below the 400 h/week gate until round 4. Base path: 376+5 (C2-4, round 3) = 381, then +30 (ACT-2, round 4) = 411. The low case stays at 376 [CALC from pending consequences, SIMULATED].",
+   "Separator quote conversion leaks to Cobalt Creek and Northgate, whose duty position and pricing are unknown [ASSUMPTION]. Pending C2-2 and C2-3 total -1.3 pts base and -3.5 pts low in round 3 [CALC, SIMULATED].",
+   "Renewal reaches only 83+1.5 = 84.5% in round 3, still below the 90% tripwire, because the capped multi-year option arrives late [CALC, SIMULATED].",
+   "SEA drift continues (-0.1 now, -0.03 more pending) because the 2027 pay plan rewards US bookings and cannot change before fiscal 2028 [FACT: incentive_plan_2027.csv; SIMULATED].",
+   "The sales director, whose bonus is 60% on US bookings through Harbor Ridge, lobbies to lift the funding gate early [FACT: incentive_plan_2027.csv]."
+  ],
+  "proposed_response": {
+   "action": "Maintain the decision-gated plan and tighten execution, with no new lever shifts this round. (1) Hold the separator surcharge at its applied 5% and refuse both Harbor Ridge's cap and the CFO's push to 8% until round-3 win rates are read. (2) Give written confirmation that held list prices on the 11 open orders will not be surcharged later. (3) Keep the reserve at EUR 0.5M, with the gate unchanged at Brno >= 400 h/week plus stable surcharged win rates. (4) State in writing whether the surcharge counts in Harbor Ridge's 23% commission base, and commission it. (5) Start a no-cost scoping note on US final assembly as a round-4 option.",
+   "stance": "maintain",
+   "param_shifts": {},
+   "rationale": "The surcharge (applied), the Brno hires (+30 in round 4), the bridge (C2-4) and the renewal option (+1.5 in round 3) are already in the world. Any further shift on these levers would double count before their effects are observed. The modelled worst volume loss of 3.5 pts sits well inside the 18% break-even at a 5% surcharge [CALC: updater ratios 0.139 to 0.170 per list unit, ASSUMPTION that duty and commission apply to the surcharged price].",
+   "benefits": [
+    "Preserves the margin-accretive surcharge without escalating it while competitor responses are unknown [SIMULATED].",
+    "Written price-hold confirmation removes a low-cost reason for open-order customers to keep pressing on price [ASSUMPTION].",
+    "Keeps the funding gate credible against internal lobbying."
+   ],
+   "disadvantages": [
+    "value_3y may stay near or below the 82.86 baseline until round 4, when Brno is expected to cross 400 [SIMULATED].",
+    "Refusing Harbor Ridge's cap may tilt its effort further toward unsurcharged lines, per R2-2 [ASSUMPTION].",
+    "No action this round recovers SEA; the fix waits for fiscal 2028."
+   ],
+   "quant_implications": "There is no new spend; total spend stays EUR 0.5M of the EUR 6M budget [FACT: spearhead_budget.csv; CALC]. The surcharge break-evens are about 12%, 18% and 26% new-separator volume loss at 3%, 5% and 8% [CALC: updater]. The pending loss is 1.3 pts base and 3.5 pts low [CALC]. All alternatives below are compared from this round-2 world over the same horizon, against the same break-even and the same Brno gate.",
+   "execution": [
+    "CFO: write the surcharge terms (dated, new quotes only, separators only), with pump tariffs handled separately [FACT: tariff_schedule.csv].",
+    "COO Aino Niemi: weekly hiring and training tracker, with the overtime bridge capped to limit attrition risk.",
+    "Oskari Laine: finalise the capped multi-year option text early in the period.",
+    "Leadership: put SEA weighting on the December review agenda and set fiscal-2028 terms now [FACT: incentive_plan_2027.csv]."
+   ],
+   "risks": [
+    "Cobalt Creek or Northgate may price aggressively against surcharged quotes. Their capability is unknown [ASSUMPTION]. Tallgrass is pump-only and is excluded from the separator surcharge set.",
+    "Fitter recruitment may slip past round 4 because the trained-fitter market is thin, which would keep the gate closed [ASSUMPTION].",
+    "Quote pull-forward before the surcharge date could hide true conversion loss until round 4 [ASSUMPTION]."
+   ],
+   "expected_reactions": [
+    "Harbor Ridge escalates its commission-base request and slows separator effort if the request is denied. Range: a mild to material shift toward pumps [ASSUMPTION based on R2-2].",
+    "The sales director continues to lobby against the gate [ASSUMPTION based on R2-5 and the bonus weighting].",
+    "Open-order customers with written holds reduce their price-protection asks, while unprotected renewal customers keep pushing until the option is concrete [ASSUMPTION]."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours against the 400 h/week gate, with 381 expected in round 3 and 411 in round 4 [SIMULATED].",
+    "Surcharged separator win rate and lost-to-Cobalt-Creek/Northgate share. Switch condition: if new-separator volume loss reaches about 12% by round 3, cut the surcharge toward 3%. If it stays below 5%, test the higher end.",
+    "Lost-on-price share, starting from the 30% October reading [FACT: instrument_readings.csv], which conflicts with 40-45% in spearhead_market_comparison.csv. The conflict should be resolved first.",
+    "Renewal rate against 84.5% in round 3 [SIMULATED], and tariff-end probability against 31% [FACT: instrument_readings.csv]."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Escalate the surcharge to 8% now, as the CFO prefers.",
+    "why": "It has a higher break-even (26%), and modelled volume loss is far below it [CALC].",
+    "tradeoff": "It amplifies Harbor Ridge's diversion and the benchmarking against Cobalt Creek and Northgate before any win-rate evidence exists. It also double-counts the CFO push the updater already absorbed within the 3-8% range."
+   },
+   {
+    "action": "Commit to US final assembly (local_assembly_share) as a staged build, with release only if tariff-end probability stays at or below 31% at the round-4 read.",
+    "why": "It removes duty structurally if tariffs persist; the latest market estimate is 31% that they end within 12 months [FACT: instrument_readings.csv].",
+    "tradeoff": "The lead time likely lands beyond round 5 [ASSUMPTION]. Cost is unknown and must be checked against the EUR 6M budget; staging keeps the option open."
+   },
+   {
+    "action": "Lift the funding gate early and release more sales funding to sustain US bookings.",
+    "why": "The sales director's case: sustain the US +1% volume [SIMULATED].",
+    "tradeoff": "Brno at 376 h/week cannot deliver the extra orders, so it raises orders_at_risk. The proposer's bonus depends on this choice [FACT: incentive_plan_2027.csv]."
+   }
+  ],
+  "critical_assumptions": [
+   "Duty and the 23% commission apply to the surcharged price, giving break-evens of 12%, 18% and 26% [ASSUMPTION; FACT: harbor_ridge_monthly.csv for 23%].",
+   "Recruited fitters are productive by round 4 [ASSUMPTION: base +30 h/week, range 0-60].",
+   "Separator rivals do not fully absorb the duty [ASSUMPTION: unknown, not in the case data]."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Brno tripwire 400 h/week; renewal tripwire 90%; hold-us-prices tripwire fired at 15%.",
+   "[FACT: brno_assembly_hours_weekly.csv / decisions.csv] Brno capacity of about 520 h/week caps the high case of 376+10+60 = 446 [CALC].",
+   "[FACT: events_log.csv] Four of the 11 open separator customers requested price protection on 2026-10-22.",
+   "[SIMULATED] price_protection_share is now 0.503, up from 0.453 earlier; both are simulated values, not observed.",
+   "[FACT: incentive_plan_2027.csv] Plan changes only at fiscal-year start; SEA new hires earn no commission for 6 months."
+  ]
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r5-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1999,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 5,
+  "action_tested": "Round-5 adapt: extend the agency fitter through Feb 2028 (+[-2,3,3] h, 1-round delay), local-assembly no-go with a final re-gate, hold the surcharge, waiver cap and ≥85% top-up rule, and table a Harbor Ridge net-of-tariff rebate and an SEA accelerator for the December FY2028 review.",
+  "reactions": [
+   {
+    "id": "R5-1",
+    "actor": "brno_ops",
+    "category": "operations execution",
+    "objective": "Hold US hours above the 400 h tripwire and meet committed firm dates without burning out the thin trained crew.",
+    "trigger": "The ACT-5 extension of the agency fitter through February, flat overtime, shift-lead supervision and the 2-week <400 h fallback rule.",
+    "reaction": "The COO re-contracts the agency fitter, who may or may not be the same person, and keeps the June hires as the base. The holiday shutdown in December–January pulls average weekly hours down slightly. She keeps the overtime and Tampere fallback in reserve rather than using it pre-emptively, because Tampere's European load is uncertain.",
+    "motivation": "The COO is judged on dates and on the tripwire. Triggering the fallback early would spend overtime the crew cannot sustain, so she only uses it if the 2-week rule fires.",
+    "alternatives": [
+     "The agency cannot supply a fitter before mid-December. The resulting gap pushes 1–2 weeks below 400 h and fires the overtime fallback early.",
+     "Tampere offers a fitter after its autumn peak, which would push hours toward the engine high of 461 h."
+    ],
+    "timing": "December 2027 to February 2028. The shutdown weeks fall in late December and early January.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -5.0,
+      -2.5,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv",
+     "decisions.csv brno-assembly tripwire 400 h"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] A holiday shutdown of 1–2 weeks in a ~13-week quarter at ~410 h removes about 32–63 h, which averages out to −2.5 to −5 h a week [CALC]. The 0 high assumes the crew works through the shutdown. Basis: customary European year-end plant closures. This is not in the case data.",
+     "[ASSUMPTION] The extension's own +[-2,3,3] is carried by the action shift and is not repeated here. Supervision drag is already in C4-1's low and in the action's low."
+    ],
+    "uncertainty": "Medium. Whether there is a shutdown, and how long it lasts, is not in the data. Agency availability drives the low tail.",
+    "interactions": [
+     "If hours stay above 400, US customers' renewal linkage (C4-3) stays centred on 0.",
+     "A dip below 400 would give Harbor Ridge grounds to press for priority slots."
+    ],
+    "prior_refs": [
+     "ACT-4-brno_us_hours_weekly",
+     "C4-1",
+     "C3-4",
+     "ACT-3-brno_us_hours_weekly"
+    ]
+   },
+   {
+    "id": "R5-2",
+    "actor": "us_customers",
+    "category": "commercial negotiation",
+    "objective": "Lock price certainty and reliable delivery for FY2028 budgets at the lowest cost.",
+    "trigger": "The surcharge and the 1-a-month waiver cap are held for another quarter, during FY2028 budgeting, and Brno is near 400 h.",
+    "reaction": "Unprotected accounts compete again for the three capped slots. About half to one account wins by signing a multi-year renewal or fixing a firm date ahead of the calendar-year budget. The others accept the surcharge and keep tying renewal decisions to Brno's date record.",
+    "motivation": "Year-end budget cycles reward locking terms. A renewal-for-waiver trade is the only discount route left open to them.",
+    "alternatives": [
+     "Customers wait for a tariff-ends signal (27% in 12 months), defer renewals and ask for protection, which leaves 0 slots used.",
+     "Two to three accounts take all three slots if Brno performs visibly well."
+    ],
+    "timing": "Decisions cluster in December and January around budget sign-off. The share shows up at the period's waiver log.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.05,
+      0.12
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv price_protection_requested (4 yes)",
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] These are three new waiver slots in this period, none of them counted in C4-2. The range mirrors C4-2's audited, renewal-locked rate of 0–1.5 accounts.",
+     "[ASSUMPTION] The renewal effect is left to pending C4-3. Customers cannot see the internal <80% pricing-review trigger, so it creates no new behaviour."
+    ],
+    "uncertainty": "Medium. How many slots are used depends on Brno's credibility and on tariff-end expectations.",
+    "interactions": [
+     "Renewal locks support the renewal rate but stay below the 85% top-up threshold. finance_service releases no reserve."
+    ],
+    "prior_refs": [
+     "C4-2",
+     "C3-1",
+     "C4-3",
+     "C3-2"
+    ]
+   },
+   {
+    "id": "R5-3",
+    "actor": "harbor_ridge",
+    "category": "channel partner",
+    "objective": "Secure an FY2028 rebate that does not penalise it for tariff-driven loss, and recover its US growth story.",
+    "trigger": "The December review tables a rebate on volume net of tariff-driven loss, which is close to what Harbor Ridge asked for in R4-3. Slot priority stays firm-date only.",
+    "reaction": "Harbor Ridge welcomes the formula but negotiates how 'tariff-driven loss' is measured. It returns effort to Vireon separators only once the FY2028 terms are signed, which is likely in January. It keeps pushing for slot priority through the pipeline reviews.",
+    "motivation": "The definition of the baseline decides its payout. It holds effort back as leverage until the terms are signed.",
+    "alternatives": [
+     "Harbor Ridge reads 'options' as non-committal and keeps favouring full-commission lines into Q1.",
+     "It signs quickly and co-invests in US recovery messaging."
+    ],
+    "timing": "Negotiation runs through the December review. Any effort shift lands in January and February bookings.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -0.2,
+      0.0,
+      0.2
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "us_margin"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Distributor rebate; Review",
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The base is 0 because C4-4 already carries the partial-return upside (+0.2) and the rebuff downside (−0.3). This adds only the residual from an actual formula being tabled: a definitional dispute on the low side and a fast signature on the high side.",
+     "[ASSUMPTION] Fiscal 2028 starts in January, inside this window. This is not stated in the data."
+    ],
+    "uncertainty": "Medium-high. There is overlap risk with C4-4. The updater should check this residual against C4-4.",
+    "interactions": [
+     "If the sales director keeps the US weighting (R5-4), Harbor Ridge gains an internal ally for priority requests."
+    ],
+    "prior_refs": [
+     "C4-4",
+     "C3-3",
+     "C2-2"
+    ]
+   },
+   {
+    "id": "R5-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Protect the US-weighted bonus, the accelerator and the US-office bonus in the FY2028 plan.",
+    "trigger": "A tabled SEA accelerator, the local-assembly no-go with a re-gate, and recusal from the gate.",
+    "reaction": "The sales director accepts the recusal but lobbies at the December review to keep the 1.5x accelerator for North America, and to make the SEA accelerator additive rather than a reallocation. SEA sellers do not change behaviour until the FY2028 plan is signed and paid.",
+    "motivation": "The 2027 plan pays 60% on US bookings growth and the LTI excludes SEA. Sellers follow the money.",
+    "alternatives": [
+     "The review adopts the SEA accelerator from January, and SEA teams lift pipeline activity in the first quarter.",
+     "The director escalates the no-go to argue for a US office, which is tied to the one-off entry bonus."
+    ],
+    "timing": "The December review sets the plan. Any SEA share effect lags beyond February 2028 because of the 6-month no-commission rule for new hires and deal cycles.",
+    "effective_round": 6,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No share shift is quantified because the effect lands after the final round and there is no basis for its size within the window."
+    ],
+    "uncertainty": "High. It depends on the review's outcome, which is not yet decided.",
+    "interactions": [
+     "An SEA push could draw a price or service response from sea_rival later, which is not modelled here."
+    ],
+    "prior_refs": [
+     "R4-4"
+    ]
+   }
+  ],
+  "limitations": [
+   "The action's Brno shift has delay_rounds 1, so it lands in round 6, after the final round. Yet its rationale computes round-5 hours (414 h) as if it lands now. The updater should resolve this. On pending shifts alone, round-5 base ≈ 408+8−5 = 411 h [CALC], or about 408.5 h after R5-1.",
+   "RES condition on overtime: the 12–16 h a week figure comes from the brno_ops actor brief, which cites brno_assembly_hours_weekly.csv. It is used here only qualitatively ('flat') and should be read as [FACT: brno_assembly_hours_weekly.csv per brief], unverified at column level.",
+   "Tallgrass, sea_rival and us_trade_policy are omitted: nothing in this action triggers a new move from them within the window.",
+   "All post-2026-11-23 behaviour is [SIMULATED]. Likelihoods are judgments, not calibrated probabilities."
+  ]
+ }
+}

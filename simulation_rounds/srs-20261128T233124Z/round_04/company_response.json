@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r4-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1624,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": [
+   "JSON whitespace removed",
+   "older history: pivotal fields only"
+  ]
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 4,
+  "interpretation": "This round's review is the decision point. On engine total hours, Brno now reads 407 [356-452] h/week. The gate counts only trained hours, which may still be below 400 (low path 371 [CALC]: 381 + 0 - 10). Renewals sit at 84.0% against the 90% tripwire. Harbor Ridge has turned visibly cooperative but wants surcharge-inclusive commission, and the CFO frames 8% outside that base. value_3y is 81.4 [76.45-84.72] EUR M [SIMULATED].",
+  "threats_to_objective": [
+   "The funding gate could open on total hours that include bridge and untrained hours. This would repeat the round-1 failure of committing sales spend ahead of capacity.",
+   "A one-sided decision table could push 8% through and deny Harbor Ridge outright, which risks a second channel pullback in round 5, the final round.",
+   "Renewal lapses at 84.0% are irreversible for this cycle and erode US service margin (us_margin 15.23 EUR M [SIMULATED]).",
+   "The 27% tariff-end figure is the engine parameter. The latest market reading is 31% [FACT: instrument_readings.csv]. The local-assembly payback is sensitive to the gap between them."
+  ],
+  "proposed_response": {
+   "action": "Decide at the review with no lever shifts. (1) Keep the surcharge at 5%. Move to 8% in round 5 only if both conditions hold: reason-coded lost-on-price share on surcharged quotes is ≤30%, and the Vireon-direct quote count holds against Harbor Ridge's. (2) Keep the funding gate closed until trained-only Brno US hours are ≥400 for 4 consecutive weeks, with bridge hours reported separately. (3) Keep the surcharge outside the commission base. Offer Harbor Ridge a transparent table, and confirm that surcharged separator volume counts toward its existing 3% growth rebate [FACT: incentive_plan_2027.csv], which is budgeted already. (4) Keep local assembly as a study, because it cannot land within the horizon. (5) Accept 84% renewals; no further concessions.",
+   "stance": "maintain",
+   "param_shifts": {},
+   "rationale": "Every company lever already carries an applied or pending shift, and the gate data are not yet clean. The best value now is a fair, quantified decision table and explicit switch conditions, not a new move. The table resolves the verifier's open condition with explicit break-evens computed on both commission bases.",
+   "benefits": [
+    "Avoids spending on unverified capacity. orders_at_risk has already fallen 0.96 to 0.61 EUR M [SIMULATED].",
+    "Gives Harbor Ridge a fact-based concession at no new cost, which defuses the R4-1 versus R4-3 conflict.",
+    "Keeps the 8% option open on an observable trigger."
+   ],
+   "disadvantages": [
+    "Forgoes about 3 pts of extra recovery for one more round if 8% would in fact have held.",
+    "The sales director's bonus loses out, so internal pressure persists (R4-4)."
+   ],
+   "quant_implications": "Break-even volume loss is L* = s_net/(m + s_net). Here s_net = s outside the commission base, or 0.77·s inside it, because of the 23% commission [FACT: harbor_ridge_monthly.csv]. m is the unit contribution after duty and commission, as a share of list. m = 14% is an [ASSUMPTION] reverse-solved from the earlier ~26% break-even. [CALC] at 5%: outside 5/19 = 26.3%, inside 3.85/17.85 = 21.6%. At 8%: outside 8/22 = 36.4%, inside 6.16/20.16 = 30.6%. Per-option value_3y, all from 81.4 [76.45-84.72] EUR M over the same horizon [ASSUMPTION]: each surcharge pt is worth EUR 0.2-0.4M at zero volume loss, and each 1% of US volume is worth EUR 0.3-0.5M. (a) 5% hold: 81.4 [76.45-84.72], plus pending C4-1 at about +0.0 to +0.15. (b) 8%: gross +0.6 to +1.2, less 1-3% volume (-0.3 to -1.5), giving about 80.5-82.0 [ASSUMPTION]. (c) Local assembly: study plus initial cost of -0.5 to -2.0 with no benefit inside the horizon, about 79.4-80.9 [ASSUMPTION]. (d) Gate reversal (drop the surcharge): -1.0 to -2.0 recovery, offset by +0.5 to +1.5% volume (+0.15 to +0.75), about 79.6-81.2 [ASSUMPTION]. The ranges for (a) and (b) overlap, so the ranking rests on downside: (a) has the smallest downside.",
+   "execution": [
+    "Finance publishes the table showing both commission bases, and the COO signs off the trained-hour figure. This takes 2 weeks.",
+    "The Harbor Ridge review closes with a written rebate clarification within the period, because the incentive plan itself changes only at fiscal-year start [FACT: incentive_plan_2027.csv].",
+    "The pump-tariff owner and the December SEA weighting draft continue as standing items."
+   ],
+   "risks": [
+    "Harbor Ridge may judge the rebate clarification insufficient and soften quoting again in round 5.",
+    "Trained hours may slip below 400 as the bridge winds down (C4-2 low -10), which would push orders_at_risk back toward 1.31 EUR M [SIMULATED high].",
+    "m = 14% is an assumption. If true m is lower, all break-evens rise and 8% looks better."
+   ],
+   "expected_reactions": [
+    "Harbor Ridge: partial acceptance, with quoting kept open to protect the rebate [ASSUMPTION].",
+    "Sales director: escalates against the hours definition [ASSUMPTION].",
+    "CFO: accepts the 5% hold but keeps 8% in reserve for round 5 [ASSUMPTION]."
+   ],
+   "monitoring": [
+    "Trained-only Brno US hours per week.",
+    "Lost-on-price share on surcharged quotes against the 30% and 35% thresholds.",
+    "Harbor Ridge versus Vireon-direct quotes opened.",
+    "Renewal rate against 84.0%.",
+    "Tariff-end market price against the 27% engine parameter."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Move to 8% now, with the surcharge outside the commission base (the CFO framing).",
+    "why": "8% has the highest recovery if lost-on-price stays below its 36.4% break-even [CALC].",
+    "tradeoff": "It is about 80.5-82.0 EUR M [ASSUMPTION] with more downside, and it invites a Harbor Ridge pullback in the final round."
+   },
+   {
+    "action": "Fold the surcharge into the commission base and hold 5%.",
+    "why": "It buys channel peace and quoting effort.",
+    "tradeoff": "The break-even falls to 21.6% [CALC]. Recovery per point falls by 23%, and the gate becomes harder to meet."
+   },
+   {
+    "action": "Commit to local US final assembly.",
+    "why": "It hedges against tariffs persisting, with about 69-73% odds of no end [FACT: instrument_readings.csv / engine 27%].",
+    "tradeoff": "It lands after the horizon and costs value_3y now (about 79.4-80.9 [ASSUMPTION])."
+   }
+  ],
+  "critical_assumptions": [
+   "m = 14% contribution as a share of list [ASSUMPTION, reverse-solved from the earlier ~26% break-even].",
+   "Value per surcharge pt is EUR 0.2-0.4M and per 1% of volume EUR 0.3-0.5M over 3 years [ASSUMPTION, basis: engine moves in rounds 2-3, to be replaced by finance's table].",
+   "Attributing the 'sales notes' readings to Harbor Ridge is an [ASSUMPTION].",
+   "Likelihoods are judgments, not calibrated."
+  ],
+  "evidence": [
+   "[FACT: harbor_ridge_monthly.csv] 23% commission on US revenue.",
+   "[FACT: instrument_readings.csv] Lost-on-price 30% (Oct 2026); tariff-end probability 31% (2026-11-15).",
+   "[FACT: incentive_plan_2027.csv] Harbor Ridge 3% growth rebate; plan changes only at fiscal-year start.",
+   "[FACT: decisions.csv] Brno tripwire 400 h/week; renewal tripwire 90%.",
+   "[SIMULATED] value_3y 81.4 [76.45-84.72]; Brno 407 [356-452]; renewals 84.0%; C3-3 applied in %."
+  ]
+ }
+}

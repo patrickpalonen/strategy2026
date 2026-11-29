@@ -1,0 +1,175 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r4-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1629,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 4,
+  "action_tested": "ADAPT, consolidate and reconcile (ACT-4). No new lever shift. Reconcile SEA hiring spend and the December 2026 review status, set the renewal goal at 16-18 of 19 named contracts with one standard capped package, report the round-3 Brno reading and arm the 400 h monthly trigger, table SEA terms for December 2027, and drop the 30% lost-on-price figure as separator evidence.",
+  "reactions": [
+   {
+    "id": "R4-1",
+    "actor": "us_customers",
+    "category": "service renewal / commercial terms",
+    "objective": "Secure service and delivery on the best terms available, without paying list price if a concession can be obtained.",
+    "trigger": "Laine re-opens the renewal decision with one standard capped service-level package and named goals of 16-18 of 19. The Brno base reading of 406 h clears the 400 h tripwire.",
+    "reaction": "Accounts that re-engaged after R3-1 mostly take the standard package, which is the effect already pending in ACT-3 (+0/+1/+2). A standard, non-negotiable package gives holdouts who wanted bespoke terms less to bargain for, so one may still lapse at the next renewal. Equipment customers make no new protection requests while Brno reads at or above 400 h.",
+    "motivation": "A capped standard offer signals a firm floor. Customers accept it when switching costs are high, but a price-focused account may test the market (Tallgrass, local service) instead.",
+    "alternatives": [
+     "All re-engaged accounts accept: renewal reaches the ACT-3 high path of 88+2 = 90% [CALC], still below 18/19 = 94.7% [CALC].",
+     "If a monthly Brno reading falls below 400 h, protection claims return under C3-1 at order milestones."
+    ],
+    "timing": "Q4 2027 renewal cycle. Any downside from the standard package shows at the following renewals.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "us_renewal_rate_pct": [
+      -1.0,
+      0.0,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%",
+     "decisions.csv renew-service-contracts tripwire 90%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Range -1/0/+0.5 pts. Basis: at most about one contract of 19 (≈5.3 pts) [CALC] behaves differently from the ACT-3 path, scaled down because most of the effect is already in ACT-3.",
+     "[ASSUMPTION] The opex cap size is unknown and it is funded outside the spearhead budget."
+    ],
+    "uncertainty": "Medium. Round-4 paths after ACT-3 are 84.5/85.5/86.5% on the base reading of 84.5 [CALC], and 81-90% across the engine's low-high band. 16/19 = 84.2% and 17/19 = 89.5% [CALC], so 18/19 is unreachable on every path.",
+    "interactions": [
+     "Tallgrass targets any account that lapses (R4-3 context).",
+     "Brno readings gate whether protection asks return (R4-2)."
+    ],
+    "prior_refs": [
+     "R3-1",
+     "C1-5",
+     "ACT-2-us_renewal_rate_pct",
+     "ACT-3-us_renewal_rate_pct",
+     "C3-1"
+    ]
+   },
+   {
+    "id": "R4-2",
+    "actor": "brno_ops",
+    "category": "operations capacity",
+    "objective": "Keep US-order hours at or above 400 h/week and avoid owning a triggered US final-assembly study.",
+    "trigger": "The action asks for the actual round-3 reading and sets a monthly sub-400 trigger from round 4.",
+    "reaction": "Niemi reports the round-3 reading. The engine's simulated base is 406 h/week (no trigger), but the low case of 386 h would have triggered the study. Actual readings after the case date are simulated, not observed. She keeps the overtime band and trainee onboarding without adding a new shift, and flags any month below 400 h at once, because the four protection requesters now get their delivery dates first.",
+    "motivation": "Early flagging protects her credibility, and prioritising the four requesters limits new protection claims.",
+    "alternatives": [
+     "A monthly dip below 400 h, from trainee attrition or a refilled US order book [ASSUMPTION], launches the pre-scoped study in round 5."
+    ],
+    "timing": "Monthly readings Sep-Nov 2027.",
+    "effective_round": 4,
+    "impact_ranges": {},
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv",
+     "decisions.csv brno-assembly tripwire 400 h",
+     "Constraint: Brno gives at most ~520 h/week"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No separate shift is added. The ACT-2 shift (+10/+30/+50) already covers overtime and replacement fitters, so adding one would double count."
+    ],
+    "uncertainty": "Medium. The 386-426 h band straddles the 400 h trigger.",
+    "interactions": [
+     "A low reading reactivates C3-1-type protection claims from us_customers."
+    ],
+    "prior_refs": [
+     "R3-2",
+     "ACT-2-brno_us_hours_weekly"
+    ]
+   },
+   {
+    "id": "R4-3",
+    "actor": "harbor_ridge",
+    "category": "distributor",
+    "objective": "Restore US volume growth to earn the 3% rebate on top of its 23% commission.",
+    "trigger": "The reserve stays at EUR 0M and there is still no co-funding. The renewal goal and Brno trigger give it a reliability story on separators.",
+    "reaction": "Harbor Ridge keeps its separator effort at the level reached in C2-2 and uses the delivery-first rule for the four requesters as a sales assurance. It keeps pressing for co-funding and leaves pump effort with local brands while the 15% pump tariff holds. It makes no new volume move this round.",
+    "motivation": "With US volume roughly flat (-1%), the rebate is near zero. It does not have the leverage to escalate without a tariff change.",
+    "alternatives": [
+     "If Brno triggers the study, Harbor Ridge may lobby for US final assembly as its own growth story."
+    ],
+    "timing": "Ongoing through round 4.",
+    "effective_round": 4,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv",
+     "incentive_plan_2027.csv Distributor rebate",
+     "tariff_schedule.csv pump 15%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No volume shift is given. C1-3 and C2-2 already carry the diversion and the partial return, so a new shift would double count."
+    ],
+    "uncertainty": "Low-medium.",
+    "interactions": [
+     "Tallgrass benefits from the continued pump diversion."
+    ],
+    "prior_refs": [
+     "R3-4",
+     "C1-3",
+     "C2-2"
+    ]
+   },
+   {
+    "id": "R4-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise pay under the plan that is currently in force.",
+    "trigger": "SEA terms (commission for new hires, accelerator parity) are tabled for the December 2027 review under a neutral sponsor. The December 2026 review outcome is unknown in the data.",
+    "reaction": "Sellers keep US-weighted effort through round 4, because the plan only changes at a fiscal-year start. Singapore staff may start building pipeline ahead of a possible change but will not book effort that earns nothing yet. The small SEA gain (0.03 pts) stays consistent with no amendment having taken effect [ASSUMPTION].",
+    "motivation": "The 60% US bookings weighting, the North-America-only accelerator, the LTI that excludes SEA and the six months without commission for new hires all remain in force until the plan changes.",
+    "alternatives": [
+     "If the review rejects or dilutes the terms, the SEA ramp stays flat into round 5."
+    ],
+    "timing": "Effect in round 5 at the earliest, assuming a calendar fiscal year.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (Review; SEA quotas; SEA new hires; LTI)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The fiscal year is the calendar year.",
+     "[ASSUMPTION] No shift is given: any gain depends on the review outcome, which is a company decision and not yet known."
+    ],
+    "uncertainty": "High. It depends on a review outcome that has not happened yet.",
+    "interactions": [
+     "A visible SEA ramp could prompt a further defence by the SEA rival in round 5 or later."
+    ],
+    "prior_refs": [
+     "R2-5",
+     "C1-1",
+     "C2-3",
+     "C1-2"
+    ]
+   }
+  ],
+  "limitations": [
+   "The spend reconciliation (EUR 0M in the engine against the committed EUR 2-3M of SEA hiring [ASSUMPTION]) is a company and finance task. Until it is netted, value_3y may be overstated by up to EUR 3M. No actor parameter covers it.",
+   "The round-3 and round-4 Brno readings are simulated, not observed.",
+   "The 30% lost-on-price figure is not used as separator evidence. Whether it relates to pumps is an [ASSUMPTION].",
+   "The SEA rival, US trade policy and finance_service are left out: their responses do not change the round-4 outcome beyond effects already applied."
+  ]
+ }
+}

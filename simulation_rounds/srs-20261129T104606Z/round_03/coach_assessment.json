@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r3-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1131,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 3,
+  "assessment": "[SIMULATED] The consolidate stance is proportionate. ACT-2 has landed (renewal 84.5%, Brno 406 h/week, value_3y EUR 82.15M, range 77.67-84.95), and stacking new shifts would double count the pending ACT-3 and C3-1. The response serves the objective mainly through governance, but it must first close five verifier conditions, the most important being the spend reconciliation, because value_3y may be overstated.",
+  "refined_response": {
+   "action": "ADAPT, consolidate and reconcile. Keep ACT-2 and ACT-3 as committed: reserve released stays at EUR 0M, no surcharge, no new Brno shift.\n(0) Reconcile first. Finance confirms whether the committed EUR 2-3M of SEA hiring [ASSUMPTION, ACT-2] is booked in engine spend (currently EUR 0.0M). If it is not, report value_3y as possibly overstated by up to that amount until it is netted. Record that the December 2026 incentive review outcome is unknown in the data. The small SEA gain (0.03 pts) is consistent with no amendment having taken effect [ASSUMPTION].\n(a) Renewal. Oskari Laine re-opens the renew-service-contracts decision. The goal is set in named contracts: 16 to 18 of 19. Win-back terms are offered as one standard, capped service-level package within the opex cap, which is funded outside the spearhead budget and whose size is unknown [ASSUMPTION].\n(b) Brno. The round-3 base reading of 406 h/week does not trigger the US final-assembly study. The low case of 386 would have triggered it, so Aino Niemi reports the actual round-3 reading. From round 4, any monthly reading below 400 launches the pre-scoped study, and the four protection requesters receive their delivery dates first.\n(c) SEA. Table SEA terms (commission for new hires, accelerator parity) for the December 2027 review under a neutral sponsor. The effect comes at the next fiscal-year start, round 5 at the earliest [ASSUMPTION: calendar FY].\n(d) Evidence. Stop using the 30% lost-on-price figure as separator evidence. Its product mix is an [ASSUMPTION].",
+   "param_shifts": {},
+   "rationale": "No new lever shift. ACT-3 renewal (+0/+1/+2) and C3-1 are already pending for round 4, and the Brno effect is already applied. Adding to either would double count. The value this round comes from closing the verifier conditions (spend, the December 2026 review, the Brno round-3 outcome, evidence tagging) and from decisions set in advance."
+  },
+  "strengths": [
+   "It avoids inflating renewal shifts against a tripwire that cannot be reached in contract terms, and it reports progress in named contracts.",
+   "The dated Brno trigger turns the 386 h/week low case into a decision made in advance, which bounds C3-1 at 0-0.03."
+  ],
+  "weaknesses": [
+   "[CALC] The earlier claim that the high renewal path is 88% is wrong for round 4. The high path is 88 + 2 = 90%: above 17/19 (89.5%) as a modelled rate, but still below 18/19 (94.7%).",
+   "The spend of EUR 0.0M against the committed EUR 2-3M of SEA hiring is unresolved, so the net value figure cannot yet be relied on."
+  ],
+  "risks": [
+   "A Brno slip to 386 h/week, combined with delivery-linked claims, could lift protection from 0.433 toward 0.463 [CALC] and add to orders at risk (0.35-0.89 EUR M) [SIMULATED].",
+   "A standard service-level package may raise service cost for all renewers, not only the 3 lapsed accounts [ASSUMPTION]."
+  ],
+  "opportunities": [
+   "Use the written protection policy and the delivery calendar with Harbor Ridge as a non-cash answer to its co-funding ask.",
+   "The 114 h/week of Brno headroom (520 - 406) [CALC] means staffing, not capacity, is the constraint. Trainee productivity is the cheapest margin protection available."
+  ],
+  "uncertainties": [
+   "The fiscal-year start month is unsourced, so SEA incentive timing is round 5 or later [ASSUMPTION].",
+   "How the engine treats committed versus released spearhead budget is unknown."
+  ],
+  "decision_points": [
+   "Round 3 close: Finance confirms whether the SEA hiring spend belongs in the spend metric.",
+   "Round 4: if any Brno monthly reading is below 400 h/week, launch the US final-assembly study. Otherwise keep it shelved."
+  ],
+  "signals": [
+   "Named-contract count: the win-back moves 16/19 to 17/19 or 18/19.",
+   "Brno weekly US hours against 400, and the number of new delivery-linked protection claims."
+  ],
+  "new_factual_claims": [
+   "The sales director's bonus is US-weighted (cited to incentive_plan_2027.csv by GEN), so a neutral sponsor is needed. This needs verification.",
+   "Harbor Ridge's only extra incentive is a 3% rebate on US volume growth (cited to incentive_plan_2027.csv by GEN). This needs verification."
+  ],
+  "leadership_summary": "The position has stabilised: renewals 84.5%, Brno at 406 hours a week, simulated 3-year value EUR 82.15M. Add no new levers. First confirm whether the EUR 2-3M of SEA hiring is counted in spend, because value may be overstated. Measure renewals in named contracts (target 18 of 19). Launch the US assembly study automatically if Brno drops below 400 hours. Put SEA incentive terms on the December 2027 review, because the December 2026 outcome is unknown."
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r1-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1194,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 1,
+  "action_tested": "Increase sales team funding to boost US sales amid tariff changes (amount and funding source unspecified; no param_shifts proposed)",
+  "reactions": [
+   {
+    "id": "R1-1",
+    "actor": "harbor_ridge",
+    "category": "distributor",
+    "objective": "Restore its US growth story and earn the 3% volume-growth rebate on top of its 23% commission.",
+    "trigger": "Vireon signals more US sales funding right after US volume fell 27% YoY in November.",
+    "reaction": "Welcomes the funding and asks Vireon to route it through Harbor Ridge as co-marketing money and price support for quotes. It pushes Vireon to answer the four price-protection requests rather than adding its own effort.",
+    "motivation": "Extra Vireon money lifts Harbor Ridge's commission base at no cost to it. Its problem is tariff-driven price, not sales coverage.",
+    "alternatives": [
+     "Co-invest modestly in a US recovery campaign if Vireon also settles the surcharge question",
+     "Quietly shift effort to local brands if funding goes to a Vireon-owned US office that threatens its role"
+    ],
+    "timing": "Negotiation in Dec 2026; any volume effect appears from the next quarter.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -2,
+      1.5,
+      4
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "us_margin"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] More sales spend adds 0-4 pts of volume at best, because 40-45% of lost deals cite price (spearhead_market_comparison.csv). Spend alone does not fix the 15% duty."
+    ],
+    "uncertainty": "High. The outcome depends on whether Vireon pairs the funding with pricing action and whether the funding bypasses Harbor Ridge.",
+    "interactions": [
+     "us_customers price-protection demands",
+     "sales_org US office bonus could put Vireon in channel conflict with Harbor Ridge"
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-2",
+    "actor": "us_customers",
+    "category": "customer",
+    "objective": "Avoid absorbing the 15% duty and secure delivery certainty.",
+    "trigger": "More intense Vireon sales outreach while no tariff response (hold, surcharge, local assembly) has been decided.",
+    "reaction": "Customers use the extra attention as leverage. More open-order customers ask for price protection, and service customers keep asking for renewal discounts rather than renewing at list.",
+    "motivation": "A supplier visibly investing to grow US sales is a supplier willing to concede on price.",
+    "alternatives": [
+     "Delay orders until the tariff outlook clears (27-31% end probability)",
+     "Switch to local separator suppliers with shorter lead times"
+    ],
+    "timing": "Immediate on open orders (Dec-Jan); renewals at the next quarterly cycle.",
+    "effective_round": 1,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.1,
+      0.25
+     ],
+     "us_renewal_rate_pct": [
+      -3,
+      0,
+      2
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_renewal_rate_pct",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv price_protection_requested (4 yes)",
+     "us_service_renewals_quarterly.csv 2026-Q2 94.4%, 2026-Q3 84.2%",
+     "events_log.csv 2026-10-22"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] 0-3 more of the 7 unprotected orders ask for protection. The basis is the 4 of 11 that already did."
+    ],
+    "uncertainty": "Medium. Sales effort could also stabilise renewals if sellers can offer something, but no discount authority is in the action.",
+    "interactions": [
+     "finance_service renewal tripwire already fired at 84%",
+     "brno_ops delivery risk feeds customer delay decisions"
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-3",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Take US pump share from EU-sourced rivals.",
+    "trigger": "Vireon pump sellers become more active in deals where Vireon carries the 15% pump tariff.",
+    "reaction": "Tallgrass defends with its 8-week lead time and selective price matching in contested pump deals. This blunts the extra sales effort.",
+    "motivation": "It wins on lead time and price. Tallgrass won 52 deals against Vireon, 29 of them on price.",
+    "alternatives": [
+     "Ignore Vireon's push if Vireon's prices stay tariff-loaded"
+    ],
+    "timing": "Deal by deal through Q1 2027.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_share_gain_pts": [
+      -0.15,
+      -0.05,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "us_share_gain_pts"
+    ],
+    "evidence": [
+     "us_pipeline_deals.csv competitor column",
+     "events_log.csv 2026-05-14 second plant, 8-week lead times",
+     "us_lost_deals_price_share_monthly.csv 2026-10 30%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Tallgrass will notice Vireon's increased activity through lost and contested pump deals. The data contains nothing on Tallgrass's duty position or quotes to Vireon's customers."
+    ],
+    "uncertainty": "Medium-high. Tallgrass competes in pumps, not separators, so it does not threaten the separator book.",
+    "interactions": [
+     "harbor_ridge volume push"
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-4",
+    "actor": "brno_ops",
+    "category": "internal_operations",
+    "objective": "Deliver the 11 open US orders (8,120 h before end of March 2027) without burning out remaining staff.",
+    "trigger": "Sales funding aims to add US separator orders while Brno is at 368-376 h/week, below the 400 h tripwire, after both trained fitters left.",
+    "reaction": "The COO warns that new US separator orders cannot be promised before Q2 and asks for the funding to cover fitter hiring or for the tripwire to be formally fired. Brno holds overtime at current levels rather than raising it.",
+    "motivation": "Extra bookings without capacity raise delivery risk on orders already at risk (EUR 1.03M).",
+    "alternatives": [
+     "Raise overtime short-term to protect the existing book, at a risk of attrition"
+    ],
+    "timing": "Immediate flag; any capacity fix lands later.",
+    "effective_round": 1,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -10,
+      0,
+      12
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire",
+     "us_separator_orders_open.csv assembly_hours_planned"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Overtime stays at 12-16 h/week, with ±10 h variation for attrition or temporary staff. The basis is current readings."
+    ],
+    "uncertainty": "Medium. Recruiting trained fitters within the period is unlikely.",
+    "interactions": [
+     "us_customers delay or switch if delivery slips"
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-5",
+    "actor": "sales_org",
+    "category": "internal_incentives",
+    "objective": "Maximise 2027 pay, which is weighted 60% to US bookings growth, plus the 1.5x accelerator for North America and the US office bonus.",
+    "trigger": "More US sales funding reinforces an incentive plan that already rewards US effort.",
+    "reaction": "Sellers and the sales director redirect effort and senior people to US deals. SEA teams on flat quotas lose attention, which weakens the SEA spearhead the same director proposed.",
+    "motivation": "The incentive plan pays for US bookings. SEA revenue does not count toward the executive long-term incentive, and SEA new hires earn no commission for their first six months.",
+    "alternatives": [
+     "The sales director uses the funding to justify opening a US office and claim the one-off bonus"
+    ],
+    "timing": "From January 2027, when the plan takes effect. The plan cannot change mid-year.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "sea_margin"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)",
+     "decisions.csv spearhead-southeast-asia"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Diverted attention costs 0-0.2 pts of SEA share gain. The basis is incentive weighting; there is no direct data."
+    ],
+    "uncertainty": "Medium. The effect depends on whether funding comes from the EUR 6M spearhead budget, which the action does not state.",
+    "interactions": [
+     "harbor_ridge channel conflict if a US office opens",
+     "sea_rival could exploit the reduced SEA focus"
+    ],
+    "prior_refs": []
+   }
+  ],
+  "limitations": [
+   "The action gives no amount, funding source or pricing change, so impacts are small and wide. If the money comes from the EUR 6M spearhead budget, the SEA effects grow.",
+   "US trade policy and the SEA rival are not expected to react to a sales-funding change and are omitted.",
+   "Likelihoods are judgments, not calibrated probabilities. All post-case-date effects are [SIMULATED]."
+  ]
+ }
+}

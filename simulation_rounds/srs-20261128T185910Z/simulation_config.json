@@ -1,0 +1,62 @@
+{
+ "simulation_id": "srs-20261128T185910Z",
+ "created": "2026-11-28T18:59:10+00:00",
+ "mode": "maritime",
+ "initial_action": "Vireon introduces a 12% surcharge on US separator orders in response to increased import tariffs.",
+ "objective": "Protect Vireon's three-year margin and strategic position in the touched businesses (US separators, pumps and service; Southeast Asia) while testing the action. [ASSUMPTION: default objective]",
+ "constraints": [
+  "Brno gives at most ~520 h/week; the tripwire is 400 h/week for US orders (brno_assembly_hours_weekly.csv, decisions.csv)",
+  "2027 spearhead budget is EUR 6M (spearhead_budget.csv)",
+  "The 2027 incentive plan changes only at the start of a fiscal year (incentive_plan_2027.csv)",
+  "Separator and pump tariffs are separate (tariff_schedule.csv)",
+  "Harbor Ridge takes a 23% commission on US revenue (harbor_ridge_monthly.csv)"
+ ],
+ "assumptions": {
+  "behavioural": "Stakeholder responses are simulated hypotheses, not predictions.",
+  "engine": "Euro figures come only from core/engine.py on data/vireon/srs_config.json.",
+  "spearhead": "No spearhead spend is committed unless an approved action says so."
+ },
+ "surprise_events": false,
+ "rounds": 5,
+ "periods": [
+  "Dec 2026 - Feb 2027",
+  "Mar - May 2027",
+  "Jun - Aug 2027",
+  "Sep - Nov 2027",
+  "Dec 2027 - Feb 2028"
+ ],
+ "company": "vireon",
+ "source_data_version": "3de5c0cfa18b6091f2f6f590535d8f0548e3aa4b",
+ "agents": {
+  "res": {
+   "vm": "res-agent",
+   "max_tokens": 10000,
+   "cycle_cap_usd": 0.35
+  },
+  "updater": {
+   "vm": "updater-agent",
+   "max_tokens": 10000,
+   "cycle_cap_usd": 0.35
+  },
+  "gen": {
+   "vm": "gen-agent",
+   "max_tokens": 20000,
+   "cycle_cap_usd": 0.45
+  },
+  "ver": {
+   "vm": "ver-agent",
+   "max_tokens": 12000,
+   "cycle_cap_usd": 0.9
+  },
+  "coach": {
+   "vm": "coach-agent",
+   "max_tokens": 12000,
+   "cycle_cap_usd": 0.3
+  },
+  "comp": {
+   "vm": "comp-agent",
+   "max_tokens": 15000,
+   "cycle_cap_usd": 0.5
+  }
+ }
+}

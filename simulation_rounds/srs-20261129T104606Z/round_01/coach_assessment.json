@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r1-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1142,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "assessment": "[SIMULATED] The adapt stance serves the objective. The US is 15.29 of 27.62 EUR M annual margin, about 55% [CALC], and its erosion (C1-3 to C1-6) lands in round 2, while SEA gains (C1-1) are small and incentive-blocked. The response still leans on unfunded levers, and its renewal and Brno base cases do not clearly clear their tripwires. It also under-answers the user's question about internal and partner reactions, so the refinement adds stakeholder handling and fixes the six verifier conditions.",
+  "refined_response": {
+   "action": "Frame the move as 'SEA added, US defended', not a US exit. (1) Commit EUR 2-3M of the EUR 6M to SEA hiring now [ASSUMPTION]. Release the rest only when the incentive amendment is approved or the US duty rate falls below 5% (decisions.csv tripwire); do not trigger on tariff-end probability. (2) Offer capped renewal concessions to at-risk US service contracts, funded from an approved opex cap outside the spearhead budget. (3) Approve Brno overtime and replacement fitters toward ≥400 h/week. (4) Hold separator prices, with no surcharge. (5) Put SEA terms in the December incentive review, effective round 2 at the earliest. (6) Brief Harbor Ridge and US sales directly on the US commitment.",
+   "param_shifts": {
+    "us_renewal_rate_pct": {
+     "shift": [
+      1.0,
+      2.5,
+      4.0
+     ],
+     "delay_rounds": 1
+    },
+    "brno_us_hours_weekly": {
+     "shift": [
+      10.0,
+      30.0,
+      50.0
+     ],
+     "delay_rounds": 1
+    },
+    "sep_surcharge_pct": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rationale": "[SIMULATED] Defending the larger US pool during the window before SEA incentives can change protects three-year margin, and staged release preserves the SEA option. The shifts stay unchanged rather than inflated: they partly offset C1-5 but do not by themselves guarantee the 90% or 400 h tripwires."
+  },
+  "strengths": [
+   "[SIMULATED] Timing logic is sound: US defence acts before the round-2 reactions, and SEA spend waits for incentives that can actually reward it.",
+   "Staged budget keeps the switch option open, and the no-surcharge choice avoids feeding price-driven defections."
+  ],
+  "weaknesses": [
+   "[CALC] Renewal break-even was wrong: 2 more retained contracts are needed (18/19 = 94.7%), and 17/19 = 89.5% still misses 90%. Even the high renewal shift (+4) plus C1-5's base (-2) gives about 86%, so the concessions mitigate but do not clear the tripwire.",
+   "[CALC] At 376 h/week the 8,120 h open-order book takes about 21.6 weeks; at 406 h/week about 20.0 weeks. The low case (386 h) still misses 400, so the benefit is about 1.5 weeks, not a fix.",
+   "The surcharge argument wrongly used pump lost-deal data. The separator case rests on 4 of 11 orders (EUR 2.25M of 6.2M) already seeking protection and open-order margin at 18.01%. Separator price elasticity is unknown [ASSUMPTION]."
+  ],
+  "risks": [
+   "[ASSUMPTION] Executives whose LTI excludes SEA may dilute the December amendment, leaving SEA blocked through 2027. That is the single largest execution risk.",
+   "[ASSUMPTION] Concessions leak to the four price-protection customers and widen C1-6 toward its high end.",
+   "[ASSUMPTION] Harbor Ridge diversifies regardless (C1-3), especially if its November -27% (month-to-date/flash, not final) persists."
+  ],
+  "opportunities": [
+   "[ASSUMPTION] A direct Harbor Ridge commitment, such as rebate continuity under the existing distributor rebate terms, may shrink C1-3. The cost is unknown and needs a cap.",
+   "[ASSUMPTION] Making the sales director whole on the forfeited US entry bonus may buy support for the SEA amendment more cheaply than a fight.",
+   "[ASSUMPTION] Hiring experienced SEA sellers may shorten the six-month no-commission ramp drag."
+  ],
+  "uncertainties": [
+   "The fiscal-year start is not in the data. The incentive effect is assumed for round 2 at the earliest.",
+   "Tariff-end probability: the engine's 27% is authoritative for the model, while the case readings show 29% and 31%. Triggers therefore use the duty rate, not this probability.",
+   "Cohort sizes vary by quarter, so the 19-contract break-even is indicative only."
+  ],
+  "decision_points": [
+   "December: approve an opex cap for concessions and overtime (amount for finance to set; not quantified here).",
+   "December review: approve or reject SEA accelerator, LTI inclusion and new-hire commission. Rejection keeps the SEA tranche frozen.",
+   "Round 2: release the held-back EUR 3-4M only if the amendment is approved or the US duty rate is below 5%. Otherwise re-weigh the US local-assembly alternative on the same criteria."
+  ],
+  "signals": [
+   "US renewals per cohort versus 90% (18/19 needed).",
+   "Brno US hours weekly versus 400, and weeks remaining on the 8,120 h book.",
+   "Full-month Harbor Ridge volume and pump effort mix.",
+   "New price-protection requests beyond the four.",
+   "US duty rate versus the 5% tripwire."
+  ],
+  "new_factual_claims": [
+   "[FACT: decisions.csv] The SEA spearhead tripwire is a US duty rate below 5%.",
+   "[FACT: brno / order data per verifier] The open separator orders carry an 8,120 h assembly load.",
+   "[FACT: separator data per verifier] Separator margin moved from 31% to 18%.",
+   "[FACT: harbor_ridge_monthly.csv] The November 2026 figure of -27% is month-to-date as of the 23 Nov snapshot."
+  ],
+  "leadership_summary": "Shifting to Singapore is reasonable, but the US still earns over half our margin and its erosion arrives next quarter. Commit only part of the SEA budget now. Release the rest when incentives reward SEA selling or US duties fall below 5%. Meanwhile, fund capped renewal discounts and Brno overtime, hold separator prices, and tell Harbor Ridge and US sales clearly that we are not leaving. These steps soften the US losses but will not fully clear the tripwires."
+ }
+}

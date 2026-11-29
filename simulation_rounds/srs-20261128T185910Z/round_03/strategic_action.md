@@ -1,0 +1,6 @@
+# Round 3: strategic action tested
+
+Adapt and harden, simplified. (1) Keep the 12% surcharge, the <10% duty sunset and CFO-only waivers, capped at 1 new waiver a month with a 100% audit. A waiver reverses only if the customer moves its firm date or fails to sign the multi-year renewal. If Brno misses a committed date, the customer gets a service credit from the existing reserve. (2) Brno: close the 2 fitter hires for a June start and keep the 420 h target. Hold overtime at its current level as a bridge, with no increase, given crew fatigue. Keep the Tampere loan only if Tampere confirms its European orders are unaffected. Fund Brno from the operations budget. (3) Harbor Ridge: sign the commission-base exclusion in writing. Sequence Brno priority by firm delivery date, not by account. Log the rebate request for the December 2027 incentive review. (4) Release no further reserve. A top-up of 0.1-0.2 EUR M happens only if the round-3 renewal reading is at least 85%, and it counts against the EUR 6M spearhead budget. (5) Deliver the local-assembly study, with cost, lead time and tariff break-even, by the end of round 3.
+
+- Source: coach round 2
+- Approved lever shifts: {"brno_us_hours_weekly": {"shift": [0.0, 15.0, 35.0], "delay_rounds": 1}}

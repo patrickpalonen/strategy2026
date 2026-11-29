@@ -1,0 +1,58 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r3-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1335,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 3,
+  "assessment": "[SIMULATED] The response protects the objective in the right way. It adds no lever shifts while ACT-2 Brno (+30 h/week) and C3-3 (-0.2% US volume) land in round 4, and it correctly reads R3-1 as a contaminated signal rather than a wrong price. It is still over-built (seven points), and the conditional commission letter is sharper than the threat warrants. For the third round, the alternatives are not compared on one value_3y basis, so the round-4 review would lack a decision table.",
+  "refined_response": {
+   "action": "Hold and measure, with no lever shifts. (1) Keep the surcharge at 5% on new US separator quotes and keep list held on the 11 open orders. (2) Gate metric: reason-coded lost-on-price share on surcharged new separator quotes, ≤35% (30% reference + 5 pts, CFO). Log quotes opened, split Harbor Ridge vs Vireon-direct, so a channel slowdown is not read as price loss. Use direct inquiries as the control group. (3) Replace the conditional letter with a time-boxed joint quote review with Harbor Ridge. Say that the commission base will be discussed at the round-4 review on the logged data, with no precondition stated as a threat. (4) The gate counts only sustained, trained Brno US hours ≥400. Bridge hours are reported separately. (5) Laine's capped term is final. Track renewals against 84.2% and the 90% tripwire. (6) Before round 4, finance prepares one decision table: the 5% hold, 8%, local assembly and gate reversal, each as a value_3y range from 81.5 [76.83-84.66] EUR M over 3 years. It includes the break-even formula outside and inside the commission base. (7) Keep the pump-tariff owner and the December 2027 SEA weighting draft as standing items, not new work.",
+   "param_shifts": {},
+   "rationale": "Every company lever already carries an applied or pending shift (surcharge 5%, ACT-2 renewal applied, ACT-2 Brno +30 in round 4, C2-4 bridge), so any new shift would double count. The open risk is decision quality at round 4, so the refinement fixes measurement and the comparison basis and de-escalates the channel. It does not change any setting."
+  },
+  "strengths": [
+   "[SIMULATED] It separates channel behaviour (R3-1) from price loss to Cobalt Creek and Northgate, which protects the round-4 gate from a false reading.",
+   "[CALC] The Brno gate is honest: 381 + 30 = 411 h/week in the base case, but 381 in the low case. Excluding bridge hours keeps the tripwire credible."
+  ],
+  "weaknesses": [
+   "The per-option value_3y comparison remains open after three rounds. Only gate reversal is quantified: [CALC] each extra EUR 1M released gives about 80.5 [75.83-83.66] EUR M, with no deliverable volume gain while Brno is below 400 h/week.",
+   "The break-even is inherited, not shown. [CALC] With L as the conversion loss, m as the unit margin and s as the retained surcharge, the condition is L ≤ s/(m+s). The ~26% figure implies m ≈ 14 pts. With s = 3.85 inside the commission base, this gives roughly 21%, a 23% cut in retained surcharge. All of this should be verified against the engine's margin basis.",
+   "Unit and sourcing slips: the C3-3 change is in %, not pts. Harbor Ridge authorship of the sales notes is an [ASSUMPTION]."
+  ],
+  "risks": [
+   "[ASSUMPTION] A conditional or threatening commission letter could lead Harbor Ridge to soften pump and service effort too. That would spread R3-1 beyond separators. The joint review lowers this risk.",
+   "[SIMULATED] The renewal cap may become an anchor (R3-2). 84.2% sits well below the 90% tripwire, and the low case is 80.0%.",
+   "[ASSUMPTION] Full open-book protection may hold only in the base case. The open-orders margin high of 18.18% suggests residual exposure that the updater must explain."
+  ],
+  "opportunities": [
+   "[ASSUMPTION] Vireon-direct separator inquiries give a free control group to test whether price or channel drives conversion loss.",
+   "[ASSUMPTION] A time-boxed joint quote review can recover Harbor Ridge quoting without conceding the 23% commission base [FACT: harbor_ridge_monthly.csv] before the data exists."
+  ],
+  "uncertainties": [
+   "[ASSUMPTION] ACT-2 recruitment delivers 0 to 60 trained h/week by round 4 (base +30). This alone decides whether the Brno gate can open.",
+   "[ASSUMPTION] Tariff persistence: the engine parameter is 27% end probability, while the latest market reading is 31% [FACT: instrument_readings.csv]. A higher end probability weakens the case for local assembly."
+  ],
+  "decision_points": [
+   "Round-4 review: open the funding gate only if trained Brno US hours are ≥400 and lost-on-price is ≤35%. Otherwise keep it closed.",
+   "Round 4: choose 5% or 8% and decide the commission base from the single value_3y decision table. Decide whether to take local assembly beyond a study.",
+   "December 2027: SEA quota weighting for fiscal 2028 [FACT: incentive_plan_2027.csv]."
+  ],
+  "signals": [
+   "Weekly: separator quotes opened (Harbor Ridge vs direct), days to follow-up, and lost-on-price share (switch at >35%).",
+   "Trained Brno US hours (switch at <400 by round 4), renewals signed at the cap vs delayed (switch at <84%), and SEA share vs -0.15 pts."
+  ],
+  "new_factual_claims": [
+   "[CALC] Break-even L ≤ s/(m+s). An implied m of about 14 pts from the ~26% figure gives about 21% with the surcharge inside the commission base (s = 3.85). To be verified against the engine margin basis.",
+   "[CALC] Gate reversal: about -1 EUR M of value_3y per extra EUR 1M released, giving about 80.5 [75.83-83.66] EUR M at +1M."
+  ],
+  "leadership_summary": "Hold course: 5% surcharge, open orders protected, no extra sales money. Brno is at 381 hours against the 400 gate, and Harbor Ridge is slowing quotes to pressure us on commission. Read that as channel pressure, not proof our price is wrong. Track Harbor Ridge and direct quotes separately. Offer Harbor Ridge a joint review instead of a threat. Before round 4, finance must put all four options in one value table so the 5% vs 8% and funding decisions rest on comparable numbers."
+ }
+}

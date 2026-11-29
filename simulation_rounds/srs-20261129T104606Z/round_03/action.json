@@ -1,0 +1,16 @@
+{
+ "text": "ADAPT, simplified. Keep all six ACT-2 elements and the held reserve, and add two things.\n(a) Win back the 3 lapsed service contracts by name, using service-level terms rather than deeper discounts, within the opex cap. [ASSUMPTION] The cap is funded outside the spearhead budget and its size is not in the data.\n(b) Adopt a written separator price-protection policy. It honours the protection requests already in place (C1-6, share 0.413, unchanged) and does not reverse them. It caps any new grants by tying them to delivery dates.\nBrno stays on the ACT-2 shift (386/406/426 h/week in round 3), with no further change. The US final-assembly study is pre-scoped now but only launched if Brno reads below 400 h in round 3. SEA incentive effects stay unconfirmed until the fiscal-year start is sourced.",
+ "param_shifts": {
+  "us_renewal_rate_pct": {
+   "shift": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "delay_rounds": 1
+  }
+ },
+ "source": "coach round 2",
+ "dropped_shifts": [],
+ "rationale": "[ASSUMPTION] Winning back lapsed contracts is a different mechanism from ACT-2's concessions on at-risk renewals, so the shift stays small (0-2 pts) and is not inflated. The target is reset to 18/19 contracts (94.7%) by round 4, because a 90% modelled rate does not clear the tripwire at 19 contracts. The protection policy affects a non-company parameter, so it carries no shift. The engine keeps C1-6 and C2-1 as they are."
+}

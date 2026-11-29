@@ -1,0 +1,191 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r5-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2287,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 5,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round is framed as a rehearsal. Outcomes are tagged [SIMULATED] or [ASSUMPTION], and FY2028 outcomes are explicitly left outside the horizon."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Facts match the case data: incentive plan, 23% commission, 15% separator duty, Tallgrass 8-week lead time. The 30% vs 40-45% lost-on-price conflict is stated, not resolved."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Harbor Ridge chases the rebate and saves its commission fight for FY2028. The COO protects her sign-off accountability. The sales director defends his US-weighted bonus. All are plausible."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses data it could not plausibly have. Competitor effects are treated as embedded or as assumptions."
+   },
+   {
+    "area": "calculations",
+    "ok": true,
+    "note": "Recomputed: break-evens 26.5/23.4/21.7/18.2% (5%) and 36.5/32.9/30.7/26.3% (8%), the option bands, and the m±3 sensitivity (22.8-31.4%) are all correct."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each shift has a stated mechanism: residual bridge exit vs training ramp, and a final cap forcing renewal decisions."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "407+1=408, 84.0-0.1=83.9 and -0.3+0.1=-0.2 all match the applied C4-1, C5-1 and C5-2. The pending list is cleared."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "C4-1 matures in round 5 as scheduled. FY2028 effects are kept beyond the horizon."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges are tagged as assumptions with a basis. The rebate is stated as a contingent liability that is not modelled."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "No new spend or capacity is assumed. The gate needs 4 trained-only weeks."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "R5-1 and R5-4 add no shifts. C5-1 is trimmed to avoid repeating ACT-2's +30 and C4-2's lag."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "The R4-5/C4-3 citation condition is met. Comparability is mostly restored on one delta basis."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "Prior applied shifts stay intact and C4-1 is applied once."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "FY2028 reactions are tagged [ASSUMPTION, beyond horizon]."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "m≈13.9% is still not traced to case data. The round-4 condition asked for it to be shown as a [CALC] from case figures.",
+    "evidence": "\"m≈13.9%... its inputs are not reproduced here, so it is treated as carried\"",
+    "correction": "Show m = 18% net margin × 4.774/6.2 ≈ 13.9% of list [CALC: us_separator_orders_open.csv], or state its actual derivation.",
+    "uncertainty": "Low. The value is reproducible from the reference figures, but GEN does not show the derivation."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The rebate is said to apply to both (a) and (b), but only (a)'s low is adjusted. The deltas are also anchored to 81.4 while being applied to 81.43.",
+    "evidence": "\"applying to (a) and (b)... lowers (a)'s low to 76.19\"; the deltas are \"from 81.4\" in the action but used on 81.43",
+    "correction": "Adjust (b)'s low to about 75.34 and state that the finance deltas are re-anchored to 81.43.",
+    "uncertainty": "Ranking unchanged."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "There is a spurious 'data conflict', and it sits under an incentive_plan FACT tag. 407 is world_before and 408 is the post-transition value, so the two figures do not conflict.",
+    "evidence": "\"Data conflict: the updater cites 407 h/week, while world metrics show 408\" under [FACT: incentive_plan_2027.csv]",
+    "correction": "Remove the line, or relabel it as the before/after value.",
+    "uncertainty": "None."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "C5-1's low (-5) is widened beyond RES's -3 without a new RES source. The 18.18% open-orders high is still only asserted to be an engine artefact.",
+    "evidence": "\"The low (-5) covers partial attrition\"; \"residual 18.18% high is an engine-band artefact\"",
+    "correction": "Tie the -5 to the attrition alternative in R5-2, and name the engine input that drives the 18.18% high.",
+    "uncertainty": "Low effect on value_3y."
+   }
+  ],
+  "conditions": [
+   "GEN shows the m≈13.9% derivation from case data.",
+   "GEN applies the rebate contingency to (b)'s low and states that the deltas are re-anchored to 81.43.",
+   "GEN removes the mislabelled 407/408 'data conflict'.",
+   "The updater links C5-1's -5 low to R5-2's attrition alternative and explains the 18.18% high."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": false
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": true
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

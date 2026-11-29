@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r2-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1468,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 2,
+  "assessment": "The response protects the objective only partly. 3-year value fell 83.62 -> 82.01 EUR M and Brno sits at 401 h with a 366 low case [SIMULATED], so delivery reliability remains the binding constraint and the hiring fix is the right priority. GEN's draft needs the verifier's corrections: the protection decomposition, the 6.2M book as fact, the Brno low case and a common-basis comparison. Its waiver reversal clause is also mis-aimed, because it would punish customers for Vireon's own missed dates.",
+  "refined_response": {
+   "action": "Adapt and harden, simplified. (1) Keep the 12% surcharge, the <10% duty sunset and CFO-only waivers, capped at 1 new waiver a month with a 100% audit. A waiver reverses only if the customer moves its firm date or fails to sign the multi-year renewal. If Brno misses a committed date, the customer gets a service credit from the existing reserve. (2) Brno: close the 2 fitter hires for a June start and keep the 420 h target. Hold overtime at its current level as a bridge, with no increase, given crew fatigue. Keep the Tampere loan only if Tampere confirms its European orders are unaffected. Fund Brno from the operations budget. (3) Harbor Ridge: sign the commission-base exclusion in writing. Sequence Brno priority by firm delivery date, not by account. Log the rebate request for the December 2027 incentive review. (4) Release no further reserve. A top-up of 0.1-0.2 EUR M happens only if the round-3 renewal reading is at least 85%, and it counts against the EUR 6M spearhead budget. (5) Deliver the local-assembly study, with cost, lead time and tariff break-even, by the end of round 3.",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      15.0,
+      35.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "Hires are the only durable Brno fix, so the shift is delayed one round. The low case of 0 covers a hiring slip, and the top of the round-3 range (461 h) stays inside the ~520 h cap [CALC]. No overtime increase is assumed, because the crew is reported as fatigued. Renewal benefit stays only in the pending ACT-2 shift and no reserve shift is added, so nothing is counted twice. The waiver cap acts on protection through actor behaviour, not through a company lever."
+  },
+  "strengths": [
+   "It targets the binding constraint: Brno reliability gates waivers, renewals and the Tallgrass defence.",
+   "Renewal uplift has a single channel (ACT-2 [0, 1, 3], round 3), and the reserve is gated on evidence, so there is no double counting.",
+   "The Harbor Ridge answer respects the rule that incentives change only at fiscal-year start [FACT: incentive_plan_2027.csv] while still closing the commission exclusion."
+  ],
+  "weaknesses": [
+   "GEN's protection framing was wrong. Per the updater, 0.553 = 0.363 (four named accounts) + 0.10 (C1-1) + 0.09 (C2-1), so only about 0.19 is simulated leakage [CALC/SIMULATED], not 0.19 above a factual ceiling.",
+   "GEN's Brno round-3 low case was wrong. The corrected range is ≈366 / 416 / 461 h [CALC], and the low case still breaks the 400 tripwire.",
+   "The original reversal clause penalised customers for Vireon's missed dates, which would undermine trust exactly where the surcharge needs acceptance."
+  ],
+  "risks": [
+   "Hiring may slip past round 3 [ASSUMPTION: 2-4 month CZ fitter hiring lag]. That would leave Brno at 366-401 h and the firm-date waivers exposed [SIMULATED].",
+   "60% of the sales director's bonus rides on US bookings [FACT: incentive_plan_2027.csv], which creates pressure to soften the waiver cap.",
+   "Deferring the rebate may cool Harbor Ridge's effort beyond the pending C2-2 range [ASSUMPTION]."
+  ],
+  "opportunities": [
+   "Service credits funded by the existing reserve can turn a Brno miss into a retention gesture, at no new cost and with no list discount.",
+   "The local-assembly study can be scoped on the 27% tariff-end probability. A positive break-even at persistent tariffs would justify a pilot in round 4."
+  ],
+  "uncertainties": [
+   "Tampere loan cost: 1 fitter × ~520 h a quarter × EUR 50-80/h including travel ≈ EUR 26-42k [ASSUMPTION]. Overtime bridge ≈ EUR 12-34k and two hires ≈ EUR 25-40k a quarter [ASSUMPTION]. The engine does not model any of these.",
+   "Common-basis annual comparison on the open book. Refined plan: keeps ≈0.33 EUR M of recovery (12% × 6.2 × 0.447) and saves ≈0.08 EUR M of commission [CALC]. 8% surcharge: −0.11 EUR M recovery [CALC], and it pays only if protection falls by more than ≈0.13 [CALC]. Reserve top-up: −0.2 EUR M with an unquantified renewal benefit. US pilot: capex unknown [ASSUMPTION].",
+   "The current overtime level (12-16 h/week) is unsourced [ASSUMPTION]. Harbor Ridge's −27% YoY is month-to-date at the 2026-11-23 snapshot."
+  ],
+  "decision_points": [
+   "Round 3: if Brno's low case remains below 400 h, the CFO suspends new firm-date waivers.",
+   "Round 3: a renewal rate of at least 85% releases a 0.1-0.2 EUR M reserve top-up; below that, nothing is released.",
+   "End of round 3: the local-assembly study result decides go or no-go on a pilot.",
+   "December 2027 incentive review: decide the Harbor Ridge rebate redefinition."
+  ],
+  "signals": [
+   "Weekly Brno US hours against 400 and 420, and the hire start dates.",
+   "Weekly waiver count and protection share; review if protection exceeds 0.60.",
+   "US duty rate (sunset trigger below 10%) and tariff-end probability (27% now).",
+   "Harbor Ridge monthly US bookings, read as full months only."
+  ],
+  "new_factual_claims": [
+   "The open US separator book is EUR 6.2M list [FACT: us_separator_orders_open.csv].",
+   "Protection decomposes as 0.553 = 0.363 (four accounts) + 0.10 (C1-1) + 0.09 (C2-1) [CALC, per updater].",
+   "The engine books the 0.3 EUR M reserve as spearhead spend, so it counts against the EUR 6M spearhead budget, leaving ≈5.7 EUR M [CALC]. Brno costs come from the operations budget.",
+   "The Brno round-3 range with the hire shift is ≈366 / 416 / 461 h/week [CALC]."
+  ],
+  "leadership_summary": "Keep the 12% surcharge and strict CFO waivers, but stop penalising customers when we miss delivery dates; offer service credits instead. Brno is our weak point at 401 hours, with a low case of 366. Hire two fitters now, without pushing a tired crew harder. Close the Harbor Ridge commission deal and defer its rebate to December. Spend no more retention money unless renewals reach 85%. Decide on US assembly after the round-3 study."
+ }
+}

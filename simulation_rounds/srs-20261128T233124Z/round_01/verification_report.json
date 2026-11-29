@@ -1,0 +1,203 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r1-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.204,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 1,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outputs are framed as [SIMULATED] rehearsal and the limitations are stated. Nothing is presented as a forecast."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "GEN treats Tallgrass as a separator rival, but the data shows it won only pump deals. RES cites a file name, us_lost_deals_price_share_monthly.csv, that is not in the reference data."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": false,
+    "note": "RES actors are plausible. GEN's expected Tallgrass reaction in separator deals contradicts the data and RES R1-3."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "RES R1-3 explicitly limits what Tallgrass can know about Vireon's activity."
+   },
+   {
+    "area": "calculations",
+    "ok": true,
+    "note": "7 unprotected orders × ~0.56M ≈ 0.09 share each. Surcharge net of 23% commission: 0.05×0.77=0.0385. Brno: 376+30=406 h/week. All consistent."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each change links a trigger to a mechanism, for example no discount authority leading to renewal pressure, and incentive weighting leading to SEA diversion."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Applied and deferred sets match the updater. The world parameters reflect A1-1, C1-2 and C1-5 base shifts."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "Renewal and volume effects are deferred to round 2. Fitter capacity with a 2-round delay lands in round 3 (Jun-Aug 2027), matching GEN."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": false,
+    "note": "GEN tags the simulated price_protection_share of 0.453 as [FACT: us_separator_orders_open.csv]."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "GEN acknowledges the hiring lead time, keeps the 0–60 h/week range and makes no instant-capacity claim."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "The sales_org volume effect is folded into C1-1, and C1-4 is narrowed for overlap. Both are stated explicitly."
+   },
+   {
+    "area": "earlier rounds / accumulated consequences",
+    "ok": true,
+    "note": "Round 1 has no history. Pending consequences C1-1, C1-3, C1-4 and C1-6 are preserved."
+   },
+   {
+    "area": "future actions not realised",
+    "ok": true,
+    "note": "GEN's param_shifts are proposals with delay_rounds and are not applied to the world."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The separator surcharge risk is attributed to Tallgrass, which is a pump-only rival. This mixes the separator and pump competitive sets.",
+    "evidence": "'Tallgrass already wins on price (29 of 52 wins)'; 'steps up price matching in pump and separator deals'; 'switch to Tallgrass'",
+    "correction": "Use the separator rivals Cobalt Creek (8) and Northgate (5) for surcharge risk. Keep Tallgrass for pump deals only.",
+    "uncertainty": "Separator rivals' duty position and pricing are unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "A simulated state value is tagged as a case fact.",
+    "evidence": "'Price-protection share is now 0.453 ... [FACT: us_separator_orders_open.csv]'",
+    "correction": "Tag 0.453 as [SIMULATED] and keep [FACT] for the 0.363 baseline and the 18% margin.",
+    "uncertainty": "None."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The incentive plan is overstated.",
+    "evidence": "'pays only for US/North America bookings'",
+    "correction": "State that the bonus is 60% US and 40% group, SEA teams earn standard commission, and SEA is excluded from the LTI.",
+    "uncertainty": "Low."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The interpretation conflicts with the engine output. GEN says concessions erode margin, while the engine shows us_margin up 0.09 after C1-2.",
+    "evidence": "us_margin 15.29→15.38; 'More concessions erode the 'protect margin' objective directly'",
+    "correction": "Acknowledge the engine result, or explain how the engine treats price_protection_share, without inventing figures.",
+    "uncertainty": "The engine's semantics for price_protection_share are not shown."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The cited source file name is not in the reference data. The 30% October figure comes from instrument_readings.csv.",
+    "evidence": "'us_lost_deals_price_share_monthly.csv 2026-10 30%'",
+    "correction": "Cite instrument_readings.csv 2026-11-04 lost-on-price = 30.",
+    "uncertainty": "The file may exist outside the reference excerpt."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The alternatives are qualitative only and are not assessed on the same financial basis or horizon as the adapt option. The break-even for surcharge-driven deal loss is missing.",
+    "evidence": "Alternatives give 'why/tradeoff' only; the critical assumption says the surcharge loss is 'Untested'.",
+    "correction": "Compare options on the same 3-year engine basis and state the lost-deal share at which the surcharge stops paying.",
+    "uncertainty": "Price elasticity data is absent."
+   }
+  ],
+  "conditions": [
+   "GEN replaces Tallgrass with the separator rivals (Cobalt Creek, Northgate) in the surcharge risks and expected reactions.",
+   "GEN retags 0.453 as [SIMULATED].",
+   "GEN reconciles its margin-erosion claim with the engine's us_margin increase.",
+   "RES corrects the lost-on-price source to instrument_readings.csv.",
+   "Future rounds compare the alternatives on the same basis and add a surcharge break-even."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": false
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": false
+   },
+   {
+    "id": 7,
+    "ok": false
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": false
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": false
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

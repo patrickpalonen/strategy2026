@@ -1,0 +1,109 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r1-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1343,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 1,
+  "interpretation": "[SIMULATED] The 12% surcharge lifted open-order margin from 18.01% to 21.8% and 3-year value from 82.86 to 83.62 EUR M. It also triggered protection demands (+0.1 share base), a -3% volume change and renewals falling to 82%. Brno sits at 376 h/week, under the 400 tripwire. Three volume and share hits are still pending for round 2, so the gain is fragile and depends on delivery reliability and waiver discipline.",
+  "threats_to_objective": [
+   "[SIMULATED] Brno at 376 h/week (<400 tripwire) after two fitters left [FACT: events_log.csv]. A delivery slip hands customers the leverage to reject the surcharge and demand waivers.",
+   "[SIMULATED] Uncontrolled waivers pushed by sales and Harbor Ridge would leave the volume loss in place while giving back the recovery. The sales bonus is 60% weighted on US bookings via Harbor Ridge, so sales leadership's pay depends on which option wins [FACT: incentive_plan_2027.csv].",
+   "[SIMULATED] Renewals at 82% vs the 90% tripwire, with Tallgrass targeting lapsing pump and service accounts in round 2 (C1-6, C1-7 pending)."
+  ],
+  "proposed_response": {
+   "action": "Adapt: keep the 12% surcharge but trade it for commitment. (1) Waivers are decided centrally by the CFO, and only in exchange for firm delivery dates or multi-year service renewal. (2) Restore Brno US hours now via overtime and temporary fitters loaned from Tampere, with replacement hiring behind it. (3) Release a small ring-fenced US reserve for non-price renewal retention (service credits, response-time guarantees). No list discounts. (4) Write the surcharge into the Harbor Ridge terms as excluded from the 23% commission base, with a sunset if the US tariff falls below 10%.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": [
+     10,
+     30,
+     50
+    ],
+    "reserve_released_m": [
+     0.2,
+     0.4,
+     0.6
+    ],
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      2.0,
+      4.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "The surcharge has positive value so far, but it depends on delivery. Fixing Brno capacity and pairing surcharge acceptance with firm dates turns customer leverage into commitment. Central waiver control and the commission-base clarification stop the recovery leaking away.",
+   "benefits": [
+    "[ASSUMPTION] +30 h/week base takes Brno to about 406 h/week [CALC: 376+30], back above the 400 tripwire and well within the ~520 h/week cap [FACT: brno_assembly_hours_weekly.csv]. Basis: overtime plus 1–2 loaned fitters.",
+    "Keeps the margin gain on open orders while signalling that the surcharge is tied to the tariff (sunset), which may ease relationship strain.",
+    "Retention uses service value rather than renewal discounts, consistent with the renew-at-list decision [FACT: decisions.csv]."
+   ],
+   "disadvantages": [
+    "Overtime and loaned fitters cost money and may strain Tampere's European orders [ASSUMPTION].",
+    "The reserve of 0.2–0.6 EUR M is new spend. Its funding source is unspecified: if it comes from the EUR 6M spearhead budget, SEA keeps 5.4–5.8 EUR M [CALC: 6-0.6, 6-0.2].",
+    "Excluding the surcharge from commission antagonises Harbor Ridge."
+   ],
+   "quant_implications": "[CALC] On the unprotected book of EUR 3.95M list [FACT: case data], the surcharge recovers 12% × 3.95 = 0.474 EUR M against duty of 15% × 3.95 = 0.593 EUR M, about 80%. If the 23% commission applies, net recovery falls to 0.474 × 0.77 = 0.365 EUR M. Each further protected account shrinks this base. Reserve spend of 0.2–0.6 EUR M counts against value_3y and is outside or inside the spearhead budget depending on its source [ASSUMPTION]. Engine metrics will reflect these effects next round.",
+   "execution": [
+    "Ops (Aino Niemi): overtime and Tampere fitter loan within 2 weeks; open 2 Brno fitter requisitions (hiring lead time about 2–3 months [ASSUMPTION]).",
+    "CFO: single waiver authority with a written give/get rule; weekly waiver log.",
+    "Commercial: amend Harbor Ridge terms on the commission base. Note that the incentive plan itself cannot change before the start of the fiscal year [FACT: incentive_plan_2027.csv].",
+    "Service (Oskari Laine): retention package for at-risk renewals using the reserve."
+   ],
+   "risks": [
+    "Loaned fitters may not reach productivity fast enough, so hours could stay near 386 (low case).",
+    "Harbor Ridge may shift selling effort further (C1-4 could reach its low end).",
+    "The give/get waiver rule may be bypassed by sales escalation to leadership, whose long-term incentive rewards Americas revenue [FACT: incentive_plan_2027.csv]."
+   ],
+   "expected_reactions": [
+    "[ASSUMPTION] Customers: protection-seeking accounts accept the surcharge if they get firm dates; some still delay.",
+    "[ASSUMPTION] Harbor Ridge: resists the commission-base exclusion and asks for rebate or support compensation.",
+    "[ASSUMPTION] Sales org: lobbies to decentralise waivers.",
+    "[ASSUMPTION] Tallgrass: continues its lead-time pitch on pumps and service regardless."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours (target ≥400 by end of Dec 2026).",
+    "Waivers granted (count and EUR) versus accounts converting to firm orders.",
+    "US renewal rate at next reading (switch to a pricing review if <80%).",
+    "Tariff-end probability: world 27% vs market reading 31% on 2026-11-15 [FACT: instrument_readings.csv], an open conflict. If >50%, consider a surcharge sunset or reversal."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Replace the surcharge path with bringing US final assembly forward (raise local_assembly_share by up to 0.3), keeping the surcharge only until local assembly lands.",
+    "why": "Structurally removes duty exposure and Brno dependence if tariffs stay high (tariff-end probability is only 27–31%).",
+    "tradeoff": "Long build-out lead time (multiple rounds [ASSUMPTION]), capex and execution risk. It is stranded if tariffs end, and the cost may compete with the EUR 6M spearhead budget."
+   },
+   {
+    "action": "Reverse: drop the surcharge, absorb the duty and protect volume and renewals.",
+    "why": "Removes the customer grievance and Tallgrass's opening, and stabilises renewals.",
+    "tradeoff": "Gives up the roughly 0.37–0.47 EUR M recovery on unprotected volume [CALC above] and returns open-order margin toward 18% [FACT: transition]. It also rewards waiver lobbying."
+   },
+   {
+    "action": "Staged: keep the surcharge for 1 round with no Brno or reserve spend, then decide on dated triggers (Brno ≥400 by 31 Jan 2027; renewals ≥80%).",
+    "why": "Preserves cash and optionality while the tariff and capacity uncertainty resolves.",
+    "tradeoff": "Brno stays under the tripwire through the period, so a delivery slip could collapse surcharge acceptance before the trigger fires."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] Brno can gain 10–50 h/week within the period through overtime and loans. Basis: a 480 h/week reading when fully staffed in Sep 2026 [FACT: instrument_readings.csv].",
+   "[ASSUMPTION] Customers value firm delivery dates enough to accept the surcharge. Basis: the updater notes that acceptance is linked to dates.",
+   "[ASSUMPTION] Non-price retention lifts renewals by 0–4 pts. Basis: the 3 lapses were discount-driven [FACT: instrument_readings.csv], so the effect is uncertain.",
+   "Whether the 23% commission applies to the surcharge is unknown [FACT: harbor_ridge_monthly.csv shows 23% on US revenue only]."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Brno tripwire at 400 h/week; hold-us-prices tripwire fired at 15%; renew-at-list tripwire met at 84%.",
+   "[FACT: events_log.csv] Two Brno fitters left on 2026-11-06 and 2026-11-20; 4 of 11 open customers sought protection.",
+   "[FACT: incentive_plan_2027.csv] Sales bonus 60% on US bookings via Harbor Ridge; plan changes only at the start of a fiscal year.",
+   "[FACT: spearhead_budget.csv] EUR 6M 2027 budget.",
+   "[SIMULATED] World round 1: value_3y 83.62, renewals 82%, Brno 376 h/week; C1-4, C1-6 and C1-7 pending for round 2."
+  ]
+ }
+}

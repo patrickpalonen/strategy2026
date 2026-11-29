@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r3-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.161,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "interpretation": "The surcharge and price discipline are holding. Brno is the binding risk: it slipped to 393 h/week (world range 336-426), below the 400 tripwire, because the Tampere fitter was recalled before the June hires became productive [SIMULATED]. Renewals reached 83%, below the 85% top-up trigger, so no top-up is released [CALC]. Harbor Ridge signed the exclusion but will deprioritise separators until the December review, from round 4 [SIMULATED].",
+  "threats_to_objective": [
+   "Brno capacity. Even with the pending hires, the round-4 low case stays at 393 h/week (393 + 0) [CALC]. That leaves the tripwire armed, keeps 0.8 EUR M of orders at risk (range 0.35-1.58) and draws service credits from the existing reserve [SIMULATED].",
+   "Renewal leverage. Customers who missed a waiver hold renewals open, and pending C3-2 adds -0.5 pts in round 4, which keeps renewals well below the 90% tripwire [SIMULATED].",
+   "Harbor Ridge misalignment. It favours full-commission lines and lobbies for early Brno slots. The sales director's bonus is 60% weighted to US bookings through Harbor Ridge, so he has a personal stake in the sequencing outcome [FACT: incentive_plan_2027.csv].",
+   "Tallgrass pump outreach. Its effect compounds where Brno slips and renewals lapse [SIMULATED]."
+  ],
+  "proposed_response": {
+   "action": "Adapt, bridge Brno, hold the rest.\n(1) Replace the recalled Tampere fitter with one contracted agency fitter for July-September, funded from the operations budget. Keep overtime flat and the 420 h target.\n(2) Keep the 12% surcharge, the <10% sunset and the cap of 1 CFO waiver a month with 100% audit. Release no reserve top-up, because 83% < 85%.\n(3) The COO and CFO jointly own the firm-date Brno sequence. The sales director is recused from sequencing because his bonus depends on Harbor Ridge bookings. Any Harbor Ridge date change goes through the waiver-reversal clause.\n(4) Tell Harbor Ridge in writing that the December review covers process only. Any rebate change can take effect only at the start of fiscal 2028.\n(5) Present the local-assembly study at end of round 3 with a go/no-go gate in round 4. No assembly share is committed now.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      8.0,
+      15.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "This bridge is distinct from the pending ACT-3 hires shift of [0, 15, 35]: it replaces the Tampere hours already removed by C3-4, so nothing is counted twice. It lands in round 4 because agency sourcing and onboarding take about 4-8 weeks [ASSUMPTION]. Combined round-4 Brno would be 393 + [0, 23, 50] = 393-443 h/week, base 416 [CALC], inside the ~520 cap [FACT: brno_assembly_hours_weekly.csv]. No renewal or reserve shift is added: ACT-2 already carries the reserve's renewal benefit, and C3-2 is pending.",
+   "benefits": [
+    "The round-4 base clears the 400 tripwire by about 16 h, and the high case approaches the 420 target sooner [CALC].",
+    "Fewer missed dates means fewer service credits drawn from the existing 0.3 EUR M reserve, and less exposure for Tallgrass to exploit [SIMULATED].",
+    "Recusing the sales director removes an incentive conflict from Brno priority without touching the incentive plan, which can only change at fiscal-year start."
+   ],
+   "disadvantages": [
+    "The agency fitter costs an assumed 0.02-0.04 EUR M a round (operations budget, not spearhead) [ASSUMPTION: about 7-13k EUR a month all-in]. That is comparable to the Tampere loan it replaces, at an assumed 0.01-0.03 EUR M a round [ASSUMPTION].",
+    "It adds a third ramp-up alongside the two hires, under a crew already reported as fatigued [SIMULATED].",
+    "The low case still adds no hours if the agency cannot place a fitter."
+   ],
+   "quant_implications": "Open US separator orders total EUR 6.2M [FACT: us_separator_orders_open.csv]. Protection share now decomposes as 0.463 + 0.09 + 0.05 = 0.603 [CALC]. The unprotected base is 6.2 × (1 − 0.603) ≈ 2.46 EUR M, so the 12% surcharge recovers about 0.30 EUR M [CALC]. The bridge costs about 0.02-0.04 EUR M against orders at risk of 0.8 EUR M (range 0.35-1.58), so it pays back if it prevents roughly 3-5% of the at-risk value from slipping [CALC]. Spearhead spend stays at 0.3 EUR M.",
+   "execution": [
+    "COO: issue the agency request in week 1 of June, with placement targeted by mid-July. Pair the agency fitter with a senior fitter, and track the hires' ramp-up weekly.",
+    "CFO and COO: publish the firm-date sequence. Every change must be logged with a reason.",
+    "CFO: send Harbor Ridge a letter stating the scope of the December review and the fiscal-year-start rule.",
+    "Strategy lead: present the assembly study (cost, lead time, break-even against the 15% duty and the 27% tariff-end probability), with a round-4 gate."
+   ],
+   "risks": [
+    "No agency fitter is available, so the round-4 low case stays at 393 h/week [ASSUMPTION].",
+    "Harbor Ridge reads the process-only review as a rebuff and deprioritises separators further [SIMULATED].",
+    "Waiver gaming (pulling dates forward, then pushing them back) triggers reversal disputes [SIMULATED]."
+   ],
+   "expected_reactions": [
+    "Brno crew: likely to accept short-term relief, but some may see the agency fitter as a threat to overtime pay [ASSUMPTION].",
+    "Harbor Ridge: likely to accept the process-only review reluctantly and keep pushing for early slots for its four protection accounts [ASSUMPTION].",
+    "Sales director: may resist the recusal because his bonus depends on Harbor Ridge bookings, and could escalate to the CEO [ASSUMPTION].",
+    "Unprotected customers: keep using renewals as leverage until Brno delivers on time [ASSUMPTION]."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours. Switch trigger: below 400 for 3 consecutive weeks in round 4 brings the assembly gate forward.",
+    "Monthly renewal rate. Above 85% releases the 0.1-0.2 EUR M top-up; below 80% triggers a review of renewal pricing.",
+    "Harbor Ridge separator bookings versus its pump bookings each month.",
+    "US duty rate and tariff-end probability. Duty below 10% fires the sunset; a tariff-end probability above 40% weakens the case for local assembly."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Replace: commit to US local assembly now, with a local_assembly_share shift delayed several rounds.",
+    "why": "It removes the 15% duty and the Brno dependence structurally.",
+    "tradeoff": "On a common horizon through round 5 it lands too late, with an assumed 12-18 month lead time [ASSUMPTION]. It also commits capital before the study is read, while tariffs have a 27% chance of ending within 12 months, so it is a bet rather than a hedge."
+   },
+   {
+    "action": "Reverse in part: cut the surcharge to about 8% for customers who sign multi-year renewals.",
+    "why": "It attacks the renewal lever directly.",
+    "tradeoff": "It gives up about 0.10 EUR M of recovery (2.46 × 4%) [CALC], works as a disguised list discount, and invites everyone to demand the same. It also overlaps with the pending renewal shifts, which risks double counting."
+   },
+   {
+    "action": "Delay: add no bridge and rely on the hires alone in round 4.",
+    "why": "Zero added cost and no extra strain on the crew.",
+    "tradeoff": "Round-4 Brno would be 393-428, base 408 [CALC]. The base clears 400, but the downside is worse: the low case stays at 393, so 0.8 EUR M of orders stays exposed and service credits keep flowing."
+   }
+  ],
+  "critical_assumptions": [
+   "A contract fitter can be placed in Brno within 4-8 weeks and adds 0-15 h/week, base 8 [ASSUMPTION: about 0.2-0.4 FTE productive in round 4 while ramping].",
+   "The two hires deliver the pending 0-35 h/week in round 4, as ACT-3 already carries [SIMULATED].",
+   "Harbor Ridge stays in the relationship despite a process-only review [ASSUMPTION].",
+   "The overtime level used as the bridge is unsourced and treated as an assumption, not a fact [ASSUMPTION]."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Brno tripwire at 400 h/week; renewal tripwire at 90%.",
+   "[FACT: incentive_plan_2027.csv] Sales director bonus weighted 60% on US bookings through Harbor Ridge; the plan changes only at fiscal-year start.",
+   "[FACT: us_separator_orders_open.csv] EUR 6.2M in open US separator orders.",
+   "[FACT: harbor_ridge_monthly.csv] Harbor Ridge takes 23% commission on US revenue.",
+   "[SIMULATED] World state: Brno 393 h/week, renewals 83%, protection share 0.603, orders at risk 0.8 EUR M."
+  ]
+ }
+}

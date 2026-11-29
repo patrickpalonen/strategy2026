@@ -1,0 +1,607 @@
+{
+ "simulation_id": "srs-20261128T233124Z",
+ "metrics": [
+  {
+   "key": "value_3y",
+   "label": "3-year margin net of spend",
+   "unit": "EUR M",
+   "initial": 82.86,
+   "final": 81.43,
+   "cumulative_change": -1.43,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 82.65,
+     "low": 81.89,
+     "high": 82.98,
+     "change": -0.21
+    },
+    {
+     "round": 2,
+     "value": 82.21,
+     "low": 78.87,
+     "high": 84.01,
+     "change": -0.44
+    },
+    {
+     "round": 3,
+     "value": 81.5,
+     "low": 76.83,
+     "high": 84.66,
+     "change": -0.71
+    },
+    {
+     "round": 4,
+     "value": 81.4,
+     "low": 76.45,
+     "high": 84.72,
+     "change": -0.1
+    },
+    {
+     "round": 5,
+     "value": 81.43,
+     "low": 76.34,
+     "high": 84.84,
+     "change": 0.03
+    }
+   ],
+   "method": "engine.value: US separators + pumps + service + SEA, minus spend and rebate",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "annual_margin",
+   "label": "Annual margin (touched businesses)",
+   "unit": "EUR M",
+   "initial": 27.62,
+   "final": 27.31,
+   "cumulative_change": -0.31,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 27.72,
+     "low": 27.38,
+     "high": 27.99,
+     "change": 0.1
+    },
+    {
+     "round": 2,
+     "value": 27.59,
+     "low": 26.37,
+     "high": 28.39,
+     "change": -0.13
+    },
+    {
+     "round": 3,
+     "value": 27.33,
+     "low": 25.69,
+     "high": 28.62,
+     "change": -0.26
+    },
+    {
+     "round": 4,
+     "value": 27.3,
+     "low": 25.57,
+     "high": 28.64,
+     "change": -0.03
+    },
+    {
+     "round": 5,
+     "value": 27.31,
+     "low": 25.53,
+     "high": 28.69,
+     "change": 0.01
+    }
+   ],
+   "method": "engine.annual",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "us_margin",
+   "label": "US margin (equipment + service)",
+   "unit": "EUR M",
+   "initial": 15.29,
+   "final": 15.24,
+   "cumulative_change": -0.05,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 15.38,
+     "low": 15.32,
+     "high": 15.59,
+     "change": 0.09
+    },
+    {
+     "round": 2,
+     "value": 15.43,
+     "low": 14.65,
+     "high": 15.99,
+     "change": 0.05
+    },
+    {
+     "round": 3,
+     "value": 15.26,
+     "low": 14.15,
+     "high": 16.22,
+     "change": -0.17
+    },
+    {
+     "round": 4,
+     "value": 15.23,
+     "low": 14.02,
+     "high": 16.24,
+     "change": -0.03
+    },
+    {
+     "round": 5,
+     "value": 15.24,
+     "low": 13.98,
+     "high": 16.29,
+     "change": 0.01
+    }
+   ],
+   "method": "engine.annual",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "sea_margin",
+   "label": "SEA margin",
+   "unit": "EUR M",
+   "initial": 12.33,
+   "final": 12.07,
+   "cumulative_change": -0.26,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 12.33,
+     "low": 12.06,
+     "high": 12.4,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 12.16,
+     "low": 11.72,
+     "high": 12.4,
+     "change": -0.17
+    },
+    {
+     "round": 3,
+     "value": 12.07,
+     "low": 11.55,
+     "high": 12.4,
+     "change": -0.09
+    },
+    {
+     "round": 4,
+     "value": 12.07,
+     "low": 11.55,
+     "high": 12.4,
+     "change": 0.0
+    },
+    {
+     "round": 5,
+     "value": 12.07,
+     "low": 11.55,
+     "high": 12.4,
+     "change": 0.0
+    }
+   ],
+   "method": "engine.annual",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "open_orders_margin_pct",
+   "label": "Margin on the 11 open US orders",
+   "unit": "%",
+   "initial": 18.01,
+   "final": 18.01,
+   "cumulative_change": 0.0,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 18.01,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 18.47,
+     "low": 18.01,
+     "high": 18.47,
+     "change": 0.46
+    },
+    {
+     "round": 3,
+     "value": 18.01,
+     "low": 18.01,
+     "high": 18.18,
+     "change": -0.46
+    },
+    {
+     "round": 4,
+     "value": 18.01,
+     "low": 18.01,
+     "high": 18.18,
+     "change": 0.0
+    },
+    {
+     "round": 5,
+     "value": 18.01,
+     "low": 18.01,
+     "high": 18.18,
+     "change": 0.0
+    }
+   ],
+   "method": "us_separator_orders_open.csv + duty/commission formula",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "orders_at_risk",
+   "label": "Open US orders at delivery risk (Brno)",
+   "unit": "EUR M",
+   "initial": 1.03,
+   "final": 0.59,
+   "cumulative_change": -0.44,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 1.03,
+     "low": 0.95,
+     "high": 1.17,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 1.03,
+     "low": 0.95,
+     "high": 1.17,
+     "change": 0.0
+    },
+    {
+     "round": 3,
+     "value": 0.96,
+     "low": 0.81,
+     "high": 1.17,
+     "change": -0.07
+    },
+    {
+     "round": 4,
+     "value": 0.61,
+     "low": 0.0,
+     "high": 1.31,
+     "change": -0.35
+    },
+    {
+     "round": 5,
+     "value": 0.59,
+     "low": 0.0,
+     "high": 1.38,
+     "change": -0.02
+    }
+   ],
+   "method": "Brno hours x 18 weeks vs 8,120 planned hours",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "us_renewal_rate_pct",
+   "label": "US service renewal rate",
+   "unit": "%",
+   "initial": 84.0,
+   "final": 83.9,
+   "cumulative_change": -0.1,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 84.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 83.0,
+     "low": 81.0,
+     "high": 85.0,
+     "change": -1.0
+    },
+    {
+     "round": 3,
+     "value": 84.2,
+     "low": 80.0,
+     "high": 88.3,
+     "change": 1.2
+    },
+    {
+     "round": 4,
+     "value": 84.0,
+     "low": 79.2,
+     "high": 88.6,
+     "change": -0.2
+    },
+    {
+     "round": 5,
+     "value": 83.9,
+     "low": 78.6,
+     "high": 88.8,
+     "change": -0.1
+    }
+   ],
+   "method": "param",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "us_duty_rate_pct",
+   "label": "US duty rate",
+   "unit": "%",
+   "initial": 15.0,
+   "final": 15.0,
+   "cumulative_change": 0.0,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 15.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 15.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 3,
+     "value": 15.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 4,
+     "value": 15.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 5,
+     "value": 15.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    }
+   ],
+   "method": "param",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "us_volume_change_pct",
+   "label": "US equipment volume change",
+   "unit": "%",
+   "initial": 0.0,
+   "final": -0.2,
+   "cumulative_change": -0.2,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 1.0,
+     "low": -2.0,
+     "high": 3.0,
+     "change": 1.0
+    },
+    {
+     "round": 3,
+     "value": -0.1,
+     "low": -5.5,
+     "high": 3.8,
+     "change": -1.1
+    },
+    {
+     "round": 4,
+     "value": -0.3,
+     "low": -6.3,
+     "high": 3.9,
+     "change": -0.2
+    },
+    {
+     "round": 5,
+     "value": -0.2,
+     "low": -6.4,
+     "high": 4.2,
+     "change": 0.1
+    }
+   ],
+   "method": "param",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "brno_us_hours_weekly",
+   "label": "Brno hours a week for US orders",
+   "unit": "h/week",
+   "initial": 376.0,
+   "final": 408.0,
+   "cumulative_change": 32.0,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 376.0,
+     "low": 366.0,
+     "high": 382.0,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": 376.0,
+     "low": 366.0,
+     "high": 382.0,
+     "change": 0.0
+    },
+    {
+     "round": 3,
+     "value": 381.0,
+     "low": 366.0,
+     "high": 392.0,
+     "change": 5.0
+    },
+    {
+     "round": 4,
+     "value": 407.0,
+     "low": 356.0,
+     "high": 452.0,
+     "change": 26.0
+    },
+    {
+     "round": 5,
+     "value": 408.0,
+     "low": 351.0,
+     "high": 457.0,
+     "change": 1.0
+    }
+   ],
+   "method": "param",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "sea_share_gain_pts",
+   "label": "SEA share gain",
+   "unit": "pts",
+   "initial": 0.0,
+   "final": -0.15,
+   "cumulative_change": -0.15,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 0.0,
+     "low": null,
+     "high": null,
+     "change": 0.0
+    },
+    {
+     "round": 2,
+     "value": -0.1,
+     "low": -0.2,
+     "high": 0.0,
+     "change": -0.1
+    },
+    {
+     "round": 3,
+     "value": -0.15,
+     "low": -0.3,
+     "high": 0.0,
+     "change": -0.05
+    },
+    {
+     "round": 4,
+     "value": -0.15,
+     "low": -0.3,
+     "high": 0.0,
+     "change": 0.0
+    },
+    {
+     "round": 5,
+     "value": -0.15,
+     "low": -0.3,
+     "high": 0.0,
+     "change": 0.0
+    }
+   ],
+   "method": "param + spend effect",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  },
+  {
+   "key": "spend",
+   "label": "Spearhead spend",
+   "unit": "EUR M",
+   "initial": 0.0,
+   "final": 0.5,
+   "cumulative_change": 0.5,
+   "per_round": [
+    {
+     "round": 1,
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.0,
+     "change": 0.5
+    },
+    {
+     "round": 2,
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.0,
+     "change": 0.0
+    },
+    {
+     "round": 3,
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.0,
+     "change": 0.0
+    },
+    {
+     "round": 4,
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.0,
+     "change": 0.0
+    },
+    {
+     "round": 5,
+     "value": 0.5,
+     "low": 0.25,
+     "high": 1.0,
+     "change": 0.0
+    }
+   ],
+   "method": "alternative levers",
+   "kind": "SIMULATED (engine on agent-proposed, validated shifts)",
+   "reconciles": true
+  }
+ ],
+ "applied_change_ids": [
+  "A1-1",
+  "ACT-2-brno_us_hours_weekly",
+  "ACT-2-sep_surcharge_pct",
+  "ACT-2-us_renewal_rate_pct",
+  "C1-1",
+  "C1-2",
+  "C1-3",
+  "C1-4",
+  "C1-5",
+  "C1-6",
+  "C2-1",
+  "C2-2",
+  "C2-3",
+  "C2-4",
+  "C2-5",
+  "C3-1",
+  "C3-2",
+  "C3-3",
+  "C4-1",
+  "C4-2",
+  "C4-3",
+  "C5-1",
+  "C5-2"
+ ],
+ "pending_beyond_horizon": []
+}

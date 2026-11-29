@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r1-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1144,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "interpretation": "[SIMULATED] Proposing SEA instead of a US build-out opens near-term US erosion. That erosion is pending for round 2 through renewals (C1-5), Harbor Ridge effort (C1-3), Tallgrass pump share (C1-4) and price protection (C1-6). The SEA gain (C1-1) is small and is blocked by the 2027 incentive plan. Company response: adapt. Stage the SEA spearhead and close the open US tripwire decisions before the round-2 reactions land.",
+  "threats_to_objective": [
+   "[SIMULATED] US renewals could fall from 84% by [-4,-2,0] pts and price protection could rise by [0,0.05,0.15] in round 2. US margin is 15.29 of 27.62 EUR M annual margin.",
+   "[FACT: incentive_plan_2027.csv] The plan pays 60% of the sales director's bonus on US bookings and applies the accelerator only in North America. Executive LTI excludes SEA. Sellers and executives therefore have pay reasons to resist the SEA push.",
+   "[FACT: brno_assembly_hours_weekly.csv / world] Brno gives 376 h/week to US orders, 24 h below the 400 tripwire [CALC: 400-376]. This puts delivery of the 11 open separator orders at risk whatever the spearhead choice.",
+   "[SIMULATED] The SEA rival's defence through its HCMC centre (C1-2, round 3) erodes the already small SEA gain."
+  ],
+  "proposed_response": {
+   "action": "Run a staged SEA spearhead with a US defence: (1) commit only part of the EUR 6M to SEA now, with the rest released on dated triggers; (2) close the renewal-pricing tripwire with selective, capped renewal concessions on at-risk service contracts; (3) restore Brno US hours to at least 400 through overtime and replacement fitters; (4) hold separator prices for now (no surcharge); (5) put SEA-inclusive incentive amendments on the December plan review.",
+   "stance": "adapt",
+   "param_shifts": {
+    "us_renewal_rate_pct": {
+     "shift": [
+      1.0,
+      2.5,
+      4.0
+     ],
+     "delay_rounds": 1
+    },
+    "brno_us_hours_weekly": {
+     "shift": [
+      10.0,
+      30.0,
+      50.0
+     ],
+     "delay_rounds": 1
+    },
+    "sep_surcharge_pct": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rationale": "[SIMULATED] The US erosion lands in round 2, while SEA benefits wait on the fiscal-year incentive change. Defending the US base now protects the larger margin pool while SEA is tested. A surcharge would worsen price losses, since 40-45% of lost deals cite price [FACT: spearhead_market_comparison.csv], and it would feed the Tallgrass reaction.",
+   "benefits": [
+    "[SIMULATED] The renewal shift is meant to offset most of C1-5 (base +2.5 vs -2.0 pts) before lapsed accounts reach Tallgrass.",
+    "[SIMULATED] Bringing Brno back above 400 h/week clears the brno-hours tripwire and supports delivery of the open orders. It stays within the ~520 h cap [CALC: 376+30=406 ≤ 520].",
+    "[ASSUMPTION] Staging the budget keeps the option to switch if tariffs end (prediction market 31% on 2026-11-15) or if SEA incentives fail to change."
+   ],
+   "disadvantages": [
+    "[ASSUMPTION] Renewal concessions trim service margin per contract and may signal to the four price-protection customers that discounts are available.",
+    "[ASSUMPTION] A slower SEA ramp gives the SEA rival more time to lock in utility accounts.",
+    "Holding prices keeps absorbing the 15% duty in the US margin [FACT: decisions.csv hold-us-prices]."
+   ],
+   "quant_implications": "[CALC] Renewals: 3 of 19 contracts lapsed, so 16/19 = 84%. Reaching the 90% tripwire needs about 1 to 2 more retained contracts per cohort of 19 (17/19 = 89.5%). [CALC] Brno: +30 h base gives 406 h/week, so the low case (+10 → 386) still misses 400. [ASSUMPTION] Staging example: EUR 2-3M committed to SEA now and EUR 3-4M held back, which stays inside the EUR 6M budget. The concession and overtime cost falls outside the spearhead budget and is not quantified here. Euro outcomes are left to the engine.",
+   "execution": [
+    "Oskari Laine sets a capped renewal-discount rule for at-risk contracts in December, with a lead time of about 1 round.",
+    "Aino Niemi approves Brno overtime now. Replacement fitter hiring [ASSUMPTION: 2-4 months] lands in rounds 2-3.",
+    "In the December review, the leadership team adds an SEA accelerator, SEA revenue in the LTI and commission for SEA new hires. These take effect at the fiscal-year start [ASSUMPTION: Jan 2027].",
+    "Jonas Lehto records a formal 'hold' response to the fired tariff tripwire, with a review date."
+   ],
+   "risks": [
+    "The December plan amendment fails or is diluted because the executives' own LTI and bonuses depend on the US [FACT: incentive_plan_2027.csv]. SEA would then stay blocked through 2027.",
+    "Overtime may not be sustainable after two fitters left, so Brno could slide below 376 again.",
+    "Harbor Ridge reads the staged SEA move as Vireon exiting the US and diversifies anyway (C1-3 already pending)."
+   ],
+   "expected_reactions": [
+    "[ASSUMPTION] US service customers: those offered concessions mostly renew, and others may ask for the same terms.",
+    "[ASSUMPTION] Harbor Ridge asks for a rebate guarantee or co-funding. Its terms are unknown.",
+    "[ASSUMPTION] The sales director and regional sellers back the plan amendment only if it removes their personal loss, such as the forfeited US entry bonus.",
+    "[ASSUMPTION] Tallgrass keeps targeting price-sensitive pump deals using its 8-week lead time."
+   ],
+   "monitoring": [
+    "US renewal rate per cohort (tripwire 90%).",
+    "Brno US hours each week (tripwire 400).",
+    "Harbor Ridge monthly volume and pump effort mix.",
+    "Outcome of the December incentive review.",
+    "US duty rate and tariff-end probability (spearhead tripwire: duty <5%).",
+    "Win rate against the SEA rival at key utilities."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Commit the full EUR 6M to SEA now and accept the US erosion.",
+    "why": "SEA market growth of 8-11% beats US growth of 5-6%, and SEA pump tariffs are 0-5% [FACT: spearhead_market_comparison.csv].",
+    "tradeoff": "This is the fastest SEA signal, but incentives stay blocked until the fiscal-year start and the US erosion lands in round 2 undefended."
+   },
+   {
+    "action": "Reverse: make the US the spearhead and bring US final assembly forward (local_assembly_share).",
+    "why": "Local assembly addresses the 15% duty and the price-driven losses at their source.",
+    "tradeoff": "The build-out lead time is long and outcomes stay uncertain while tariffs could still end (31%). It also forgoes the SEA growth option."
+   },
+   {
+    "action": "Delay the spearhead decision one quarter and fix only the US tripwires.",
+    "why": "It keeps the full budget optional until the tariff and incentive picture clears.",
+    "tradeoff": "This is cheap, but SEA momentum is lost while the SEA rival locks in accounts. It may also miss the plan-change window."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] Capped renewal concessions recover 1-4 renewal points within about one round. The basis is that the October lapses cited discount requests.",
+   "[ASSUMPTION] The fiscal year starts in January 2027, so a December amendment takes effect in round 1-2.",
+   "[ASSUMPTION] Overtime and hiring can add 10-50 h/week to US orders at Brno.",
+   "Data conflict: the engine's tariff-end probability is 27%, while readings show 29% (2026-11-04) and 31% (2026-11-15). This should be checked before staging triggers are set."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] The renewal tripwire fired at 84%. The hold-us-prices response is still open. The SEA tripwire is a US duty rate below 5%.",
+   "[FACT: incentive_plan_2027.csv] The plan has a 60% US bookings weight, an NA-only accelerator and an LTI that excludes SEA. SEA new hires earn no commission for six months, and changes happen only at the fiscal-year start.",
+   "[FACT: instrument_readings.csv] Readings: 84% renewals, 15% tariff, 410 h before two fitters left, 31% tariff-end probability.",
+   "[FACT: spearhead_market_comparison.csv] 40-45% of US lost deals cite price. SEA pricing is at par.",
+   "[FACT: harbor_ridge_monthly.csv] Harbor Ridge takes a 23% commission, and its volume was -27% in 2026-11."
+  ]
+ }
+}

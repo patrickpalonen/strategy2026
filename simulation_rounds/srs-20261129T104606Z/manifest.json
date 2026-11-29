@@ -1,0 +1,43 @@
+{
+ "simulation_id": "srs-20261129T104606Z",
+ "status": "compared",
+ "current_round": 6,
+ "rounds": {
+  "1": {
+   "status": "complete",
+   "finished": "2026-11-29T10:51:08+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "2": {
+   "status": "complete",
+   "finished": "2026-11-29T10:59:51+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "3": {
+   "status": "complete",
+   "finished": "2026-11-29T11:04:38+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "4": {
+   "status": "complete",
+   "finished": "2026-11-29T11:09:03+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "5": {
+   "status": "complete",
+   "finished": "2026-11-29T11:13:02+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  }
+ },
+ "cost_usd": 4.7759,
+ "next_action": {
+  "text": "CLOSE OUT and hand over to 2028 governance, with no lever shift.\n(1) Value: report the engine's value_3y of EUR 82.27M (77.55-85.3). Beside it, show the conditional [CALC] adjustment for unbooked SEA hiring of EUR 2-3M [ASSUMPTION, ACT-2]: base 79.27-80.27, low 74.55-75.55, high 82.3-83.3 EUR M. This replaces the stale 74.67-75.67. The spend reconciliation stays open, and value_3y is not used for decisions until finance closes it.\n(2) Renewal: record 85.5% base [SIMULATED], band 80-90%. C4-1 is already applied. The flag display reads 85.5%, not 86%. Wording: the 90% target stays unmet (17/19 = 89.5% [CALC]) and the decisions.csv revisit tripwire stays fired. Laine's decision closes at the standard capped package, with no bespoke discounts.\n(3) Price: Lehto closes the price hold as 'hold, no surcharge'. Any monthly Brno reading below 400 h launches the pre-scoped US assembly study, and the four protection requesters get their delivery dates first.\n(4) Reserve: it stays at EUR 0M. A release becomes a dated leadership decision in Q1 2028, triggered only by amendment approval or a US duty below 5%.\n(5) Evidence hygiene: cite the 84% renewal reading (2026-10-16). Tag the Harbor Ridge -27.0 YoY figure and the 84.2% Q3 renewal figure as unverified. Drop the CFO-ownership claim for the tariff assumption, or tag it [ASSUMPTION]. Keep the 30% lost-on-price figure out of separator evidence.\n(6) Handover with named owners: CFO for the spend booking, Laine for the renewal count and holdout, Niemi for the monthly Brno readings, and the leadership team for the Dec 2027 review minute and the Harbor Ridge 2028 co-funding position.",
+  "param_shifts": {},
+  "source": "coach round 5",
+  "dropped_shifts": [],
+  "rationale": "This is the last round and there are no pending consequences. Moving us_renewal_rate_pct or brno_us_hours_weekly would double count or need unfunded spend. The remaining value is a correct, auditable readout and clean decision ownership for 2028."
+ },
+ "updated": "2026-11-29T11:14:46+00:00",
+ "approval_mode": "agent-run",
+ "assumption_changes": {}
+}

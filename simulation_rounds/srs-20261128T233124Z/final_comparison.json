@@ -1,0 +1,109 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-comp-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 15000,
+  "cost_usd": 0.3718,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "executive_summary_md": "**Bottom line:** the trajectory ends below the no-action baseline. Three-year value moved from **82.86 to 81.43 EUR M (−1.43)**, and the band widened to 76.34–84.84 [SIMULATED]. The original idea, more US sales funding, never paid. The pivot to a 5% surcharge on new quotes, a list hold on the open book and Brno recruitment stopped the decline, but it did not reverse it.\n\n**Where the value went** [CALC from engine figures]:\n- Annual margin fell 0.31 (27.62 → 27.31), which is about 0.93 over 3 years. Add the 0.5 spend and you get the full −1.43.\n- **SEA margin fell 0.26 a year (12.33 → 12.07).** That is about 0.78 of the loss, more than half of it, caused by sellers going US-first (C1-6, C2-5).\n- US margin is essentially flat (15.29 → 15.24). The surcharge and Brno gains roughly offset volume loss (−0.2%), weaker renewals (83.9%) and Tallgrass blunting US share gain to −0.03 pts (C1-4).\n\n**What improved:**\n- Open-order delivery risk fell from 1.03 to 0.59 EUR M.\n- Brno US hours rose from 376 to 408 h/week. These are not yet certified as trained-only hours.\n- The open book is fully protected at an 18.01% margin.\n\n**Strategic reading:**\n- The binding constraints were correctly identified after round 1 as the duty and Brno capacity.\n- The largest leak, SEA attention, was left unaddressed for five rounds and deferred to FY2028.\n- Four consecutive \"hold, no lever shift\" rounds produced stability, but gave the engine nothing new to test.\n\n**Decision now:**\n1. Formally retire the original sales-funding idea.\n2. Keep the surcharge, list-hold and capacity package.\n3. Make the FY2028 SEA re-weighting a real lever rather than a \"minor line\".\n4. Treat renewals (83.9% against the 90% tripwire) as an open breach, not an accepted state.",
+  "strategic_recommendations_md": "1. **Retire the original action.** Do not release reserve beyond the 0.5 EUR M.\n   - Evidence: round 1 went to −0.21 with no capacity or pricing change.\n   - Funding converted into protection requests (C1-2) and SEA drift (C1-6).\n   - The gate (trained-only Brno ≥400 h/week for 4 weeks) should stay, but as a capacity test, not a trigger for more sales money.\n\n2. **Make SEA the first FY2028 decision, not a residual.**\n   - SEA erosion is the largest single component of the −1.43 [CALC].\n   - The sales director's \"minor line\" stance (R5-4) would lock it in.\n   - Restoring SEA share gain toward 0 would recover up to about 0.26 EUR M a year [CALC: engine SEA delta]. Any gain beyond that is provisional.\n\n3. **Keep the 5% surcharge on new separator quotes, with the list hold on the 11 open orders.** Add the tariff-end sunset.\n   - Decide 8% only on the reason-coded, channel-split lost-on-price log.\n   - Use one threshold: ≤35% against the 30% reference. Rounds 4–5 drifted between ≤30% and ≤35%.\n\n4. **Resolve duty-on-surcharge and the commission base before any move to 8%.**\n   - The duty question has been open since round 4. If duty applies to the surcharge, all break-evens fall [ASSUMPTION per verifier].\n\n5. **Treat renewals as a breach.**\n   - Renewals ended at 83.9% against the 90% tripwire.\n   - Name an owner for the lapsed tail. Compete on service value and multi-year terms, not discounts (Laine's cap stays).\n\n6. **Run the pump-tariff response against Tallgrass as its own track.**\n   - US share gain is −0.03 pts and the owner was named with no lever behind it.\n\n7. **Set a trigger for the local-assembly study** on tariff persistence. Do not commit capex now: the lead time is beyond the horizon and the value is stranded if tariffs end (27%).",
+  "simulation_comparison_md": "**Initial vs final:**\n\n| Metric | Initial | Final |\n|---|---|---|\n| value_3y (EUR M) | 82.86 | 81.43 |\n| Annual margin (EUR M) | 27.62 | 27.31 |\n| US margin (EUR M) | 15.29 | 15.24 |\n| SEA margin (EUR M) | 12.33 | 12.07 |\n| Brno US hours (h/week) | 376 | 408 |\n| Orders at risk (EUR M) | 1.03 | 0.59 |\n| Renewal rate | 84.0% | 83.9% |\n| Price protection share | 0.363 | 1.0 |\n\n**Round-to-round:**\n- **R1 (−0.21):** spend without effect on the constraints.\n- **R2 (−0.44):** the surcharge, SEA drift and deferred reactions land. The value is flattered by the open-book artefact (open-orders margin 18.47%).\n- **R3 (−0.71, the largest drop):** the artefact is corrected (18.47 → 18.01), surcharge-driven separator volume loss lands (C2-2, C2-3) and more SEA drift arrives.\n- **R4 (−0.10):** the Brno +30 lands and orders at risk fall by 0.35.\n- **R5 (+0.03):** stabilisation.\n\n**Feedback loops:**\n- *Reinforcing (negative):*\n  - US-weighted incentives pulled sellers from SEA, and the SEA margin fell (R1-5 → R2-5 → R4-4 → R5-4). No mitigating lever was ever applied.\n  - Visible concessions led to more requests for concessions (R1-2, R3-2).\n- *Mitigating:*\n  - The written list hold ended protection requests (R3-2, R4-5).\n  - The channel-split log disciplined Harbor Ridge's quoting (R3-1 → R4-1 → C4-1).\n  - The Brno bridge, then recruits, lowered delivery risk.\n\n**Engine note:** the engine credits the surcharge only on unprotected value. With protection at 1.0, the surcharge works only through new quotes, which explains why US margin is flat.\n\n**Beyond the horizon:**\n- The engine lists no pending consequences.\n- Qualitative carry-overs:\n  - Harbor Ridge's FY2028 commission file (R5-1).\n  - The sales director's FY2028 lobbying.\n  - The renewal tail.\n  - The unresolved duty-on-surcharge question.",
+  "action_plan_md": "**Next 30 days (Dec 2027 review):**\n- **CEO and CFO:** formally close the original sales-funding plan. The 0.5 EUR M stays ring-fenced to Brno.\n- **Sales director, with CFO challenge:** bring an FY2028 incentive proposal that gives SEA weighting real weight. It must reverse the drift seen in C1-6 and C2-5, which the engine shows as −0.15 pts.\n- **Finance:** settle three open items:\n  - whether duty applies to the surcharge;\n  - one gate threshold (lost-on-price ≤35%);\n  - the open verifier items (m = 18% × 4.774/6.2 ≈ 13.9% [CALC], the rebate adjustment to option b, the 18.18% open-orders band high).\n\n**Q1 FY2028:**\n- **COO:** certify trained-only Brno US hours weekly. Sign-off requires 4 clean weeks at ≥400 h/week.\n- **Pricing owner:** hold the 5% surcharge and add the written tariff-end sunset. Bring 8% to a decision only on the full quarter of channel-split lost-on-price data.\n- **Commercial lead:** agree the Harbor Ridge commission base in the incentive cycle, separately from the 8% pricing decision.\n- **Laine (service):** name an owner for the lapsed-renewal tail and set a recovery target toward the 90% tripwire, without discounts.\n\n**Q2 FY2028:**\n- **Pump-tariff owner:** present a Tallgrass response, covering lead time and selective pricing in contested deals.\n- **Strategy:** refresh the local-assembly study if tariff persistence holds (end probability at or below the 27% engine value, against a 31% market reading).",
+  "contingencies_and_risks_md": "**Ranked by impact × likelihood (judgment):**\n\n1. **SEA erosion locks in.**\n   - Evidence: R5-4 accepts SEA weighting only as a minor line, and the engine shows SEA margin down 0.26 a year.\n   - *Signal:* the FY2028 plan keeps 60% US weight. *Response:* the CEO escalates and separates the SEA quota from the US accelerator.\n\n2. **Surcharge elasticity is worse than assumed.**\n   - The engine volume band reaches −6.4%. Separator rivals Cobalt Creek and Northgate have unknown duty positions [ASSUMPTION].\n   - *Signal:* lost-on-price above 35% on direct (control) quotes. *Response:* cut to 3–4% or hold, and drop any 8% plan.\n\n3. **Duty applies to the surcharge.**\n   - Recovery per point and break-evens fall (verifier, round 4).\n   - *Response:* re-price before any increase.\n\n4. **Brno capacity is fragile.**\n   - The band is 351–457 h/week, and 408 includes untrained hours. One fitter loss resets the 4-week clock (C5-1).\n   - *Response:* keep the bridge on standby and do not open the gate on nominal hours.\n\n5. **Harbor Ridge escalation in FY2028.**\n   - It is building a resistance file (R5-1). The risk is a quoting slowdown recurring.\n   - *Response:* reason-coded log only, with the rebate clarification already in place.\n\n6. **Tariffs end (27% engine, 31% market).**\n   - A surcharge without a sunset becomes a pure price disadvantage.\n   - *Response:* trigger the sunset, and lift the list hold only where contracts allow.\n\n7. **Renewal slide.**\n   - The band reaches 78.6% and the 90% tripwire is not met.\n   - *Response:* service-value outreach by the named owner, with no stacked discounts.",
+  "opportunities_md": "**Ranked by value × feasibility:**\n\n1. **Recover SEA in FY2028.** *No-regret.*\n   - Evidence: C1-6, C2-5 and R5-4. The engine attributes about 0.78 EUR M over 3 years to this drift [CALC].\n   - *Value:* up to about 0.26 EUR M a year if share gain returns to 0. Upside beyond that is provisional [ASSUMPTION].\n   - *Needs:* the CEO and sales director at the December review.\n   - *Blocker:* lobbying for the North America accelerator.\n   - *Act-now signal:* the FY2028 plan draft is circulated.\n\n2. **Monetise certified Brno capacity.**\n   - Evidence: orders at risk fell by 0.44 EUR M and hours reached 408.\n   - *Value:* delivers the open book and lets surcharged separator quotes ship. The gain is qualitative.\n   - *Needs:* COO sign-off after 4 trained-only weeks.\n   - *Blocker:* attrition.\n   - *Signal:* the 4th clean week.\n\n3. **Lift renewals toward the 90% tripwire.** *No-regret* (existing capacity).\n   - Evidence: R4-5 and R5-3. Most customers sign the capped term, leaving a small tail.\n   - *Value:* qualitative. Each recovered point lifts service margin [ASSUMPTION].\n   - *Needs:* a named owner and Laine's cap kept.\n   - *Signal:* the next quarterly cycle's lapse list.\n\n4. **Align Harbor Ridge through the rebate.** *No-regret.*\n   - Evidence: R4-1 and R5-1. Quoting reopened to chase the rebate threshold.\n   - *Value:* restores separator quote flow. The cost is EUR 0–0.1M, paid only if growth occurs [ASSUMPTION].\n   - *Signal:* the Harbor Ridge quote count returns to its level in the first round-3 weeks.\n\n5. **Move the surcharge to 8%.** *Provisional, not simulated.*\n   - *Value:* the agent ranges in rounds 4–5 are assumptions only.\n   - *Needs:* the duty-on-surcharge answer and lost-on-price ≤35%.\n   - *Signal:* a full quarter of clean log data.\n\n6. **Tariff-end positioning.** *Provisional.*\n   - The sunset clause lets Vireon re-price quickly against Cobalt Creek and Northgate.\n   - *Signal:* the prediction market rises above the engine's 27%.",
+  "monitoring_signals": [
+   {
+    "indicator": "Reason-coded lost-on-price share on surcharged new separator quotes (Vireon-direct vs Harbor Ridge)",
+    "relevance": "Decides 5% vs 8% and detects elasticity risk; direct quotes are the control group",
+    "data_source": "instrument_readings.csv lost-on-price reading plus the channel-split quote log",
+    "baseline": "30% (2026-11-04 reading)",
+    "threshold": ">35% on direct quotes for a quarter; ≤30% sustained to consider 8%",
+    "frequency": "Weekly log, monthly review",
+    "action": "Above 35%: hold or cut the surcharge, no 8%. At or below 30%: table 8% once the duty question is resolved",
+    "assumptions": "Reason coding is consistent across channels [ASSUMPTION]"
+   },
+   {
+    "indicator": "Trained-only Brno US assembly hours",
+    "relevance": "Binding capacity constraint and funding-gate test; drives orders at risk",
+    "data_source": "COO weekly report (bridge hours separate)",
+    "baseline": "408 h/week total [SIMULATED], trained-only share not yet certified",
+    "threshold": "≥400 trained-only for 4 consecutive weeks; <390 is an alert",
+    "frequency": "Weekly",
+    "action": "Certify capacity. Below 390: reactivate the bridge and re-check delivery dates on open orders",
+    "assumptions": "Engine band 351–457 h/week reflects attrition and ramp uncertainty"
+   },
+   {
+    "indicator": "US service renewal rate",
+    "relevance": "Tripwire breached throughout; service margin leak",
+    "data_source": "Quarterly renewal cycle report (instrument_readings.csv)",
+    "baseline": "83.9% [SIMULATED]",
+    "threshold": "Tripwire 90%; alert below 82%",
+    "frequency": "Quarterly, with a monthly lapse list",
+    "action": "Owner runs service-value outreach on the lapsed tail; no discounts beyond Laine's cap",
+    "assumptions": "The capped multi-year term holds as final"
+   },
+   {
+    "indicator": "SEA share gain and SEA seller time allocation",
+    "relevance": "Largest single source of value loss in the trajectory",
+    "data_source": "SEA sales pipeline and the FY2028 incentive plan draft",
+    "baseline": "−0.15 pts [SIMULATED]",
+    "threshold": "Any further decline, or FY2028 plan keeping 60% US weight with no meaningful SEA line",
+    "frequency": "Monthly; one-off at the December review",
+    "action": "CEO escalation; separate SEA quota from the US accelerator",
+    "assumptions": "The incentive plan can change only at fiscal-year start [FACT: incentive_plan_2027.csv]"
+   },
+   {
+    "indicator": "Harbor Ridge separator quotes opened and follow-up time",
+    "relevance": "Detects channel slowdown used as commission leverage (R3-1, R5-1)",
+    "data_source": "Channel-split quote log",
+    "baseline": "First round-3 weeks' quote level",
+    "threshold": "More than 20% below baseline for 4 weeks [ASSUMPTION]",
+    "frequency": "Weekly",
+    "action": "Joint quote review; keep the commission-base question inside the FY2028 cycle",
+    "assumptions": "Rebate clarification is in effect"
+   },
+   {
+    "indicator": "Probability that US tariffs end within 12 months",
+    "relevance": "Triggers the surcharge sunset and the local-assembly decision",
+    "data_source": "Engine parameter and the prediction market reading (instrument_readings.csv)",
+    "baseline": "27% engine; 31% market",
+    "threshold": ">50%: prepare the sunset. <20% for two quarters: refresh the local-assembly study",
+    "frequency": "Monthly",
+    "action": "Finance owns the sunset trigger; strategy owns the study",
+    "assumptions": "Subjective likelihood, not calibrated"
+   },
+   {
+    "indicator": "Pump deals lost to Tallgrass",
+    "relevance": "US share gain is negative (−0.03 pts); the pump track has no lever behind it",
+    "data_source": "Lost-deal log, pump segment",
+    "baseline": "Current Tallgrass loss share in the lost-deal log",
+    "threshold": "Rising for two consecutive months",
+    "frequency": "Monthly",
+    "action": "Pump-tariff owner proposes a lead-time and selective-pricing response",
+    "assumptions": "Tallgrass is a pump-only rival"
+   }
+  ],
+  "turning_points": [
+   "R1: Sales funding without a pricing or capacity change. value_3y −0.21 and spend +0.5; it triggered protection requests (C1-2) and the SEA drift that later dominated the losses.",
+   "R2: Pivot to a 5% surcharge on new quotes, the open-book hold and Brno recruitment. value_3y −0.44, flattered by the open-book surcharge artefact (open-orders margin 18.47%).",
+   "R3: Artefact corrected (C3-1, protection 1.0) and surcharge-driven separator volume loss lands. Largest drop, −0.71; the SEA margin decline reaches −0.26 cumulative.",
+   "R4: Brno +30 lands (407 h/week) and orders at risk fall from 0.96 to 0.59–0.61 EUR M. The value decline flattens to −0.10.",
+   "R5: Harbor Ridge reopens quoting (C4-1) and the trajectory stabilises at 81.43 (+0.03), still 1.43 below the no-action baseline."
+  ],
+  "agent_blind_spots": [
+   "Anchoring: the 0.5 EUR M released for the original action was redirected but never tested against the 'reverse' alternative, so sunk spend stayed in every later round.",
+   "SEA erosion was the largest value driver (about 0.78 of the 1.43 [CALC]), yet no lever was ever applied to it. It was deferred to FY2028 and treated as a standing item.",
+   "Four consecutive 'no lever shift' rounds: hold-and-measure was defensible, but the engine never tested a better option, so the horizon ended without a value-positive move.",
+   "Renewals stayed well below the 90% tripwire all horizon, and round 4 simply accepted 84%. The breach was normalised rather than acted on.",
+   "Inconsistent gate definitions: win rate, then lost-on-price ≤35%, then ≤30% for 8%, then back to ≤35%.",
+   "Alternative values in rounds 4–5 (e.g. 85.74, 74.34, 75.34) are agent assumptions, not engine outputs. They should be treated as provisional, and the verifier flagged the comparison basis in every round.",
+   "Unresolved verifier items: the m derivation, the rebate adjustment to option (b), the 18.18% open-orders band high (residual exposure in the low case), the basis for C5-1's low, and duty-on-surcharge, which is open since round 4.",
+   "The tariff-end probability was held at 27% throughout with no scenario; the surcharge sunset was added only in the final coaching step.",
+   "The pump track against Tallgrass got an owner but no lever or measurement, despite negative US share gain."
+  ]
+ }
+}

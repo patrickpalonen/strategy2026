@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r1-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2186,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round tests the SEA-instead-of-US proposal as rehearsal. Post-snapshot effects are tagged [SIMULATED] and likelihoods are stated as judgments."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "The 52/29 Tallgrass wins, 0.363 = 2.25/6.2, 410 h before the fitters left, the incentive-plan terms and the 31% prediction market all match the case data."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Sales resistance follows from the 60% US bookings weight, the NA-only accelerator and the SEA-excluding LTI. Partner and competitor moves are labelled [ASSUMPTION]."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Tallgrass is not credited with knowing about the price-protection requests. It reacts to lapses and to the visible US step-back."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "GEN says 1 to 2 more retained contracts reach the 90% tripwire, but 17/19 = 89.5% still misses it. Two more are needed (18/19 = 94.7%)."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each pending consequence has a stated trigger and mechanism, such as the Harbor Ridge effort shift and the incentive block on the SEA ramp."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "No changes are applied in round 1. All six are deferred with effective rounds 2-3, and the world parameters equal world_before."
+   },
+   {
+    "area": "timing",
+    "ok": false,
+    "note": "GEN says a December amendment takes effect in round 1-2. RES and UPDATER say round 2 at the earliest, and the fiscal-year start is not in the data."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges and bases are given. GEN flags the conflict between the engine's 27% and the observed 29%/31% tariff-end readings."
+   },
+   {
+    "area": "feasibility",
+    "ok": false,
+    "note": "Renewal concessions and Brno overtime are unfunded and unquantified. The 8,120 h load of the open orders is not related to 376-406 h/week."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "Tallgrass volume overlap is removed (C1-3 carries volume, C1-4 carries share only). C1-6 adds only new protection requests on top of 0.363."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "This is round 1. There is no history and there are no open verifier conditions."
+   },
+   {
+    "area": "preservation of consequences",
+    "ok": true,
+    "note": "All pending consequences are recorded with source, range and effective round."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "GEN shifts carry delay_rounds 1. The SEA spend is not recognised, and the spend metric stays 0."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The renewal break-even calculation is wrong.",
+    "evidence": "'needs about 1 to 2 more retained contracts per cohort of 19 (17/19 = 89.5%)'",
+    "correction": "State that 2 more retained contracts (18/19 = 94.7%) are needed to clear 90%. Recheck whether the +1 low case for renewals clears the tripwire.",
+    "uncertainty": "Cohort sizes vary by quarter."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Pump lost-deal data is used to justify the separator surcharge decision.",
+    "evidence": "The surcharge rationale cites '40-45% of lost deals cite price'. The comparison and pipeline cover pumps, and pump rivals won only pump deals.",
+    "correction": "Base the separator surcharge argument on separator data (11 orders, 4 protection requests, margin 31% to 18%). Alternatively, label the pump-to-separator transfer as an [ASSUMPTION].",
+    "uncertainty": "Separator price elasticity is not in the data."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The timing of the incentive change is inconsistent across stages.",
+    "evidence": "GEN: 'a December amendment takes effect in round 1-2'. UPDATER: 'from round 2 at the earliest'.",
+    "correction": "Align on round 2 at the earliest, or state the fiscal-year start as a sourced fact or explicit assumption.",
+    "uncertainty": "The fiscal-year start is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The response costs are unfunded and capacity is not checked against the order load.",
+    "evidence": "'The concession and overtime cost falls outside the spearhead budget and is not quantified'. The 8,120 planned hours are not addressed.",
+    "correction": "Name the funding source for concessions and overtime. Relate 376-406 h/week to the 8,120 h book (about 20-22 weeks) [CALC].",
+    "uncertainty": "Overtime sustainability after the two fitters left."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The November 2026 Harbor Ridge volume is used as a final figure on the snapshot date of 23 Nov.",
+    "evidence": "'Volume is -27% in 2026-11'. The month is incomplete at the snapshot.",
+    "correction": "Label the figure month-to-date or flash, or use the last full month.",
+    "uncertainty": "The full-month figure may differ."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The alternatives are not evaluated on the same basis as the preferred option, and the staging triggers are undated.",
+    "evidence": "Only the preferred response has quantified shifts. The alternatives are qualitative, and the 'dated triggers' are not specified.",
+    "correction": "Give each alternative comparable shifts or the same criteria. Specify the trigger thresholds for releasing the held-back EUR 3-4M.",
+    "uncertainty": "Engine outcomes for the alternatives are not yet computed."
+   }
+  ],
+  "conditions": [
+   "Correct the renewal break-even to 2 contracts (18/19) and recheck the low case.",
+   "Separate the pump lost-deal evidence from the separator surcharge reasoning, or label it an assumption.",
+   "Align the timing of the incentive-plan effect across RES, UPDATER and GEN (round 2 at the earliest unless a sourced fiscal-year start says otherwise).",
+   "Identify the funding for concessions and overtime, and check Brno hours against the 8,120 h open-order load.",
+   "Label the Harbor Ridge November 2026 volume as month-to-date or flash.",
+   "Resolve the conflict between the engine's 27% and the observed 31% tariff-end probability before setting staging triggers. Define the trigger thresholds."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": false
+   },
+   {
+    "id": 5,
+    "ok": false
+   },
+   {
+    "id": 6,
+    "ok": false
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": false
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": false
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

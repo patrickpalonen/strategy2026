@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-gen-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1562,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "interpretation": "[SIMULATED] The round-1 reactions have now landed. Renewal is 82%, US volume is -2%, price-protection share is 0.413 and Brno is at 376 h/week, so three tripwires are breached (renewal, Brno, tariff). The ACT-2 renewal shift (+1/+2.5/+4) and Brno shift (+10/+30/+50) arrive in round 3. So the open question is whether those shifts are enough, and how to stop service concessions from spreading into separator price-protection demands.",
+  "threats_to_objective": [
+   "[SIMULATED] Renewal stays under the 90% tripwire in base and low cases in round 3. [CALC] ACT-2 alone gives base 82+2.5=84.5%. 90% of 19 is 17.1, so it needs 18/19 contracts, 2 more than the current 16/19.",
+   "[SIMULATED] Price-protection creep (R2-1): share 0.413 → ~0.433 base in round 3 [CALC: 0.413+0.02]. That adds pressure on open orders already at 18.01% margin, with EUR 1.03M of orders at risk (engine).",
+   "[SIMULATED] Brno low case is 376+10=386 h/week, under the 400 h tripwire [CALC]. New US orders could refill the remaining ~2,000-3,500 h load [ASSUMPTION, from updater].",
+   "[FACT: incentive_plan_2027.csv] Sales effort stays US-weighted: 60% of the director bonus is on US bookings, the 1.5x accelerator is North America only, the LTI excludes SEA, and SEA new hires earn no commission for 6 months. [ASSUMPTION] SEA gain stays small (0.05 pts now) until an amendment takes effect. The fiscal-year start date is not sourced."
+  ],
+  "proposed_response": {
+   "action": "ADAPT. Keep all six ACT-2 elements and the held reserve, and add three things. (a) A named-account win-back of the 3 lapsed service contracts, offering service-level terms (response-time and uptime commitments) rather than deeper discounts, within the same opex cap outside the spearhead budget. (b) A written separator price-protection policy that limits protection to the four requesting open orders [FACT: events_log.csv 2026-10-22], is tied to delivery dates, and is not extended to new requesters. (c) Brno gets no extra headcount shift: fitter recruiting stays the ACT-2 replacement-fitter mechanism, and the combined effect is capped at ACT-2's high case of 426 h/week. A US final-assembly study is a contingency only, if round 3 reads under 400 h.",
+   "stance": "adapt",
+   "param_shifts": {
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "[ASSUMPTION] Winning back lapsed contracts is a separate mechanism from ACT-2's concessions to at-risk renewals, so it is not a double count. It adds 0-2 points (up to about 1 contract of 19 ≈ 5.3 pts, discounted because it is uncertain). Leaving Brno and the surcharge unchanged avoids repeated changes. Keeping the reserve held follows the action's own trigger: the duty is at 15%, not below 5%, and no amendment is approved.",
+   "benefits": [
+    "[SIMULATED] Gives the only path in which renewal reaches the 90% tripwire in round 3 (high case), without a broad discount.",
+    "[ASSUMPTION] A written protection policy limits R2-1's spillover to the four existing requesters and protects the 18% open-order margin.",
+    "[ASSUMPTION] Shrinks Tallgrass's lapsed-account pool (R2-4), which depends on unrecovered renewals."
+   ],
+   "disadvantages": [
+    "[ASSUMPTION] Service-level commitments raise service cost. They are funded from the opex cap, so they are outside the spearhead budget but still a real cost.",
+    "[ASSUMPTION] Refusing protection to new requesters may cost some equipment deals and push US volume toward its low end of -5%.",
+    "[SIMULATED] Base and low renewal still stay under 90%, so the renewal-pricing tripwire stays fired."
+   ],
+   "quant_implications": "[CALC] Renewal in round 3 with ACT-2 and this shift: low 80+1+0=81%, base 82+2.5+1=85.5%, high 84+4+2=90%. Even the high case needs 18/19 contracts, and the 19-contract pool may change. Brno in round 3 is 386/406/426 h/week, capped at ACT-2's high, with no added fitter shift. The remaining load of ~2,000-3,500 h at 406 h/week takes ~4.9-8.6 weeks [CALC; ASSUMPTION on load]. Protection share base is ~0.433. Reserve released stays at EUR 0M and spend stays at EUR 0M from the spearhead budget. No new euro figures are given.",
+   "execution": [
+    "Service lead (Oskari Laine, renew-service-contracts owner): name owners for the 3 lapsed accounts and set service-level terms within the opex cap. Lead time is about 1 round [ASSUMPTION].",
+    "Pricing owner (Jonas Lehto, hold-us-prices): issue the protection policy to Harbor Ridge and US sales this period.",
+    "COO (Aino Niemi, brno-assembly): report weekly US hours and remaining load against the 8,120 h open-order load. Escalate the final-assembly study if any round-3 week is under 400 h.",
+    "Leadership: confirm the fiscal-year start for the incentive amendment from a sourced document before assuming any SEA incentive effect."
+   ],
+   "risks": [
+    "[ASSUMPTION] Lapsed customers may already be committed to Tallgrass or another supplier, which puts the win-back at its low end of 0.",
+    "[ASSUMPTION] Overtime fatigue in the 12-16 h band may hold the Brno shift at its low of 386 h/week.",
+    "[ASSUMPTION] Harbor Ridge may read a firm protection policy as weaker US support and slow its separator recovery (R2-2)."
+   ],
+   "expected_reactions": [
+    "[ASSUMPTION] us_customers: lapsed accounts test whether service-level terms come with a price cut, and new protection requesters push back on the policy.",
+    "[ASSUMPTION] harbor_ridge: accepts the policy if Brno delivers on time, and keeps pressing for co-funding. Any co-funding offer should be performance-linked and wait for round-3 delivery evidence.",
+    "[ASSUMPTION] tallgrass: targets whichever of the 3 lapsed accounts stay unrecovered, possibly with a service bundle."
+   ],
+   "monitoring": [
+    "Renewed contracts out of 19 (switch condition: 18/19 by end of round 3).",
+    "Brno weekly US hours ≥400 and remaining open-order hours.",
+    "Count of price-protection requests beyond the original four, and open-order margin against 18.01%.",
+    "US duty rate on EU dosing pumps (reserve release only below 5%) and approval of the incentive amendment with its effective date."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Bring US final assembly forward (local_assembly_share), as already listed in the open hold-us-prices response.",
+    "why": "It attacks the 15% duty directly [FACT: tariff_schedule.csv, events_log.csv] and removes dependence on Brno hours.",
+    "tradeoff": "[ASSUMPTION] It has a multi-round build-out lead time with an unknown cost not in the case data, so it would likely land after round 5. It is better as the contingency if Brno stays under 400 h."
+   },
+   {
+    "action": "Reverse the separator price hold and add a surcharge.",
+    "why": "It recovers part of the margin absorbed under the 15% tariff [FACT: decisions.csv].",
+    "tradeoff": "[ASSUMPTION] It would undercut 'US defended' and speed up protection demands. The 40-45% lost-on-price figure is pump-pipeline evidence [FACT: spearhead_market_comparison.csv], so its effect on separators is an assumption."
+   },
+   {
+    "action": "Delay the remaining SEA hiring commitment and hold the EUR 2-3M tranche until the amendment is confirmed.",
+    "why": "SEA gain is small (0.05 pts) and the rival defence C1-2 lands in round 3. Unincentivised hires add little before an amendment.",
+    "tradeoff": "[ASSUMPTION] It risks losing Singapore candidates and the 8-11% SEA growth window [FACT: spearhead_market_comparison.csv], and signals that the SEA plan is weakening."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] The win-back of lapsed contracts is distinct from ACT-2's concessions to at-risk renewals. Range 0-2 pts, based on 3 lapsed contracts [FACT: instrument_readings.csv 2026-10-16].",
+   "[ASSUMPTION] Replacement fitters are fully inside ACT-2's +10/+30/+50 hours shift. No agency labour is added and its availability is unknown.",
+   "[ASSUMPTION] The tariff-end probability is not used as a trigger, so the conflict between the engine's 27% and the observed 29-31% [FACT: instrument_readings.csv] does not change staging. The triggers stay duty <5% or an approved amendment.",
+   "[ASSUMPTION] The fiscal-year start that the incentive amendment depends on is not sourced, so SEA incentive effects are treated as unconfirmed."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Tripwires: renewal <90%, tariff ≥10% (fired at 15%), Brno <400 h, spearhead duty <5%.",
+   "[FACT: instrument_readings.csv] Renewals 84% on 2026-10-16, with 3 of 19 lapsed after asking for a discount. Tariff-end probability 29% (2026-11-04) and 31% (2026-11-15).",
+   "[FACT: events_log.csv] Four of the eleven open separator customers asked for price protection (2026-10-22). Two Brno fitters left in November.",
+   "[FACT: incentive_plan_2027.csv] US-weighted bonus, accelerator and LTI. The plan changes only at the start of a fiscal year.",
+   "[FACT: spearhead_budget.csv] EUR 6M spearhead budget. Concessions and overtime are funded outside it."
+  ]
+ }
+}

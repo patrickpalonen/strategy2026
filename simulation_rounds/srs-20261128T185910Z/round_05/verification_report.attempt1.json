@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r5-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2317,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 5,
+  "verdict": "FAIL",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED]. Likelihoods are framed as judgments."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Case figures (400 h tripwire, ~520 h cap, 23% commission, 60% US weighting) match the data. The Harbor Ridge 'shipped volume' column is unverified."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "R5-1/C5-1 shutdown arithmetic divides by 13 twice. 1–2 weeks at ~410 h over 13 weeks is ~32–63 h/week, not 2.5–5 h/week."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Brno 408+8−5−2.5=408.5 [325, 476]. Renewal 82.5 [78.5, 87.5], volume −4.7 [−14.0, 1.6] and protection 0.703 reconcile with the applied shifts."
+   },
+   {
+    "area": "timing",
+    "ok": false,
+    "note": "ACT-5 is correctly deferred to round 6. However, the C4-1 carry-over is justified by the same round-5 extension, which contradicts that deferral."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C5-3 is narrowed against C4-4 and C5-2 is separated from C4-2. GEN adds no Brno shift."
+   },
+   {
+    "area": "preservation of consequences",
+    "ok": true,
+    "note": "All pending items matured. ACT-5 is carried as deferred."
+   },
+   {
+    "area": "future actions not realised",
+    "ok": true,
+    "note": "GEN states that ACT-5 cannot help inside the window."
+   },
+   {
+    "area": "alternatives comparability",
+    "ok": false,
+    "note": "Alternatives are ranked qualitatively, with no common-horizon value or cost ranges. This condition has been open since round 2."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": false,
+    "note": "The Tampere lead-time figures (2–4 weeks to under 1 week) have a weak basis. C4-1 is still labelled basis CALC."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "res",
+    "severity": "critical",
+    "issue": "The shutdown impact is understated about 13-fold. A 1–2 week full shutdown in a 13-week quarter averages −32 to −63 h/week, not −2.5 to −5.",
+    "evidence": "'removes about 32–63 h, or about 2.5–5 h a week on average' (R5-1, C5-1); 410/13≈31.5 h/week.",
+    "correction": "Recompute C5-1 as ~[−63, −32, 0] h/week, or redefine it as a partial or reduced-staffing shutdown with a stated basis. Re-run Brno, orders_at_risk and the 400 h tripwire.",
+    "uncertainty": "Whether any shutdown occurs is itself an assumption not found in the case data."
+   },
+   {
+    "agent": "updater",
+    "severity": "critical",
+    "issue": "C5-1 was applied with the wrong arithmetic. The resulting Brno base of 408.5 h (above the tripwire) is invalid; a corrected base would fall below 400.",
+    "evidence": "transition applied C5-1 [−5, −2.5, 0]; Brno after 408.5.",
+    "correction": "Re-validate C5-1 and recompute world metrics and flags before acceptance.",
+    "uncertainty": "The size depends on the shutdown assumption."
+   },
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "The open C4-1 condition is not resolved. The carry-over is justified by the round-5 extension, yet ACT-5 is deferred to round 6. C4-1 still carries basis CALC, not ASSUMPTION.",
+    "evidence": "'round-5 extension re-contracts the agency fitter… +3 h… traceable cause in round 5' vs ACT-5 effective_round 6; C4-1 basis 'CALC'.",
+    "correction": "Either remove the ACT-4/C4-1 net +3 h for the Dec–Feb window, or explicitly attribute it to the extension and drop ACT-5 to avoid double counting. Relabel C4-1 as ASSUMPTION.",
+    "uncertainty": "It is unclear when the extension contract actually starts."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The alternatives still lack common-horizon value_3y and cost ranges, repeating the condition open since round 2.",
+    "evidence": "'The alternatives cannot be ranged by the engine this round, so they are ranked on downside and robustness'.",
+    "correction": "Give each alternative [low, base, high] value_3y and cost on the same horizon, or state explicitly that a comparison is not possible and why.",
+    "uncertainty": "The engine may not support evaluating alternatives."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The Tampere lead-time figures and the Harbor Ridge 'shipped volume' baseline column have a thin or unverified basis.",
+    "evidence": "'cuts fallback lead time from roughly 2-4 weeks to under 1 week'.",
+    "correction": "Give a range and basis, or tag as unknown. Confirm that harbor_ridge_monthly.csv holds shipped volume.",
+    "uncertainty": "Low impact on the state."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The renewal flag shows 82% while the world value is 82.5%.",
+    "evidence": "'Renewal tripwire: 82% (< 90%)'.",
+    "correction": "Display 82.5%.",
+    "uncertainty": "Rounding only."
+   }
+  ],
+  "conditions": [
+   "Recompute C5-1 shutdown hours correctly (or re-scope the assumption) and re-run Brno, orders_at_risk and tripwire flags.",
+   "Resolve C4-1/ACT-5 timing so the Dec–Feb bridge is counted exactly once. Relabel C4-1 as ASSUMPTION.",
+   "GEN: re-assess the Brno threat and fallback using the corrected low and base, and compare alternatives with common-horizon value and cost ranges."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": false
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": false
+   },
+   {
+    "id": 12,
+    "ok": false
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r1-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1146,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 1,
+  "action_tested": "Proposal to invest the 2027 EUR 6M spearhead budget in Southeast Asia, building on the Singapore team, instead of making the US the spearhead market. No parameter shifts were proposed by the user.",
+  "reactions": [
+   {
+    "id": "R1-1",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise the bonus and commission payable under the 2027 plan.",
+    "trigger": "The SEA spearhead proposal of 2026-11-16 conflicts with a plan that pays 60% on US bookings growth, a US-office bonus and a North-America-only 1.5x accelerator.",
+    "reaction": "Regional sellers formally back the SEA plan but keep effort on US deals until the plan changes. Singapore hires stay hard to attract while SEA new hires earn no commission for six months.",
+    "motivation": "[FACT: incentive_plan_2027.csv] The plan rewards US bookings and the executive LTI excludes SEA revenue, so an SEA push costs sellers money unless the plan is changed.",
+    "alternatives": [
+     "If leadership amends the plan in the December review before the fiscal year starts, SEA effort ramps faster from round 2 [ASSUMPTION].",
+     "The sales director may resist the proposal quietly, since it also forfeits the US entry bonus [ASSUMPTION]."
+    ],
+    "timing": "Dec 2026 review; any effect from Q1 2027",
+    "effective_round": 2,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      0.0,
+      0.05,
+      0.15
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "sea_margin"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)",
+     "events_log.csv 2026-11-16"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Without a plan change, SEA share gain in the first quarter stays at 0-0.15 pts. Basis: flat quotas and no accelerator."
+    ],
+    "uncertainty": "High. The result depends on whether the plan is amended at the fiscal-year start.",
+    "interactions": [
+     "Weakens the SEA push against sea_rival.",
+     "US-focused selling partly offsets the Harbor Ridge pullback."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-2",
+    "actor": "harbor_ridge",
+    "category": "partner",
+    "objective": "Protect commission income and the 3% growth rebate on a shrinking US book.",
+    "trigger": "Vireon signals that the US is deprioritised while US volume is already -27% YoY.",
+    "reaction": "Harbor Ridge pushes for better terms or co-funding and shifts selling effort toward local brands on price-sensitive pump deals.",
+    "motivation": "[FACT: harbor_ridge_monthly.csv] Volume is -27% in 2026-11 and the rebate depends on growth. Without US investment, diversifying is its best hedge [ASSUMPTION].",
+    "alternatives": [
+     "It may offer to co-invest in US price protection in exchange for a commission or rebate guarantee [ASSUMPTION]."
+    ],
+    "timing": "Negotiation in Dec-Jan; effort shift visible in Q1 2027",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -6,
+      -3,
+      0
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "us_margin"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 -27%",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] A further 0-6% volume loss from reduced distributor effort. Basis: 23% commission model and 40-45% of lost deals on price."
+    ],
+    "uncertainty": "Medium. Its exact contract terms and exit options are not in the data.",
+    "interactions": [
+     "Amplifies the moves of us_customers and tallgrass."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-3",
+    "actor": "us_customers",
+    "category": "customer",
+    "objective": "Limit the cost of the tariff and secure supply.",
+    "trigger": "Price-protection requests (2026-10-22) and discount-driven renewal lapses meet a supplier that is visibly stepping back from the US.",
+    "reaction": "The four customers press harder for price protection, and more service customers seek discounts or let contracts lapse.",
+    "motivation": "Reduced Vireon commitment raises their switching leverage [ASSUMPTION].",
+    "alternatives": [
+     "Some customers may delay orders until Vireon's US stance is clear [ASSUMPTION]."
+    ],
+    "timing": "Q1 2027 renewals and order confirmations",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_renewal_rate_pct": [
+      -4,
+      -2,
+      0
+     ],
+     "price_protection_share": [
+      0.0,
+      0.05,
+      0.15
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "price_protection_share",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv (4 price-protection requests)",
+     "us_service_renewals_quarterly.csv 94.4% to 84.2%",
+     "events_log.csv 2026-10-22"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Renewals fall a further 0-4 pts. Basis: 3 of 19 contracts lapsed after asking for discounts."
+    ],
+    "uncertainty": "Medium. The outcome depends on the still-open response from the service EVP.",
+    "interactions": [
+     "Lapsed customers become targets for tallgrass.",
+     "Responds to finance_service discount approvals."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-4",
+    "actor": "sea_rival",
+    "category": "competitor",
+    "objective": "Defend its SEA position and its utility accounts.",
+    "trigger": "Vireon announces the SEA spearhead and expands the Singapore team.",
+    "reaction": "The rival defends key utilities with service contracts from its Ho Chi Minh City centre and prices at or below par.",
+    "motivation": "It has already invested in the HCMC service centre (2026-02) and gains from locking in accounts before Vireon scales [ASSUMPTION].",
+    "alternatives": [
+     "It may ignore Vireon in the near term, given Vireon's 2.9% share [ASSUMPTION]."
+    ],
+    "timing": "Responds once Vireon's moves are visible, likely Q1-Q2 2027",
+    "effective_round": 2,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      -0.15,
+      -0.05,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "sea_margin"
+    ],
+    "evidence": [
+     "events_log.csv 2026-02 HCMC service centre",
+     "spearhead_market_comparison.csv price at par",
+     "dosing_pump_market_annual.csv SEA share 2.9%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Its capabilities and finances beyond the service centre are unknown."
+    ],
+    "uncertainty": "High. The data contains no rival financials or strategy.",
+    "interactions": [
+     "Offsets part of the sales_org SEA gain."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-5",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Take US pump share from EU suppliers that face a 15% duty.",
+    "trigger": "Vireon's reduced US focus and the lapsing service customers.",
+    "reaction": "Tallgrass targets lapsed and price-sensitive US pump customers, using its 8-week lead time.",
+    "motivation": "[FACT: us_pipeline_deals.csv] Tallgrass has already won 52 deals against Vireon, 29 of them on price.",
+    "alternatives": [
+     "It may hold price, as in its 1.5% increase in 2025-07, rather than match [ASSUMPTION]."
+    ],
+    "timing": "Q1 2027 pipeline",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_share_gain_pts": [
+      -0.2,
+      -0.1,
+      0.0
+     ],
+     "us_volume_change_pct": [
+      -3,
+      -1,
+      0
+     ]
+    },
+    "affected_variables": [
+     "us_share_gain_pts",
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "us_pipeline_deals.csv",
+     "events_log.csv 2026-05-14 second plant",
+     "us_lost_deals_price_share_monthly.csv 2026-10 30%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Its effect is on pumps only. Tallgrass has no separator deals in the data."
+    ],
+    "uncertainty": "Medium.",
+    "interactions": [
+     "Compounds the harbor_ridge effort shift. Overlap on us_volume_change_pct is kept small to avoid double counting."
+    ],
+    "prior_refs": []
+   }
+  ],
+  "limitations": [
+   "Brno is still below the 400 h tripwire (376 h/week) and US tariff policy is unchanged by this action. Neither is modelled as a reaction.",
+   "The data shows no competitor intentions, so all competitor moves are [ASSUMPTION].",
+   "Likelihoods are judgments, not calibrated probabilities. All post-2026-11-23 effects are [SIMULATED]."
+  ]
+ }
+}

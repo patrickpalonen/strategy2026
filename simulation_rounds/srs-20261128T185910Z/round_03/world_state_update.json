@@ -1,0 +1,797 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r3-updater-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1528,
+  "mock": false
+ },
+ "updater": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "action_effects": [],
+  "changes": [
+   {
+    "id": "C3-1",
+    "source": "R3-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.18
+    ],
+    "effective_round": 3,
+    "rationale": "Remaining unprotected customers compete for the capped waiver slots (at most 3 in the period). The audit and the renewal-lock condition keep the base case at about half an account and the high case at 2 accounts. This is incremental to C1-1 and C2-1, which are already in the world (0.553).",
+    "evidence": "us_separator_orders_open.csv: EUR 6.2M book; [CALC] about 0.09 share per account (3.95M / 7 / 6.2M), so 2 accounts is about 0.18; unprotected share is 1 - 0.553 = 0.447.",
+    "basis": "CALC"
+   },
+   {
+    "id": "C3-2",
+    "source": "R3-1",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "Customers that miss a waiver slot hold renewals open, and some lapse. RES's low case is narrowed from -1.5 to -1.0 because C1-3 already carries leverage-driven lapses. The effect lands at the next quarterly reading, so it is round 4, not round 3. The winning account's renewal benefit stays inside pending ACT-2.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% -> 84.2%; instrument_readings.csv 2026-10-16: 3 of 19 lapsed after discount requests.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C3-3",
+    "source": "R3-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -0.6,
+     -0.2,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "After signing, Harbor Ridge quietly favours full-commission lines until the December review, and this shows in bookings a quarter later. RES's low case is trimmed from -0.8 to -0.6 because C1-4 and pending C2-2 already carry the main effort shift. Only the residual from the signed exclusion is added.",
+    "evidence": "incentive_plan_2027.csv: rebate changes only at fiscal-year start; harbor_ridge_monthly.csv 2026-11 -27% YoY (month-to-date).",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C3-4",
+    "source": "R3-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -30.0,
+     -8.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tampere may recall the loaned fitter under its European summer load, which the action's loan condition permits. Overtime is held flat, so there is no buffer. The hire ramp is not added here because it sits in the action's delayed +[0, 15, 35] for round 4. The low case of about 371 h [CALC] breaches the 400 h tripwire.",
+    "evidence": "decisions.csv: brno-assembly tripwire 400 h; brno_assembly_hours_weekly.csv overtime 12-16 h (pre-case); [ASSUMPTION] one fitter is about 25-35 h/week.",
+    "basis": "ASSUMPTION"
+   }
+  ],
+  "qualitative_changes": [
+   {
+    "source": "R3-2",
+    "dimension": "distributor relationship",
+    "description": "The commission-base exclusion is signed in exchange for a written December 2027 rebate-review commitment. That creates an expectation Vireon must manage within the fiscal-year-start incentive rule. Harbor Ridge's lobbying for early Brno slots tests the firm-date sequencing rule."
+   },
+   {
+    "source": "R3-3",
+    "dimension": "internal operations (Tampere/Brno)",
+    "description": "The conditional loan gives Tampere an exit, so Brno's US capacity now depends on the June hires ramping up. Crew-fatigue risk persists because overtime is held flat."
+   },
+   {
+    "source": "R3-1",
+    "dimension": "contract governance",
+    "description": "The waiver cap and reversal clause create scarcity. Firm-date gaming (pull forward, then push back) could trigger reversals and disputes, and the audit load rises."
+   },
+   {
+    "source": "R3-4",
+    "dimension": "competitor position",
+    "description": "Tallgrass keeps steady pump and service outreach with no escalation. No new shift is added because C1-6, C1-7 and pending C2-5 already carry it. Its threat grows if C3-2 lapses and a C3-4 slip materialise."
+   }
+  ],
+  "risks": [
+   "Brno low case of about 371 h/week [CALC] in round 3 fires the 400 h tripwire and triggers service credits from the existing reserve before the hires deliver.",
+   "The round-3 renewal reading is likely 82 + [0, 1, 3] = 82-85% [CALC], so the ≥85% top-up condition is unlikely to trigger.",
+   "Harbor Ridge's de-prioritisation and renewal lapses compound with the Tallgrass pump outreach in round 4."
+  ],
+  "opportunities": [
+   "Waivers locked to signed multi-year renewals convert protection demand into retained service revenue for the winning accounts.",
+   "The local-assembly study (due end of round 3) could give Harbor Ridge a reason to co-invest. Its outcome is unknown, so no local_assembly_share shift is recognised."
+  ],
+  "assumptions": [
+   "[ASSUMPTION] Verifier condition on reserve budgets: the 0.3M reserve released is recorded against the EUR 6M spearhead budget, consistent with the engine's spend metric of 0.3, which leaves about 5.7M [CALC]. Brno overtime, hires and the Tampere loan are funded from the operations budget and are not in spend.",
+   "[ASSUMPTION] No new reserve or renewal benefit is added. Pending ACT-2 us_renewal_rate_pct remains the only renewal benefit channel, which avoids double counting with reserve_released_m.",
+   "[ASSUMPTION] Pending C2-2, C2-5 and ACT-2 apply once in round 3. The action's delayed Brno shift lands in round 4 and is not re-applied here."
+  ],
+  "strategic_position": "Vireon holds price discipline and has secured the commission exclusion. The round-3 risk is concentrated in Brno capacity around the tripwire until the June hires ramp in round 4, while renewal recovery stays short of the 85% top-up threshold. [SIMULATED]"
+ },
+ "transition": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "applied": [
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     0.0,
+     1.0,
+     3.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2,
+    "matured": true
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -0.5,
+     0.0,
+     0.3
+    ],
+    "effective_round": 3,
+    "rationale": "RES's symmetric range is skewed to the downside. Harbor Ridge's price for excluding the surcharge (redefining the rebate) collides with the rule that incentives change only at fiscal-year start, so acceptance is less certain. Its effort shift is already carried by pending C1-4, so only a residual effect is added and it lands a quarter later.",
+    "evidence": "incentive_plan_2027.csv: Distributor rebate; Review changes only at fiscal-year start. harbor_ridge_monthly.csv: 2026-11 -27% YoY, inflated by the October pull-forward.",
+    "basis": "ASSUMPTION",
+    "created_round": 2,
+    "matured": true
+   },
+   {
+    "id": "C2-5",
+    "source": "R2-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.1,
+     0.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tallgrass makes no new escalation, so pending C1-6 already carries the base effect. A small downside tail applies only if Brno slips (C2-3 low case) and Tallgrass can serve lapsed accounts, which is unknown.",
+    "evidence": "us_pipeline_deals.csv: Tallgrass 52 pump wins, 29 on price; events_log.csv 2026-05-14: 8-week lead times.",
+    "basis": "ASSUMPTION",
+    "created_round": 2,
+    "matured": true
+   },
+   {
+    "id": "C3-1",
+    "source": "R3-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.18
+    ],
+    "effective_round": 3,
+    "rationale": "Remaining unprotected customers compete for the capped waiver slots (at most 3 in the period). The audit and the renewal-lock condition keep the base case at about half an account and the high case at 2 accounts. This is incremental to C1-1 and C2-1, which are already in the world (0.553).",
+    "evidence": "us_separator_orders_open.csv: EUR 6.2M book; [CALC] about 0.09 share per account (3.95M / 7 / 6.2M), so 2 accounts is about 0.18; unprotected share is 1 - 0.553 = 0.447.",
+    "basis": "CALC",
+    "created_round": 3
+   },
+   {
+    "id": "C3-4",
+    "source": "R3-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -30.0,
+     -8.0,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "Tampere may recall the loaned fitter under its European summer load, which the action's loan condition permits. Overtime is held flat, so there is no buffer. The hire ramp is not added here because it sits in the action's delayed +[0, 15, 35] for round 4. The low case of about 371 h [CALC] breaches the 400 h tripwire.",
+    "evidence": "decisions.csv: brno-assembly tripwire 400 h; brno_assembly_hours_weekly.csv overtime 12-16 h (pre-case); [ASSUMPTION] one fitter is about 25-35 h/week.",
+    "basis": "ASSUMPTION",
+    "created_round": 3
+   }
+  ],
+  "deferred": [
+   {
+    "id": "ACT-3-brno_us_hours_weekly",
+    "source": "ACT-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     15.0,
+     35.0
+    ],
+    "effective_round": 4,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 3
+   },
+   {
+    "id": "C3-2",
+    "source": "R3-1",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "Customers that miss a waiver slot hold renewals open, and some lapse. RES's low case is narrowed from -1.5 to -1.0 because C1-3 already carries leverage-driven lapses. The effect lands at the next quarterly reading, so it is round 4, not round 3. The winning account's renewal benefit stays inside pending ACT-2.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% -> 84.2%; instrument_readings.csv 2026-10-16: 3 of 19 lapsed after discount requests.",
+    "basis": "ASSUMPTION",
+    "created_round": 3
+   },
+   {
+    "id": "C3-3",
+    "source": "R3-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -0.6,
+     -0.2,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "After signing, Harbor Ridge quietly favours full-commission lines until the December review, and this shows in bookings a quarter later. RES's low case is trimmed from -0.8 to -0.6 because C1-4 and pending C2-2 already carry the main effort shift. Only the residual from the signed exclusion is added.",
+    "evidence": "incentive_plan_2027.csv: rebate changes only at fiscal-year start; harbor_ridge_monthly.csv 2026-11 -27% YoY (month-to-date).",
+    "basis": "ASSUMPTION",
+    "created_round": 3
+   }
+  ],
+  "rejected": [],
+  "notes": [],
+  "metric_changes": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "unit": "EUR M",
+    "before": 82.01,
+    "after": 81.94,
+    "change": -0.07,
+    "low": 75.63,
+    "high": 83.89
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "unit": "EUR M",
+    "before": 27.44,
+    "after": 27.41,
+    "change": -0.03,
+    "low": 25.24,
+    "high": 28.15
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "unit": "EUR M",
+    "before": 15.1,
+    "after": 15.08,
+    "change": -0.02,
+    "low": 13.18,
+    "high": 15.75
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "unit": "%",
+    "before": 21.2,
+    "after": 20.86,
+    "change": -0.34,
+    "low": 18.21,
+    "high": 22.45
+   },
+   {
+    "key": "orders_at_risk",
+    "label": "Open US orders at delivery risk (Brno)",
+    "unit": "EUR M",
+    "before": 0.69,
+    "after": 0.8,
+    "change": 0.11,
+    "low": 0.35,
+    "high": 1.58
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "unit": "%",
+    "before": 82.0,
+    "after": 83.0,
+    "change": 1.0,
+    "low": 80.0,
+    "high": 87.0
+   },
+   {
+    "key": "brno_us_hours_weekly",
+    "label": "Brno hours a week for US orders",
+    "unit": "h/week",
+    "before": 401.0,
+    "after": 393.0,
+    "change": -8.0,
+    "low": 336.0,
+    "high": 426.0
+   }
+  ],
+  "flags": [
+   "Brno tripwire: 393 h/week for US orders (< 400)",
+   "Renewal tripwire: 83% (< 90%)",
+   "Tariff tripwire: US duty 15.0% (>= 10%)"
+  ],
+  "broken_assumptions": [
+   "us-tariff: US tariff on EU process equipment stays below 10%",
+   "brno-hours: Brno gives at least 400 h a week to US orders",
+   "renewal-rate: At least 90% of US service contracts renew"
+  ]
+ },
+ "provisional_world": {
+  "simulation_id": "srs-20261128T185910Z",
+  "company": "vireon",
+  "round": 3,
+  "period": "Jun - Aug 2027",
+  "assumptions": {},
+  "params": {
+   "low": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 12.0,
+    "price_protection_share": 0.363,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": -13.0,
+    "us_renewal_rate_pct": 80.0,
+    "brno_us_hours_weekly": 336.0,
+    "sea_market_growth_pct": 8.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": -0.30000000000000004,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.1
+   },
+   "base": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 12.0,
+    "price_protection_share": 0.603,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": -4.5,
+    "us_renewal_rate_pct": 83.0,
+    "brno_us_hours_weekly": 393.0,
+    "sea_market_growth_pct": 10.4,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": -0.05,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.3
+   },
+   "high": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 12.0,
+    "price_protection_share": 0.9729999999999999,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 1.3,
+    "us_renewal_rate_pct": 87.0,
+    "brno_us_hours_weekly": 426.0,
+    "sea_market_growth_pct": 11.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.5
+   }
+  },
+  "pending": [
+   {
+    "id": "ACT-3-brno_us_hours_weekly",
+    "source": "ACT-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     15.0,
+     35.0
+    ],
+    "effective_round": 4,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 3
+   },
+   {
+    "id": "C3-2",
+    "source": "R3-1",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "Customers that miss a waiver slot hold renewals open, and some lapse. RES's low case is narrowed from -1.5 to -1.0 because C1-3 already carries leverage-driven lapses. The effect lands at the next quarterly reading, so it is round 4, not round 3. The winning account's renewal benefit stays inside pending ACT-2.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% -> 84.2%; instrument_readings.csv 2026-10-16: 3 of 19 lapsed after discount requests.",
+    "basis": "ASSUMPTION",
+    "created_round": 3
+   },
+   {
+    "id": "C3-3",
+    "source": "R3-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -0.6,
+     -0.2,
+     0.0
+    ],
+    "effective_round": 4,
+    "rationale": "After signing, Harbor Ridge quietly favours full-commission lines until the December review, and this shows in bookings a quarter later. RES's low case is trimmed from -0.8 to -0.6 because C1-4 and pending C2-2 already carry the main effort shift. Only the residual from the signed exclusion is added.",
+    "evidence": "incentive_plan_2027.csv: rebate changes only at fiscal-year start; harbor_ridge_monthly.csv 2026-11 -27% YoY (month-to-date).",
+    "basis": "ASSUMPTION",
+    "created_round": 3
+   }
+  ],
+  "ledger": [
+   "A1-1",
+   "ACT-2-brno_us_hours_weekly",
+   "ACT-2-reserve_released_m",
+   "ACT-2-us_renewal_rate_pct",
+   "ACT-3-brno_us_hours_weekly",
+   "C1-1",
+   "C1-2",
+   "C1-3",
+   "C1-4",
+   "C1-5",
+   "C1-6",
+   "C1-7",
+   "C2-1",
+   "C2-2",
+   "C2-3",
+   "C2-4",
+   "C2-5",
+   "C3-1",
+   "C3-2",
+   "C3-3",
+   "C3-4"
+  ],
+  "commitments": [
+   {
+    "round": 1,
+    "action": "Vireon introduces a 12% surcharge on US separator orders in response to increased import tariffs."
+   },
+   {
+    "round": 2,
+    "action": "Adapt, simplified. (1) Keep the 12% surcharge as a tariff pass-through with a written sunset if US duty falls below 10%. (2) The CFO alone grants waivers, and only for firm delivery dates or multi-year renewals; a weekly log tracks them. (3) Restore Brno US hours above 400 within the period through overtime and 1–2 loaned Tampere fitters, if Tampere confirms spare capacity, and open 2 fitter requisitions. Fund this from the operations budget, not the EUR 6M spearhead budget. (4) Ring-fence a small US retention reserve for service credits and response-time guarantees, with no list discounts. The reserve is the cost entry and the renewal shift is the only benefit channel. (5) Negotiate with Harbor Ridge to treat the surcharge as duty pass-through outside the 23% commission base, rather than imposing it unilaterally. Defer local assembly to a quantified study."
+   },
+   {
+    "round": 3,
+    "action": "Adapt and harden, simplified. (1) Keep the 12% surcharge, the <10% duty sunset and CFO-only waivers, capped at 1 new waiver a month with a 100% audit. A waiver reverses only if the customer moves its firm date or fails to sign the multi-year renewal. If Brno misses a committed date, the customer gets a service credit from the existing reserve. (2) Brno: close the 2 fitter hires for a June start and keep the 420 h target. Hold overtime at its current level as a bridge, with no increase, given crew fatigue. Keep the Tampere loan only if Tampere confirms its European orders are unaffected. Fund Brno from the operations budget. (3) Harbor Ridge: sign the commission-base exclusion in writing. Sequence Brno priority by firm delivery date, not by account. Log the rebate request for the December 2027 incentive review. (4) Release no further reserve. A top-up of 0.1-0.2 EUR M happens only if the round-3 renewal reading is at least 85%, and it counts against the EUR 6M spearhead budget. (5) Deliver the local-assembly study, with cost, lead time and tariff break-even, by the end of round 3."
+   }
+  ],
+  "events": [
+   {
+    "id": "A1-1",
+    "round": 1,
+    "source": "ACT-1",
+    "param": "sep_surcharge_pct",
+    "shift": [
+     12.0,
+     12.0,
+     12.0
+    ],
+    "why": "Vireon applies the announced 12% surcharge to US separator orders. This is a direct company lever, and its 12-point cap equals the action. Waivers and price protection are modelled separately through "
+   },
+   {
+    "id": "C1-1",
+    "round": 1,
+    "source": "R1-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.1,
+     0.25
+    ],
+    "why": "The surcharge prompts more of the 7 unprotected customers (EUR 3.95M of list) to seek protection. The base case is about 2 more accounts, adding roughly 0.1 of book value. The high case is about 4 acc"
+   },
+   {
+    "id": "C1-2",
+    "round": 1,
+    "source": "R1-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -8.0,
+     -4.0,
+     -1.0
+    ],
+    "why": "Customers delay or re-tender uncontracted separator demand in reaction to the price rise. The October pull-forward and the zero November shipments are already in the baseline, so they are not counted "
+   },
+   {
+    "id": "C1-3",
+    "round": 1,
+    "source": "R1-1",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -4.0,
+     -2.0,
+     0.0
+    ],
+    "why": "Customers use service renewals as leverage, adding to the 84% reading. Basis: 3 of 19 contracts lapsed after discount requests."
+   },
+   {
+    "id": "C1-5",
+    "round": 1,
+    "source": "R1-3",
+    "param": "us_volume_change_pct",
+    "shift": [
+     0.0,
+     1.0,
+     2.0
+    ],
+    "why": "Sellers save some deals through exceptions and extra US effort, partly offsetting C1-2. The margin dilution from those waivers is not modelled through this parameter."
+   },
+   {
+    "id": "C1-4",
+    "round": 2,
+    "source": "R1-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.0,
+     -0.5,
+     0.0
+    ],
+    "why": "Harbor Ridge shifts selling effort to easier lines, which shows in Q1 2027. The impact is reduced from the RES range because its waiver lobbying largely channels the same customer delays as C1-2, whic"
+   },
+   {
+    "id": "C1-6",
+    "round": 2,
+    "source": "R1-4",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.2,
+     -0.05,
+     0.0
+    ],
+    "why": "Tallgrass targets irritated accounts on pumps and service using 8-week lead times. The data shows no Tallgrass separator wins, so the effect is small."
+   },
+   {
+    "id": "C1-7",
+    "round": 2,
+    "source": "R1-4",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.5,
+     -0.5,
+     0.0
+    ],
+    "why": "Some pump volume is lost to Tallgrass. The range is narrowed from RES because the surcharge applies to separators, not pumps, and the pump tariff was already in place."
+   },
+   {
+    "id": "ACT-2-brno_us_hours_weekly",
+    "round": 2,
+    "source": "ACT-2",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     10.0,
+     30.0,
+     50.0
+    ],
+    "why": "direct effect of the approved company action"
+   },
+   {
+    "id": "ACT-2-reserve_released_m",
+    "round": 2,
+    "source": "ACT-2",
+    "param": "reserve_released_m",
+    "shift": [
+     0.1,
+     0.3,
+     0.5
+    ],
+    "why": "direct effect of the approved company action"
+   },
+   {
+    "id": "C2-1",
+    "round": 2,
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.09,
+     0.18
+    ],
+    "why": "Customers try to qualify for CFO waivers through firm dates or multi-year renewals. The narrow criteria and partial Brno credibility limit this to 0, 1 or 2 more accounts, so waivers are counted here "
+   },
+   {
+    "id": "C2-3",
+    "round": 2,
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -20.0,
+     -5.0,
+     0.0
+    ],
+    "why": "Execution shortfall against the action's +[10, 30, 50]. Overtime is already at 12-16 h, only one Tampere fitter arrives mid-period, and the requisitions fill in round 3 or later. Net hours are ≈ 366 /"
+   },
+   {
+    "id": "C2-4",
+    "round": 2,
+    "source": "R2-4",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     -0.5,
+     0.0
+    ],
+    "why": "CFO gating removes the seller exceptions behind C1-5's +1 pt and reverses 0-100% of it. Deals saved through gamed firm-date or renewal framing stay inside C2-1's waiver count, so they are not added ba"
+   },
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "round": 3,
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     0.0,
+     1.0,
+     3.0
+    ],
+    "why": "direct effect of the approved company action"
+   },
+   {
+    "id": "C2-2",
+    "round": 3,
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -0.5,
+     0.0,
+     0.3
+    ],
+    "why": "RES's symmetric range is skewed to the downside. Harbor Ridge's price for excluding the surcharge (redefining the rebate) collides with the rule that incentives change only at fiscal-year start, so ac"
+   },
+   {
+    "id": "C2-5",
+    "round": 3,
+    "source": "R2-5",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.1,
+     0.0,
+     0.0
+    ],
+    "why": "Tallgrass makes no new escalation, so pending C1-6 already carries the base effect. A small downside tail applies only if Brno slips (C2-3 low case) and Tallgrass can serve lapsed accounts, which is u"
+   },
+   {
+    "id": "C3-1",
+    "round": 3,
+    "source": "R3-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.05,
+     0.18
+    ],
+    "why": "Remaining unprotected customers compete for the capped waiver slots (at most 3 in the period). The audit and the renewal-lock condition keep the base case at about half an account and the high case at"
+   },
+   {
+    "id": "C3-4",
+    "round": 3,
+    "source": "R3-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -30.0,
+     -8.0,
+     0.0
+    ],
+    "why": "Tampere may recall the loaned fitter under its European summer load, which the action's loan condition permits. Overtime is held flat, so there is no buffer. The hire ramp is not added here because it"
+   }
+  ],
+  "metrics": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "value": 81.94,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 75.63,
+    "high": 83.89,
+    "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "value": 27.41,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 25.24,
+    "high": 28.15,
+    "source": "engine.annual"
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "value": 15.08,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 13.18,
+    "high": 15.75,
+    "source": "engine.annual"
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "value": 12.33,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 12.06,
+    "high": 12.4,
+    "source": "engine.annual"
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "value": 20.86,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": 18.21,
+    "high": 22.45,
+    "source": "us_separator_orders_open.csv + duty/commission formula"
+   },
+   {
+    "key": "orders_at_risk",
+    "label": "Open US orders at delivery risk (Brno)",
+    "value": 0.8,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 0.35,
+    "high": 1.58,
+    "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "value": 83.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": 80.0,
+    "high": 87.0,
+    "source": "param"
+   },
+   {
+    "key": "us_duty_rate_pct",
+    "label": "US duty rate",
+    "value": 15.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "value": -4.5,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": -13.0,
+    "high": 1.3,
+    "source": "param"
+   },
+   {
+    "key": "brno_us_hours_weekly",
+    "label": "Brno hours a week for US orders",
+    "value": 393.0,
+    "unit": "h/week",
+    "kind": "SIMULATED",
+    "low": 336.0,
+    "high": 426.0,
+    "source": "param"
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "value": 0.0,
+    "unit": "pts",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param + spend effect"
+   },
+   {
+    "key": "spend",
+    "label": "Spearhead spend",
+    "value": 0.3,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 0.1,
+    "high": 0.5,
+    "source": "alternative levers"
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r4-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2559,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 4,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round rehearses the review decision. Outcomes are tagged [SIMULATED], and likelihoods are called judgments."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Case facts (23% commission, 3% rebate, 400 h tripwire, 8,120 h, 31% market reading) match the data. The R4-5 renewal evidence cites events_log 2026-10-22, which is the price-protection event."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Harbor Ridge, the CFO, the COO, the sales director and customers act on stated incentives and observable information. None acts in Vireon's interest without a reason."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Harbor Ridge reacts to the channel-split log and the review it takes part in, both of which it would know about."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "Option (b) high should be 81.4 + 1.2 - 0.3 = 82.3, not 82.0. C4-1 at 0.3-0.5/pt gives -0.05 to +0.15, not +0.0 to +0.15."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each shift has a trigger and mechanism: log visibility leads to quoting reopening, bridge wind-down cuts hours, and a final cap forces renewal decisions."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "[CALC] 381 + 30 - 4 = 407 h/week. -0.1 - 0.2 = -0.3%. 84.2 - 0.2 = 84.0%. All match the world state."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "C4-1 is deferred to round 5 because the orders land next period. ACT-2 Brno and C3-3 mature in round 4 as scheduled."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "m=14% and the per-point and per-volume values are tagged [ASSUMPTION]. The 69-73% figure is labelled FACT but is a [CALC] from 27% and 31%."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "The gate needs trained-only hours for 4 weeks. Local assembly is kept as a study. No unfunded spend is added."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C4-1 is framed as a partial reversal of C3-3. C4-2 is bounded by C2-4. C4-3 is distinct from C3-2. RES's ranges are trimmed accordingly."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "The open conditions on R3 cross-references, C3-1 sourcing, the 18.18% band, the C3-3 unit and the sales-notes attribution are addressed or justified."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "Price protection stays at 1.0, the surcharge at 5%, the SEA drift stays carried, and the renewal tripwire is still flagged."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "The move to 8%, the rebate clarification and the finance table are proposed for the future. No lever shift is applied."
+   },
+   {
+    "area": "alternative comparability",
+    "ok": false,
+    "note": "(a) carries the full engine range 76.45-84.72, while (b)-(d) carry point-based ranges. The claim that '(a) has the smallest downside' is unsupported on that basis."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The alternatives use inconsistent uncertainty treatment. (a) shows the engine range, (b)-(d) show narrow, point-anchored ranges, and the ranking claims (a) has the smallest downside.",
+    "evidence": "'(a) 5% hold: 81.4 [76.45-84.72] ... (b) about 80.5-82.0 ... (a) has the smallest downside.'",
+    "correction": "Express every option either as a delta on the 81.4 point or with the same engine-range propagation, then re-derive the ranking.",
+    "uncertainty": "The ranking may survive once the bases are aligned, because (b)'s delta range includes a larger loss."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Arithmetic slips in the option ranges.",
+    "evidence": "(b) high: 81.4 + 1.2 - 0.3 = 82.3 [CALC], shown as 82.0. C4-1 at [-0.1, 0.3]% × 0.3-0.5 gives -0.05 to +0.15, shown as +0.0 to +0.15.",
+    "correction": "Restate (b) as about 80.5-82.3 and (a)'s C4-1 add-on as -0.05 to +0.15.",
+    "uncertainty": "Small; this does not change the direction of the comparison."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The basis for m=14% and the per-point values is weak. m is in fact derivable from case data, and the break-even ignores duty on the surcharged invoice.",
+    "evidence": "[CALC] (4.774 - 2.984 - 0.93) / 6.2 = 13.9% of list. The 'engine moves in rounds 2-3' basis cannot isolate the surcharge effect.",
+    "correction": "Cite m as [CALC] from us_separator_orders_open.csv, and state whether duty applies to the surcharge.",
+    "uncertainty": "If duty is charged on the surcharge, every break-even falls by about 15% of s."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The rebate concession is called 'no new cost', but the rebate pays on volume growth. The 69-73% figure is tagged FACT although it is derived.",
+    "evidence": "'Gives Harbor Ridge a fact-based concession at no new cost'; '69-73% odds of no end [FACT: ...]'.",
+    "correction": "Tag the rebate cost as an [ASSUMPTION] with a range, and relabel 69-73% as [CALC].",
+    "uncertainty": "The rebate cost depends on volume recovery under C4-1."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The R4-5 renewal-lapse evidence cites events_log 2026-10-22, which is the price-protection event. The updater carries the same citation into C4-3.",
+    "evidence": "The lapse is recorded in instrument_readings 2026-10-16: 'Three of 19 contracts asked for a discount and lapsed'.",
+    "correction": "Re-cite R4-5 and C4-3 to instrument_readings.csv 2026-10-16.",
+    "uncertainty": "None on the values."
+   }
+  ],
+  "conditions": [
+   "GEN restates all four options on one uncertainty basis (deltas from 81.4, or the same range propagation) and re-justifies the downside ranking.",
+   "GEN corrects the (b) high to about 82.3 and the C4-1 add-on to -0.05 to +0.15.",
+   "GEN cites m≈13.9% as a [CALC] from case data, addresses duty on the surcharge, and costs the rebate concession as an assumption range.",
+   "RES and the updater re-cite the R4-5/C4-3 renewal evidence to instrument_readings 2026-10-16."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

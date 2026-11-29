@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1335,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "interpretation": "[SIMULATED] In round 2 the US eroded faster than the defence could land. Renewals fell to 82% and US volume to -2%, price protection rose to 0.413, and Brno sits at 376 h/week. The concession and overtime effects arrive only in round 3. The service concessions are now being used as precedent by separator customers. Harbor Ridge is re-engaging only conditionally, and SEA effort is still held back by the 2027 incentive plan.",
+  "threats_to_objective": [
+   "[CALC] Renewals: 82% + 2.5 (action, round 3) = ~84.5% base. Getting back to ≥90% needs 18 of 19 contracts, 2 more than the 16 observed; in the low case (+1.0) renewals stay at ~83%.",
+   "[CALC] Brno: 376 + 30 (overtime) - 5 (C2-3 fatigue) = ~401 h/week base in round 3, barely clearing 400; the low case is 376 + 10 - 15 = 371. The 8,120 h open-order load takes ~20 weeks at 401 h/week (8,120/401), so orders slip and feed Tallgrass (R2-4).",
+   "[SIMULATED] Price-protection creep (0.413 now, plus C2-1 at 0.00 to 0.06) erodes separator margin at the 15% duty, because the service concessions are read as a signal that Vireon will negotiate.",
+   "[SIMULATED] Harbor Ridge stays conditional on pumps (R2-2), and SEA gains stay small: 0.05 pts now, with C1-2 at -0.03 base landing in round 3 when the SEA rival defends its utilities."
+  ],
+  "proposed_response": {
+   "action": "ADAPT the 'SEA added, US defended' move. (1) Offer renewal concessions only in exchange for multi-year terms with a per-contract discount cap [ASSUMPTION 5-10% of list]. Fund them from a named service opex line outside the EUR 6M spearhead budget, owned by Oskari Laine. (2) Refuse blanket price protection on open separator orders and offer committed Brno delivery slots instead. (3) Add agency or contract fitters at Brno on top of overtime, funded from Brno operating opex outside the spearhead budget. (4) Keep the surcharge at 0. (5) Answer Harbor Ridge with a written, performance-only rebate uplift paid on realised US separator volume growth, not upfront co-funding. (6) Keep the spearhead reserve at 0 until a dated trigger fires: the incentive amendment is approved at the fiscal-year start (earliest round 3; the start date is unsourced), or an observed US duty reading is below 5% on dosing pumps.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      10.0,
+      20.0
+     ],
+     "delay_rounds": 1
+    },
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "delay_rounds": 1
+    },
+    "sep_surcharge_pct": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rationale": "[SIMULATED] These are new, separately traceable changes rather than a repeat of ACT-2. The fitter capacity is agency labour, distinct from overtime. The renewal shift comes from switching to multi-year terms that cut lapse exposure, distinct from the level of the concessions. Together they lift the base case past both the 400 h and the precedent problem without releasing spearhead money.",
+   "benefits": [
+    "[CALC] Brno base 401 + 10 = ~411 h/week in round 3, clearing the tripwire; the high case is 426 + 20 = ~446 h/week, approaching the ~451 h needed for the backlog.",
+    "[CALC] Renewals base 84.5 + 1 = ~85.5% (about 16 to 17 of 19 contracts), and multi-year terms reduce the pool Tallgrass can target.",
+    "[SIMULATED] Offering delivery slots instead of price protection caps the precedent effect (C2-1) and spends Brno capacity rather than margin."
+   ],
+   "disadvantages": [
+    "[CALC] Renewals still fall short of 90% even in the high case (84.5 + 4 + 2 = 90.5% only if both high cases land together), so the renewal tripwire stays fired.",
+    "[ASSUMPTION] Agency fitters add opex outside the budget, and rework risk may persist (basis: COO fatigue flag, R2-3).",
+    "[SIMULATED] Refusing protection may cost 0 to 1 of the four price-protection customers (events_log.csv, 2026-10-22)."
+   ],
+   "quant_implications": "[CALC] Round-3 base: Brno ~411 h/week, renewals ~85.5%, spearhead spend 0 beyond the EUR 2-3M SEA commitment [ASSUMPTION]. Concession and fitter costs sit outside the spearhead budget and are capped as percentages, with no new euro figures; the engine values the change next round.",
+   "execution": [
+    "Finance approves the service concession cap and the Brno agency-labour line before round 3, with Oskari Laine and Aino Niemi as owners.",
+    "The COO confirms agency fitter onboarding takes ≤4 weeks [ASSUMPTION 3-6 weeks]; if not, the round-3 hours fall to the low case.",
+    "Harbor Ridge receives a written rebate uplift tied to measured volume, decided at the December-cycle review so it does not draw on SEA funds early.",
+    "Resolve the tariff-probability conflict, the engine's 27% against the observed 31% [FACT: instrument_readings.csv]: neither number is used as a trigger."
+   ],
+   "risks": [
+    "Agency fitters lack Vireon separator experience, which causes rework [ASSUMPTION].",
+    "Multi-year terms lock in discounts if the tariff ends (27-31% subjective; judgments, not calibrated).",
+    "A performance rebate paid from the international growth budget competes with SEA [FACT: incentive_plan_2027.csv]."
+   ],
+   "expected_reactions": [
+    "Harbor Ridge: [SIMULATED] it accepts the volume-tied uplift on separators but keeps local brands on pumps at the 15% pump duty.",
+    "US customers: [SIMULATED] some sign multi-year terms, and price-protection asks shift into delivery-date demands.",
+    "Tallgrass: [SIMULATED] it targets the customers who refuse multi-year terms and delayed open orders.",
+    "Sales org: [SIMULATED] its US focus continues and SEA hiring lags until the plan changes."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours against 400 and 451 [FACT: brno_assembly_hours_weekly.csv].",
+    "Renewals as a count of 19 (switch at <17 of 19 by the end of round 3).",
+    "Number of price-protection requests (above 4 means the precedent is spreading).",
+    "Observed US dosing-pump duty below 5%, and the incentive amendment approval date."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Bring US final assembly forward (local_assembly_share), staged on a feasibility study.",
+    "why": "It removes Brno and duty exposure structurally, which is the third option left open at the 2026-10-26 meeting [FACT: decisions.csv].",
+    "tradeoff": "[ASSUMPTION] The lead time likely exceeds the 5-round horizon and needs capital that is not in the data."
+   },
+   {
+    "action": "Apply a partial separator surcharge [ASSUMPTION 3-6%] and stop the concessions.",
+    "why": "It protects the separator margin directly at the 15% duty.",
+    "tradeoff": "[SIMULATED] Volume and Harbor Ridge effort fall further, given 40-45% of lost deals on price [FACT: spearhead_market_comparison.csv, pumps]."
+   },
+   {
+    "action": "Release part of the reserve now as Harbor Ridge co-funding.",
+    "why": "It could make the distributor a co-investor and recover more volume in rounds 3-4.",
+    "tradeoff": "It breaks the staged trigger and drains SEA funds before the incentive plan can change."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] The incentive plan changes no earlier than round 3, because the fiscal-year start is unsourced [FACT: incentive_plan_2027.csv].",
+   "[ASSUMPTION] Agency fitters add 0-20 h/week net (basis: two departed fitters of a ~410 to 376 h drop).",
+   "[ASSUMPTION] Multi-year terms cut lapses by 0-2 pts (basis: 3 of 19 lapsed on discount)."
+  ],
+  "evidence": [
+   "[FACT: instrument_readings.csv] Renewals at 84% (16 of 19), Brno at 410 h/week with two fitters leaving, tariff-end probability at 31%.",
+   "[FACT: decisions.csv] Tripwires at 90% renewals, 400 h/week, a 10% tariff and <5% dosing-pump duty.",
+   "[FACT: incentive_plan_2027.csv] 60% of the sales director's bonus rests on US bookings, the accelerator covers North America only, and changes take effect only at a fiscal-year start.",
+   "[FACT: events_log.csv] Four of the eleven open separator customers asked for price protection on 2026-10-22."
+  ]
+ }
+}

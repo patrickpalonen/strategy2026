@@ -1,0 +1,225 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2657,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "verdict": "FAIL",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED]. Likelihoods are stated as judgments, not forecasts."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "The 'March deadline' for Brno has no source. Tallgrass is said to have 'no duty exposure' while the same text says its duty position is not in the data."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customers, Harbor Ridge, the COO, Tallgrass and the sales org act on plausible, data-grounded incentives."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "The price-protection requests went to Harbor Ridge, and Tallgrass is not shown knowing them."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "GEN's renewal high case (84.5 + 4 + 2) adds the action's base and high shifts together. Brno backlog arithmetic ignores weeks already elapsed."
+   },
+   {
+    "area": "causality",
+    "ok": false,
+    "note": "Order slippage into round 3 does not follow. At 376 h/week, about 10,150 h accrue from 23 Nov to end-May, which exceeds the 8,120 h load."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Applied changes are correct: 0.363 + 0.05 = 0.413, 84 − 2 = 82, volume −2, SEA +0.05, US share −0.05. ACT and C2 shifts are correctly deferred to round 3."
+   },
+   {
+    "area": "timing",
+    "ok": false,
+    "note": "Window starts at the case date, not the current round. The fiscal-year start for the incentive change is unsourced, yet 'round 3 earliest' is stated without a basis."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges and bases are given: concession cap 5–10%, onboarding 3–6 weeks, multi-year lapse cut 0–2 pts."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "Funding lines and owners are named outside the spearhead budget, with an onboarding contingency stated. Costs are unquantified but labelled."
+   },
+   {
+    "area": "double counting",
+    "ok": false,
+    "note": "GEN's agency/contract fitters (+0/10/20) overlap ACT-2's replacement fitters. C2-3 already treats fast contract fitters as the +50 high case."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "C1-2 is still pending for round 3. Commitments are recorded and C1 matured effects are applied once."
+   },
+   {
+    "area": "accumulated consequences preserved",
+    "ok": true,
+    "note": "All pending, deferred and matured items are carried and traceable by id."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "Round-3 shifts are presented as deferred and simulated. The spearhead reserve is held at 0."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "res",
+    "severity": "major",
+    "issue": "The Brno backlog window runs from the case date to end-March, while the world is already at Mar–May 2027. Elapsed hours are ignored and the March deadline has no source.",
+    "evidence": "R2-3: '18 weeks run from 2026-11-23 to the end of March'; 'March deadline cannot be fully met' — no deadline in case data.",
+    "correction": "Recompute the remaining open-order hours net of hours elapsed through round 2, or state as an [ASSUMPTION] that new US orders refill the load. Drop the March deadline or source it.",
+    "uncertainty": "The share of the 8,120 h already consumed, and the new US order intake, are not in the data."
+   },
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "The C2-3 rationale and the risk entry carry the end-March backlog shortfall and slippage into round 3 without accounting for elapsed time.",
+    "evidence": "Risk: 'Brno base ~401 h/week stays below the ~451 h/week needed to clear the 8,120 h by end-March, so some open orders likely slip into round 3.'",
+    "correction": "Restate the slippage risk against the current remaining load. Keep the C2-3 shift only if its fatigue mechanism is independent of the backlog claim.",
+    "uncertainty": "orders_at_risk stays at EUR 1.03M as an engine value; whether it should change is unclear."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The proposed agency/contract fitter shift double counts ACT-2's replacement fitters. C2-3 already treats fast contract fitters as ACT-2's +50 high case.",
+    "evidence": "'The fitter capacity is agency labour, distinct from overtime'; high case '426 + 20 = ~446 h/week'.",
+    "correction": "Either cap the combined fitter effect at ACT-2's high case, or show an incremental headcount mechanism distinct from the replacement fitters already approved.",
+    "uncertainty": "Agency labour availability and onboarding time are not in the data."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The renewal high case adds both the base (+2.5) and the high (+4) action shifts.",
+    "evidence": "'84.5 + 4 + 2 = 90.5% only if both high cases land together'.",
+    "correction": "Use a consistent scenario: high = 84 (world high) + 4 + 2 = 90%, and base = 82 + 2.5 + 1 = 85.5%. 90% of 19 still needs 18 contracts.",
+    "uncertainty": "The 19-contract pool may change by round 3."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "Tallgrass is said to face no duty on local production while the same text says its duty position is not in the data.",
+    "evidence": "R2-4: 'no duty exposure on local production ... Its duty position is not in the data.'",
+    "correction": "Label the duty position as an [ASSUMPTION] with a basis, or remove it.",
+    "uncertainty": "Tallgrass's sourcing mix is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Pump lost-on-price evidence is still used to argue the separator surcharge trade-off, which touches a round-1 open condition.",
+    "evidence": "Alternative surcharge: 'given 40-45% of lost deals on price [FACT: spearhead_market_comparison.csv, pumps]'.",
+    "correction": "Label the pump evidence as an [ASSUMPTION] proxy for separators, or use separator rival data (Cobalt Creek 8, Northgate 5).",
+    "uncertainty": "Separator price sensitivity is unmeasured."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "'Earliest round 3' for the incentive change has no fiscal-year basis. If the fiscal year is the calendar year, the earliest change is round 5 (Jan 2028).",
+    "evidence": "'changes no earlier than round 3, because the fiscal-year start is unsourced'.",
+    "correction": "State the range: round 3 to round 5, depending on the fiscal-year start. Stage the SEA release accordingly.",
+    "uncertainty": "The fiscal-year start is not in the data."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The EUR 2-3M SEA hiring was committed 'now', but the spend metric is still 0 and the gap is not noted.",
+    "evidence": "metric spend 0.0; GEN: 'spend 0 beyond the EUR 2-3M SEA commitment'.",
+    "correction": "Note whether the engine books the SEA commitment and when value_3y will reflect it.",
+    "uncertainty": "The engine's spend-booking rule is not given."
+   }
+  ],
+  "conditions": [
+   "Recompute the remaining Brno open-order hours net of hours elapsed since 2026-11-23, and remove or source the March deadline.",
+   "Remove or justify GEN's agency-fitter shift as incremental to ACT-2's replacement fitters.",
+   "Fix the renewal high-case arithmetic with a consistent scenario.",
+   "Label Tallgrass's duty position as an assumption.",
+   "State the incentive-change timing as a range up to round 5.",
+   "Clarify how the EUR 2-3M SEA commitment enters spend and value_3y."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": false
+   },
+   {
+    "id": 4,
+    "ok": false
+   },
+   {
+    "id": 5,
+    "ok": false
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": false
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": false
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": true
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

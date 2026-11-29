@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r3-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1575,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 3,
+  "interpretation": "[SIMULATED] ACT-2's delayed effects have landed. Renewal is at 84.5% (81-88), Brno at 406 h/week (386-426), US volume at -1% and price protection at 0.433, after C1-6 0.413 plus C2-1 +0.02. The position has stabilised, but two things hold it at risk: the renewal tripwire is out of reach on the modelled ranges, and the Brno low case (386) falls below 400. Customers have turned protection into a delivery-linked option (pending C3-1, round 4). The coherent move is to stop chasing the tripwire with more renewal shifts, protect the Brno margin with dated triggers, and prepare the next incentive window.",
+  "threats_to_objective": [
+   "[CALC] Brno base 406 h/week clears the 400 tripwire by only 6 h. The low case of 386 would make delivery-linked claims fire: C3-1 high takes protection from 0.433 to 0.463 (0.433 + 0.03). It would also launch the assembly study.",
+   "[CALC] The accepted renewal state of 84.5% is about 16/19 contracts (84.2%). Clearing 90% needs 18/19 (94.7%), which is 2 more contracts, because 17/19 is only 89.5%. The pending ACT-3 base takes renewal to about 85.5% in round 4, still short.",
+   "[SIMULATED] SEA share gain slipped from 0.05 to 0.03 pts (low -0.10) under R1-4 rival defence. The incentive plan can only change at a fiscal-year start [FACT: incentive_plan_2027.csv].",
+   "[ASSUMPTION] Matching service-level terms for existing renewers could eat into the opex cap. That cap is funded outside the spearhead budget and its size is unknown."
+  ],
+  "proposed_response": {
+   "action": "ADAPT, consolidate. Keep ACT-2 and ACT-3 as committed, with the held reserve at EUR 0M, no surcharge and no new Brno shift. Add three changes. (a) Reset the renewal goal: formally re-open the renew-service-contracts decision (owner Oskari Laine), because its tripwire is already met. Measure success in named contracts (16 to 18 of 19) rather than a modelled %. Offer the win-back service-level terms as a standard, capped renewal package, so precedent is priced once rather than negotiated per account. (b) Brno: set a dated trigger. If any monthly reading is below 400 h/week in round 4, launch the pre-scoped US final-assembly study, and tell the four protection requesters their delivery dates first. If it is at 400 or above, keep the study shelved. (c) Table SEA incentive terms (commission for new hires, accelerator parity) for the December 2027 review. They take effect at the next fiscal-year start [ASSUMPTION: calendar fiscal year, so round 5 at the earliest].",
+   "stance": "adapt",
+   "param_shifts": {},
+   "rationale": "No new shift. ACT-3's renewal effect is already pending for round 4, and Brno's fitter and overtime effect is already applied as ACT-2. Adding either again would double count. The value now comes from governance: a named-contract goal, a delivery trigger and an incentive window. These address the open verifier conditions on the 84.5% baseline, the 17/19 tripwire gap and the [ASSUMPTION] tag on funding.",
+   "benefits": [
+    "Avoids inflating renewal shifts on a tripwire the modelled ranges cannot reach, and reports progress honestly in contracts.",
+    "A dated Brno trigger turns the 386 h low case into a pre-decided action rather than a scramble, which limits C3-1 to its 0-0.03 range.",
+    "Lining up the SEA incentive amendment with the only allowed change window addresses the root cause of the stalled SEA gain."
+   ],
+   "disadvantages": [
+    "No modelled margin uplift this round: value_3y stays at 82.15 (77.67-84.95) until round 4 effects land.",
+    "Standardising service-level terms may raise service cost across all renewers, not just the 3 lapsed accounts [ASSUMPTION].",
+    "The SEA amendment lands no earlier than round 5, too late for most of the horizon. Its effect is small inside the simulation."
+   ],
+   "quant_implications": "[CALC] Brno headroom is 520 - 406 = 114 h/week, so capacity is not binding; staffing is. Protection is 0.433 now and 0.433-0.463 in round 4 (C3-1). Renewal is 84.5% now and about 85.5% base in round 4 (ACT-3 +0/+1/+2). That stays below 17/19 = 89.5%, so the tripwire stays fired. The engine shows spend at EUR 0.0M although ACT-2 commits EUR 2-3M to SEA hiring [ASSUMPTION]. This conflict is unresolved and should be checked, not assumed.",
+   "execution": [
+    "Oskari Laine signs off the standard renewal package and its per-contract cap in round 3. Finance confirms the size of the opex cap outside the spearhead budget [ASSUMPTION].",
+    "Aino Niemi reports Brno US hours weekly, and the study launches automatically on a reading below 400.",
+    "The leadership team adds SEA terms to the December 2027 incentive review agenda now. The sales director's US-weighted bonus is a conflict of interest and needs a neutral sponsor [FACT: incentive_plan_2027.csv].",
+    "Harbor Ridge gets the written protection policy and the delivery calendar for the 11 open orders."
+   ],
+   "risks": [
+    "Lapsed accounts may already be signed with others, so the win-back yields 0-1 contracts [ASSUMPTION].",
+    "A Brno slip combined with Harbor Ridge encouraging claims could push protection toward 0.463 and add to orders at risk (0.35-0.89 EUR M) [SIMULATED].",
+    "Re-opening the renewal decision may be read internally as conceding list-price renewals and invite further asks [ASSUMPTION]."
+   ],
+   "expected_reactions": [
+    "us_customers: renewers ask for the standard package rather than ad hoc discounts. Protection claims stay tied to delivery dates [ASSUMPTION].",
+    "brno_ops: the COO prioritises trainee productivity to stay at or above 400 and avoid triggering the study [ASSUMPTION].",
+    "sales_org: US-weighted effort continues until the fiscal-year change. The sales director may resist the SEA terms because of bonus exposure [ASSUMPTION].",
+    "harbor_ridge: keeps pressing for co-funding. The 3% rebate on US volume growth stays its only extra incentive [FACT: incentive_plan_2027.csv]."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Launch the US final-assembly study now and begin a local_assembly_share build-out, delayed 2+ rounds.",
+    "why": "Removes the dependence on Brno and part of the 15% duty exposure on separators.",
+    "tradeoff": "Capex and lead time are not in the data [ASSUMPTION]. It likely lands after round 5 and undermines the brno-assembly decision while Brno is still above 400 in the base case."
+   },
+   {
+    "action": "Introduce a separator surcharge on new US orders only (sep_surcharge_pct), keeping existing protection.",
+    "why": "Recovers margin absorbed under the 15% tariff, given the hold-us-prices tripwire already fired.",
+    "tradeoff": "Price is already cited in 30% of October lost deals and 40-45% in the Harbor Ridge pipeline (conflicting sources; both pump-related) [FACT: instrument_readings.csv, spearhead_market_comparison.csv]. It risks more protection asks and Tallgrass gains."
+   },
+   {
+    "action": "Release part of the reserve to co-fund Harbor Ridge on separators.",
+    "why": "Answers Harbor Ridge's persistent co-funding ask and could lift US volume.",
+    "tradeoff": "Breaks the staged triggers (duty below 5% or incentive amendment approved), neither of which is met. It spends money on a case the triggers were designed to test."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] The opex cap for concessions and service terms is funded outside the EUR 6M spearhead budget. Its size is unknown.",
+   "[ASSUMPTION] The fiscal year starts in January, so an incentive change approved in December 2027 takes effect in round 5 at the earliest. Range: round 5 or beyond, depending on the sourced FY start.",
+   "[ASSUMPTION] Brno trainees sustain the ACT-2 effect (386-426 h/week) without further attrition beyond the two November 2026 departures."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Tripwires: renewals below 90%, tariff at or above 10%, Brno below 400 h/week, US duty below 5%. The renewal and tariff tripwires have fired.",
+   "[FACT: incentive_plan_2027.csv] Plan reviewed each December and changed only at fiscal-year start. SEA new hires earn no commission for six months.",
+   "[FACT: brno_assembly_hours_weekly.csv] Brno maximum is about 520 h/week.",
+   "[FACT: instrument_readings.csv] 2026-10-16: 84% renewal, with 3 of 19 contracts lapsed.",
+   "[SIMULATED] World state: renewal 84.5%, Brno 406, protection 0.433, value_3y EUR 82.15M, pending ACT-3 and C3-1 in round 4."
+  ]
+ }
+}

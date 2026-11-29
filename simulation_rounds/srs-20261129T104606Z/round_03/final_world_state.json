@@ -1,0 +1,380 @@
+{
+ "simulation_id": "srs-20261129T104606Z",
+ "company": "vireon",
+ "round": 3,
+ "period": "Jun - Aug 2027",
+ "assumptions": {},
+ "params": {
+  "low": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": -5.0,
+   "us_renewal_rate_pct": 81.0,
+   "brno_us_hours_weekly": 386.0,
+   "sea_market_growth_pct": 8.0,
+   "sea_share_gain_pts": -0.1,
+   "us_share_gain_pts": -0.15,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "base": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.433,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": -1.0,
+   "us_renewal_rate_pct": 84.5,
+   "brno_us_hours_weekly": 406.0,
+   "sea_market_growth_pct": 10.4,
+   "sea_share_gain_pts": 0.030000000000000006,
+   "us_share_gain_pts": -0.05,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "high": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.573,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 2.0,
+   "us_renewal_rate_pct": 88.0,
+   "brno_us_hours_weekly": 426.0,
+   "sea_market_growth_pct": 11.0,
+   "sea_share_gain_pts": 0.15,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  }
+ },
+ "pending": [
+  {
+   "id": "ACT-3-us_renewal_rate_pct",
+   "source": "ACT-3",
+   "param": "us_renewal_rate_pct",
+   "shift": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "effective_round": 4,
+   "rationale": "direct effect of the approved company action",
+   "basis": "ACTION",
+   "created_round": 3
+  },
+  {
+   "id": "C3-1",
+   "source": "R3-1",
+   "param": "price_protection_share",
+   "shift": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "effective_round": 4,
+   "rationale": "The written policy grants new protection only when delivery slips. Customers may claim it at order milestones only if Brno reads low (386 h/week). The base is 0 because the base reading of 406 h clears the 400 h tripwire. This sits on top of C1-6 (already in the 0.413) and C2-1 (landing this round) and repeats neither. The policy does not cancel C2-1, because those requests predate the written cap.",
+   "evidence": "us_separator_orders_open.csv price_protection_requested (4 yes); decisions.csv brno-assembly tripwire 400 h/week; ACT-2-brno_us_hours_weekly pending shift +10/+30/+50",
+   "basis": "ASSUMPTION",
+   "created_round": 3
+  }
+ ],
+ "ledger": [
+  "ACT-2-brno_us_hours_weekly",
+  "ACT-2-sep_surcharge_pct",
+  "ACT-2-us_renewal_rate_pct",
+  "ACT-3-us_renewal_rate_pct",
+  "C1-1",
+  "C1-2",
+  "C1-3",
+  "C1-4",
+  "C1-5",
+  "C1-6",
+  "C2-1",
+  "C2-2",
+  "C2-3",
+  "C3-1"
+ ],
+ "commitments": [
+  {
+   "round": 1,
+   "action": "What will happen inside the company and how will partners react to proposition to invest in Singapore team instead of breaking into US market?"
+  },
+  {
+   "round": 2,
+   "action": "Frame the move as 'SEA added, US defended', not a US exit. (1) Commit EUR 2-3M of the EUR 6M to SEA hiring now [ASSUMPTION]. Release the rest only when the incentive amendment is approved or the US duty rate falls below 5% (decisions.csv tripwire); do not trigger on tariff-end probability. (2) Offer capped renewal concessions to at-risk US service contracts, funded from an approved opex cap outside the spearhead budget. (3) Approve Brno overtime and replacement fitters toward ≥400 h/week. (4) Hold separator prices, with no surcharge. (5) Put SEA terms in the December incentive review, effective round 2 at the earliest. (6) Brief Harbor Ridge and US sales directly on the US commitment."
+  },
+  {
+   "round": 3,
+   "action": "ADAPT, simplified. Keep all six ACT-2 elements and the held reserve, and add two things.\n(a) Win back the 3 lapsed service contracts by name, using service-level terms rather than deeper discounts, within the opex cap. [ASSUMPTION] The cap is funded outside the spearhead budget and its size is not in the data.\n(b) Adopt a written separator price-protection policy. It honours the protection requests already in place (C1-6, share 0.413, unchanged) and does not reverse them. It caps any new grants by tying them to delivery dates.\nBrno stays on the ACT-2 shift (386/406/426 h/week in round 3), with no further change. The US final-assembly study is pre-scoped now but only launched if Brno reads below 400 h in round 3. SEA incentive effects stay unconfirmed until the fiscal-year start is sourced."
+  }
+ ],
+ "events": [
+  {
+   "id": "C1-1",
+   "round": 2,
+   "source": "R1-1",
+   "param": "sea_share_gain_pts",
+   "shift": [
+    0.0,
+    0.05,
+    0.12
+   ],
+   "why": "SEA effort ramps slowly. Flat quotas, no accelerator and no commission for new hires in their first six months mean little gain until a plan change can take effect at the fiscal-year start. The high e"
+  },
+  {
+   "id": "C1-3",
+   "round": 2,
+   "source": "R1-2",
+   "param": "us_volume_change_pct",
+   "shift": [
+    -5.0,
+    -2.0,
+    0.0
+   ],
+   "why": "Harbor Ridge diverts price-sensitive pump effort to local brands after the US is deprioritised. This shift carries the whole US volume effect, so Tallgrass's overlapping volume impact is not counted a"
+  },
+  {
+   "id": "C1-4",
+   "round": 2,
+   "source": "R1-5",
+   "param": "us_share_gain_pts",
+   "shift": [
+    -0.15,
+    -0.05,
+    0.0
+   ],
+   "why": "Tallgrass uses its 8-week lead time to target lapsed and price-sensitive pump accounts. This is modelled as share loss only, because its volume effect is already inside C1-3. The low end is trimmed fr"
+  },
+  {
+   "id": "C1-5",
+   "round": 2,
+   "source": "R1-3",
+   "param": "us_renewal_rate_pct",
+   "shift": [
+    -4.0,
+    -2.0,
+    0.0
+   ],
+   "why": "With list-price renewals and a supplier visibly stepping back, more Q1 2027 service customers seek discounts or let contracts lapse. The finance and service response is still open and could reverse th"
+  },
+  {
+   "id": "C1-6",
+   "round": 2,
+   "source": "R1-3",
+   "param": "price_protection_share",
+   "shift": [
+    0.0,
+    0.05,
+    0.15
+   ],
+   "why": "Customers beyond the four existing requesters may also seek protection, out of the remaining ~64% of open separator value. The current 0.363 already reflects the four requests, so only new ones are ad"
+  },
+  {
+   "id": "ACT-2-sep_surcharge_pct",
+   "round": 2,
+   "source": "ACT-2",
+   "param": "sep_surcharge_pct",
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "direct effect of the approved company action"
+  },
+  {
+   "id": "C1-2",
+   "round": 3,
+   "source": "R1-4",
+   "param": "sea_share_gain_pts",
+   "shift": [
+    -0.1,
+    -0.03,
+    0.0
+   ],
+   "why": "The rival defends utility accounts once Vireon's SEA build-up is visible. Given slow hiring, that is later than round 2. The shift is scaled down so it offsets only part of C1-1's small gain and does "
+  },
+  {
+   "id": "ACT-2-us_renewal_rate_pct",
+   "round": 3,
+   "source": "ACT-2",
+   "param": "us_renewal_rate_pct",
+   "shift": [
+    1.0,
+    2.5,
+    4.0
+   ],
+   "why": "direct effect of the approved company action"
+  },
+  {
+   "id": "ACT-2-brno_us_hours_weekly",
+   "round": 3,
+   "source": "ACT-2",
+   "param": "brno_us_hours_weekly",
+   "shift": [
+    10.0,
+    30.0,
+    50.0
+   ],
+   "why": "direct effect of the approved company action"
+  },
+  {
+   "id": "C2-1",
+   "round": 3,
+   "source": "R2-1",
+   "param": "price_protection_share",
+   "shift": [
+    0.0,
+    0.02,
+    0.06
+   ],
+   "why": "Customers see the capped service concessions as a sign that terms are negotiable, so equipment customers beyond the four requesters add protection requests at their next order milestones. This comes o"
+  },
+  {
+   "id": "C2-2",
+   "round": 3,
+   "source": "R2-2",
+   "param": "us_volume_change_pct",
+   "shift": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "why": "The direct briefing and the separator price hold bring part of Harbor Ridge's effort back to Vireon separators, which partly offsets C1-3 (-2 base). Pumps stay diverted because the 15% pump tariff is "
+  },
+  {
+   "id": "C2-3",
+   "round": 3,
+   "source": "R2-5",
+   "param": "sea_share_gain_pts",
+   "shift": [
+    0.0,
+    0.01,
+    0.03
+   ],
+   "why": "The early Singapore hires add a small gain beyond C1-1. It is trimmed from RES's 0.02/0.05 because C1-1 already captures the slow ramp under flat quotas, and the new hires earn no commission for their"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "value_3y",
+   "label": "3-year margin net of spend",
+   "value": 82.15,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 77.67,
+   "high": 84.95,
+   "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+  },
+  {
+   "key": "annual_margin",
+   "label": "Annual margin (touched businesses)",
+   "value": 27.38,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 25.89,
+   "high": 28.35,
+   "source": "engine.annual"
+  },
+  {
+   "key": "us_margin",
+   "label": "US margin (equipment + service)",
+   "value": 15.0,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 14.0,
+   "high": 15.69,
+   "source": "engine.annual"
+  },
+  {
+   "key": "sea_margin",
+   "label": "SEA margin",
+   "value": 12.39,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 11.89,
+   "high": 12.67,
+   "source": "engine.annual"
+  },
+  {
+   "key": "open_orders_margin_pct",
+   "label": "Margin on the 11 open US orders",
+   "value": 18.01,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "us_separator_orders_open.csv + duty/commission formula"
+  },
+  {
+   "key": "orders_at_risk",
+   "label": "Open US orders at delivery risk (Brno)",
+   "value": 0.62,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 0.35,
+   "high": 0.89,
+   "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+  },
+  {
+   "key": "us_renewal_rate_pct",
+   "label": "US service renewal rate",
+   "value": 84.5,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": 81.0,
+   "high": 88.0,
+   "source": "param"
+  },
+  {
+   "key": "us_duty_rate_pct",
+   "label": "US duty rate",
+   "value": 15.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_volume_change_pct",
+   "label": "US equipment volume change",
+   "value": -1.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": -5.0,
+   "high": 2.0,
+   "source": "param"
+  },
+  {
+   "key": "brno_us_hours_weekly",
+   "label": "Brno hours a week for US orders",
+   "value": 406.0,
+   "unit": "h/week",
+   "kind": "SIMULATED",
+   "low": 386.0,
+   "high": 426.0,
+   "source": "param"
+  },
+  {
+   "key": "sea_share_gain_pts",
+   "label": "SEA share gain",
+   "value": 0.03,
+   "unit": "pts",
+   "kind": "SIMULATED",
+   "low": -0.1,
+   "high": 0.15,
+   "source": "param + spend effect"
+  },
+  {
+   "key": "spend",
+   "label": "Spearhead spend",
+   "value": 0.0,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "alternative levers"
+  }
+ ]
+}

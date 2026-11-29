@@ -1,0 +1,200 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r4-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2234,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 4,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Framed as rehearsal. Post-case readings are tagged [SIMULATED], and the response is a maintain/close-out stance consistent with the objective."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Case facts match case data: 410 h on 2026-10-19, four requesters, the 60% US bonus weighting, the 12% pump surcharge and 40-45% lost on price."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customers, Brno, Harbor Ridge and sales act on stated incentives (rebate, plan in force, credibility). None acts in Vireon's interest without a reason."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses competitor data that is absent from the case. Tallgrass appears only as a target assumption."
+   },
+   {
+    "area": "calculations",
+    "ok": true,
+    "note": "84.5+1 = 85.5; 88+2 = 90; 16/19 = 84.2%; 17/19 = 89.5%; 18/19 = 94.7%; 1/19 ≈ 5.3 pts; netting 82.27 - 2 or 3 is correct."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "C4-1 holdout lapse follows from the non-negotiable package. Brno protection claims are gated by the 400 h reading."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "ACT-3 (+0/+1/+2) moves renewal 84.5 to 85.5 with band 81-90. C3-1 (base 0) leaves 0.433 unchanged. C4-1 is deferred to round 5."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "SEA terms are dated to round 5 at the earliest under a calendar-FY [ASSUMPTION]. C4-1 is effective round 5."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Opex cap, fiscal year, spend booking and the 30% product mix are all tagged as assumptions with a stated basis."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "No new capacity or spend is assumed. Brno stays on the ACT-2 shift within the ~520 h ceiling."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "RES +0.5 high is cut to 0 against ACT-3. No new shifts are added for Brno, volume or SEA."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "Round-3 conditions are addressed: 90% high path, spend justified and quantified, Dec-2026 review unknown, Brno round-3 outcome reported, 30% figure retagged."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "C1-6 and C2-1 are retained in 0.433. C1-3/C2-2 and C1-1/C2-3 are carried. Pending ACT-3 and C3-1 matured correctly."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "The December 2027 review, finance netting and the Brno study are all presented as pending or conditional."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Netted value_3y figures (79.3-80.3, low 74.7-75.7) are proposed as the reported value, which risks being read as engine metrics.",
+    "evidence": "\"report value_3y as base EUR 79.3-80.3M and low EUR 74.7-75.7M\"",
+    "correction": "Label these as a conditional [CALC] adjustment to the engine's EUR 82.27M, pending finance confirmation, not as a restated metric.",
+    "uncertainty": "Whether the EUR 2-3M is already booked elsewhere is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The round-5 renewal 'base path 84.5-85.5%' mixes the C4-1 low case into the base. C4-1 base is 0, so the round-5 base stays 85.5%.",
+    "evidence": "\"Renewal for round 5 is 84.5-85.5% on the base path and up to 90%\"",
+    "correction": "State the round-5 base as 85.5%, with the C4-1 low case taking it to 84.5% and the band low to 80%.",
+    "uncertainty": "Depends on whether the holdout lapses."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "Spearhead spend stays at EUR 0.0M in the engine. This is now justified and quantified but still not netted, carried over from the round-3 major condition.",
+    "evidence": "\"No actor parameter covers spend, so value_3y may be overstated by up to EUR 3M\"",
+    "correction": "Carry the netting as an open condition into round 5 and have finance confirm the booking before value_3y is used for decisions.",
+    "uncertainty": "The size of the hiring spend and any onboarding costs."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The transition flag shows renewal at 86%, but the world value is 85.5%.",
+    "evidence": "\"Renewal tripwire: 86% (< 90%)\" vs world 85.5",
+    "correction": "Report 85.5% in the flag text, or note that the flag figure is rounded.",
+    "uncertainty": "None material; the conclusion is unchanged."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Alternatives are compared qualitatively only. The preferred option gets a netted value range, but the alternatives get no comparable value or cost basis.",
+    "evidence": "Alternatives list tradeoffs with study cost 'size unknown' and no value_3y effect.",
+    "correction": "Give each alternative the same horizon and value basis, or state explicitly that comparison is qualitative for all options.",
+    "uncertainty": "Study cost and surcharge elasticity are not in the data."
+   }
+  ],
+  "conditions": [
+   "Present the netted value_3y as a conditional [CALC] adjustment to the engine's EUR 82.27M until finance confirms the SEA hiring booking.",
+   "Correct the round-5 renewal base to 85.5%, with the C4-1 low at 84.5%.",
+   "Keep the spend reconciliation open into round 5.",
+   "Align the renewal flag text with 85.5%.",
+   "Put alternatives on a common comparison basis, or state that the comparison is qualitative for all options."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

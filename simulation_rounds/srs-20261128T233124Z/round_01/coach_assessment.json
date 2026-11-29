@@ -1,0 +1,83 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r1-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1173,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 1,
+  "assessment": "As tested, generic US sales funding does not advance the objective. The engine shows value_3y down 0.21 to EUR 82.65M (81.89-82.98) because the EUR 0.5M spend outweighs the +0.10 annual margin gain, and it leaves the binding constraints untouched: the 15% duty and Brno at 376 h/week. GEN's 'adapt' direction is sound and proportionate, but it must drop the Tallgrass-in-separators error, retag 0.453 and replace 'concessions erode margin' with 'risk eroding margin' given the engine's us_margin +0.09.",
+  "refined_response": {
+   "action": "Adapt, decision-gated. (1) Keep the EUR 0.5M released and redirect it from generic coverage to Brno fitter recruitment, with the brno-assembly tripwire formally fired. (2) Apply a dated separator surcharge to NEW US quotes only, hold list on the 11 open orders and handle pump tariffs separately. (3) Offer a bounded multi-year renewal option, subject to Oskari Laine formally revisiting 'renew at list'. (4) Use the December incentive review to add SEA weighting before the fiscal-year start. Release no further sales funding unless Brno is at least 400 h/week and surcharged win rates hold.",
+   "param_shifts": {
+    "sep_surcharge_pct": [
+     3.0,
+     5.0,
+     8.0
+    ],
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      30.0,
+      60.0
+     ],
+     "delay_rounds": 2
+    },
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      1.5,
+      3.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "This targets price under duty and capacity instead of coverage. The renewal uplift is trimmed from GEN's +2 base to +1.5, because pending C1-3 already models renewal pressure in round 2 and the option still needs approval. The test for next round is whether the engine's value_3y beats the 82.86 no-action baseline."
+  },
+  "strengths": [
+   "GEN correctly identifies duty and Brno capacity, not sales coverage, as the binding constraints [SIMULATED].",
+   "No new spend is added: reserve_released_m stays at EUR 0.5M, and fitter capacity is honestly delayed to round 3."
+  ],
+  "weaknesses": [
+   "Surcharge risk was attributed to Tallgrass, a pump-only rival. The separator rivals are Cobalt Creek (8) and Northgate (5), whose duty position and pricing are unknown.",
+   "The alternatives were not compared on the engine's 3-year basis, and the surcharge break-even was missing. Both are added below."
+  ],
+  "risks": [
+   "Cobalt Creek or Northgate undercut surcharged separator quotes [ASSUMPTION: their duty exposure unknown]. Separately, Tallgrass keeps pressure on pump deals.",
+   "Harbor Ridge resists the surcharge and seeks a higher rebate. The sales director resists redirection because 60% of the bonus weights US bookings through Harbor Ridge [SIMULATED].",
+   "Fitter hiring slips past round 3, leaving Brno below 400 h/week and the EUR 1.03M at-risk orders unresolved."
+  ],
+  "opportunities": [
+   "The December incentive review is the last window before the fiscal year starts. Adding SEA weighting can blunt the pending C1-6 SEA share loss of -0.2 to 0 pts.",
+   "A dated, published pricing rule ends the open hold/surcharge ambiguity that customers are exploiting through price-protection requests (0.453 share [SIMULATED])."
+  ],
+  "uncertainties": [
+   "[CALC][ASSUMPTION: 18.01% open-book margin as a proxy for new-quote margin] Break-even volume loss is 0.0385/(0.1801+0.0385) ≈ 17.6% of new separator volume for a 5% surcharge. The range is about 11.4% (3%) to 25.5% (8%). Price elasticity is untested.",
+   "Tariff-end likelihood: the engine shows 27%, while the last reading was 31% on 2026-11-15. A sharp rise would favour holding price over surcharging.",
+   "Whether the EUR 0.5M comes from the reserve or the EUR 6M spearhead budget is unconfirmed."
+  ],
+  "decision_points": [
+   "Now (December): fire the Brno tripwire, approve fitter recruitment and set the surcharge rule with an effective date.",
+   "December incentive review: add SEA weighting or accept C1-6.",
+   "Round 3 gate: release more US sales funding only if Brno is at least 400 h/week and the loss rate on surcharged quotes stays below break-even."
+  ],
+  "signals": [
+   "Brno weekly US hours (trigger: sustained below 370 h/week, or no hires by round 2).",
+   "Lost-on-price share on new surcharged separator quotes against the 30% baseline [FACT: instrument_readings.csv 2026-11-04], tracked separately for Cobalt Creek and Northgate.",
+   "Q1 2027 renewal rate against the 90% tripwire, and the take-up of the multi-year option."
+  ],
+  "new_factual_claims": [
+   "Separator deal rivals are Cobalt Creek (8 wins) and Northgate (5 wins); Tallgrass won only pump deals (per verifier, us_pipeline_deals.csv).",
+   "Incentive plan 2027: bonus is 60% US and 40% group, SEA teams earn standard commission, SEA is excluded from the LTI, and the plan changes only at fiscal-year start (incentive_plan_2027.csv).",
+   "Lost-on-price was 30% on 2026-11-04 (instrument_readings.csv).",
+   "Last tariff-end reading was 31% on 2026-11-15."
+  ],
+  "leadership_summary": "Extra US sales money alone lowers three-year value (82.86 to 82.65 EUR M) because it does not fix the real limits: the 15% duty and short-staffed Brno. Redirect the EUR 0.5M to hiring fitters. Add a 3-8% surcharge on new separator quotes only; it pays unless new volume falls more than about 11-25%. Offer multi-year renewals, and fix SEA incentives in December. Expand sales funding only once Brno exceeds 400 h/week."
+ }
+}

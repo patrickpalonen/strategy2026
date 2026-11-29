@@ -1,0 +1,177 @@
+{
+ "simulation_id": "srs-20261128T185910Z",
+ "company": "vireon",
+ "round": 1,
+ "period": "Dec 2026 - Feb 2027",
+ "assumptions": {},
+ "params": {
+  "low": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 8.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "base": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 10.4,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  },
+  "high": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 11.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.0
+  }
+ },
+ "pending": [],
+ "ledger": [],
+ "commitments": [],
+ "events": [],
+ "metrics": [
+  {
+   "key": "value_3y",
+   "label": "3-year margin net of spend",
+   "value": 82.86,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 82.06,
+   "high": 83.06,
+   "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+  },
+  {
+   "key": "annual_margin",
+   "label": "Annual margin (touched businesses)",
+   "value": 27.62,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 27.35,
+   "high": 27.69,
+   "source": "engine.annual"
+  },
+  {
+   "key": "us_margin",
+   "label": "US margin (equipment + service)",
+   "value": 15.29,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "engine.annual"
+  },
+  {
+   "key": "sea_margin",
+   "label": "SEA margin",
+   "value": 12.33,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 12.06,
+   "high": 12.4,
+   "source": "engine.annual"
+  },
+  {
+   "key": "open_orders_margin_pct",
+   "label": "Margin on the 11 open US orders",
+   "value": 18.01,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "us_separator_orders_open.csv + duty/commission formula"
+  },
+  {
+   "key": "orders_at_risk",
+   "label": "Open US orders at delivery risk (Brno)",
+   "value": 1.03,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+  },
+  {
+   "key": "us_renewal_rate_pct",
+   "label": "US service renewal rate",
+   "value": 84.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_duty_rate_pct",
+   "label": "US duty rate",
+   "value": 15.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_volume_change_pct",
+   "label": "US equipment volume change",
+   "value": 0.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "brno_us_hours_weekly",
+   "label": "Brno hours a week for US orders",
+   "value": 376.0,
+   "unit": "h/week",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "sea_share_gain_pts",
+   "label": "SEA share gain",
+   "value": 0.0,
+   "unit": "pts",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param + spend effect"
+  },
+  {
+   "key": "spend",
+   "label": "Spearhead spend",
+   "value": 0.0,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "alternative levers"
+  }
+ ]
+}

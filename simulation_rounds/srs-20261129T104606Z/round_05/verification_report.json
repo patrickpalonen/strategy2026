@@ -1,0 +1,191 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r5-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2083,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 5,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The maintain-and-close-out round is tested. Outcomes are tagged [SIMULATED] and nothing is framed as a forecast."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "RES cites harbor_ridge_monthly.csv -27.0 and renewals 2026-Q3 84.2%. Neither appears in the reference data, which shows 84% on 2026-10-16."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Sales_org follows the fiscal-year plan, Harbor Ridge uses effort as leverage and the holdout weighs service terms. All are plausible."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses data it could not have. The booking and review outcomes are correctly unknown."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "RES and UPDATER keep the low adjustment at 74.67-75.67 although the engine low is now 77.55. GEN corrects it to 74.55-75.55."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "C5-1 is conditional on review approval with a January 2028 start. The mechanism is stated."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "C4-1 matured (renewal low 81 to 80) and C5-1 applied (SEA high 0.15 to 0.17). The base values are unchanged."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "A two-month ramp after the Dec 2027 review fits the calendar-FY assumption."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Assumptions are tagged. The holdout outcome is called a judgment call, not a calibrated probability."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "No unfunded shift. The study and the reserve release are deferred past the window."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "Holdout upside is not re-added. C5-1 is argued as distinct from C2-3's no-commission hiring effect."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "The Python flag still reads 'Renewal tripwire: 86%' despite the round-4 condition to align it to 85.5%."
+   },
+   {
+    "area": "preservation of consequences",
+    "ok": true,
+    "note": "The pending list is emptied correctly. Spend reconciliation is carried as an open caveat."
+   },
+   {
+    "area": "future actions not realised",
+    "ok": true,
+    "note": "The reserve release, the study and the 2028 terms are all framed as post-simulation decisions."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The conditional value_3y low adjustment is stale.",
+    "evidence": "Updater: 'low 74.67-75.67 EUR M'. The world value_3y low is 77.55, so 74.55-75.55 [CALC].",
+    "correction": "Use 74.55-75.55 as in GEN, and keep the base at 79.27-80.27.",
+    "uncertainty": "The booking status of the EUR 2-3M is still unknown."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "Some evidence figures cannot be traced to the reference data.",
+    "evidence": "'harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0'; 'us_service_renewals_quarterly.csv 2026-Q3 84.2%'.",
+    "correction": "Cite the instrument reading of 84% (2026-10-16), or tag these figures as unverified.",
+    "uncertainty": "The figures may exist in files that are not summarised here."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The tripwire wording is ambiguous, and the CFO's ownership of the tariff assumption is unsupported.",
+    "evidence": "'The tripwire stays unmet: 17/19 = 89.5% < 90%'. decisions.csv records the renewal condition as met (fired).",
+    "correction": "Say the 90% target stays unmet and the revisit tripwire stays fired. Drop the CFO-ownership claim or tag it [ASSUMPTION].",
+    "uncertainty": "Low."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The flag text is still 86% after the round-4 condition.",
+    "evidence": "transition.flags: 'Renewal tripwire: 86% (< 90%)'. The world renewal is 85.5%.",
+    "correction": "Set the flag display to 85.5%, as GEN states.",
+    "uncertainty": "This may be an engine rounding artefact."
+   }
+  ],
+  "conditions": [
+   "Replace the stale low adjustment 74.67-75.67 with 74.55-75.55 EUR M in RES and UPDATER.",
+   "Align the renewal flag text to 85.5%.",
+   "Retag or re-source the -27.0 Harbor Ridge figure and the 84.2% Q3 renewal figure.",
+   "Keep the spend reconciliation open in the final readout, with value_3y not used for decisions."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": true
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r1-gen-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1247,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 1,
+  "interpretation": "[SIMULATED] The extra US sales funding (EUR 0.5M reserve released) adds cost and customer leverage. It does not touch the binding constraints: the 15% duty and Brno at 376 h/week, below the 400 h tripwire. Customers are already pressing for price protection, the COO has refused to promise new separator orders before Q2, and four deferred effects (volume, renewals, US share, SEA share) land in round 2.",
+  "threats_to_objective": [
+   "Price-protection share is now 0.453 on the EUR 6.2M open book, which already runs at 18.01% margin at 15% duty [FACT: us_separator_orders_open.csv]. More concessions erode the 'protect margin' objective directly.",
+   "Brno sits at 376 h/week (range 366-382) after two fitters left [FACT: events_log.csv]. New separator bookings would add to the EUR 1.03M of orders already at delivery risk.",
+   "Renewals are at 84% against a 90% tripwire, and a further -3 to +1 pts is pending in round 2 [SIMULATED: C1-3].",
+   "SEA focus erodes (C1-6) because the 2027 incentive plan pays only for US/North America bookings [FACT: incentive_plan_2027.csv]."
+  ],
+  "proposed_response": {
+   "action": "Adapt. Keep the EUR 0.5M already released but redirect it from generic sales coverage to two uses: Brno fitter hiring to restore US capacity, and a decided tariff response. That response is a separator surcharge on NEW US quotes only, with list price held on the 11 open orders. Formally fire the Brno tripwire. Do not route the money to Harbor Ridge as price support. Offer a bounded multi-year renewal option (no single-year list discounts) to stop renewal lapses.",
+   "stance": "adapt",
+   "param_shifts": {
+    "sep_surcharge_pct": [
+     3.0,
+     5.0,
+     8.0
+    ],
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      30.0,
+      60.0
+     ],
+     "delay_rounds": 2
+    },
+    "us_renewal_rate_pct": {
+     "shift": [
+      0.0,
+      2.0,
+      4.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "The binding constraints are price under duty and Brno capacity, not sales coverage. Deciding the open hold/surcharge question ends the uncertainty customers are exploiting, and hiring fitters is the only path back above 400 h/week.",
+   "benefits": [
+    "A clear pricing rule (surcharge on new quotes, protection limited to the open book) caps the leverage customers gained in R1-2.",
+    "Fitter hiring addresses the constraint behind the EUR 1.03M at-risk orders and Brno's 'not before Q2' stance.",
+    "There is no new spend: reserve_released_m stays at EUR 0.5M, inside the reserve and outside the EUR 6M spearhead budget [ASSUMPTION: source of funds unconfirmed]."
+   ],
+   "disadvantages": [
+    "A surcharge raises the price gap in contested deals, where Tallgrass already wins on price (29 of 52 wins) [FACT: case data via R1-3].",
+    "Fitter capacity lands only in round 3 (about Jun-Aug 2027) [ASSUMPTION: 4-6 month hiring and training lead time]. Q1-Q2 bookings stay capacity-capped.",
+    "A renewal concession departs from the adopted 'renew at list' decision (owner Oskari Laine) and needs a formal revisit."
+   ],
+   "quant_implications": "[CALC] On EUR 1M of new separator list value: duty 15% = EUR 0.15M. A 5% surcharge = EUR 0.05M gross, or EUR 0.0385M after Harbor Ridge's 23% commission (0.05 x 0.77), recovering about 26% of the duty (0.0385/0.15). The range is 3-8% (EUR 0.023-0.062M net). [CALC] Brno: 376 + 30 = 406 h/week in the base case, just above the 400 tripwire. The low case (+0) stays at 376 and the high case (+60) reaches 436, which is still below the 480 recorded when Brno was fully staffed. The engine computes the euro effects.",
+   "execution": [
+    "COO (Aino Niemi): formally fire the brno-assembly tripwire and open recruitment for 2 or more fitters now. decisions.csv still shows 'armed' on the 410 reading, which conflicts with the 376 now.",
+    "Pricing owner (Jonas Lehto): close the hold/surcharge/local-assembly decision with a dated rule, applied to new separator quotes only; pump tariffs are handled separately [FACT: tariff_schedule.csv].",
+    "Oskari Laine: revisit renewal pricing (that tripwire fired at 84%) with a multi-year option rather than one-off discounts.",
+    "Leadership: use the December incentive review to add a SEA weighting before fiscal-year start, since the plan changes only then [FACT: incentive_plan_2027.csv]."
+   ],
+   "risks": [
+    "Harbor Ridge may resist a surcharge that shrinks its competitive position. It has asked for price support instead [SIMULATED: R1-1].",
+    "Fitter hiring may fail or slip. Two fitters left in November and the local labour market is unknown [ASSUMPTION].",
+    "Customers may read the surcharge as a cue to delay or switch to Tallgrass, which offers 8-week lead times."
+   ],
+   "expected_reactions": [
+    "Harbor Ridge [ASSUMPTION]: pushes back on the surcharge and asks for a higher rebate or co-marketing in exchange, since its 3% rebate pays only on volume growth.",
+    "US customers [ASSUMPTION]: the four price-protection requesters accept protection on open orders, while new prospects test the surcharge in tenders.",
+    "Sales director [ASSUMPTION]: resists redirecting funds away from US bookings, because the bonus weights US bookings growth through Harbor Ridge at 60%.",
+    "Tallgrass [ASSUMPTION]: steps up price matching in pump and separator deals."
+   ],
+   "monitoring": [
+    "Brno weekly US hours (trigger: sustained <370 h or no hires by round 2) [FACT: brno_assembly_hours_weekly.csv].",
+    "Win rate and lost-on-price share on new surcharged quotes (30% in October is the baseline) [FACT: instrument_readings.csv].",
+    "Renewal rate on Q1 2027 renewals versus the 90% tripwire.",
+    "Tariff-end probability. The engine shows 27%, while the last reading was 31% on 2026-11-15. Above about 50% would favour holding price instead of surcharging [ASSUMPTION: threshold]."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Reverse: withdraw the sales funding, return the EUR 0.5M reserve and keep holding US prices until the tariff picture clears.",
+    "why": "Removes the cost and the signal of willingness to concede, and stops sales effort draining from the SEA spearhead.",
+    "tradeoff": "The duty stays unrecovered on the 18% margin book and Brno capacity is still lost. It is a pure wait-and-see bet on tariffs ending (engine 27%)."
+   },
+   {
+    "action": "Replace: put the funding into accelerating US final assembly (local_assembly_share) to avoid part of the 15% duty structurally.",
+    "why": "Attacks the duty itself rather than pricing around it, and frees Brno from US load.",
+    "tradeoff": "The lead time is likely beyond the 5-round horizon [ASSUMPTION: 12-24 months]. The capex is outside the EUR 0.5M, the value is lost if tariffs end, and site and capability data are not in the case."
+   },
+   {
+    "action": "Staged: hold the sales funding at its current level and release more only if, by round 3, Brno is at or above 400 h/week and the surcharged win rate holds at or above the October level.",
+    "why": "Keeps the option open while both capacity and price elasticity are unresolved, as guidance rule 12 requires.",
+    "tradeoff": "Some US share may be ceded to Tallgrass in the interim, and the sales director's incentive pushes against the delay."
+   }
+  ],
+  "critical_assumptions": [
+   "[ASSUMPTION] Fitter hiring adds 0-60 h/week (base 30) within about 2 rounds. The basis is 480 h at full staffing versus 376 now, with two fitters departed.",
+   "[ASSUMPTION] A 3-8% surcharge on new quotes does not raise lost deals by more than it recovers. Untested: price already drives 30% of losses (October) and 40-45% in the Harbor Ridge pipeline.",
+   "[ASSUMPTION] The EUR 0.5M comes from the reserve, not the EUR 6M spearhead budget. This is unconfirmed (updater).",
+   "[ASSUMPTION] The incentive plan can still be amended at the December review before fiscal-year start."
+  ],
+  "evidence": [
+   "[FACT: decisions.csv] Pricing tripwire fired at 15% with the response open. Renewal tripwire met at 84%. Brno tripwire listed as armed at 410, which conflicts with the 376 now.",
+   "[FACT: events_log.csv] Two Brno fitters left (2026-11-06, 2026-11-20). Four of eleven open separator customers requested price protection (2026-10-22).",
+   "[FACT: harbor_ridge_monthly.csv] 23% commission on US revenue.",
+   "[FACT: incentive_plan_2027.csv] Bonuses are US-weighted, SEA revenue is excluded from the executive long-term incentive, and the plan changes only at fiscal-year start.",
+   "[SIMULATED] Round 1 world: value_3y 82.65 (81.89-82.98) EUR M, price_protection_share 0.453, Brno at 376 h/week, four consequences pending in round 2."
+  ]
+ }
+}

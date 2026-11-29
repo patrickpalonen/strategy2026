@@ -1,0 +1,102 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r5-gen-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 20000,
+  "cost_usd": 0.1726,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 5,
+  "interpretation": "The year-end shutdown (C5-1, base -32 h) has pushed Brno US hours to 379 h/week (low 275, high 476), below the 400 h tripwire, so the round-5 fallback is now live [SIMULATED]. Orders at risk rose to EUR 0.99M (0-2.42) and renewals slipped to 82.3% (77.7-87.5), whose low end breaches the 80% pricing-review trigger [SIMULATED]. Surcharge, waiver and gate discipline hold, and FY2028 terms are the last lever inside the horizon.",
+  "threats_to_objective": [
+   "The Brno base is under 400 h and the low of 275 h puts the 11 open US orders (margin 20.16%, low 18.01%) at date risk, which feeds renewals through the R4-2/R5-2 mechanism [SIMULATED].",
+   "Renewals at their low (77.7%) would breach the 80% pricing-review trigger and erode US margin (14.9, low 12.97 EUR M) [SIMULATED].",
+   "Recovery overtime would land on a crew already at 12-16 h/week overtime, raising Q1 2028 attrition risk [FACT: brno_assembly_hours_weekly.csv; ASSUMPTION on attrition].",
+   "Harbor Ridge could win an oversized tariff-loss carve-out that turns the rebate into a subsidy for lost volume (R5-3) [SIMULATED].",
+   "The sales director's US-weighting lobby (R5-4) could dilute the SEA accelerator. The 2027 plan's 60% US weighting applies until fiscal year-end [FACT: incentive_plan_2027.csv]."
+  ],
+  "proposed_response": {
+   "action": "Adapt: execute the fallback, close the gate, fix FY2028 terms.\n(1) Fallback sequence: first ask Tampere for one loaned fitter for January-February, only if Tampere confirms its European orders are unaffected. Pre-build long-lead subassemblies before restart and stagger the holiday rota where staff agree. Use capped recovery overtime (no more than +4 h/week, 4 weeks) only if Tampere declines. Keep the agency fitter and the 420 h target, and fund everything from the operations budget, not the EUR 6M spearhead.\n(2) Final local-assembly gate: no-go, decided by the COO and CFO with the sales director recused. Reopen only if US duty is still ≥10% at the mid-2028 tariff review and the study's break-even [low, base, high] clears on the value_3y horizon in the tariff-stays world.\n(3) Hold the 12% surcharge, the <10% sunset and 1 audited CFO waiver a month. Release no top-up below 85%, open the pricing review if renewals fall below 80%, and pay date-slip service credits from the already-released reserve only.\n(4) Adopt FY2028 terms from the fiscal-year start. Harbor Ridge rebate on volume above a net-of-tariff baseline, with the tariff-loss carve-out capped at the engine's US volume change (-4.7%, worst -13.9%). An SEA accelerator replaces part of the North America-only accelerator. Slot priority stays firm-date only.",
+   "stance": "adapt",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      6.0,
+      10.0
+     ],
+     "delay_rounds": 0
+    }
+   },
+   "rationale": "The fallback condition (2 weeks below 400 h) is met in the world, but no applied consequence counts the recovery: C5-1 is the shutdown loss only and the R5-1 recovery has no shift. So the +6 base is new, not double counted [CALC check against 'applied']. Basis: one Tampere fitter, sized against the earlier Tampere recall base of -8 h less ramp-up. The low of 0 covers a Tampere refusal or overtime capped by fatigue, and the high of 10 is pre-build plus capped overtime [ASSUMPTION, 0-10 h]. Round-6 Brno [CALC]: base 379+3+6 = 388, low 275-2+0 = 273, high 476+3+10 = 489, all under the ~520 h cap. The base stays below 400 unless the shutdown loss unwinds in January, which the updater must decide; it is not claimed here.",
+   "benefits": [
+    "It targets the orders_at_risk mechanism directly (EUR 0.99M, high 2.42) without new list discounts [SIMULATED].",
+    "It keeps reserve spend at EUR 0.3M, with no top-up and no spearhead draw [FACT: spearhead_budget.csv; SIMULATED spend].",
+    "FY2028 terms realign Harbor Ridge and sales effort at the only allowed change window [FACT: incentive_plan_2027.csv]."
+   ],
+   "disadvantages": [
+    "The base still sits below 400 h in round 6 unless the shutdown loss unwinds [CALC].",
+    "The Tampere loan depends on another plant's goodwill and capacity [ASSUMPTION].",
+    "FY2028 terms land after this horizon, so their benefit is not visible within the simulation."
+   ],
+   "quant_implications": "These figures are not engine outputs. The engine evaluates only the accepted path, and the case data in this input give no fitter cost rate, separator revenue base or assembly capex. Alternatives are therefore given as [ASSUMPTION] deltas on the same 3-year value_3y horizon, from the same round-5 engine state (81.4 [75.0, 83.9] EUR M) [SIMULATED]. Proposed: value_3y delta [-0.2, +0.1, +0.4] EUR M (basis: partial recovery of EUR 0.99M orders at risk at the open-order margin of about 20%). Cost [0.02, 0.04, 0.08] EUR M (basis: one loaned fitter for about 2 months plus capped overtime), all in the operations budget, outside the EUR 6M spearhead.",
+   "execution": [
+    "The COO asks Tampere for confirmation in week 1 of January and logs whether the fallback leg used is Tampere, pre-build or overtime.",
+    "The COO and CFO sign the gate minute with the reopen trigger. The sales director's recusal is recorded.",
+    "The CFO drafts the rebate formula with the carve-out cap before the Harbor Ridge negotiation.",
+    "HR confirms the FY2028 incentive change is effective at fiscal-year start."
+   ],
+   "risks": [
+    "Overtime creep beyond the +4 h cap on a fatigued crew [ASSUMPTION].",
+    "Harbor Ridge stalls on the baseline and favours full-commission lines into Q1 (within C4-4's low) [SIMULATED].",
+    "Renewals reach the 80% trigger if the C3-2, C4-3 and C5-3 lows coincide [SIMULATED]."
+   ],
+   "expected_reactions": [
+    "Brno ops accepts Tampere help over overtime. The crew may resist even capped overtime [ASSUMPTION].",
+    "Harbor Ridge counters the carve-out cap but signs if the formula pays on net volume (R5-3 incentive).",
+    "The sales director contests the SEA accelerator at the review, because their 2027 pay depends on US weighting [FACT: incentive_plan_2027.csv]."
+   ],
+   "monitoring": [
+    "Weekly Brno US hours. Switch condition: if hours are below 400 for 2 more weeks after January restart, escalate to a 3rd hire requisition.",
+    "Q1 renewal reading: below 80% opens the pricing review, at or above 85% allows the top-up.",
+    "US duty rate at the next tariff review: below 10% triggers the surcharge sunset, and 10% or more allows the gate reopen to be tested.",
+    "Waiver log and price-protection share (0.703) [SIMULATED]."
+   ]
+  },
+  "alternatives": [
+   {
+    "action": "Delay: accept a sub-400 quarter, no recovery, wait for the 2 hires to mature.",
+    "why": "It avoids extra fatigue and cost.",
+    "tradeoff": "Value_3y delta [-1.0, -0.3, 0.0] EUR M, cost 0 [ASSUMPTION: basis is the orders-at-risk high of 2.42 at about 20% margin plus a renewal drag]. It has the worst downside because date slips feed renewals."
+   },
+   {
+    "action": "Replace: go on partial local assembly now.",
+    "why": "It hedges against tariffs persisting (73% stay, from tariffs_end_probability 27%) [CALC].",
+    "tradeoff": "A euro value_3y or cost range cannot be given: the study's capex and lead-time figures are not in this input, and the build-out lead time likely exceeds the horizon [ASSUMPTION]. It is stranded in the 27% tariff-ends world. Ranked last on robustness."
+   },
+   {
+    "action": "Reverse: suspend the 12% surcharge to defend renewals.",
+    "why": "It removes the price irritant while Brno underdelivers.",
+    "tradeoff": "Value_3y delta [-2.0, -1.0, +0.3] EUR M, cost 0 cash [ASSUMPTION: basis is losing pass-through on the roughly 30% unprotected share (1-0.703) while duty is 15%]. It wins only in the tariff-ends world, which is better served by the existing <10% sunset."
+   }
+  ],
+  "critical_assumptions": [
+   "Tampere can lend one fitter in January-February [ASSUMPTION, low 0].",
+   "The shutdown is 1-2 weeks and one-off [ASSUMPTION per R5-1]; whether it unwinds in round 6 is for the updater.",
+   "Renewal sensitivity to date slips follows R4-2/R5-2 [ASSUMPTION].",
+   "The alternative value_3y and cost deltas are judgment ranges, not engine outputs."
+  ],
+  "evidence": [
+   "[FACT: brno_assembly_hours_weekly.csv] ~520 h cap, 12-16 h/week overtime",
+   "[FACT: decisions.csv] 400 h tripwire",
+   "[FACT: spearhead_budget.csv] EUR 6M",
+   "[FACT: incentive_plan_2027.csv] fiscal-year change window, 60% US weighting",
+   "[FACT: harbor_ridge_monthly.csv] 23% commission",
+   "[FACT: tariff_schedule.csv] separate separator/pump tariffs",
+   "[SIMULATED] world round 5 metrics and transition"
+  ]
+ }
+}

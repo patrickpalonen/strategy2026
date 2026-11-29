@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r3-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.142,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 3,
+  "assessment": "The response protects the objective proportionately. The surcharge recovers ≈0.30 EUR M on the 2.46 EUR M unprotected base [CALC], spearhead spend holds at 0.3 EUR M, and value_3y slipped only 0.07 EUR M. Brno remains the binding risk. Per the verifier, the round-4 downside is ≈336 h/week, not 393, because the engine's low bound carries forward [CALC]. The Tampere recall is a possible event (base -8 h, full -30 h only in the low tail), not a realised one.",
+  "refined_response": {
+   "action": "Adapt, bridge Brno, hold the rest.\n(1) Contract one agency fitter for July-September as an additive bridge, whether or not Tampere recalls its fitter. Fund it from the operations budget. Keep overtime flat and the 420 h target.\n(2) Keep the 12% surcharge, the <10% duty sunset, and the cap of 1 CFO waiver a month with 100% audit. Release the 0.1-0.2 EUR M top-up only if renewals are at least 85%. At 83% now, none is released.\n(3) The COO and CFO jointly own the firm-date Brno sequence. The sales director is recused from sequencing. Harbor Ridge date changes go through the waiver-reversal clause.\n(4) Send Harbor Ridge a letter stating that the December review covers process only, with any rebate change taking effect at the start of fiscal 2028. Pair it with a monthly joint separator-pipeline review so the letter does not read as a rebuff.\n(5) Present the local-assembly study at the end of round 3, with a go/no-go gate in round 4. Commit no assembly share now.",
+   "param_shifts": {
+    "brno_us_hours_weekly": {
+     "shift": [
+      0.0,
+      8.0,
+      15.0
+     ],
+     "delay_rounds": 1
+    }
+   },
+   "rationale": "The bridge adds to the pending ACT-3 hires [0, 15, 35]. It is not a replacement for hours assumed lost, so nothing is counted twice. Round-4 Brno is base 393+15+8 = 416 h/week (408 without the bridge) [CALC]. If bounds propagate additively, the range is about 336-476 [CALC], inside the ~520 h cap [FACT: brno_assembly_hours_weekly.csv]. The bridge does not lift the 336 low case, so it narrows the base-case gap but not the tail. No renewal or reserve shift is added, because ACT-2 and pending C3-2 already carry those effects."
+  },
+  "strengths": [
+   "Price discipline holds. The waiver cap and audit limit protection creep to +0.05 this round [CALC].",
+   "Funding is clean: Brno costs sit in operations, and the spearhead budget stays at 0.3 of 6 EUR M.",
+   "Recusing the sales director removes a documented incentive conflict without touching the incentive plan, which cannot change mid-year [FACT: incentive_plan_2027.csv]."
+  ],
+  "weaknesses": [
+   "No lever in the plan addresses the ≈336 h/week Brno low case. Only hiring certainty or the assembly gate does [CALC].",
+   "The renewal rate (83%) is far below the 90% tripwire, and pending C3-2 pushes it down. The response has no renewal-specific move beyond the existing reserve [SIMULATED].",
+   "The alternatives were not compared on a common basis. Through round 5, local assembly yields roughly zero benefit at a cost of study spend only, because of an assumed 12-18 month lead time [ASSUMPTION]. Its capex and duty-saving ranges await the study."
+  ],
+  "risks": [
+   "Hiring slips and a full Tampere recall coincide, leaving round-4 Brno near 336 h/week. Orders at risk would then trend toward the 1.58 EUR M high bound [SIMULATED].",
+   "Harbor Ridge favours full-commission lines (pending C3-3) and reads the letter as a rebuff [SIMULATED].",
+   "Crew fatigue rises as three ramp-ups (two hires and the agency fitter) run at once [SIMULATED]."
+  ],
+  "opportunities": [
+   "Use on-time Brno delivery proof as the renewal argument for customers holding renewals open, instead of price concessions [ASSUMPTION].",
+   "The bridge costs an assumed 0.02-0.04 EUR M. It pays back if it prevents about 2.5-5% of the 0.8 EUR M at risk from slipping [CALC].",
+   "Running the joint pipeline review with Harbor Ridge can surface separator deals it is deprioritising before they show up in bookings [ASSUMPTION]."
+  ],
+  "uncertainties": [
+   "Tampere's European summer load, and therefore the recall, is unknown. The base case is -8 h and the tail is -30 h [SIMULATED].",
+   "Whether an agency fitter can be placed in Brno within 4-8 weeks [ASSUMPTION].",
+   "How the engine propagates Brno range bounds in round 4. The verifier flags this as unknown."
+  ],
+  "decision_points": [
+   "Round 4 assembly gate: go/no-go on the study's cost, lead time and break-even against the 15% duty and the 27% tariff-end probability.",
+   "Bring the gate forward if Brno runs below 400 h/week for 3 consecutive weeks in round 4.",
+   "Top-up: release 0.1-0.2 EUR M only if the renewal reading is at least 85%."
+  ],
+  "signals": [
+   "Weekly Brno US hours, split into hires, agency fitter, the Tampere fitter and overtime.",
+   "Renewal rate: at least 85% triggers the top-up; below 80% triggers a review of renewal pricing.",
+   "Harbor Ridge separator bookings versus its pump bookings each month.",
+   "US duty below 10% fires the sunset. A tariff-end probability above 40% weakens the case for local assembly."
+  ],
+  "new_factual_claims": [
+   "None new. The plan reuses only verified facts: 6.2 EUR M open orders, ~520 h cap, 400 h tripwire, 60% bonus weighting and the fiscal-year-start rule."
+  ],
+  "leadership_summary": "Pricing is holding: the surcharge recovers about EUR 0.3M and spending is contained. Brno is the real risk. Next round's base is about 416 hours with the agency bridge, but the worst case is still about 336, below the 400 tripwire. Hire the agency fitter now, keep the CFO waiver cap, keep the sales director out of sequencing, and decide on US assembly at a round-4 gate. Release no reserve top-up unless renewals reach at least 85%."
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-res-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1539,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "action_tested": "'SEA added, US defended': EUR 2-3M SEA hiring now with the rest staged on incentive amendment or US duty <5%; capped US service renewal concessions from a separate opex cap; Brno overtime and replacement fitters toward ≥400 h/week; separator prices held with no surcharge; SEA terms in the incentive review; direct briefing of Harbor Ridge and US sales.",
+  "reactions": [
+   {
+    "id": "R2-1",
+    "actor": "us_customers",
+    "category": "customer negotiation",
+    "objective": "Lock in lower lifecycle and equipment cost while the 15% duty persists [ASSUMPTION].",
+    "trigger": "Capped renewal concessions are offered and separator list prices are held, which signals that Vireon will negotiate to keep the US.",
+    "reaction": "At-risk service customers accept the capped concessions and renew. Getting from 16/19 (84.2%) to the 90% tripwire needs 18/19, so 2 more renewals [CALC]. Equipment customers outside the four requesters treat the service concessions as a sign that terms are negotiable and add price-protection requests.",
+    "motivation": "A supplier that concedes on service is likely to concede on separators. Asking costs the customer nothing, and Vireon's 'US defended' message lowers the risk of a supplier walk-away [ASSUMPTION].",
+    "alternatives": [
+     "Customers hold out for deeper discounts than the cap allows, and renewals stay near 84%.",
+     "Some customers delay separator orders until the tariff picture clears instead of asking for protection."
+    ],
+    "timing": "Renewal decisions run through the current quarter. New protection requests come with the next order milestones.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.02,
+      0.06
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "price_protection_share"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%",
+     "instrument_readings.csv 2026-10-16 3 of 19 lapsed",
+     "us_separator_orders_open.csv price_protection_requested (4 yes)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Service concessions spill over into separator negotiations, +0.00 to +0.06 share on top of C1-6. Basis: the four existing requests followed the duty rise within a day (events_log.csv 2026-10-22).",
+     "[ASSUMPTION] The renewal recovery is already captured by the company's +1/+2.5/+4 shift and is not added again here."
+    ],
+    "uncertainty": "The size of the opex cap and the contract-level discount asks are not in the data. A base renewal of 84 -2 (C1-5) +2.5 ≈ 84.5% stays below 90% [CALC].",
+    "interactions": [
+     "Lapsed contracts that are not recovered remain targets for Tallgrass (R2-4).",
+     "Higher protection share increases margin pressure on open orders that are already at 18% [FACT: us_separator_orders_open.csv]."
+    ],
+    "prior_refs": [
+     "R1-3",
+     "C1-5",
+     "C1-6"
+    ]
+   },
+   {
+    "id": "R2-2",
+    "actor": "harbor_ridge",
+    "category": "distributor",
+    "objective": "Rebuild a US growth story to earn the 23% commission and the 3% growth rebate.",
+    "trigger": "A direct briefing on the US commitment, and separator list prices held with no surcharge.",
+    "reaction": "Harbor Ridge partly redirects effort back to Vireon separators and keeps pressing for co-funding. Price-sensitive pump deals stay with local brands, because the 15% pump tariff is unchanged.",
+    "motivation": "Its rebate depends on US volume growth, and a credible supplier commitment makes the effort pay back. On pumps, though, it still loses on price [ASSUMPTION].",
+    "alternatives": [
+     "Harbor Ridge treats the briefing as words without money and keeps the diversion fully in place (no offset to C1-3)."
+    ],
+    "timing": "Sales effort reallocates over a quarter, so the effect lands next round.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      0.0,
+      1.0,
+      2.0
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0 (November 2026, month-to-date/flash status not stated in the data)",
+     "incentive_plan_2027.csv Distributor rebate",
+     "tariff_schedule.csv pump 15% since 2025-09-01"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] This partially offsets C1-3 (-2 base) and covers separators only. The pump lost-deal share (40-45%) is pump evidence and is not used for the separator price decision."
+    ],
+    "uncertainty": "Harbor Ridge's response to co-funding and its local-brand terms are unknown.",
+    "interactions": [
+     "The recovery depends on Brno delivering on time (R2-3). Late deliveries would undo it."
+    ],
+    "prior_refs": [
+     "R1-2",
+     "C1-3"
+    ]
+   },
+   {
+    "id": "R2-3",
+    "actor": "brno_ops",
+    "category": "operations",
+    "objective": "Restore US-order assembly capacity without overloading the remaining crew.",
+    "trigger": "Overtime and replacement fitters are approved toward ≥400 h/week. The current level is 376 h/week, below the 400 h tripwire.",
+    "reaction": "The COO extends overtime within the existing 12-16 h/week band and starts recruiting and training fitters. The company's shift (+10/+30/+50, delay 1) is the effect, and Brno adds no separate shift on top. If about 5,264 h were spent on the 11 orders from 2026-11-23 to 2027-03-01 (14 weeks × 376 h), about 2,856 h of the 8,120 h remain [CALC; ASSUMPTION that all US hours went to these orders]. New US orders may refill the load [ASSUMPTION].",
+    "motivation": "Ops wants the tripwire cleared without burnout. Trained separator fitters take time to hire and qualify [ASSUMPTION: 2-4 months].",
+    "alternatives": [
+     "Replacements arrive slowly and overtime fatigue sets in, so hours stay near 380-390.",
+     "Ops asks to move some US assembly to Tampere, which needs a decision on the brno-assembly policy."
+    ],
+    "timing": "Overtime works now. Replacement fitters become productive in round 3 at the earliest.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23 (368-376)",
+     "decisions.csv brno-assembly tripwire 400 h",
+     "us_separator_orders_open.csv 8,120 h planned"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No deadline for the 8,120 h is sourced, so the earlier end-March deadline is dropped. The remaining load is assumed to be 2,000-3,500 h plus new orders that are not in the data."
+    ],
+    "uncertainty": "Hours actually consumed, new order intake and the overtime funding line are not in the data. Even at a base of 406 h/week, the low case of 386 h stays below 400 [CALC].",
+    "interactions": [
+     "Delivery slippage feeds Tallgrass (R2-4) and lowers Harbor Ridge's willingness to recover (R2-2)."
+    ],
+    "prior_refs": [
+     "R1-5"
+    ]
+   },
+   {
+    "id": "R2-4",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Win US pump accounts from Vireon using its 8-week lead time.",
+    "trigger": "Lapsed service contracts and a pump channel that is still diverted. The separator price hold does not touch pumps.",
+    "reaction": "Tallgrass keeps working the lapsed and price-sensitive pump accounts already counted in C1-4. Capped concessions shrink its target pool slightly, so it adds no new share loss this round.",
+    "motivation": "Its pump advantage (no EU duty, 8-week lead time) is intact, but the newly reachable pool is smaller [ASSUMPTION].",
+    "alternatives": [
+     "If Vireon renewals stay near 84%, Tallgrass bundles service offers to lapsed accounts, which would mean further share loss in round 3."
+    ],
+    "timing": "Continuous.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_share_gain_pts"
+    ],
+    "evidence": [
+     "events_log.csv 2026-05-14 second plant, 8-week lead time",
+     "us_pipeline_deals.csv Tallgrass 52 won, 29 on price (pumps only)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No separator activity by Tallgrass. The data shows pump wins only."
+    ],
+    "uncertainty": "Tallgrass's capacity and service offer are not in the data.",
+    "interactions": [
+     "Its ceiling depends on how many renewals R2-1 does not recover."
+    ],
+    "prior_refs": [
+     "R1-5",
+     "C1-4"
+    ]
+   },
+   {
+    "id": "R2-5",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Maximise pay under the plan in force.",
+    "trigger": "EUR 2-3M of SEA hiring committed now, while SEA terms are left to the incentive review.",
+    "reaction": "US-weighted effort continues. Singapore hires join but earn no commission for six months, so SEA gain stays small until an amendment takes effect at a fiscal-year start (round 2 at the earliest, and not confirmed in the data).",
+    "motivation": "60% of the director's bonus depends on US bookings, the 1.5x accelerator applies only to North America, and the LTI excludes SEA revenue.",
+    "alternatives": [
+     "If an amendment is confirmed approved, SEA effort lifts in round 3."
+    ],
+    "timing": "Hiring is happening now. Productivity follows after the six-month no-commission window.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      0.0,
+      0.02,
+      0.05
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv all rows"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] A small extra gain from early hiring, on top of C1-1 and before rival defence C1-2. The basis is the slow ramp under flat quotas."
+    ],
+    "uncertainty": "Whether the review approved SEA terms, and the fiscal-year start date, are unknown.",
+    "interactions": [
+     "A visible SEA build-up triggers the rival defence already pending as C1-2 (round 3)."
+    ],
+    "prior_refs": [
+     "R1-1",
+     "R1-4",
+     "C1-1",
+     "C1-2"
+    ]
+   }
+  ],
+  "limitations": [
+   "US trade policy is not modelled. The duty stays at 15%, and the staging triggers ignore tariff-end probability (engine 27% versus 31% observed on 2026-11-15).",
+   "The hours consumed against the 8,120 h backlog and new US order intake are assumed, not observed.",
+   "Everything after 2026-11-23 is simulated, and likelihoods are judgments, not calibrated probabilities."
+  ]
+ }
+}

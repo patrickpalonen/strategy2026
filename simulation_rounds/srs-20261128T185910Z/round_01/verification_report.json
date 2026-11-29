@@ -1,0 +1,214 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r1-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2494,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 1,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED] and framed as rehearsal; the GEN rationale and monitoring are conditional, not forecasts."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "R1-2 'US volume fell 27% YoY [FACT: harbor_ridge_monthly.csv]' is not in the reference data. GEN tags the derived EUR 3.95M as [FACT] rather than [CALC]."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customer, Harbor Ridge and sales-org motives follow the cited incentive plan and order data. Tallgrass's knowledge is flagged as an assumption."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Tallgrass's visibility of the surcharge is marked [ASSUMPTION]. Protection requests are routed through Harbor Ridge, consistent with events_log 2026-10-22."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "C1-1 maps ~2 accounts to +0.10 share, but the average unprotected order (3.95/7 ≈ 0.56M, ≈ 0.09 share) implies 2 accounts ≈ 0.18. GEN computes recovery on the pre-round 3.95M base."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Mechanisms are stated. C1-7 (pump loss from a separator surcharge) is thin but narrowed and explained."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "The applied changes (A1-1, C1-1, C1-2, C1-3, C1-5) and the deferred ones (C1-4, C1-6, C1-7) match the world parameters (12%, 0.463, -3%, 82%)."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "Effective rounds match the stated timing. Q1 2027 effects are deferred to round 2."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges and bases are given for the behavioural shifts, and uncertainty levels are stated per reaction."
+   },
+   {
+    "area": "feasibility",
+    "ok": false,
+    "note": "Overtime and Tampere loan costs are unquantified. Tampere spare capacity is unknown. Reserve funding source is unspecified, though acknowledged."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C1-4 is reduced explicitly to avoid overlap with C1-2, and the pull-forward is excluded. Risk remains in the GEN renewal shift plus reserve."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "Round 1 has no prior history. Baseline 18.01% margin and 84% renewals are carried correctly."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "Pending C1-4, C1-6 and C1-7 are preserved and referenced by GEN."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "GEN shifts are proposals; it states 'Engine metrics will reflect these effects next round.'"
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "C1-1 rationale arithmetic is inconsistent with the order book: 2 accounts ≈ 0.18 share, not 0.10; 4 accounts ≈ 0.36, above the 0.25 high case.",
+    "evidence": "'base case is about 2 more accounts, adding roughly 0.1 of book value. The high case is about 4 accounts.'",
+    "correction": "Restate the range as ~1 account in the base case and ~2–3 in the high case, or justify smaller order sizes. Keep the shift only if the basis is corrected.",
+    "uncertainty": "Individual unprotected order values are not given, so the true per-account share is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "Surcharge recovery is computed on the 3.95M unprotected base even though the world now has 0.463 protection (≈ 3.33M unprotected).",
+    "evidence": "'12% × 3.95 = 0.474 EUR M … 0.474 × 0.77 = 0.365'; this is reused as '0.37–0.47 EUR M' in the reverse alternative.",
+    "correction": "Recompute on (1 − 0.463) × 6.2 ≈ 3.33M: about 0.40M gross and 0.31M net of commission [CALC]. Tag the base as [CALC], not [FACT].",
+    "uncertainty": "Waiver leakage and the commission base are still unknown."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "Harbor Ridge's '27% YoY' volume decline is not in the reference case data, yet it is tagged as fact.",
+    "evidence": "'after US volume fell 27% YoY [FACT: harbor_ridge_monthly.csv]'",
+    "correction": "Verify the figure against harbor_ridge_monthly.csv, or relabel it as [ASSUMPTION] with a basis.",
+    "uncertainty": "Harbor Ridge's motivation still holds qualitatively."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "Tallgrass is credited with US service offers, but the data shows only pump deal wins and an 8-week lead time.",
+    "evidence": "'Targets irritated Vireon US accounts with pump and service offers'",
+    "correction": "Limit the reaction to pumps, or tag the service capability as [ASSUMPTION].",
+    "uncertainty": "Tallgrass's service footprint is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The direct us_renewal_rate_pct shift is customer-driven and may double count the reserve_released_m retention effect.",
+    "evidence": "param_shifts includes both 'reserve_released_m' and 'us_renewal_rate_pct' for the same retention package.",
+    "correction": "Model the retention effect through one channel only, and let Python reject the shift if Vireon does not control the parameter.",
+    "uncertainty": "How the engine maps reserve spend to renewals is not shown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The Brno recovery plan does not cost overtime or check Tampere capacity, or the 8,120-hour order load, against the delivery dates.",
+    "evidence": "'Overtime and loaned fitters cost money and may strain Tampere's European orders [ASSUMPTION].'",
+    "correction": "Give a cost range with a basis and the funding source. Check the hours needed against the 8,120 planned hours and the delivery schedule.",
+    "uncertainty": "Tampere utilisation and overtime rates are not in the data."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The alternatives are not evaluated on a common financial basis: local assembly has no cost or value estimate while the reverse option is quantified.",
+    "evidence": "Local assembly alternative: 'Long build-out lead time … capex and execution risk' with no figures.",
+    "correction": "Compare all options on the same horizon and value_3y method, or mark them as not yet quantified.",
+    "uncertainty": "Local assembly capex is not in the case data."
+   }
+  ],
+  "conditions": [
+   "Correct the C1-1 account-to-share mapping, or justify it, before round 2 builds on the 0.463 protection share.",
+   "Recompute GEN's surcharge recovery on the post-round unprotected base and relabel the base as [CALC].",
+   "Verify or relabel Harbor Ridge's 27% YoY decline, and tag Tallgrass's service capability as an assumption.",
+   "Avoid double counting renewal uplift across reserve_released_m and us_renewal_rate_pct.",
+   "Add cost and funding ranges for Brno overtime and the Tampere loan, and compare the alternatives on a common basis."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": false
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": false
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": false
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": false
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

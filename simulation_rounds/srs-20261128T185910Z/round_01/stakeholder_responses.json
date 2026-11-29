@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r1-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1033,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 1,
+  "action_tested": "Vireon introduces a 12% surcharge on US separator orders in response to the 15% US tariff on EU process equipment.",
+  "reactions": [
+   {
+    "id": "R1-1",
+    "actor": "us_customers",
+    "category": "customer",
+    "objective": "Keep project budgets and supply secure for separators and service despite tariff-driven price rises.",
+    "trigger": "A 12% surcharge lands on open and new separator orders while 4 of 11 customers already ask for price protection [FACT: us_separator_orders_open.csv].",
+    "reaction": "More customers demand price protection or surcharge waivers on open orders. Some delay new separator orders, and service renewals are used as bargaining leverage.",
+    "motivation": "Customers hold leverage: orders are not yet delivered and Brno delivery is at risk. Threatening a delay or a service lapse costs them little in the short term [ASSUMPTION].",
+    "alternatives": [
+     "Accept the surcharge on orders already committed but cancel or re-tender uncontracted demand with a local separator supplier",
+     "Accept the surcharge in exchange for firm delivery dates"
+    ],
+    "timing": "Within weeks of notification, Dec 2026 - Jan 2027.",
+    "effective_round": 1,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.1,
+      0.25
+     ],
+     "us_volume_change_pct": [
+      -8,
+      -4,
+      -1
+     ],
+     "us_renewal_rate_pct": [
+      -4,
+      -2,
+      0
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_volume_change_pct",
+     "us_renewal_rate_pct",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv",
+     "us_service_renewals_quarterly.csv",
+     "events_log.csv 2026-10-22",
+     "us_lost_deals_price_share_monthly.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] 0-4 more of the 7 unprotected customers ask for protection. Basis: 4 of 11 asked after the tariff alone.",
+     "[ASSUMPTION] Renewal slippage of 0-4 pts. Basis: 3 of 19 lapsed after discount requests."
+    ],
+    "uncertainty": "High. It depends on how contracts treat surcharges and on whether customers can switch separator supplier, which the data does not show.",
+    "interactions": [
+     "The demands are routed through Harbor Ridge (R1-2).",
+     "A Brno delivery slip would strengthen customers' leverage."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-2",
+    "actor": "harbor_ridge",
+    "category": "distributor",
+    "objective": "Protect commission income and the 3% volume-growth rebate after US volume fell 27% YoY.",
+    "trigger": "The surcharge makes Harbor Ridge's quotes harder to close and adds to customer price-protection pressure [FACT: harbor_ridge_monthly.csv].",
+    "reaction": "Lobbies Vireon for case-by-case surcharge waivers on the four protection accounts and for better terms or support. It may shift selling effort toward easier lines.",
+    "motivation": "Volume decline erodes both its commission and its rebate. Pushing the cost onto Vireon is its cheapest lever [ASSUMPTION].",
+    "alternatives": [
+     "Accept the surcharge if commission is calculated on the surcharged value",
+     "Offer to co-fund a temporary customer concession in exchange for rebate guarantees"
+    ],
+    "timing": "Dec 2026 negotiation. Effort shifts would show in Q1 2027.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -3,
+      -1,
+      0
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "us_margin"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Whether the 23% commission applies to the surcharge is unknown, and this changes Harbor Ridge's stance."
+    ],
+    "uncertainty": "Medium. Its stance depends on unknown commission mechanics.",
+    "interactions": [
+     "Amplifies R1-1.",
+     "Its waiver requests align with the sales org's incentives (R1-3)."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-3",
+    "actor": "sales_org",
+    "category": "internal",
+    "objective": "Maximise US bookings growth, which carries 60% of the sales director's bonus plus the 1.5x North America accelerator.",
+    "trigger": "The surcharge threatens US bookings that the 2027 plan rewards heavily [FACT: incentive_plan_2027.csv].",
+    "reaction": "Sellers push for exceptions and waivers to save US deals and concentrate effort on the US. SEA effort stays secondary.",
+    "motivation": "The incentives reward US bookings, not margin. Waivers protect their payout [ASSUMPTION].",
+    "alternatives": [
+     "Comply with the surcharge but sandbag SEA effort further"
+    ],
+    "timing": "Immediate, Dec 2026 - Feb 2027.",
+    "effective_round": 1,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      0,
+      1,
+      2
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Partial waivers recover 0-2% of volume. They also dilute the margin effect of the surcharge."
+    ],
+    "uncertainty": "Medium. It depends on who has waiver authority.",
+    "interactions": [
+     "Aligns with Harbor Ridge (R1-2).",
+     "Pulls against CFO margin goals."
+    ],
+    "prior_refs": []
+   },
+   {
+    "id": "R1-4",
+    "actor": "tallgrass",
+    "category": "competitor",
+    "objective": "Grow US share using local production and 8-week lead times.",
+    "trigger": "Vireon's US prices rise and US delivery is fragile [ASSUMPTION about visibility].",
+    "reaction": "Targets irritated Vireon US accounts with pump and service offers built on lead time. It cannot attack separators directly, because the data shows no separator deals won by Tallgrass.",
+    "motivation": "Opportunistic share gain at low cost [ASSUMPTION].",
+    "alternatives": [
+     "Hold its existing posture with no targeted move"
+    ],
+    "timing": "Q1 2027.",
+    "effective_round": 2,
+    "impact_ranges": {
+     "us_share_gain_pts": [
+      -0.2,
+      -0.05,
+      0
+     ],
+     "us_volume_change_pct": [
+      -2,
+      -0.5,
+      0
+     ]
+    },
+    "affected_variables": [
+     "us_share_gain_pts",
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "us_pipeline_deals.csv",
+     "events_log.csv 2026-05-14"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Tallgrass learns of the surcharge through the market. The data shows no knowledge of it."
+    ],
+    "uncertainty": "High. There is no evidence of separator capability, and the separator rivals Cobalt Creek and Northgate are not modelled actors.",
+    "interactions": [
+     "Benefits from R1-1 service lapses."
+    ],
+    "prior_refs": []
+   }
+  ],
+  "limitations": [
+   "Separator rivals Cobalt Creek and Northgate are not modelled actors, so separator switching risk may be understated.",
+   "Contract terms on surcharges and the commission base are unknown.",
+   "Brno capacity (376 h/week, below the 400 tripwire) is unchanged by this action but remains a live delivery risk.",
+   "US trade policy is not expected to react to a firm-level surcharge."
+  ]
+ }
+}

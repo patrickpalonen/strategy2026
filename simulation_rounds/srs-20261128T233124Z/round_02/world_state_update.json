@@ -1,0 +1,814 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-updater-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1676,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "updater": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "action_effects": [],
+  "changes": [
+   {
+    "id": "C2-1",
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "effective_round": 2,
+    "rationale": "Verifier correction: the action holds list on all 11 open orders, and R2-1 customers ask for that hold in writing. The engine must treat the open book as protected from the surcharge, so this shift is set at the 0.4 cap. It also covers RES's 0-0.18 of new requests, which would otherwise double count. [CALC] 0.453 + 0.4 = 0.853. The remaining 0.147 still exposed to the surcharge is a known engine artefact (see risks).",
+    "evidence": "Action text 'hold list on the 11 open orders'. us_separator_orders_open.csv: 4 requests, EUR 2.25M of 6.2M = 0.363. C1-2 added +0.09, so the 0.453 starting level is [SIMULATED].",
+    "basis": "CALC"
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.5,
+     -0.8,
+     0.5
+    ],
+    "effective_round": 3,
+    "rationale": "Some new separator quotes are lost to Cobalt Creek and Northgate, partly offset by buyers pulling quotes forward. The surcharge hits only new separator quotes, not pumps, so the effect on total US equipment volume is diluted. RES's -3/-1 is trimmed accordingly. It sits on top of C1-1 without netting.",
+    "evidence": "us_pipeline_deals.csv: Cobalt Creek 8, Northgate 5 separator wins. instrument_readings.csv 2026-11-04: lost-on-price 30%.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     -0.3,
+     0.3
+    ],
+    "effective_round": 3,
+    "rationale": "Harbor Ridge tilts effort toward unsurcharged lines and fast closes. This mostly shifts the product mix rather than total volume, and it overlaps with R2-1's quote loss. RES's range is therefore narrowed.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11: -27% YoY. incentive_plan_2027.csv: distributor rebate.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     5.0,
+     10.0
+    ],
+    "effective_round": 3,
+    "rationale": "A funded overtime or contractor bridge runs ahead of recruitment. Recruitment is the action's separate +30 in round 4. C1-5 already used part of the overtime headroom (+6 high), and attrition limits apply, so the high is trimmed from 12 to 10. [CALC] The high case reaches 386 h, still below the 400 gate.",
+    "evidence": "brno_assembly_hours_weekly.csv; decisions.csv brno-assembly tripwire; the 11 orders need 8,120 h.",
+    "basis": "ASSUMPTION"
+   },
+   {
+    "id": "C2-5",
+    "source": "R2-5",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The 2027 plan cannot change until a fiscal-year start, so sellers keep US-first effort. The drift is smaller than C1-6 because no new sales funding is added. It is additive to C1-6.",
+    "evidence": "incentive_plan_2027.csv: 60% US weight, NA-only 1.5x accelerator, changes only at fiscal-year start.",
+    "basis": "ASSUMPTION"
+   }
+  ],
+  "qualitative_changes": [
+   {
+    "source": "R2-4",
+    "dimension": "governance",
+    "description": "The hold-us-prices tripwire response is resolved as a surcharge, and the CFO pushes for mid-to-high levels. Laine conditionally revisits 'renew at list' with a capped option. No extra shift is added, because the action's 3-8% surcharge and its +1.5 renewal (round 3) already cover this."
+   },
+   {
+    "source": "R2-2",
+    "dimension": "channel relationship",
+    "description": "The co-marketing ask is refused, and Harbor Ridge lobbies to include the surcharge in its commission and rebate base. The data leaves this unresolved."
+   },
+   {
+    "source": "R2-3",
+    "dimension": "operations",
+    "description": "The brno-assembly tripwire is formally fired and recruitment has started. The funding gate stays closed in round 3 and can open at the earliest in round 4, if the hires land."
+   },
+   {
+    "source": "R2-5",
+    "dimension": "incentives / SEA",
+    "description": "Action item (4) cannot take effect before fiscal 2028, so no SEA incentive benefit is recognised. The sales director lobbies to lift the funding gate early."
+   },
+   {
+    "source": "R2-1",
+    "dimension": "competitor position",
+    "description": "Separator rivals Cobalt Creek and Northgate become the benchmark for surcharged quotes. Their duty position and pricing are unknown."
+   }
+  ],
+  "risks": [
+   "Engine artefact: 0.147 of the open book stays exposed to the surcharge after the cap. [CALC] 0.147 × 6.2 × 5% × 0.62 ≈ EUR 0.03M, which still overstates open_orders_margin_pct and us_margin. The open-order margin should read about 18.01%, and the value_3y comparison against 82.86 should discount this residual.",
+   "Break-even must use new-separator volume, not total US volume. [CALC] At a 5% surcharge on an 18% net margin with commission on the surcharge, break-even is about 0.0385/(0.1386+0.0385) ≈ 22% of new-separator volume. [ASSUMPTION] If separators are 20-40% of US equipment volume and C2-2 falls on them, the base loss is about 2-4% of separator volume and the low case about 6-12.5%. That is inside break-even but not 'well inside', and it is closer if separators are a smaller share.",
+   "Recruitment may slip beyond round 4 in a thin fitter market. That would keep Brno below 400 h and the 11 orders at delivery risk."
+  ],
+  "opportunities": [
+   "A clean open-book hold plus a dated surcharge creates pull-forward on new quotes ahead of the surcharge date.",
+   "The capped multi-year renewal option can begin countering C1-3 renewal pressure once offered (round 3)."
+  ],
+  "assumptions": [
+   "[ASSUMPTION] Separators are 20-40% of US equipment volume. Basis: open book of EUR 6.2M against pump-dominated lost-deal counts. Not in the case data.",
+   "[ASSUMPTION] Whether Harbor Ridge commission applies to the surcharge is unknown. The break-even ranges from about 22% (with commission) to 26% (without).",
+   "Pending C1-1, C1-3, C1-4 and C1-6 land in round 2 and are not re-applied here."
+  ],
+  "strategic_position": "Vireon now prices for duty on new separator quotes and funds Brno capacity, while keeping the 11 open orders whole. Round 2 value should be read net of the residual surcharge artefact on the open book, and the separator volume risk on a separator-only basis. The funding gate stays closed until Brno capacity reaches 400 h/week, round 4 at the earliest."
+ },
+ "transition": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "applied": [
+   {
+    "id": "C1-1",
+    "source": "R1-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.0,
+     1.0,
+     3.0
+    ],
+    "effective_round": 2,
+    "rationale": "Harbor Ridge pushes harder on co-funded deals, but 40-45% of lost deals cite price and the 15% duty is unaddressed. New separator orders also cannot ship before Q2 because of Brno, so RES's base and high are trimmed. This shift also stands in for the sales_org push on US volume, to avoid double counting.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11 -27% YoY; spearhead_market_comparison.csv lost on price 40-45%; R1-4 capacity flag",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-3",
+    "source": "R1-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -3.0,
+     -1.0,
+     1.0
+    ],
+    "effective_round": 2,
+    "rationale": "Renewals come at the next quarterly cycle. Sellers have no discount authority, so more outreach mainly invites more discount requests. RES's +2 high is trimmed and its base moved slightly negative.",
+    "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; decisions.csv renewal tripwire met",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-4",
+    "source": "R1-3",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "Tallgrass defends contested pump deals with 8-week lead times and selective price matching. Part of this blunting is already netted in the Harbor Ridge volume shift, so RES's range is narrowed to avoid double counting.",
+    "evidence": "us_pipeline_deals.csv Tallgrass 52 won, 29 on price; events_log.csv 2026-05-14",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "C1-6",
+    "source": "R1-5",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.2,
+     -0.1,
+     0.0
+    ],
+    "effective_round": 2,
+    "rationale": "The 2027 plan, effective from January, pays for US bookings (60% weight, 1.5x North America accelerator). Extra US funding pulls senior effort away from SEA teams on flat quotas.",
+    "evidence": "incentive_plan_2027.csv all rows; decisions.csv spearhead-southeast-asia",
+    "basis": "ASSUMPTION",
+    "created_round": 1,
+    "matured": true
+   },
+   {
+    "id": "ACT-2-sep_surcharge_pct",
+    "source": "ACT-2",
+    "param": "sep_surcharge_pct",
+    "shift": [
+     3.0,
+     5.0,
+     8.0
+    ],
+    "effective_round": 2,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-1",
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "effective_round": 2,
+    "rationale": "Verifier correction: the action holds list on all 11 open orders, and R2-1 customers ask for that hold in writing. The engine must treat the open book as protected from the surcharge, so this shift is set at the 0.4 cap. It also covers RES's 0-0.18 of new requests, which would otherwise double count. [CALC] 0.453 + 0.4 = 0.853. The remaining 0.147 still exposed to the surcharge is a known engine artefact (see risks).",
+    "evidence": "Action text 'hold list on the 11 open orders'. us_separator_orders_open.csv: 4 requests, EUR 2.25M of 6.2M = 0.363. C1-2 added +0.09, so the 0.453 starting level is [SIMULATED].",
+    "basis": "CALC",
+    "created_round": 2
+   }
+  ],
+  "deferred": [
+   {
+    "id": "ACT-2-brno_us_hours_weekly",
+    "source": "ACT-2",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     30.0,
+     60.0
+    ],
+    "effective_round": 4,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     0.0,
+     1.5,
+     3.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.5,
+     -0.8,
+     0.5
+    ],
+    "effective_round": 3,
+    "rationale": "Some new separator quotes are lost to Cobalt Creek and Northgate, partly offset by buyers pulling quotes forward. The surcharge hits only new separator quotes, not pumps, so the effect on total US equipment volume is diluted. RES's -3/-1 is trimmed accordingly. It sits on top of C1-1 without netting.",
+    "evidence": "us_pipeline_deals.csv: Cobalt Creek 8, Northgate 5 separator wins. instrument_readings.csv 2026-11-04: lost-on-price 30%.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     -0.3,
+     0.3
+    ],
+    "effective_round": 3,
+    "rationale": "Harbor Ridge tilts effort toward unsurcharged lines and fast closes. This mostly shifts the product mix rather than total volume, and it overlaps with R2-1's quote loss. RES's range is therefore narrowed.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11: -27% YoY. incentive_plan_2027.csv: distributor rebate.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     5.0,
+     10.0
+    ],
+    "effective_round": 3,
+    "rationale": "A funded overtime or contractor bridge runs ahead of recruitment. Recruitment is the action's separate +30 in round 4. C1-5 already used part of the overtime headroom (+6 high), and attrition limits apply, so the high is trimmed from 12 to 10. [CALC] The high case reaches 386 h, still below the 400 gate.",
+    "evidence": "brno_assembly_hours_weekly.csv; decisions.csv brno-assembly tripwire; the 11 orders need 8,120 h.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-5",
+    "source": "R2-5",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The 2027 plan cannot change until a fiscal-year start, so sellers keep US-first effort. The drift is smaller than C1-6 because no new sales funding is added. It is additive to C1-6.",
+    "evidence": "incentive_plan_2027.csv: 60% US weight, NA-only 1.5x accelerator, changes only at fiscal-year start.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   }
+  ],
+  "rejected": [],
+  "notes": [],
+  "metric_changes": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "unit": "EUR M",
+    "before": 82.65,
+    "after": 82.21,
+    "change": -0.44,
+    "low": 78.87,
+    "high": 84.01
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "unit": "EUR M",
+    "before": 27.72,
+    "after": 27.59,
+    "change": -0.13,
+    "low": 26.37,
+    "high": 28.39
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "unit": "EUR M",
+    "before": 15.38,
+    "after": 15.43,
+    "change": 0.05,
+    "low": 14.65,
+    "high": 15.99
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "unit": "EUR M",
+    "before": 12.33,
+    "after": 12.16,
+    "change": -0.17,
+    "low": 11.72,
+    "high": 12.4
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "unit": "%",
+    "before": 18.01,
+    "after": 18.47,
+    "change": 0.46,
+    "low": 18.01,
+    "high": 18.47
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "unit": "%",
+    "before": 84.0,
+    "after": 83.0,
+    "change": -1.0,
+    "low": 81.0,
+    "high": 85.0
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "unit": "%",
+    "before": 0.0,
+    "after": 1.0,
+    "change": 1.0,
+    "low": -2.0,
+    "high": 3.0
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "unit": "pts",
+    "before": 0.0,
+    "after": -0.1,
+    "change": -0.1,
+    "low": -0.2,
+    "high": 0.0
+   }
+  ],
+  "flags": [
+   "Brno tripwire: 376 h/week for US orders (< 400)",
+   "Renewal tripwire: 83% (< 90%)",
+   "Tariff tripwire: US duty 15.0% (>= 10%)"
+  ],
+  "broken_assumptions": [
+   "us-tariff: US tariff on EU process equipment stays below 10%",
+   "brno-hours: Brno gives at least 400 h a week to US orders",
+   "renewal-rate: At least 90% of US service contracts renew"
+  ]
+ },
+ "provisional_world": {
+  "simulation_id": "srs-20261128T233124Z",
+  "company": "vireon",
+  "round": 2,
+  "period": "Mar - May 2027",
+  "assumptions": {},
+  "params": {
+   "low": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 3.0,
+    "price_protection_share": 0.763,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": -2.0,
+    "us_renewal_rate_pct": 81.0,
+    "brno_us_hours_weekly": 366.0,
+    "sea_market_growth_pct": 8.0,
+    "sea_share_gain_pts": -0.2,
+    "us_share_gain_pts": -0.1,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.25
+   },
+   "base": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 5.0,
+    "price_protection_share": 0.853,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 1.0,
+    "us_renewal_rate_pct": 83.0,
+    "brno_us_hours_weekly": 376.0,
+    "sea_market_growth_pct": 10.4,
+    "sea_share_gain_pts": -0.1,
+    "us_share_gain_pts": -0.03,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 0.5
+   },
+   "high": {
+    "us_duty_rate_pct": 15.0,
+    "sep_surcharge_pct": 8.0,
+    "price_protection_share": 1,
+    "local_assembly_share": 0.0,
+    "us_volume_change_pct": 3.0,
+    "us_renewal_rate_pct": 85.0,
+    "brno_us_hours_weekly": 382.0,
+    "sea_market_growth_pct": 11.0,
+    "sea_share_gain_pts": 0.0,
+    "us_share_gain_pts": 0.0,
+    "tariffs_end_probability_pct": 27.0,
+    "reserve_released_m": 1.0
+   }
+  },
+  "pending": [
+   {
+    "id": "ACT-2-brno_us_hours_weekly",
+    "source": "ACT-2",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     30.0,
+     60.0
+    ],
+    "effective_round": 4,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "ACT-2-us_renewal_rate_pct",
+    "source": "ACT-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     0.0,
+     1.5,
+     3.0
+    ],
+    "effective_round": 3,
+    "rationale": "direct effect of the approved company action",
+    "basis": "ACTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-2",
+    "source": "R2-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.5,
+     -0.8,
+     0.5
+    ],
+    "effective_round": 3,
+    "rationale": "Some new separator quotes are lost to Cobalt Creek and Northgate, partly offset by buyers pulling quotes forward. The surcharge hits only new separator quotes, not pumps, so the effect on total US equipment volume is diluted. RES's -3/-1 is trimmed accordingly. It sits on top of C1-1 without netting.",
+    "evidence": "us_pipeline_deals.csv: Cobalt Creek 8, Northgate 5 separator wins. instrument_readings.csv 2026-11-04: lost-on-price 30%.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-3",
+    "source": "R2-2",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -1.0,
+     -0.3,
+     0.3
+    ],
+    "effective_round": 3,
+    "rationale": "Harbor Ridge tilts effort toward unsurcharged lines and fast closes. This mostly shifts the product mix rather than total volume, and it overlaps with R2-1's quote loss. RES's range is therefore narrowed.",
+    "evidence": "harbor_ridge_monthly.csv 2026-11: -27% YoY. incentive_plan_2027.csv: distributor rebate.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-4",
+    "source": "R2-3",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     0.0,
+     5.0,
+     10.0
+    ],
+    "effective_round": 3,
+    "rationale": "A funded overtime or contractor bridge runs ahead of recruitment. Recruitment is the action's separate +30 in round 4. C1-5 already used part of the overtime headroom (+6 high), and attrition limits apply, so the high is trimmed from 12 to 10. [CALC] The high case reaches 386 h, still below the 400 gate.",
+    "evidence": "brno_assembly_hours_weekly.csv; decisions.csv brno-assembly tripwire; the 11 orders need 8,120 h.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   },
+   {
+    "id": "C2-5",
+    "source": "R2-5",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.05,
+     0.0
+    ],
+    "effective_round": 3,
+    "rationale": "The 2027 plan cannot change until a fiscal-year start, so sellers keep US-first effort. The drift is smaller than C1-6 because no new sales funding is added. It is additive to C1-6.",
+    "evidence": "incentive_plan_2027.csv: 60% US weight, NA-only 1.5x accelerator, changes only at fiscal-year start.",
+    "basis": "ASSUMPTION",
+    "created_round": 2
+   }
+  ],
+  "ledger": [
+   "A1-1",
+   "ACT-2-brno_us_hours_weekly",
+   "ACT-2-sep_surcharge_pct",
+   "ACT-2-us_renewal_rate_pct",
+   "C1-1",
+   "C1-2",
+   "C1-3",
+   "C1-4",
+   "C1-5",
+   "C1-6",
+   "C2-1",
+   "C2-2",
+   "C2-3",
+   "C2-4",
+   "C2-5"
+  ],
+  "commitments": [
+   {
+    "round": 1,
+    "action": "Planning to increase sales team funding to boost sales to US market amidst tariff changes"
+   },
+   {
+    "round": 2,
+    "action": "Adapt, decision-gated. (1) Keep the EUR 0.5M released and redirect it from generic coverage to Brno fitter recruitment, with the brno-assembly tripwire formally fired. (2) Apply a dated separator surcharge to NEW US quotes only, hold list on the 11 open orders and handle pump tariffs separately. (3) Offer a bounded multi-year renewal option, subject to Oskari Laine formally revisiting 'renew at list'. (4) Use the December incentive review to add SEA weighting before the fiscal-year start. Release no further sales funding unless Brno is at least 400 h/week and surcharged win rates hold."
+   }
+  ],
+  "events": [
+   {
+    "id": "A1-1",
+    "round": 1,
+    "source": "ACT-1",
+    "param": "reserve_released_m",
+    "shift": [
+     0.25,
+     0.5,
+     1.0
+    ],
+    "why": "[ASSUMPTION] The action funds US selling but states no amount or source, so a modest reserve release of EUR 0.25-1.0M is assumed in order to register its cost. It does not change Brno capacity, the su"
+   },
+   {
+    "id": "C1-2",
+    "round": 1,
+    "source": "R1-2",
+    "param": "price_protection_share",
+    "shift": [
+     0.0,
+     0.09,
+     0.25
+    ],
+    "why": "Customers read the visible sales push as willingness to concede. Each of the 7 unprotected orders averages about EUR 0.56M, or about 0.09 of the EUR 6.2M book, so 0-3 more requests gives 0-0.27, cappe"
+   },
+   {
+    "id": "C1-5",
+    "round": 1,
+    "source": "R1-4",
+    "param": "brno_us_hours_weekly",
+    "shift": [
+     -10.0,
+     0.0,
+     6.0
+    ],
+    "why": "The COO holds overtime at current levels, and no trained fitters can be hired within the period. The upside is limited to small overtime variation, so RES's +12 high is trimmed, while attrition risk k"
+   },
+   {
+    "id": "C1-1",
+    "round": 2,
+    "source": "R1-1",
+    "param": "us_volume_change_pct",
+    "shift": [
+     -2.0,
+     1.0,
+     3.0
+    ],
+    "why": "Harbor Ridge pushes harder on co-funded deals, but 40-45% of lost deals cite price and the 15% duty is unaddressed. New separator orders also cannot ship before Q2 because of Brno, so RES's base and h"
+   },
+   {
+    "id": "C1-3",
+    "round": 2,
+    "source": "R1-2",
+    "param": "us_renewal_rate_pct",
+    "shift": [
+     -3.0,
+     -1.0,
+     1.0
+    ],
+    "why": "Renewals come at the next quarterly cycle. Sellers have no discount authority, so more outreach mainly invites more discount requests. RES's +2 high is trimmed and its base moved slightly negative."
+   },
+   {
+    "id": "C1-4",
+    "round": 2,
+    "source": "R1-3",
+    "param": "us_share_gain_pts",
+    "shift": [
+     -0.1,
+     -0.03,
+     0.0
+    ],
+    "why": "Tallgrass defends contested pump deals with 8-week lead times and selective price matching. Part of this blunting is already netted in the Harbor Ridge volume shift, so RES's range is narrowed to avoi"
+   },
+   {
+    "id": "C1-6",
+    "round": 2,
+    "source": "R1-5",
+    "param": "sea_share_gain_pts",
+    "shift": [
+     -0.2,
+     -0.1,
+     0.0
+    ],
+    "why": "The 2027 plan, effective from January, pays for US bookings (60% weight, 1.5x North America accelerator). Extra US funding pulls senior effort away from SEA teams on flat quotas."
+   },
+   {
+    "id": "ACT-2-sep_surcharge_pct",
+    "round": 2,
+    "source": "ACT-2",
+    "param": "sep_surcharge_pct",
+    "shift": [
+     3.0,
+     5.0,
+     8.0
+    ],
+    "why": "direct effect of the approved company action"
+   },
+   {
+    "id": "C2-1",
+    "round": 2,
+    "source": "R2-1",
+    "param": "price_protection_share",
+    "shift": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "why": "Verifier correction: the action holds list on all 11 open orders, and R2-1 customers ask for that hold in writing. The engine must treat the open book as protected from the surcharge, so this shift is"
+   }
+  ],
+  "metrics": [
+   {
+    "key": "value_3y",
+    "label": "3-year margin net of spend",
+    "value": 82.21,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 78.87,
+    "high": 84.01,
+    "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+   },
+   {
+    "key": "annual_margin",
+    "label": "Annual margin (touched businesses)",
+    "value": 27.59,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 26.37,
+    "high": 28.39,
+    "source": "engine.annual"
+   },
+   {
+    "key": "us_margin",
+    "label": "US margin (equipment + service)",
+    "value": 15.43,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 14.65,
+    "high": 15.99,
+    "source": "engine.annual"
+   },
+   {
+    "key": "sea_margin",
+    "label": "SEA margin",
+    "value": 12.16,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 11.72,
+    "high": 12.4,
+    "source": "engine.annual"
+   },
+   {
+    "key": "open_orders_margin_pct",
+    "label": "Margin on the 11 open US orders",
+    "value": 18.47,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": 18.01,
+    "high": 18.47,
+    "source": "us_separator_orders_open.csv + duty/commission formula"
+   },
+   {
+    "key": "orders_at_risk",
+    "label": "Open US orders at delivery risk (Brno)",
+    "value": 1.03,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 0.95,
+    "high": 1.17,
+    "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+   },
+   {
+    "key": "us_renewal_rate_pct",
+    "label": "US service renewal rate",
+    "value": 83.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": 81.0,
+    "high": 85.0,
+    "source": "param"
+   },
+   {
+    "key": "us_duty_rate_pct",
+    "label": "US duty rate",
+    "value": 15.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": null,
+    "high": null,
+    "source": "param"
+   },
+   {
+    "key": "us_volume_change_pct",
+    "label": "US equipment volume change",
+    "value": 1.0,
+    "unit": "%",
+    "kind": "SIMULATED",
+    "low": -2.0,
+    "high": 3.0,
+    "source": "param"
+   },
+   {
+    "key": "brno_us_hours_weekly",
+    "label": "Brno hours a week for US orders",
+    "value": 376.0,
+    "unit": "h/week",
+    "kind": "SIMULATED",
+    "low": 366.0,
+    "high": 382.0,
+    "source": "param"
+   },
+   {
+    "key": "sea_share_gain_pts",
+    "label": "SEA share gain",
+    "value": -0.1,
+    "unit": "pts",
+    "kind": "SIMULATED",
+    "low": -0.2,
+    "high": 0.0,
+    "source": "param + spend effect"
+   },
+   {
+    "key": "spend",
+    "label": "Spearhead spend",
+    "value": 0.5,
+    "unit": "EUR M",
+    "kind": "SIMULATED",
+    "low": 0.25,
+    "high": 1.0,
+    "source": "alternative levers"
+   }
+  ]
+ }
+}

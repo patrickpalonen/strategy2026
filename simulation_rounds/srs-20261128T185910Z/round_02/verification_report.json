@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T185910Z-r2-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2534,
+  "mock": false
+ },
+ "output": {
+  "simulation_id": "srs-20261128T185910Z",
+  "round": 2,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED] and framed as rehearsal. Nothing is presented as a forecast."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "GEN labels the EUR 6.2M book as inferred or assumed, although it is case data. RES's 12-16 h overtime figure has no source."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customer, Harbor Ridge, sales, Brno and Tallgrass reactions follow stated incentives. Tallgrass makes no separator attack."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Actors react to Vireon's announced terms. Tallgrass's service capability is tagged as an assumption."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "Transition arithmetic checks out (401/366/426, −4.5/−12.5/1.0, 0.553). GEN's Brno low case of ≈401 is wrong; it should be 366 + 0 = 366."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each change has a trigger and a mechanism. The C2-3 shortfall is explained by overtime limits, a single loaned fitter and the hiring lag."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "Applied and deferred items reconcile with world_before plus the shifts. Nothing was rejected and no cap was exceeded."
+   },
+   {
+    "area": "timing",
+    "ok": false,
+    "note": "RES cites Harbor Ridge's November 2026 −27% YoY without flagging that it is month-to-date at the 2026-11-23 snapshot."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges are given with bases. Unknown overtime and loan costs are stated rather than invented."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "Hires are delayed a round with a 2-4 month lag assumption, staying within the ~520 h cap. GEN's extra overtime bridge strains a crew already reported as fatigued."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "Renewal benefit sits only in the ACT-2 delayed shift. Waivers sit in C2-1, and C2-4 reverses C1-5 rather than adding to it."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "The updater justified the C1-1 mapping, but GEN still calls it unresolved and treats ≈0.36 as a FACT benchmark."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "C1-4, C1-6 and C1-7 matured once. Round-1 commitments carry forward."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "GEN's Brno shift is delayed to round 3, and the reserve top-up is gated on the round-3 renewal reading."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "GEN misreads the C1-1 resolution. It treats the 0.36 implied by the four named accounts as a FACT ceiling and says the mapping is unresolved.",
+    "evidence": "\"protection is now 0.553, above the ≈0.36 that the four named accounts imply [FACT: events_log.csv, verifier]\"",
+    "correction": "Adopt the updater's decomposition, 0.553 = 0.363 (four accounts) + 0.10 (C1-1) + 0.09 (C2-1). Attribute only about 0.19 to simulated leakage, and tag it [CALC]/[SIMULATED].",
+    "uncertainty": "The account count behind each step is approximate, at ≈0.09 share per account."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "GEN labels the open-book base as an inferred assumption, although EUR 6.2M is a case fact.",
+    "evidence": "\"the base itself is inferred, not taken from case data [ASSUMPTION]\" and \"inferred from the verifier's 3.33 EUR M\"",
+    "correction": "Cite the base as [FACT: us_separator_orders_open.csv] EUR 6.2M list.",
+    "uncertainty": "None."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The Brno low case is wrong. GEN adds the low shift to the base case rather than to the world low case.",
+    "evidence": "\"≈416 base (401 + 15) and ≈401 low [CALC]\". The world low is 366, so 366 + 0 = 366.",
+    "correction": "State the round-3 range as ≈366 / 416 / 461 [CALC]. Note that the low case still breaks the 400 tripwire.",
+    "uncertainty": "The timing of hire arrivals."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "Alternatives are not compared on a common basis, and the Tampere loan cost is still missing. This round-1 condition is only partly met.",
+    "evidence": "The pilot has \"Capex and lead time are unknown\"; the reserve alternative has no value. Overtime and hire costs are given; the loan cost is not.",
+    "correction": "Compare all alternatives on the same horizon using a margin delta net of cost. Give an assumed range for the loan cost.",
+    "uncertainty": "Case data lacks pilot capex and loan costs."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The updater says spearhead spend stays at 0, but the engine books the 0.3M reserve as spearhead spend.",
+    "evidence": "\"Spearhead spend stays at 0\" vs world spend 0.3 (0.1-0.5).",
+    "correction": "State that the reserve counts against the EUR 6M spearhead budget, or document the reclassification.",
+    "uncertainty": "The action does not name the reserve's budget source."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "RES gives an unsourced overtime level and uses a November YoY figure without flagging it as month-to-date.",
+    "evidence": "\"Overtime already runs at 12-16 h a week\"; \"-27% YoY in November\" at the 2026-11-23 snapshot.",
+    "correction": "Cite a source or tag the overtime level as an [ASSUMPTION]. Label the November figure as month-to-date.",
+    "uncertainty": "harbor_ridge_monthly.csv is not in the reference excerpt."
+   }
+  ],
+  "conditions": [
+   "GEN: replace the ≈0.36 FACT benchmark with the 0.363 + 0.10 + 0.09 decomposition, and drop the claim that C1-1 is unresolved.",
+   "GEN: cite EUR 6.2M as [FACT: us_separator_orders_open.csv] and correct the Brno round-3 low case to ≈366.",
+   "GEN: compare the alternatives on a common horizon and method, and add an assumed range for the Tampere loan cost.",
+   "Updater: reconcile which budget the 0.3M reserve sits in with the engine's spend metric.",
+   "RES: source or tag the 12-16 h overtime level, and flag the November Harbor Ridge figure as month-to-date."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": false
+   },
+   {
+    "id": 4,
+    "ok": false
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

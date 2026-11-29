@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "job_id": "srs-20261129T104606Z-r2-ver-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2223,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261129T104606Z",
+  "round": 2,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "Outcomes are tagged [SIMULATED] or [ASSUMPTION]. The round tests the round-1 coach action and does not forecast."
+   },
+   {
+    "area": "source integrity",
+    "ok": true,
+    "note": "Tariffs, 8,120 h, the four requesters, the incentive plan and owners match the case data. One FACT tag covers a funding assumption."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Each actor's motives tie to sourced incentives: rebate, 60% US bonus, Tallgrass pump wins only."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Tallgrass is not given knowledge of the protection requests. Harbor Ridge reacts to a direct briefing."
+   },
+   {
+    "area": "calculations",
+    "ok": true,
+    "note": "0.363+0.05=0.413, 14×376=5,264 h, 2,856 h remaining, 4.9-9.3 weeks and the renewal ranges all recompute correctly."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each new shift has a trigger and a mechanism, including concessions spilling into protection and the briefing partly offsetting C1-3."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": true,
+    "note": "C1-1, C1-3, C1-4, C1-5 and C1-6 matured in round 2. ACT-2 delayed shifts and C2-1..3 are deferred to round 3. C1-2 is still pending."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "Delays of one round are applied consistently. The incentive amendment is treated as unconfirmed across RES, UPDATER and GEN."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Ranges and bases are given. The 2-4 month fitter lead time and the remaining-load range are labelled as assumptions."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "Funding sits outside the spearhead budget, Brno is capped at 426 h, and recruiting lag is acknowledged."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C2-3 is trimmed, Tallgrass adds no new shift, Brno adds none, and the GEN win-back is argued as distinct from ACT-2."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "RES and GEN say renewal is currently 16/19 (84.2%), but the accepted world renewal is now 82% after C1-5."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "C1-2 (round 3) is preserved, and the ACT-2 deferrals are carried forward."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "The GEN shifts are proposed with delay 1, the reserve stays at EUR 0M, and the amendment is unconfirmed."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The renewal baseline is stated as 16/19, which conflicts with the accepted 82% world state.",
+    "evidence": "\"needs 18/19 contracts, 2 more than the current 16/19\" while the world us_renewal_rate_pct is 82.0",
+    "correction": "Restate the baseline as 82% (about 15.6 of 19 equivalent) and recompute the contract gap to 18/19.",
+    "uncertainty": "The contract pool of 19 may change with Q1 2027 renewals."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The modelled 90% high case does not equal the 18/19 contract count that GEN itself names (94.7%).",
+    "evidence": "\"high 84+4+2=90%. Even the high case needs 18/19 contracts\"",
+    "correction": "State that 90% is a rate proxy and that 17/19 (89.5%) still trips the tripwire.",
+    "uncertainty": "The mapping from rate to contracts is coarse at 19 contracts."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The proposed protection policy limits protection to four requesters, but the world already includes the C1-6 new requests (0.413).",
+    "evidence": "\"limits protection to the four requesting open orders... not extended to new requesters\" vs price_protection_share 0.413",
+    "correction": "Clarify whether the policy reverses requests already granted or only caps new ones, and keep C1-6 as applied.",
+    "uncertainty": "Customer acceptance of the policy is unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "A FACT tag is attached to a funding assumption.",
+    "evidence": "\"[FACT: spearhead_budget.csv] ... Concessions and overtime are funded outside it.\"",
+    "correction": "Retag the funding sentence as [ASSUMPTION] (action design).",
+    "uncertainty": "The sizes of the opex cap and the operations budget are not in the data."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "R2-1 anchors on 84.2% (16/19) rather than the post-C1-5 state.",
+    "evidence": "\"Getting from 16/19 (84.2%) to the 90% tripwire\"",
+    "correction": "Reference the round-2 world rate of 82% (range 80-84).",
+    "uncertainty": "Actual Q1 2027 lapses are simulated, not observed."
+   }
+  ],
+  "conditions": [
+   "Restate the renewal baseline as the accepted 82% world state and recompute the gap to 18/19 in RES and GEN.",
+   "Clarify how the GEN protection policy interacts with the C1-6 requests already applied (0.413) and the pending C2-1.",
+   "Retag the funding-outside-budget statement as [ASSUMPTION].",
+   "Note that a 90% modelled rate does not equal clearing the tripwire at 19 contracts (17/19 = 89.5%)."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": true
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": true
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}
