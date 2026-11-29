@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.63: Current
+## 1.64: Current
+- **Patch notes:** Recent insights cards: smaller titles (15 px, at most three lines with the full text on hover), equal card heights, and the € change as a red or green pill labelled "3-year value" with room above the button. The ready-screen ✓ is now an exactly centred vector icon. A site-wide check found no other cramped or off-centre boxes.
+- **Method:** `app/streamlit_app.py`: `.tile.recent .title` uses a line clamp with min-height, `.tile .stat` pill styles, and a `title` attribute for the full move; inline SVG check path drawn around the centre point.
+- **Review / steps:** Measured in the browser: both recent cards 254 px tall, 18 px title→pill→button, the pill fits inside the card; check offset 0 px on a staged ready screen (log deleted afterwards). Insets on the insight page are 19–36 px; logo and info "i" within 0.4 px of centre. `pytest`: 114 passed.
+
+## 1.63: 2026-11-29 12:21 +0200 · `3aa18aa`
 - **Patch notes:** Suggested-move and recent-insight cards have more inner space: content starts 23 px from the edge instead of 7 px. The three suggested-move icons are now exactly centred in their boxes.
 - **Method:** `app/streamlit_app.py`: card padding 8×6 px → 22 px. The ◈ ◎ ⬡ text glyphs (fallback fonts, off-centre shapes) are replaced by inline SVG icons drawn around the centre point (`ICONS`: diamond, target, hexagon) in the same blue.
 - **Review / steps:** Measured in the browser: content inset 23 px on all five cards; SVG offset from the icon-box centre 0 px on both axes for all three. `pytest`: 114 passed.

@@ -113,6 +113,12 @@ button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !im
 .tile .icon svg {display: block;}
 .tile .title {font-weight: 700; color: #F2F6FB; margin: 18px 0 10px;}
 .tile .meta {color: #8B98AB; font-size: .85rem;}
+/* recent insights: smaller title capped at three lines (equal card heights), € change as a pill above the button */
+.tile.recent .title {font-size: .95rem; font-weight: 600; line-height: 1.5; margin: 12px 0 18px; min-height: 4.5em;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;}
+.tile .stat {display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: #8B98AB; font-size: .8rem;}
+.tile .stat .up, .tile .stat .down {font-size: .85rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap;}
+.tile .stat .up {background: rgba(52,211,153,.12);} .tile .stat .down {background: rgba(248,113,113,.12);}
 .today .big {white-space: nowrap; font-size: 2.6rem; font-weight: 800; color: #F5F8FC; letter-spacing: -.02em;}
 .today .big small {font-size: 1rem; font-weight: 500; color: #8B98AB;}
 .today .name {color: #2AA8FF; font-weight: 700; font-size: 1.2rem; margin-top: 4px;}
@@ -645,9 +651,10 @@ def home() -> None:
                 change = (f'<span class="{"up" if v["cumulative_change"] >= 0 else "down"}">{v["cumulative_change"]:+.2f} €M</span>'
                           if v else "")
                 when = re.sub(r"srs-(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*", r"\3.\2.\1 · \4:\5 UTC", sim)
-                st.markdown(f'<div class="tile"><div class="meta">{when}{" · rehearsal" if sim.endswith("-mock") else ""}</div>'
-                            f'<div class="title">{esc(action_of(sim))}</div>'
-                            f'<div class="meta">{change}</div></div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="tile recent"><div class="meta">{when}{" · rehearsal" if sim.endswith("-mock") else ""}</div>'
+                            f'<div class="title" title="{esc(action_of(sim))}">{esc(action_of(sim))}</div>'
+                            f'<div class="stat">{change}{"<span>3-year value</span>" if change else ""}</div></div>',
+                            unsafe_allow_html=True)
                 if st.button("Open insight", key=f"open-{sim}", width="stretch"):
                     st.query_params.clear()
                     st.query_params["sim"] = sim
@@ -792,7 +799,7 @@ def ready_screen(sim: str) -> None:
     _, mid, _ = st.columns([1, 2, 1])
     with mid:
         st.markdown(f"""<div class="obtain ready pop">
-<div class="check-wrap"><span class="burst"></span><span class="burst b2"></span><div class="check">✓</div></div>
+<div class="check-wrap"><span class="burst"></span><span class="burst b2"></span><div class="check"><svg viewBox="0 0 24 24" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12 10 16 18 8"/></svg></div></div>
 <h2>Your insight is ready</h2><p class="muted">{esc(move)}</p></div>""", unsafe_allow_html=True)
         space(1.4)
         if st.button("View insight", type="primary", width="stretch"):
