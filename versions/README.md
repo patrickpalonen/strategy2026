@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.54: Current
+## 1.55: Current
+- **Patch notes:** "Obtaining insight" box: the looping dots no longer push the heading down or wrap; a faint blue shimmer sweeps across the box while the agents work; the ripple rings around the drum stay inside the box.
+- **Method:** `app/streamlit_app.py` CSS. Three fixed dots that only fade in (opacity keyframes) instead of changing `content`; `.obtain.working::after` gradient sweep (off under reduced motion); ripple max scale 1.55 → 1.2 and `overflow: hidden` on the box.
+- **Review / steps:** Browser check with a staged running run: heading height constant across all dot frames, largest ripple 21 px inside the box top, shimmer animating; staged run deleted. `pytest`: 114 passed.
+
+## 1.54: 2026-11-29 02:45 +0200 · `55bdb57`
 - **Patch notes:** smaller, consistent headings in two simulation files written by `agents/sim.py`, after a UI check found them oversized in InsightLabs.
   - `round_summary.md`: the `# Round …` title and `##` sections are now bold labels, so an expanded round no longer repeats its title as a big heading.
   - `outputs/<sim_id>/monitoring_signals.md`: the page-size `# Monitoring signals` and per-signal `##` headings are now bold labels, matching the other deliverables in the Signals to watch tab.

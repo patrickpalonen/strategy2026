@@ -175,15 +175,25 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
     box-shadow: 0 24px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(42,168,255,.06), 0 0 80px rgba(42,168,255,.08);}
 .obtain h2 {color: #F5F8FC; font-size: 2.1rem; font-weight: 800; margin: 1.8rem 0 .7rem; padding: 0; letter-spacing: -.01em;}
 .obtain p {max-width: 560px; margin: 0 auto;}
-.dots {display: inline-block; width: 1.1em; text-align: left;}
-.dots::after {content: ""; animation: dots 1.8s steps(1, end) infinite;}
-@keyframes dots {0% {content: "";} 25% {content: ".";} 50% {content: "..";} 75% {content: "...";}}
+/* three fixed dots that only fade in and out, so the heading never moves or wraps */
+.dots {display: inline-block; white-space: nowrap;}
+.dots i {font-style: normal; opacity: 0; animation: dot1 1.8s steps(1, end) infinite;}
+.dots i:nth-child(2) {animation-name: dot2;} .dots i:nth-child(3) {animation-name: dot3;}
+@keyframes dot1 {0% {opacity: 0;} 25% {opacity: 1;}}
+@keyframes dot2 {0% {opacity: 0;} 50% {opacity: 1;}}
+@keyframes dot3 {0% {opacity: 0;} 75% {opacity: 1;}}
+/* a faint blue shimmer sweeping across the box while the agents work */
+.obtain {position: relative; overflow: hidden;}
+.obtain.working::after {content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, rgba(120,195,255,.07) 45%, rgba(160,215,255,.11) 50%, rgba(120,195,255,.07) 55%, transparent 70%);
+    transform: translateX(-100%); animation: shimmer 3.2s ease-in-out infinite;}
+@keyframes shimmer {0% {transform: translateX(-100%);} 60%, 100% {transform: translateX(100%);}}
 .drum-wrap {position: relative; width: 210px; height: 210px; margin: 0 auto;}
 .drum-wrap .drum {margin: 0;}
 .ripple {position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(42,168,255,.55); pointer-events: none;
     animation: ripple 3s cubic-bezier(.2,.6,.4,1) infinite;}
 .ripple.r2 {animation-delay: 1s;} .ripple.r3 {animation-delay: 2s;}
-@keyframes ripple {0% {transform: scale(.92); opacity: .7;} 100% {transform: scale(1.55); opacity: 0;}}
+@keyframes ripple {0% {transform: scale(.92); opacity: .7;} 100% {transform: scale(1.2); opacity: 0;}}
 .notify {text-align: center; margin: 1rem 0 .4rem;}
 .notify button {font: inherit; font-size: .92rem; color: #DCE5F0; background: #151C25; border: 1px solid #263345; border-radius: 999px;
     padding: 9px 18px; cursor: pointer; transition: border-color .2s ease, color .2s ease;}
@@ -573,9 +583,9 @@ def tracking_header(name: str, state: str, sim: str | None) -> None:
     _, mid, _ = st.columns([1, 2.4, 1])
     with mid:
         if state == "running":
-            st.markdown(f"""<div class="obtain pop">
+            st.markdown(f"""<div class="obtain working pop">
 <div class="drum-wrap"><span class="ripple"></span><span class="ripple r2"></span><span class="ripple r3"></span><div class="drum"></div></div>
-<h2>Obtaining insight<span class="dots" aria-hidden="true"></span></h2>
+<h2>Obtaining insight<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></h2>
 <p class="muted">{esc(action)}</p></div>""", unsafe_allow_html=True)
             st.html(NOTIFY_BUTTON, unsafe_allow_javascript=True)
         else:
