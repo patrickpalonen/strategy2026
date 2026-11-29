@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.61: Current
+## 1.62: Current
+- **Patch notes:** The Back button is now level with the run date, and Settings is level with the logo, InsightLabs and "6 agents online". Both sat 8 px too high.
+- **Method:** `app/streamlit_app.py`: Streamlit's -16 px bottom margin on markdown made the brand, pill and date blocks 16 px shorter than their text, so the rows' centre alignment was off. That margin is removed for those three blocks (`:has(> .brand)`, `:has(.pill)`, `:has(> .rundate)`); the date's inline style moved to a `.rundate` class.
+- **Review / steps:** Measured centres in the browser: Back and date both 191.4 px; logo, brand, pill and Settings all 80.4 px; arrow and text inside Back within 0.5 px. `pytest`: 114 passed.
+
+## 1.61: 2026-11-29 12:15 +0200 · `e240a9b`
 - **Patch notes:** The Back button uses a proper arrow icon with space before the text. Suggested-move and recent-insight cards lift 6 px on hover with a deeper shadow and blue glow, and a thin blue gradient arc circles the card's edge (same style as the insight info icon). The cards' existing styles (top-edge hairline, icon glow) apply again.
 - **Method:** `app/streamlit_app.py`: the card CSS targeted `stVerticalBlockBorderWrapper`, which Streamlit 1.67 no longer renders. The cards now use keyed containers (`tile-move-*`, `tile-recent-*`), styled through Streamlit's `st-key-*` class. The ring is a masked conic-gradient `::before` rotated by animating an `@property --ring` angle. Back button: `icon=":material/arrow_back:"`.
 - **Review / steps:** Browser check: hover lifts the card (-6 px), the ring shows and rotates; Back has an 8 px gap between icon and text. `pytest`: 114 passed.

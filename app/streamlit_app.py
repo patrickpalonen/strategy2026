@@ -63,6 +63,11 @@ p, li {font-size: 1rem; line-height: 1.6;}
 
 /* top bar */
 .brand {display: flex; align-items: center; gap: 14px;}
+/* Streamlit gives markdown a -16px bottom margin, which makes these blocks 16px shorter than their text, so rows
+   centred on them (logo + agents + Settings, Back + date) sat 8px off. Use their real height. */
+[data-testid="stMarkdownContainer"]:has(> .brand), [data-testid="stMarkdownContainer"]:has(.pill),
+[data-testid="stMarkdownContainer"]:has(> .rundate) {margin-bottom: 0 !important;}
+.rundate {color: #F5F8FC; font-weight: 700; font-size: 1.25rem; line-height: 1.4;}
 .logo {width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: .95rem; letter-spacing: .02em;
     background: radial-gradient(circle at 30% 30%, #4FC3FF, #1565C0 70%); box-shadow: 0 0 24px rgba(42,168,255,.45);}
 .brand .name {font-weight: 700; font-size: 1.15rem; color: #F2F6FB;}
@@ -885,7 +890,7 @@ def insight(sim: str) -> None:
     if back.button("Back", icon=":material/arrow_back:", width="stretch"):
         reset()
         st.rerun()
-    title.markdown(f'<div style="color:#F5F8FC;font-weight:700;font-size:1.25rem">{run_date(sim)}'
+    title.markdown(f'<div class="rundate">{run_date(sim)}'
                    f'{" · rehearsal" if sim.endswith("-mock") else ""}</div>', unsafe_allow_html=True)
 
     value_html = ""
