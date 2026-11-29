@@ -195,8 +195,10 @@ button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !im
 .center {text-align: center;}
 .center h2 {color: #F5F8FC; font-size: 2rem; font-weight: 800; margin: 1.6rem 0 .6rem; padding: 0;}
 .steps {display: flex; gap: 8px; margin: 2rem 0 1rem;}
-.step {flex: 1; text-align: center; border-radius: 12px; padding: 10px 4px; font-size: .85rem; font-weight: 600;
+.step {flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+    overflow: hidden; border-radius: 12px; padding: 10px 3px; font-size: .82rem; font-weight: 600;
     background: #131A22; color: #6F7C8F; border: 1px solid #222D3B;}
+[data-testid="stProgress"] [data-testid="stMarkdownContainer"], [data-testid="stProgress"] p {text-align: center; width: 100%;}
 .step.done {background: #10263A; color: #8FD3FF; border-color: #1D3E5C;}
 .step.now {background: linear-gradient(180deg, #2AA8FF, #1677D2); color: #fff; border-color: transparent;}
 
@@ -209,7 +211,13 @@ button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !im
 .obtain h2 {color: #F5F8FC; font-size: 2.1rem; font-weight: 800; margin: 1.8rem 0 .7rem; padding: 0; letter-spacing: -.01em;}
 .obtain p {max-width: 560px; margin: 0 auto;}
 /* three fixed dots that only fade in and out, so the heading never moves or wraps */
-.dots {display: inline-block; white-space: nowrap;}
+/* Streamlit's hidden heading-link icon takes 16px and pushes centred headings left; drop it in our own boxes */
+.obtain [data-testid="stHeaderActionElements"], .center [data-testid="stHeaderActionElements"],
+.hero [data-testid="stHeaderActionElements"] {display: none !important;}
+.lastlog {color: #8B98AB; font-size: .85rem; text-align: center; margin: .2rem 0 .6rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere;}
+.ot {position: relative;}  /* the words are centred; the dots hang just outside them */
+.dots {position: absolute; left: 100%; bottom: 0; white-space: nowrap;}
 .dots i {font-style: normal; opacity: 0; animation: dot1 1.8s steps(1, end) infinite;}
 .dots i:nth-child(2) {animation-name: dot2;} .dots i:nth-child(3) {animation-name: dot3;}
 @keyframes dot1 {0% {opacity: 0;} 25% {opacity: 1;}}
@@ -344,8 +352,10 @@ def read_md(path: Path) -> str:
 
 
 def round_md(sim: str, n: int) -> str:
-    """round_summary.md with its headings shrunk to fit inside an expander."""
+    """round_summary.md for a round card: its '# Round N of 5 (...): <sim id>' title dropped (the card header
+    already names the round) and the other headings shrunk to fit."""
     text = read_md(SIM_DIR / sim / f"round_{n:02d}" / "round_summary.md")
+    text = re.sub(r"\A\s*# [^\n]*\n+", "", text)
     return re.sub(r"(?m)^(#{1,3}) ", lambda h: "#" * (len(h.group(1)) + 3) + " ", text)
 
 
@@ -574,6 +584,7 @@ REVEAL_JS = """<script>
       if (!el.dataset.rv && getComputedStyle(el).borderTopWidth !== "0px") mark(el);
     });
     main.querySelectorAll(BLOCKS).forEach(function (el) {
+      if (el.querySelector(".pop")) return;  // the pop-up boxes have their own entrance
       const md = el.closest('[role="tabpanel"]') && el.querySelector('[data-testid="stMarkdownContainer"]');
       const expander = el.matches('[data-testid="stExpander"]') || el.querySelector('[data-testid="stExpander"]');
       if (md && !expander) {  // expanders (round cards) fade as one piece
@@ -729,9 +740,12 @@ def steps_html(current: int, sim: str) -> str:
         name = f"Round {n}" if n <= ROUNDS else "Insight"
         cls = "done" if n < current else "now" if n == current else ""
         verdict = rounds.get(str(n), {}).get("verdict", "")
-        out.append(f'<div class="step {cls}" title="{verdict}">{"✓ " if cls == "done" else ""}{name}</div>')
+        out.append(f'<div class="step {cls}" title="{verdict}">{CHECK_SM if cls == "done" else ""}{name}</div>')
     return f'<div class="steps">{"".join(out)}</div>'
 
+
+CHECK_SM = ('<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5 10 17 19 7"/></svg>')
 
 NOTIFY_BUTTON = """<div class="notify"><button id="il-notify" type="button">🔔&nbsp; Notify me when it's ready</button></div>
 <script>
@@ -759,7 +773,7 @@ def tracking_header(name: str, state: str, sim: str | None) -> None:
         if state == "running":
             st.markdown(f"""<div class="obtain working pop">
 <div class="drum-wrap"><span class="ripple"></span><span class="ripple r2"></span><span class="ripple r3"></span><div class="drum"></div></div>
-<h2>Obtaining insight<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></h2>
+<h2><span class="ot">Obtaining insight<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></h2>
 <p class="muted">{esc(action)}</p></div>""", unsafe_allow_html=True)
             st.html(NOTIFY_BUTTON, unsafe_allow_javascript=True)
         else:
@@ -794,6 +808,7 @@ def tracking(name: str) -> None:
         space(1.2)
         if state in ("stopped", "error"):
             needs_person(name, sim, m)
+            space(1.4)
         for n in range(current - 1, 0, -1):
             summary = round_md(sim, n)
             if summary:
@@ -870,7 +885,10 @@ def needs_person(name: str, sim: str, m: dict) -> None:
     else:
         st.error("**The run was interrupted** (for example a Maritime timeout or a spending limit). "
                  "Finished stages are kept and not paid for twice." + (" Resuming makes paid calls." if live else ""))
-        st.code("\n".join(log_text(name).strip().splitlines()[-4:]) or "(no output)")
+        why = next((line.strip() for line in reversed(log_text(name).splitlines())
+                    if line.strip() and not line.startswith("AGENT-RUN")), "")
+        if why:
+            st.markdown(f'<p class="lastlog">Last message: {esc(why)}</p>', unsafe_allow_html=True)
         if st.button("Resume", type="primary", width="stretch"):
             agent_run(sim)
             st.rerun()

@@ -10,7 +10,23 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.66: Current
+## 1.67: Current
+- **Patch notes:** Progress pages polished:
+  - "Obtaining insight", "Your insight is ready" and the confirm card titles are exactly centred, with the dots hanging just outside the words.
+  - The step chips stay on one line at equal height, with a check icon.
+  - The progress label is centred.
+  - Round cards no longer repeat the "Round N of 5 (…): srs-…" title; this also applies on the insight page.
+  - The pop-up box no longer fades twice.
+  - The stopped state shows one quiet "Last message" line instead of the raw log, with space before the round cards.
+- **Method:** `app/streamlit_app.py`:
+  - Hide Streamlit's 16 px `stHeaderActionElements` in `.obtain`, `.center` and `.hero`; absolutely positioned `.dots` inside `.ot`.
+  - `.step` as nowrap flex with `CHECK_SM` SVG; centred `stProgress` label.
+  - `round_md` drops the first `#` line.
+  - `REVEAL_JS` skips `.pop` blocks.
+  - `.lastlog` replaces `st.code`; `space(1.4)` after `needs_person`.
+- **Review / steps:** Browser checks with a staged mid-run (rounds 1–2 copied from `srs-20261128T233124Z`), staged stopped and done logs, all deleted afterwards. Box, title, notify, chips, progress label, spend, alert and Resume all share one centre line; ready title, check and button 0 px off; chips 0 px overflow at 1024 px; no console errors. `pytest`: 114 passed.
+
+## 1.66: 2026-11-29 12:31 +0200 · `bba72ba`
 - **Patch notes:** The browser tab icon is now the IL mark on the blue gradient circle, replacing ◆.
 - **Method:** New `app/assets/favicon.png` (256 px), rendered once with Pillow from the same paths and gradient as `LOGO_MARK`, drawn at 4× then downsampled. `st.set_page_config(page_icon=...)` points to it with a path relative to the app file (works on macOS and Windows).
 - **Review / steps:** Checked the PNG by eye; the page's icon link serves it (200, image/png, 27 KB). `pytest`: 114 passed.
