@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.60: Current
+## 1.61: Current
+- **Patch notes:** The Back button uses a proper arrow icon with space before the text. Suggested-move and recent-insight cards lift 6 px on hover with a deeper shadow and blue glow, and a thin blue gradient arc circles the card's edge (same style as the insight info icon). The cards' existing styles (top-edge hairline, icon glow) apply again.
+- **Method:** `app/streamlit_app.py`: the card CSS targeted `stVerticalBlockBorderWrapper`, which Streamlit 1.67 no longer renders. The cards now use keyed containers (`tile-move-*`, `tile-recent-*`), styled through Streamlit's `st-key-*` class. The ring is a masked conic-gradient `::before` rotated by animating an `@property --ring` angle. Back button: `icon=":material/arrow_back:"`.
+- **Review / steps:** Browser check: hover lifts the card (-6 px), the ring shows and rotates; Back has an 8 px gap between icon and text. `pytest`: 114 passed.
+
+## 1.60: 2026-11-29 12:10 +0200 · `185dbef`
 - **Patch notes:** Round by round headers (insight page and the progress screen): text vertically centred. The verdict is a small coloured badge in sentence case ("Pass with conditions") instead of all caps. Muted arrow that turns blue on hover, and a subtle border hover. Each round card fades in as one piece.
 - **Method:** `app/streamlit_app.py`: expander `summary` CSS (padding, min-height, no inherited report line-height or paragraph margin); `round_label(n, verdict)` uses Streamlit `:colour-badge[...]`; `REVEAL_JS` treats expanders as single blocks.
 - **Review / steps:** Browser check on `srs-20261128T233124Z`: label 18 px from top and bottom, badges render, a round opens with its full text. `pytest`: 114 passed.

@@ -93,7 +93,7 @@ button:focus-visible, [role="tab"]:focus-visible {outline: 3px solid #7CCBFF !im
 .card {background: linear-gradient(180deg, #171F29 0%, #131A22 100%); border: 1px solid #222D3B; border-radius: 20px; padding: 28px 30px;}
 .card .label, .eyebrow {color: #8B98AB; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;}
 .eyebrow {margin: 5rem 0 1.2rem;}
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-gradient(180deg, #171F29 0%, #131A22 100%);
+[class*="st-key-tile-"] {background: linear-gradient(180deg, #171F29 0%, #131A22 100%);
     border: 1px solid #222D3B !important; border-radius: 18px; padding: 8px 6px;}
 .tile .icon {width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; color: #2AA8FF;
     background: #10263A; border: 1px solid #1D3E5C;}
@@ -238,20 +238,33 @@ input::placeholder {color: #66758A !important;}
 [data-testid="InputInstructions"] {display: none !important;}  /* hide "Press Enter to submit form"; Enter still submits */
 
 /* a light hairline along the top edge of every surface */
-.card, .tip, [data-testid="stMetric"], div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {
+.card, .tip, [data-testid="stMetric"], [class*="st-key-tile-"] {
     background-image: linear-gradient(90deg, rgba(42,168,255,0) 8%, rgba(120,200,255,.45) 50%, rgba(42,168,255,0) 92%),
         linear-gradient(180deg, #18212C 0%, #121921 100%) !important;
     background-size: 100% 1px, 100% 100% !important; background-repeat: no-repeat !important;
     box-shadow: 0 1px 0 rgba(255,255,255,.02) inset, 0 12px 32px rgba(0,0,0,.28);}
 
 /* hover: lift and a blue edge */
-.today, .tip, [data-testid="stMetric"], div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {
+.today, .tip, [data-testid="stMetric"] {
     transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
-.today:hover, .tip:hover, [data-testid="stMetric"]:hover, div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile):hover {
+[class*="st-key-tile-"], [class*="st-key-tile-"][data-rv] {position: relative;
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s ease, box-shadow .3s ease;}
+[class*="st-key-tile-"]:hover {transform: translateY(-6px) !important; border-color: #2B4160 !important;
+    box-shadow: 0 26px 56px rgba(0,0,0,.5), 0 0 40px rgba(42,168,255,.14) !important;}
+/* on hover a thin blue arc circles the card's edge, the same ring as the info icon on the insight page */
+@property --ring {syntax: "<angle>"; inherits: false; initial-value: 0deg;}
+[class*="st-key-tile-"]::before {content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--ring), rgba(42,168,255,0) 0deg, rgba(42,168,255,.15) 120deg, rgba(42,168,255,.95) 300deg, rgba(42,168,255,0) 302deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity .35s ease; animation: ring 3s linear infinite;}
+[class*="st-key-tile-"]:hover::before {opacity: 1;}
+@keyframes ring {to {--ring: 360deg;}}
+.today:hover, .tip:hover, [data-testid="stMetric"]:hover {
     transform: translateY(-3px); border-color: #2E4D70 !important;
     box-shadow: 0 18px 44px rgba(0,0,0,.4), 0 0 0 1px rgba(42,168,255,.12), 0 0 30px rgba(42,168,255,.08);}
 .tile .icon {transition: box-shadow .25s ease, transform .25s ease;}
-div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile):hover .tile .icon {box-shadow: 0 0 20px rgba(42,168,255,.5); transform: scale(1.06);}
+[class*="st-key-tile-"]:hover .tile .icon {box-shadow: 0 0 20px rgba(42,168,255,.5); transform: scale(1.06);}
 .today .kpi {transition: border-color .2s ease, background .2s ease;}
 .today .kpi:hover {border-color: #2E4D70; background: #111B26;}
 
@@ -601,8 +614,8 @@ def home() -> None:
         today_card()
 
     st.markdown('<div class="eyebrow">Suggested moves</div>', unsafe_allow_html=True)
-    for col, (icon, title, move) in zip(st.columns(3, gap="large"), EXAMPLES):
-        with col.container(border=True):
+    for i, (col, (icon, title, move)) in enumerate(zip(st.columns(3, gap="large"), EXAMPLES)):
+        with col.container(border=True, key=f"tile-move-{i}"):
             st.markdown(f'<div class="tile"><div class="icon">{icon}</div><div class="title">{title}</div></div>',
                         unsafe_allow_html=True)
             st.button("Use this move", key=f"ex-{title}", width="stretch",
@@ -611,8 +624,8 @@ def home() -> None:
     sims = recent_insights()
     if sims:
         st.markdown('<div class="eyebrow">Recent insights</div>', unsafe_allow_html=True)
-        for col, sim in zip(st.columns(3, gap="large"), sims):
-            with col.container(border=True):
+        for i, (col, sim) in enumerate(zip(st.columns(3, gap="large"), sims)):
+            with col.container(border=True, key=f"tile-recent-{i}"):
                 v = next((x for x in (read_json(OUT_DIR / sim / "quantitative_results.json") or {}).get("metrics", [])
                           if x["key"] == "value_3y"), None)
                 change = (f'<span class="{"up" if v["cumulative_change"] >= 0 else "down"}">{v["cumulative_change"]:+.2f} €M</span>'
@@ -869,7 +882,7 @@ def insight(sim: str) -> None:
 
     space(1.6)
     back, title = st.columns([1, 8], vertical_alignment="center")
-    if back.button("←  Back", width="stretch"):
+    if back.button("Back", icon=":material/arrow_back:", width="stretch"):
         reset()
         st.rerun()
     title.markdown(f'<div style="color:#F5F8FC;font-weight:700;font-size:1.25rem">{run_date(sim)}'
