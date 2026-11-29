@@ -266,10 +266,13 @@ button[data-testid^="stBaseButton-secondary"] {transition: border-color .2s ease
 
 /* top bar divider, entrance motion, slow sheen on the insight banner */
 .topline {height: 1px; margin: 1.4rem 0 0; background: linear-gradient(90deg, rgba(42,168,255,0), rgba(42,168,255,.35), rgba(42,168,255,0));}
-.hero, .today, .insight, .move {animation: fadeUp .6s ease both;}
-.today {animation-delay: .12s;}
-@keyframes fadeUp {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: none;}}
-.insight {background-size: 180% 180%; animation: fadeUp .6s ease both, sheen 12s ease-in-out infinite;}
+.insight {background-size: 180% 180%; animation: sheen 12s ease-in-out infinite;}
+
+/* scroll reveal: REVEAL_JS marks blocks; they fade in when they enter the screen and out once they leave it */
+[data-rv] {transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+[data-rv="below"] {opacity: 0; transform: translateY(18px);}
+[data-rv="above"] {opacity: 0; transform: translateY(-18px);}
+[data-rv="in"] {opacity: 1; transform: none;}
 @keyframes sheen {0%, 100% {background-position: 0% 50%;} 50% {background-position: 100% 50%;}}
 
 /* footer */
@@ -448,9 +451,57 @@ def top_bar() -> None:
     st.markdown('<div class="topline"></div>', unsafe_allow_html=True)
 
 
+# Scroll reveal for the whole page. Each block (and, inside report tabs, each paragraph, list and heading)
+# fades in when it enters the screen and fades out once it has fully left, so it fades back in on return.
+# Set up once per browser tab; a MutationObserver picks up blocks Streamlit adds later (reruns, tab content).
+REVEAL_JS = """<script>
+(function () {
+  if (window.__ilReveal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  window.__ilReveal = true;
+  const BLOCKS = '[data-testid="stElementContainer"], [data-testid="stExpander"]';
+  const TEXT = ":scope > p, :scope > ul > li, :scope > ol > li, :scope > h1, :scope > h2, :scope > h3, :scope > h4, "
+             + ":scope > blockquote, :scope > table, :scope > hr, :scope > div";
+  const io = new IntersectionObserver(function (entries) {
+    const shown = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    shown.forEach(function (e, i) { e.target.style.transitionDelay = Math.min(i, 6) * 70 + "ms"; e.target.dataset.rv = "in"; });
+    entries.filter(e => !e.isIntersecting).forEach(function (e) {
+      e.target.style.transitionDelay = "0ms";
+      e.target.dataset.rv = e.boundingClientRect.top < 0 ? "above" : "below";
+    });
+  }, {rootMargin: "0px 0px -5% 0px", threshold: 0});
+  function mark(el) {
+    if (el.dataset.rv || el.parentElement.closest("[data-rv]")) return;
+    el.dataset.rv = "below";
+    io.observe(el);
+  }
+  function scan() {
+    const main = document.querySelector('[data-testid="stMain"]') || document.body;
+    main.querySelectorAll('[data-testid="stVerticalBlock"]').forEach(function (el) {  // bordered cards fade as one
+      if (!el.dataset.rv && getComputedStyle(el).borderTopWidth !== "0px") mark(el);
+    });
+    main.querySelectorAll(BLOCKS).forEach(function (el) {
+      const md = el.closest('[role="tabpanel"]') && el.querySelector('[data-testid="stMarkdownContainer"]');
+      if (md && !el.querySelector('[data-testid="stExpander"]')) {
+        if (el.dataset.rv) { io.unobserve(el); delete el.dataset.rv; el.style.transitionDelay = ""; }  // marked before its text arrived
+        md.querySelectorAll(TEXT).forEach(mark);
+      }
+      else { mark(el); }
+    });
+  }
+  let queued = false;
+  new MutationObserver(function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; scan(); });
+  }).observe(document.body, {childList: true, subtree: true});
+  scan();
+})();
+</script>"""
+
+
 def footer() -> None:
-    st.markdown(f'''<div class="foot"><span><b>InsightLabs</b> · Strategic Response Simulation</span>
-<span>Simulated rehearsals, not forecasts · © {dt.date.today().year} InsightLabs</span></div>''', unsafe_allow_html=True)
+    st.html(f'''<div class="foot"><span><b>InsightLabs</b> · Strategic Response Simulation</span>
+<span>Simulated rehearsals, not forecasts · © {dt.date.today().year} InsightLabs</span></div>{REVEAL_JS}''', unsafe_allow_javascript=True)
 
 
 def space(rem: float = 2.4) -> None:

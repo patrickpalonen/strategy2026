@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.56: Current
+## 1.57: Current
+- **Patch notes:** Scroll-reveal animations across the app. Cards, blocks and report text fade in smoothly when they enter the screen and fade out once they leave it, so they fade back in on return. Report tabs reveal paragraphs and list items one by one, staggered; bordered cards fade as one unit.
+- **Method:** `app/streamlit_app.py`: `REVEAL_JS` (IntersectionObserver plus a MutationObserver for blocks Streamlit adds later) sent once in the footer via `st.html(..., unsafe_allow_javascript=True)`. It sets `data-rv` = below/above/in, and CSS transitions opacity and an 18 px shift in the direction the block left; 70 ms stagger. Removed the old one-shot `fadeUp`. Off under prefers-reduced-motion.
+- **Review / steps:** Browser checks on home, the recorded insight (all report tabs) and a staged running run: blocks reveal on scroll and tab switch, no re-fade on the 3-second refresh, no console errors; staged run deleted. Animation smoothness not judged by eye (browser pane was in the background). `pytest`: 114 passed.
+
+## 1.56: 2026-11-29 11:01 +0200 · `4eccb7c`
 - **Patch notes:** Insight page: the icon beside "Strategic move tested" is now an info "i" with a thin blue gradient ring turning around its edge, matching the Obtaining insight drum.
 - **Method:** `app/streamlit_app.py`: ◆ replaced with a serif "i"; `.move .icon::before` conic-gradient arc masked to a ~2 px ring, reusing the `spin` keyframes (off under reduced motion).
 - **Review / steps:** Browser check on the recorded insight `srs-20261128T185910Z`: icon and ring render, ring animates. `pytest`: 114 passed.
