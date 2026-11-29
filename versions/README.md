@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.59: Current
+## 1.60: Current
+- **Patch notes:** Round by round headers (insight page and the progress screen): text vertically centred. The verdict is a small coloured badge in sentence case ("Pass with conditions") instead of all caps. Muted arrow that turns blue on hover, and a subtle border hover. Each round card fades in as one piece.
+- **Method:** `app/streamlit_app.py`: expander `summary` CSS (padding, min-height, no inherited report line-height or paragraph margin); `round_label(n, verdict)` uses Streamlit `:colour-badge[...]`; `REVEAL_JS` treats expanders as single blocks.
+- **Review / steps:** Browser check on `srs-20261128T233124Z`: label 18 px from top and bottom, badges render, a round opens with its full text. `pytest`: 114 passed.
+
+## 1.59: 2026-11-29 12:04 +0200 · `e022d1e`
 - **Patch notes:** Insight page metrics: the "?" tooltips showed engine method codes such as "param". Each now says what the number means and summarises how it moved: start to end, the biggest round, the likely end range, and that it is simulated, not a forecast. Hour changes show whole hours (+32 h/week).
 - **Method:** `app/streamlit_app.py`: `MEANING` (one line per KPI), `metric_note(x)` built from `quantitative_results.json` (`initial`, `final`, `cumulative_change`, `per_round`), `delta_text` shared by the badge and the tooltip; €M values in tooltips use two decimals.
 - **Review / steps:** Printed the notes for both recorded runs; hovered the tooltip on `srs-20261128T233124Z` in the browser. `pytest`: 114 passed.

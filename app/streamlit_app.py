@@ -148,7 +148,13 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
     border-radius: 18px; padding: 16px 18px;}
 [data-testid="stMetricLabel"] p {color: #8B98AB; font-size: .85rem;}
 [data-testid="stMetricValue"] {color: #F5F8FC; font-weight: 800;}
-[data-testid="stExpander"] details {background: #131A22; border: 1px solid #222D3B; border-radius: 16px;}
+[data-testid="stExpander"] details {background: #131A22; border: 1px solid #222D3B; border-radius: 16px; transition: border-color .2s ease;}
+[data-testid="stExpander"] details:hover {border-color: #2B4160;}
+/* round headers: one centred line, no report line-height or paragraph margin */
+[data-testid="stExpander"] summary {padding: 14px 20px; min-height: 58px; align-items: center;}
+[data-testid="stExpander"] summary p {margin: 0 !important; line-height: 1.4 !important; font-size: 1rem; font-weight: 600; color: #E6EDF5;}
+[data-testid="stExpander"] summary [data-testid="stIconMaterial"] {color: #6F7C8F;}
+[data-testid="stExpander"] summary:hover [data-testid="stIconMaterial"] {color: #2AA8FF;}
 [role="tab"] p {font-size: 1rem;}
 [role="tabpanel"] p, [role="tabpanel"] li {line-height: 1.9; font-size: 1.02rem;}
 [role="tabpanel"] p {margin-bottom: 1.1rem;}
@@ -465,6 +471,15 @@ def metric_note(x: dict) -> str:
     return "\n\n".join(line for line in lines if line)
 
 
+def round_label(n: int, verdict: str) -> str:
+    """Expander title: 'Round 2' plus the verdict as a small coloured badge in sentence case."""
+    v = (verdict or "").strip().upper()
+    if not v:
+        return f"Round {n}"
+    colour = "red" if "FAIL" in v else "blue" if "CONDITION" in v else "green" if "PASS" in v else "gray"
+    return f"Round {n} &nbsp; :{colour}-badge[{v.capitalize()}]"
+
+
 def esc(text: str) -> str:
     return html.escape(text or "")
 
@@ -519,7 +534,8 @@ REVEAL_JS = """<script>
     });
     main.querySelectorAll(BLOCKS).forEach(function (el) {
       const md = el.closest('[role="tabpanel"]') && el.querySelector('[data-testid="stMarkdownContainer"]');
-      if (md && !el.querySelector('[data-testid="stExpander"]')) {
+      const expander = el.matches('[data-testid="stExpander"]') || el.querySelector('[data-testid="stExpander"]');
+      if (md && !expander) {  // expanders (round cards) fade as one piece
         if (el.dataset.rv) { io.unobserve(el); delete el.dataset.rv; el.style.transitionDelay = ""; }  // marked before its text arrived
         md.querySelectorAll(TEXT).forEach(mark);
       }
@@ -739,7 +755,7 @@ def tracking(name: str) -> None:
         for n in range(current - 1, 0, -1):
             summary = round_md(sim, n)
             if summary:
-                with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}", expanded=n == current - 1):
+                with st.expander(round_label(n, m.get("rounds", {}).get(str(n), {}).get("verdict", "")), expanded=n == current - 1):
                     st.markdown(summary)
 
 
@@ -908,7 +924,7 @@ def insight(sim: str) -> None:
         for n in range(1, ROUNDS + 1):
             text = round_md(sim, n)
             if text:
-                with st.expander(f"Round {n} · {m.get('rounds', {}).get(str(n), {}).get('verdict', '')}"):
+                with st.expander(round_label(n, m.get("rounds", {}).get(str(n), {}).get("verdict", ""))):
                     st.markdown(text)
 
 
