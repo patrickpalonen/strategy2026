@@ -10,7 +10,16 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.69: Current
+## 1.70: Current
+- **Patch notes:** Removed obsolete pre-challenge wording ("revealed Saturday 10:00", "TBD", "once the challenge is known").
+  - `README.md` now opens with a short InsightLabs / Atenos summary.
+  - Edited: `CLAUDE.md` line 3, `resources/README.md`, `workflows/analyse-challenge.md`, and a comment in `.env.example`.
+  - UI: "Obtaining insight" is now "Obtaining Insight" (app + test).
+  - Added Patrick's presentation drafts (`drafts/pp-*` HTML/PNG/PPTX).
+- **Method:** Text edits approved one by one with Patrick. No changes to `agents/` or any logic.
+- **Review / steps:** `git grep` for the obsolete phrases; offline `pytest`.
+
+## 1.69: 2026-11-29 13:30 +0200 · `8d19ab2`
 - **Patch notes:** UI runs are now shared with every UI user through GitHub. Before this, a run started from InsightLabs existed only on the machine that ran it, so Patrick's run `srs-20261129T104606Z` didn't appear in Veikka's Recent insights.
   - `agents/records.py` (new): `publish` pushes a run's `simulation_rounds/<id>/` and `outputs/<id>/` to the branch **`srs-records`**; `sync` adds everyone's published runs to the local checkout.
     - Publishing builds the commit in a temporary index, so nobody's checkout, branch or staged files change. It runs the pre-commit secret check on exactly what it pushes, and retries if someone else pushed first.

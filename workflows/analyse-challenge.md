@@ -1,6 +1,6 @@
 # Workflow: analyse the challenges and pick one
 
-**Input:** the challenge briefs (prompthack MCP `list_challenges`, or the event site after the 10:00 reveal).
+**Input:** the challenge briefs (prompthack MCP `list_challenges`, or the event site).
 **Output:** `drafts/<initials>-challenge-analysis.md`, plus a decision entry in [drafts/pp-coordination.md](../drafts/pp-coordination.md).
 **Timebox:** 45 minutes (decide by Sat 11:00).
 

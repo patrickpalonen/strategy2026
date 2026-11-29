@@ -71,7 +71,7 @@ def test_obtaining_insight_box_while_agents_run():
         at.run()
         assert not at.exception
         html = _md(at)
-        assert "Obtaining insight" in html and 'class="dots"' in html and 'class="ripple' in html
+        assert "Obtaining Insight" in html and 'class="dots"' in html and 'class="ripple' in html
         assert MOVE in html
     finally:
         shutil.rmtree(d, ignore_errors=True)

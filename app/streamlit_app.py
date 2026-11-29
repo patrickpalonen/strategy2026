@@ -785,7 +785,7 @@ def tracking_header(name: str, state: str, sim: str | None) -> None:
         if state == "running":
             st.markdown(f"""<div class="obtain working pop">
 <div class="drum-wrap"><span class="ripple"></span><span class="ripple r2"></span><span class="ripple r3"></span><div class="drum"></div></div>
-<h2><span class="ot">Obtaining insight<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></h2>
+<h2><span class="ot">Obtaining Insight<span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span></h2>
 <p class="muted">{esc(action)}</p></div>""", unsafe_allow_html=True)
             st.html(NOTIFY_BUTTON, unsafe_allow_javascript=True)
         else:

@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>InsightLabs: agent infrastructure</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color:#E6EDF5;padding:48px 80px 0;position:relative;
+  background:radial-gradient(1200px 600px at 85% -10%,#12324F 0%,rgba(14,19,25,0) 60%),radial-gradient(900px 500px at -10% 110%,#0F2A44 0%,rgba(14,19,25,0) 55%),#0E1319}
+.head{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#4FC3FF,#1565C0 70%);box-shadow:0 0 30px rgba(42,168,255,.45)}
+.brand .name{font-weight:800;font-size:28px;color:#F2F6FB;letter-spacing:-.01em}
+.brand .sub{color:#8B98AB;font-size:17px;margin-top:2px}
+.pill{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#151C25;border:1px solid #243042;color:#C9D4E3;font-size:17px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+h1{margin-top:30px;font-size:46px;font-weight:800;color:#F5F8FC;letter-spacing:-.02em}
+h1 span{color:#2AA8FF}
+.ttl{display:flex;align-items:center;gap:24px;margin-top:30px}
+.ttl h1{margin-top:0}
+.badge{display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;font-size:20px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1268B3,#2AA8FF);box-shadow:0 8px 24px rgba(42,168,255,.35)}
+.lead{margin-top:8px;font-size:22px;color:#9AA7B9}
+.eyebrow{color:#8B98AB;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow b{color:#2AA8FF}
+
+.mar{margin-top:40px;border:2px dashed #2B4160;border-radius:26px;background:rgba(21,28,37,.35);padding:22px 28px 26px;position:relative}
+.mar .row1{display:flex;justify-content:space-between;align-items:center}
+.mar .note{font-size:17px;color:#9AA7B9;font-weight:600}
+.vms{display:flex;align-items:stretch;gap:0;margin-top:18px}
+.vm{flex:1;border-radius:18px;padding:22px 20px 24px;background:linear-gradient(180deg,#171F29 0%,#131A22 100%);border:1px solid #2A394C;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.vm .t{display:flex;justify-content:space-between;align-items:center}
+.vm .lock{color:#5B7A9C}
+.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;color:#8FD3FF;background:#10263A;border:1px solid #1D3E5C;border-radius:7px;padding:2px 8px}
+.vm h3{margin-top:18px;font-size:28px;font-weight:800;color:#F5F8FC}
+.vm .for{margin-top:8px;font-size:18px;color:#9AA7B9;line-height:1.35}
+.vm .for b{color:#E6EDF5;font-weight:700}
+.vm.ver{border:2px solid #34D399;box-shadow:0 0 0 4px rgba(52,211,153,.12),0 12px 28px rgba(0,0,0,.3)}
+.vm.ver .chip{color:#6EE7B7;background:#0E2A22;border-color:#1F5444}
+.vm.ver .for b{color:#6EE7B7}
+.ar{width:34px;flex:none;display:grid;place-items:center}
+
+.links{position:relative;height:60px}
+.or{border-radius:18px;padding:20px 28px;display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,#151C25,#111820);border:1px solid #2A394C}
+.or .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#10263A;border:1px solid #1D3E5C;color:#2AA8FF}
+.or h3{font-size:23px;font-weight:800;color:#F5F8FC}
+.or p{font-size:20px;color:#9AA7B9;margin-left:auto}
+
+.callouts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.co{border-radius:20px;padding:28px 30px;min-height:190px;background:linear-gradient(180deg,#171F29 0%,#131A22 100%);border:1px solid #2A394C}
+.co .top{display:flex;align-items:center;gap:12px}
+.co .i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#2AA8FF;background:#10263A;border:1px solid #1D3E5C;flex:none}
+.co h3{font-size:25px;font-weight:800;color:#F5F8FC}
+.co p{margin-top:14px;font-size:21px;line-height:1.4;color:#C9D4E3}
+.co p b{color:#F5F8FC}
+.co.key{background:linear-gradient(135deg,#0C3A66 0%,#1268B3 60%,#2AA8FF 100%);border:none;box-shadow:0 18px 50px rgba(42,168,255,.3)}
+.co.key .i{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.co.key p{color:#E3F2FF}
+.co.key p b{color:#fff}
+.co.green .i{color:#34D399;background:#0E2A22;border-color:#1F5444}
+</style></head>
+<body>
+<div class="head">
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 100 100" width="40" height="40"><g fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" transform="translate(0 -1.5)"><path d="M22 12 34 12 34 63 17 91 22 79Z"/><path d="M45 57 65 23 57 44 57 79 83 79 83 91 45 91Z"/></g></svg></div>
+    <div><div class="name">InsightLabs</div><div class="sub">Strategic Response Simulation</div></div>
+  </div>
+  <div class="pill"><span class="dot"></span>AI agents running on Maritime.sh</div>
+</div>
+
+<div class="ttl"><h1>Agent <span>infrastructure</span></h1><div class="badge">Best agent built on Maritime.sh challenge</div></div>
+<div class="lead">Isolated agents, each playing its own side. No shared brain.</div>
+
+<div class="mar">
+  <div class="row1">
+    <div class="eyebrow"><b>Maritime.sh</b> · one isolated VM per agent</div>
+    <div class="note">Task done → next agent starts</div>
+  </div>
+  <div class="vms">
+    <div class="vm"><div class="t"><span class="chip">res-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>React</h3><div class="for">Plays the <b>market's</b> interests</div></div>
+    <div class="ar"><svg width="24" height="16" viewBox="0 0 24 16"><path d="M1 8H17" stroke="#5B7A9C" stroke-width="2.5"/><path d="M15 2 23 8 15 14Z" fill="#5B7A9C"/></svg></div>
+    <div class="vm"><div class="t"><span class="chip">updater-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Update</h3><div class="for"><b>Neutral</b>: turns reactions into numbers</div></div>
+    <div class="ar"><svg width="24" height="16" viewBox="0 0 24 16"><path d="M1 8H17" stroke="#5B7A9C" stroke-width="2.5"/><path d="M15 2 23 8 15 14Z" fill="#5B7A9C"/></svg></div>
+    <div class="vm"><div class="t"><span class="chip">gen-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Respond</h3><div class="for">Plays the <b>company's</b> interests</div></div>
+    <div class="ar"><svg width="24" height="16" viewBox="0 0 24 16"><path d="M1 8H17" stroke="#5B7A9C" stroke-width="2.5"/><path d="M15 2 23 8 15 14Z" fill="#5B7A9C"/></svg></div>
+    <div class="vm ver"><div class="t"><span class="chip">ver-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Verify</h3><div class="for"><b>Independent</b> judge of every round</div></div>
+    <div class="ar"><svg width="24" height="16" viewBox="0 0 24 16"><path d="M1 8H17" stroke="#5B7A9C" stroke-width="2.5"/><path d="M15 2 23 8 15 14Z" fill="#5B7A9C"/></svg></div>
+    <div class="vm"><div class="t"><span class="chip">coach-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Coach</h3><div class="for"><b>Leadership</b> view, sharpens the next move</div></div>
+    <div class="ar"><svg width="24" height="16" viewBox="0 0 24 16"><path d="M1 8H17" stroke="#5B7A9C" stroke-width="2.5"/><path d="M15 2 23 8 15 14Z" fill="#5B7A9C"/></svg></div>
+    <div class="vm"><div class="t"><span class="chip">comp-agent</span><svg class="lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3>Compare</h3><div class="for"><b>Whole picture</b> after the last round</div></div>
+  </div>
+</div>
+
+<svg class="links" width="1760" height="60" style="display:block">
+  <g stroke="#2B4160" stroke-width="2" stroke-dasharray="5 5">
+    <path d="M157.5 0V60"/><path d="M446.5 0V60"/><path d="M735.5 0V60"/><path d="M1024.5 0V60"/><path d="M1313.5 0V60"/><path d="M1602.5 0V60"/>
+  </g>
+</svg>
+<div class="or">
+  <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12H12M12 12 16.6 6.2M12 12 16.6 17.8"/></svg></div>
+  <h3>OpenRouter</h3>
+  <p>Every LLM call is routed here, with a spending cap per agent</p>
+</div>
+
+<div class="callouts">
+  <div class="co key">
+    <div class="top"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7ZM19 7l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg></div><h3>Not biased to the business</h3></div>
+    <p>Each actor plays its <b>own best response</b>, not the one best for you. No false positives.</p>
+  </div>
+  <div class="co">
+    <div class="top"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Fully isolated</h3></div>
+    <p>Own VM, own instructions. Agents <b>can't read each other's logic</b>.</p>
+  </div>
+  <div class="co green">
+    <div class="top"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="M8.5 12.2 11 14.7 15.8 9.6"/></svg></div><h3>Independent verifier</h3></div>
+    <p>ver-agent checks gen-agent's answer <b>separately</b>: the company's best response stays accurate, not flattering.</p>
+  </div>
+</div>
+</body></html>

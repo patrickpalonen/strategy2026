@@ -1,6 +1,6 @@
 # Project instructions (shared by both teammates and their Claude Code sessions)
 
-Aaltoes PROMPT Strategy Hackathon, 28–29 Nov 2026 (https://prompthack.aaltoes.com/hackathon-05). Challenges are revealed at 10:00 Saturday and submissions are due Sunday 15:00. The challenge isn't known yet, so keep everything flexible. Priorities: a working demo and a clear strategic answer first, then polish. Prefer the simplest thing that works.
+Aaltoes PROMPT Strategy Hackathon, 28–29 Nov 2026 (https://prompthack.aaltoes.com/hackathon-05). Chosen challenge: Atenos, "See the response before you move" (`resources/atenos-brief.md`). Submissions are due Sunday 15:00. Priorities: a working demo and a clear strategic answer first, then polish. Prefer the simplest thing that works.
 
 ## MANDATORY: Hackathon development principles
 **Every AI/LLM session (Claude Code or otherwise) must check these rules before performing any task, and follow them. They take precedence over the rest of this file.**

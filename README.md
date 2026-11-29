@@ -2,11 +2,11 @@
 
 Shared repository for Veikka & Patrick's entry to the [Aaltoes PROMPT Strategy Hackathon](https://prompthack.aaltoes.com/hackathon-05), 28–29 Nov 2026.
 
-_Challenge: revealed Saturday 10:00. Project description: TBD._
+**InsightLabs**, our answer to the [Atenos challenge](resources/atenos-brief.md) *"See the response before you move"*: a leadership team enters a strategic move, and six AI agents on Maritime play out five rounds of how the stakeholders that matter, outside and inside the company, respond. The result is a decision-ready brief that compares the outcomes. Case data: the fictional company Vireon (`data/vireon/`).
 
 This repo is two things:
 1. **A strategic workspace** (`resources/`, `data/`, `workflows/`, `templates/`, `drafts/`, `outputs/`) where both of us and our Claude Code sessions research, analyse and write up our answer.
-2. **A small AI app** (Streamlit + any LLM through OpenRouter) for building a demo once we know the challenge.
+2. **The InsightLabs app**: a Streamlit UI (`app/`) on top of the six-agent Strategic Response Simulation (`agents/`, `core/`), with LLM calls through OpenRouter.
 
 ## Stack
 Python 3.15 · Streamlit (UI) · OpenRouter LLM API through the OpenAI Python SDK · httpx (data APIs) · pytest
