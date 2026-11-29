@@ -264,3 +264,69 @@ def test_agent_run_stops_for_a_human_and_resumes(env):
 def test_agent_run_spend_cap(env):
     out = sim.auto(ACTION, mock=True, max_cost=0)  # the cap is checked before every step, so nothing runs
     assert "reached the $0.00 cap" in out
+
+
+def _fake_lock(sid, pid, started=None):
+    import socket
+    p = sim.lock_path(sid)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"pid": pid, "host": socket.gethostname(), "started": started or sim.now()}))
+
+
+def _dead_pid():
+    import subprocess, sys as _sys
+    proc = subprocess.Popen([_sys.executable, "-c", "pass"])
+    proc.wait()
+    return proc.pid
+
+
+def test_clean_runs_leave_no_lock(env):
+    sid = new_sim()
+    sim.run_round(sid)
+    assert not sim.lock_path(sid).exists()
+    sim.approve(sid)
+    assert sim.auto(sid, mock=True).startswith("AGENT-RUN DONE")  # auto re-enters run_round and compare
+    assert not sim.lock_path(sid).exists() and json.loads(sim.status(sid))["running_in"] is None
+
+
+def test_second_run_is_refused_before_anything_is_sent(env):
+    import os
+    sid = new_sim()
+    _fake_lock(sid, os.getppid())  # a live process that isn't us
+    t = Counting()
+    with pytest.raises(sim.SimError, match="already running"):
+        sim.run_round(sid, transport=t)
+    with pytest.raises(sim.SimError, match="already running"):
+        sim.auto(sid, mock=True)
+    assert t.calls == [] and sim.lock_path(sid).exists()  # nothing sent; the other run's lock is untouched
+    assert json.loads(sim.status(sid))["running_in"]["pid"] == os.getppid()
+
+
+def test_stale_locks_are_cleared_automatically(env):
+    sid = new_sim()
+    _fake_lock(sid, _dead_pid())  # the process that held it is gone (crash, kill)
+    assert "complete" in sim.run_round(sid)
+    sim.approve(sid)
+    import os
+    _fake_lock(sid, os.getppid(), started="2026-01-01T00:00:00+00:00")  # alive but older than LOCK_STALE_HOURS
+    assert "complete" in sim.run_round(sid)
+    assert not sim.lock_path(sid).exists()
+
+
+def test_lock_is_released_after_failures(env):
+    sid = new_sim()
+    assert "INTERRUPTED" in sim.run_round(sid, transport=Counting(fail_at=(1, "res")))
+    assert not sim.lock_path(sid).exists()
+    sim.run_round(sid)
+    with pytest.raises(sim.SimError, match="approval"):  # an error raised inside the lock also releases it
+        sim.run_round(sid)
+    assert not sim.lock_path(sid).exists()
+
+
+def test_unlock(env):
+    import os
+    sid = new_sim()
+    _fake_lock(sid, os.getppid())
+    with pytest.raises(sim.SimError, match="live process"):
+        sim.unlock(sid)
+    assert "cleared" in sim.unlock(sid, force=True) and not sim.lock_path(sid).exists()
