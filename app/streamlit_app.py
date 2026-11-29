@@ -54,7 +54,7 @@ KPIS = ["annual_margin", "orders_at_risk", "us_renewal_rate_pct", "brno_us_hours
 LOWER_IS_BETTER = {"orders_at_risk"}
 GREEN, RED, BLUE, MUTED = "#34D399", "#F87171", "#2AA8FF", "#8B98AB"
 
-st.set_page_config(page_title="InsightLabs", page_icon="◆", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="InsightLabs", page_icon=str(Path(__file__).parent / "assets" / "favicon.png"), layout="wide", initial_sidebar_state="collapsed")
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');

@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.65: Current
+## 1.66: Current
+- **Patch notes:** The browser tab icon is now the IL mark on the blue gradient circle, replacing ◆.
+- **Method:** New `app/assets/favicon.png` (256 px), rendered once with Pillow from the same paths and gradient as `LOGO_MARK`, drawn at 4× then downsampled. `st.set_page_config(page_icon=...)` points to it with a path relative to the app file (works on macOS and Windows).
+- **Review / steps:** Checked the PNG by eye; the page's icon link serves it (200, image/png, 27 KB). `pytest`: 114 passed.
+
+## 1.65: 2026-11-29 12:27 +0200 · `52e4f3e`
 - **Patch notes:** New InsightLabs logo: a custom IL mark, an I with its foot sliced off and an L with its stem top sliced, along one diagonal with a thin gap. It's white on the blue gradient circle and exactly centred, replacing the typed "IL".
 - **Method:** `app/streamlit_app.py`: `LOGO_MARK` inline SVG (two paths on a 100×100 grid, bounding box centred on 50,50, rounded joins), with `role="img"` and `aria-label="InsightLabs"` on the logo.
 - **Review / steps:** Browser check with an enlarged preview; mark offset from the circle centre 0 px on both axes. `pytest`: 114 passed.
