@@ -637,7 +637,7 @@ def space(rem: float = 2.4) -> None:
 def home() -> None:
     left, right = st.columns([1.55, 1], gap="large")
     with left:
-        st.markdown("""<div class="hero"><h1>What strategic move<br>are you weighing?</h1>
+        st.markdown("""<div class="hero"><h1>Simulate your next<br>business decision.</h1>
 <p>Our AI agents run simulations for your decision making.</p></div>""", unsafe_allow_html=True)
         with st.form("ask", border=False):
             a, b = st.columns([4, 1.25], vertical_alignment="bottom")

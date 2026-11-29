@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.67: Current
+## 1.68: Current
+- **Patch notes:** Home heading changed from "What strategic move are you weighing?" to "Simulate your next business decision."
+- **Method:** `app/streamlit_app.py`: hero `<h1>` text, kept on two lines.
+- **Review / steps:** Browser check of the home hero. `pytest`: 114 passed.
+
+## 1.67: 2026-11-29 12:35 +0200 · `1fc0c65`
 - **Patch notes:** Progress pages polished:
   - "Obtaining insight", "Your insight is ready" and the confirm card titles are exactly centred, with the dots hanging just outside the words.
   - The step chips stay on one line at equal height, with a check icon.
