@@ -595,27 +595,27 @@ def round_summary(sim_id: str, n: int) -> str:
            for x in final["metrics"] if x["key"] in keys]
     v = ver["output"]
     lines = [
-        f"# Round {n} of {sw.ROUNDS} ({final['period']}): {sim_id}", "",
+        f"**Round {n} of {sw.ROUNDS}** ({final['period']}) · `{sim_id}`", "",
         f"**Strategic action tested:** {act['text']}", "",
-        "## Most significant stakeholder responses",
+        "**Most significant stakeholder responses**", "",
         *[f"- **{x.get('actor')}** ({x.get('id')}, lands round {x.get('effective_round')}): {x.get('reaction')}"
           for x in res["output"]["reactions"]], "",
-        "## Changes to the world state (engine-calculated)",
+        "**Changes to the world state (engine-calculated)**", "",
         *[f"- {x['label']}: {x['before']} -> {x['after']} {x['unit']} ({x['change']:+})" for x in tr["metric_changes"]], "",
         f"Applied: {', '.join(x['id'] for x in tr['applied']) or 'none'}. "
         f"Rejected by Python checks: {len(tr['rejected'])}" + (f" ({'; '.join(x['id'] + ': ' + x['reason'] for x in tr['rejected'])})" if tr["rejected"] else ""), "",
-        "## Cumulative since round 1", "| Metric | Start | Now | Change | Unit |", "|---|---|---|---|---|", *cum, "",
-        f"## Company response (GEN)\n{gen['output']['proposed_response']['action']}", "",
-        f"## Verification: {v['verdict']}",
+        "**Cumulative since round 1**", "", "| Metric | Start | Now | Change | Unit |", "|---|---|---|---|---|", *cum, "",
+        f"**Company response (GEN)**\n\n{gen['output']['proposed_response']['action']}", "",
+        f"**Verification: {v['verdict']}**", "",
         *[f"- [{f.get('severity')}] {f.get('agent')}: {f.get('issue')}" for f in v.get("findings", [])],
         *[f"- Condition: {x}" for x in v.get("conditions", [])], "",
-        f"## Coach\n{coach['output']['leadership_summary']}", "",
-        "## Risks and assumptions still open",
+        f"**Coach**\n\n{coach['output']['leadership_summary']}", "",
+        "**Risks and assumptions still open**", "",
         *[f"- {x}" for x in (coach['output'].get('risks', []) + coach['output'].get('uncertainties', []))[:6]],
         *[f"- Tripwire: {x}" for x in tr["flags"]], "",
-        "## Pending consequences",
+        "**Pending consequences**", "",
         *([f"- {p['id']} ({p.get('source')}): {p['param']} {p['shift']} in round {p['effective_round']}" for p in final["pending"]] or ["- none"]), "",
-        f"## Proposed next strategic action\n{coach['output']['refined_response']['action']}",
+        f"**Proposed next strategic action**\n\n{coach['output']['refined_response']['action']}",
     ]
     return "\n".join(lines) + "\n"
 
@@ -715,9 +715,9 @@ def _compare(sim_id: str, transport=None) -> str:
                       ("simulation_comparison", "simulation_comparison_md"), ("action_plan", "action_plan_md"),
                       ("contingencies_and_risks", "contingencies_and_risks_md"), ("opportunities", "opportunities_md")):
         write_new(out_dir / f"{name}.md", head + out[key].strip() + "\n")
-    sig = ["# Monitoring signals", ""]
+    sig = []  # bold labels, like the other deliverables (no page-size headings)
     for s in out["monitoring_signals"]:
-        sig += [f"## {s.get('indicator')}", *[f"- **{k.replace('_', ' ').capitalize()}:** {s.get(k, '')}"
+        sig += [f"**{s.get('indicator')}**", "", *[f"- **{k.replace('_', ' ').capitalize()}:** {s.get(k, '')}"
                 for k in ("relevance", "data_source", "baseline", "threshold", "frequency", "action", "assumptions")], ""]
     write_new(out_dir / "monitoring_signals.md", head + "\n".join(sig))
     write_new(out_dir / "quantitative_results.json", quant)

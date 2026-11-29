@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.53: Current
+## 1.54: Current
+- **Patch notes:** smaller, consistent headings in two simulation files written by `agents/sim.py`, after a UI check found them oversized in InsightLabs.
+  - `round_summary.md`: the `# Round …` title and `##` sections are now bold labels, so an expanded round no longer repeats its title as a big heading.
+  - `outputs/<sim_id>/monitoring_signals.md`: the page-size `# Monitoring signals` and per-signal `##` headings are now bold labels, matching the other deliverables in the Signals to watch tab.
+  - Content is unchanged. Records written before this keep their old headings (write-once); the UI already shrinks the round summaries' headings.
+- **Method:** a format-only change; a blank line after each label keeps lists and tables rendering.
+- **Review / steps:** offline `pytest`: 114 passed. A fresh mock simulation was opened in the Streamlit UI (Signals to watch, Round by round) and looked right; it was deleted afterwards. No paid calls.
+
+## 1.53: 2026-11-29 02:39 +0200 · `b16a122`
 - **Patch notes:** records and deliverables of the first `agent-run` (no gates), `srs-20261128T233124Z`, started from the InsightLabs UI: "Planning to increase sales team funding to boost sales to US market amidst tariff changes".
   - All 5 rounds PASS WITH CONDITIONS; COMP-AGENT done, including the first `opportunities.md`. Cost $5.09.
   - The run stopped once in round 3 on gen-agent's daily call limit (fixed in 1.50) and resumed without repeating stages.
