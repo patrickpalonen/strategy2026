@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.57: Current
+## 1.58: Current
+- **Patch notes:** Switching report tabs (e.g. Action plan → Opportunities) now fades the new text in line by line, the same as scrolling.
+- **Method:** `app/streamlit_app.py` `REVEAL_JS`: Streamlit reuses the same elements across tabs, so nothing left the screen. The MutationObserver now also watches `aria-selected`; on a tab switch it hides the new panel's blocks instantly and fades the on-screen ones in with the 70 ms stagger, before the browser paints.
+- **Review / steps:** Browser check on `srs-20261128T233124Z`, switching Action plan, Opportunities, Risks and Summary: each switch reveals that tab's own text and everything on screen ends fully visible; no console errors. `pytest`: 114 passed.
+
+## 1.57: 2026-11-29 11:16 +0200 · `0719499`
 - **Patch notes:** Scroll-reveal animations across the app. Cards, blocks and report text fade in smoothly when they enter the screen and fade out once they leave it, so they fade back in on return. Report tabs reveal paragraphs and list items one by one, staggered; bordered cards fade as one unit.
 - **Method:** `app/streamlit_app.py`: `REVEAL_JS` (IntersectionObserver plus a MutationObserver for blocks Streamlit adds later) sent once in the footer via `st.html(..., unsafe_allow_javascript=True)`. It sets `data-rv` = below/above/in, and CSS transitions opacity and an 18 px shift in the direction the block left; 70 ms stagger. Removed the old one-shot `fadeUp`. Off under prefers-reduced-motion.
 - **Review / steps:** Browser checks on home, the recorded insight (all report tabs) and a staged running run: blocks reveal on scroll and tab switch, no re-fade on the 3-second refresh, no console errors; staged run deleted. Animation smoothness not judged by eye (browser pane was in the background). `pytest`: 114 passed.

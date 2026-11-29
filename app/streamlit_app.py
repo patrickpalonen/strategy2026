@@ -488,12 +488,32 @@ REVEAL_JS = """<script>
       else { mark(el); }
     });
   }
+  // Switching report tabs reuses the same elements, so nothing leaves the screen: replay the fade on the new tab.
+  function replay(panel) {
+    const els = [...panel.querySelectorAll("[data-rv]")];
+    els.forEach(function (e) { e.style.transition = "none"; e.dataset.rv = "below"; });
+    void panel.offsetHeight;  // apply the hidden state at once, then fade in like a scroll
+    let i = 0;
+    els.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top).forEach(function (e) {
+      e.style.transition = "";
+      const r = e.getBoundingClientRect();
+      if (r.bottom <= 0) { e.dataset.rv = "above"; }
+      else if (r.top < innerHeight * 0.95) { e.style.transitionDelay = Math.min(i++, 6) * 70 + "ms"; e.dataset.rv = "in"; }
+    });
+  }
   let queued = false;
-  new MutationObserver(function () {
+  new MutationObserver(function (records) {
+    const tab = records.find(r => r.type === "attributes" && r.target.getAttribute("aria-selected") === "true");
+    if (tab) {  // runs before the browser paints the new tab
+      scan();
+      const tabs = tab.target.closest('[data-testid="stTabs"]');
+      const panel = tabs && tabs.querySelector('[role="tabpanel"]:not([hidden])');
+      if (panel) replay(panel);
+    }
     if (queued) return;
     queued = true;
     requestAnimationFrame(function () { queued = false; scan(); });
-  }).observe(document.body, {childList: true, subtree: true});
+  }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["aria-selected"]});
   scan();
 })();
 </script>"""
