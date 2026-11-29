@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.55: Current
+## 1.56: Current
+- **Patch notes:** Insight page: the icon beside "Strategic move tested" is now an info "i" with a thin blue gradient ring turning around its edge, matching the Obtaining insight drum.
+- **Method:** `app/streamlit_app.py`: ◆ replaced with a serif "i"; `.move .icon::before` conic-gradient arc masked to a ~2 px ring, reusing the `spin` keyframes (off under reduced motion).
+- **Review / steps:** Browser check on the recorded insight `srs-20261128T185910Z`: icon and ring render, ring animates. `pytest`: 114 passed.
+
+## 1.55: 2026-11-29 10:54 +0200 · `5be84fd`
 - **Patch notes:** "Obtaining insight" box: the looping dots no longer push the heading down or wrap; a faint blue shimmer sweeps across the box while the agents work; the ripple rings around the drum stay inside the box.
 - **Method:** `app/streamlit_app.py` CSS. Three fixed dots that only fade in (opacity keyframes) instead of changing `content`; `.obtain.working::after` gradient sweep (off under reduced motion); ripple max scale 1.55 → 1.2 and `overflow: hidden` on the box.
 - **Review / steps:** Browser check with a staged running run: heading height constant across all dot frames, largest ripple 21 px inside the box top, shimmer animating; staged run deleted. `pytest`: 114 passed.

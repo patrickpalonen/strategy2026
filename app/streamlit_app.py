@@ -129,7 +129,14 @@ div[data-testid="stVerticalBlockBorderWrapper"]:has(.tile) {background: linear-g
 .insight .text {color: #fff; font-size: 1.4rem; line-height: 1.45; font-weight: 700; margin-top: 8px;}
 .move {display: flex; align-items: center; gap: 16px;}
 .move .icon {width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #2AA8FF;
-    background: #10263A; border: 1px solid #1D3E5C; font-size: 1.3rem;}
+    background: #10263A; border: 1px solid #1A2B3D; font-size: 1.45rem; font-weight: 800; font-family: Georgia, "Times New Roman", serif;
+    position: relative;}
+/* thin blue gradient ring circling the info icon, same arc as the Obtaining insight drum */
+.move .icon::before {content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from 0deg, rgba(42,168,255,0) 0deg, rgba(42,168,255,.15) 120deg, rgba(42,168,255,.95) 300deg, rgba(42,168,255,0) 302deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    animation: spin 3s linear infinite;}
 .move .text {color: #F2F6FB; font-weight: 600; font-size: 1.1rem;}
 .move .value {margin-left: auto; text-align: right; white-space: nowrap;}
 .move .value b {display: block; color: #F5F8FC; font-size: 1.7rem; font-weight: 800;}
@@ -749,7 +756,7 @@ def insight(sim: str) -> None:
         value_html = (f'<div class="value"><b>{fmt(v["final"], v["unit"])}</b><span class="{"up" if pct >= 0 else "down"}">'
                       f'({pct:+.2f}%) {"↗" if pct >= 0 else "↘"}</span></div>')
     space(1.4)
-    st.markdown(f'<div class="card move"><div class="icon">◆</div><div><div class="label">'
+    st.markdown(f'<div class="card move"><div class="icon" aria-hidden="true">i</div><div><div class="label">'
                 f'Strategic move tested</div><div class="text">{esc(action_of(sim))}</div></div>{value_html}</div>',
                 unsafe_allow_html=True)
     space(1.6)
