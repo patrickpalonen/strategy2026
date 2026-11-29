@@ -1,0 +1,43 @@
+{
+ "simulation_id": "srs-20261128T233124Z",
+ "status": "compared",
+ "current_round": 6,
+ "rounds": {
+  "1": {
+   "status": "complete",
+   "finished": "2026-11-28T23:36:22+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "2": {
+   "status": "complete",
+   "finished": "2026-11-28T23:45:47+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "3": {
+   "status": "complete",
+   "finished": "2026-11-29T00:16:54+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "4": {
+   "status": "complete",
+   "finished": "2026-11-29T00:22:25+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  },
+  "5": {
+   "status": "complete",
+   "finished": "2026-11-29T00:27:24+00:00",
+   "verdict": "PASS WITH CONDITIONS"
+  }
+ },
+ "cost_usd": 5.087,
+ "next_action": {
+  "text": "Carry the hold beyond the horizon with no lever shifts.\n(1) Keep 5% on new US separator quotes and list held on the 11 open orders. Add a written sunset: drop the surcharge on new quotes if US separator duty ends [ASSUMPTION: trigger owned by finance].\n(2) Funding gate: trained-only Brno US hours \u2265400 for 4 consecutive weeks, signed off by the COO, with bridge hours separate. No reserve beyond EUR 0.5M.\n(3) Finance re-anchors the four deltas to 81.43 and applies the contingent rebate (0 to -0.1) to both (a) and (b):\n- (a) 76.19-84.99\n- (b) 75.34-85.74\n- (c) 74.34-84.34\n- (d) 74.49-84.59\nShow m = 18% \u00d7 4.774/6.2 \u2248 13.9% as a [CALC] from case data, and label 407\u2192408 as before/after, not a conflict.\n(4) Split the December pack:\n- The commission base and SEA weighting are incentive-plan items, effective at FY2028 start.\n- 8% is a pricing decision, taken on the reason-coded, channel-split lost-on-price log against \u226435%, never on the volume break-even.\n(5) Name an owner for the lapsed-renewal tail, using existing service capacity and no new spend.",
+  "param_shifts": {},
+  "source": "coach round 5",
+  "dropped_shifts": [],
+  "rationale": "This is the last round and every lever already carries an applied shift, so a new shift would double count and could not be played out. The hold has the best downside on one basis (a > b > d > c), but all ranges overlap. Splitting pricing from incentive items stops the 8% call from being held hostage to the commission fight."
+ },
+ "updated": "2026-11-29T00:29:15+00:00",
+ "approval_mode": "agent-run",
+ "assumption_changes": {}
+}

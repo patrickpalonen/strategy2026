@@ -1,0 +1,200 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-ver-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2402,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "verdict": "FAIL",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round tests the coach action as rehearsal and tags outcomes [SIMULATED], with no forecast language."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "R2-1 calls 27% the 'market probability'. The latest market reading is 31% (instrument_readings.csv 2026-11-15); 27 is the engine parameter."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customers, Harbor Ridge, the COO, the CFO/Laine and sales_org act on stated incentives. Separator rivals replace Tallgrass in the surcharge set."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "Rivals' duty position and pricing are marked unknown. Actors use only plausible information."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "The break-even ratios (0.139 to 0.170 etc.) recompute correctly, but they are compared with total US equipment volume points rather than new-separator volume loss."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each C2 shift states a trigger and a mechanism."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": false,
+    "note": "open_orders_margin_pct rises to 19.53%. That matches a 5% surcharge on the 0.497 unprotected open book, contradicting 'hold list on the 11 open orders'."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "Delays are respected: renewal in round 3, recruitment in round 4, C2-1 in round 2, with reasons given."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Shifts are tagged ASSUMPTION with bases. 0.453 and 0.503 are tagged SIMULATED."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "The Brno gate, the 520 h cap, the thin fitter market and the EUR 6M budget are respected. No new spend."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C2-3 is narrowed against C2-2, C2-4 is kept separate from ACT-2 recruitment, and R2-4 adds no shift."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": false,
+    "note": "GEN 'reconciles' the round-1 erosion claim using an open-order margin gain produced by surcharging orders the action holds at list."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "C1-1, C1-3, C1-4 and C1-6 matured. ACT-2 and C2 deferrals are carried with correct effective rounds."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "Brno 381/411 and renewal 84.5% are labelled expected and [SIMULATED]. The local-assembly scoping stays a proposal."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "The world applies the surcharge to the unprotected open book, although the action holds list on all 11 open orders.",
+    "evidence": "open_orders_margin_pct is 18.01 -> 19.53. [CALC] 0.86 + 0.497×6.2×0.05×0.62 = 0.955; net revenue 4.893; margin 19.53%. C2-1 itself says 'action already holds list on all 11 open orders'.",
+    "correction": "Neutralise the surcharge on the open book (for example, effective protection on the 11 orders) or flag the engine mismatch. Restate us_margin, open_orders_margin_pct and value_3y.",
+    "uncertainty": "Part of the +0.24 us_margin and +0.14 value_3y may be an artefact. The size of the correction depends on the engine's internals."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "GEN builds conclusions on the artefact. It claims no erosion from the open-order margin gain while also proposing written confirmation that the open orders will not be surcharged.",
+    "evidence": "'open-order margin rose 18.01 to 19.53% ... no US margin erosion has occurred'; '(2) Give written confirmation that held list prices on the 11 open orders will not be surcharged later.'",
+    "correction": "Drop the reconciliation that relies on the open-book gain, and re-reconcile after the updater corrects the state.",
+    "uncertainty": "Whether margin erosion is truly avoided remains unresolved until the state is corrected."
+   },
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "The 'margin-accretive' conclusion compares total US equipment volume points with a new-separator volume break-even. These are different bases.",
+    "evidence": "'modelled volume loss (C2-2 plus C2-3, at most -3.5 pts in the low case) sits well inside the surcharge break-even'. GEN repeats this as 'well inside the 18% break-even'.",
+    "correction": "Convert the pending volume shifts into new-separator volume loss (separator share of US equipment volume [ASSUMPTION]) before comparing, or qualify the claim.",
+    "uncertainty": "Separators may be a small share of US volume, so the implied separator loss could approach the break-even."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "The tariff-end probability is mislabelled.",
+    "evidence": "R2-1: 'hoping the tariff ends (27% market probability)'. The latest market reading is 31% (2026-11-15).",
+    "correction": "Call 27% the engine parameter, or cite 31% from instrument_readings.csv.",
+    "uncertainty": "The data does not explain the gap between the engine's 27% and the 31% market reading."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The switch rule and the alternatives lack a common quantified basis.",
+    "evidence": "It cuts to 3% at about 12% loss, though 5% remains accretive up to 18%. Local assembly has an unknown cost and no value_3y comparison.",
+    "correction": "Restate the switch rule using the break-evens, and compare all alternatives on value_3y over the same horizon, including cost ranges.",
+    "uncertainty": "Local-assembly cost and lead time are not in the case data."
+   }
+  ],
+  "conditions": [
+   "Updater corrects the open-book surcharge application so it matches 'hold list on the 11 open orders', and restates the affected metrics.",
+   "GEN withdraws the erosion reconciliation that relies on the 19.53% open-order margin.",
+   "The break-even comparison uses new-separator volume loss rather than total US equipment volume points.",
+   "RES fixes the 27% versus 31% tariff-end probability label.",
+   "GEN aligns the surcharge switch rule with the break-evens and compares alternatives on a common value_3y basis."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": false
+   },
+   {
+    "id": 3,
+    "ok": true
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": false
+   },
+   {
+    "id": 6,
+    "ok": true
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": false
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

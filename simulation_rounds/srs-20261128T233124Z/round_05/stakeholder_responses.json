@@ -1,0 +1,179 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r5-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1716,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 5,
+  "action_tested": "Final-round hold with no lever shifts. The 5% surcharge stays on new US separator quotes and list stays held on the 11 open orders. The 8% and commission-base questions move to the FY2028 plan cycle. The funding gate opens only on trained-only Brno US hours ≥400 for 4 weeks with COO sign-off. Harbor Ridge gets a written rebate clarification. Finance restates the decision table as deltas from 81.4 EUR M.",
+  "reactions": [
+   {
+    "id": "R5-1",
+    "actor": "harbor_ridge",
+    "category": "channel partner / terms negotiation",
+    "objective": "Rebuild its US growth story and get surcharge-inclusive commission in the FY2028 terms.",
+    "trigger": "The commission-base question is deferred to FY2028. The written clarification confirms that surcharged separator volume counts toward the 3% growth rebate.",
+    "reaction": "It accepts the clarification and keeps the reopened separator quoting (R4-1) running to chase the rebate threshold. It also builds a file of customer price-resistance notes to argue surcharge-inclusive commission in the FY2028 cycle.",
+    "motivation": "The channel-split log exposes a slowdown. The rebate now rewards surcharged volume, so quoting serves its interest, while the FY2028 cycle is its next real lever on commission [FACT: incentive_plan_2027.csv].",
+    "alternatives": [
+     "It tilts effort toward local brands after the deferral, reading it as a refusal [ASSUMPTION: lower likelihood, because it would forfeit the rebate].",
+     "It proposes a co-funded US recovery plan in exchange for commission on the surcharge."
+    ],
+    "timing": "Dec 2027 - Feb 2028, with the negotiation landing at the FY2028 plan cycle.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv Distributor rebate",
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "company_profile.csv Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The rebate-driven quoting push is already contained in pending C4-1 (-0.1/+0.1/+0.3), so this reaction adds no new shift and avoids double counting."
+    ],
+    "uncertainty": "Medium. Whether the threshold is crossed depends on new-quote conversion against Cobalt Creek and Northgate, which is not observed.",
+    "interactions": [
+     "Its price-resistance file competes with the CFO's case for 8% (R4-3) in the FY2028 table.",
+     "Its quoting effort feeds the lost-on-price log the action relies on."
+    ],
+    "prior_refs": [
+     "R4-1",
+     "C4-1",
+     "R3-1",
+     "C3-3"
+    ]
+   },
+   {
+    "id": "R5-2",
+    "actor": "brno_ops",
+    "category": "internal operations / capacity",
+    "objective": "Deliver the open US book on time without being blamed for a premature gate opening.",
+    "trigger": "The gate now needs trained-only hours ≥400 for 4 consecutive weeks with COO sign-off. The world shows 407 h/week.",
+    "reaction": "The COO finishes winding down the remaining bridge as the recruits from round 4 reach productivity. She reports trained-only hours weekly and withholds sign-off until 4 clean weeks are logged.",
+    "motivation": "Sign-off makes her accountable, so she signs only on sustained data. The training ramp lifts trained hours, while the bridge exit removes a few hours.",
+    "alternatives": [
+     "Attrition of a new fitter pushes trained hours back below 400 and resets the 4-week clock [ASSUMPTION]."
+    ],
+    "timing": "Gradual through Dec 2027 - Feb 2028.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      -3.0,
+      3.0,
+      8.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] There is a residual training-ramp gain of 0 to +10 h. The residual bridge exit removes up to the ~1 h left after C4-2 (-4 of the +5 base), plus some attrition. This is net, not a repeat of ACT-2's +30."
+    ],
+    "uncertainty": "Medium. Whether 4 consecutive weeks are actually achieved is not observable within a single simulated period.",
+    "interactions": [
+     "Sales lobbying for bridge hours to count (R4-4) is blocked by the trained-only rule."
+    ],
+    "prior_refs": [
+     "R4-2",
+     "C4-2",
+     "ACT-2-brno_us_hours_weekly",
+     "R3-4"
+    ]
+   },
+   {
+    "id": "R5-3",
+    "actor": "us_customers",
+    "category": "customers / renewals",
+    "objective": "Minimise their total cost of ownership under the tariff.",
+    "trigger": "Laine's capped renewal terms stay final into another renewal cycle, and list stays held on the 11 open orders.",
+    "reaction": "Most remaining renewals sign the capped term. A small tail of discount-seekers lapses or delays, and a few late signers return. Open-order customers raise no new protection requests.",
+    "motivation": "A final cap removes the incentive to wait for a better offer, which pushes decisions either way. The open book is fully held (price_protection_share 1.0).",
+    "alternatives": [
+     "Lapsed accounts are approached by Tallgrass, which wins on lead time, and switch for good [ASSUMPTION]."
+    ],
+    "timing": "The quarterly renewal cycle within the period.",
+    "effective_round": 5,
+    "impact_ranges": {
+     "us_renewal_rate_pct": [
+      -0.6,
+      -0.1,
+      0.3
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "instrument_readings.csv 2026-10-16 renewals = 84 (three of 19 asked for a discount and lapsed)",
+     "us_service_renewals_quarterly.csv 2026-Q3 84.2%"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The residual effect is smaller than C4-3, because most discount-seekers already decided in round 4. The basis is the 3-of-19 discount pattern in instrument_readings 2026-10-16."
+    ],
+    "uncertainty": "Low to medium. The effect sits within the engine band of 79.2-88.6.",
+    "interactions": [
+     "The lapsed tail is a target for Tallgrass.",
+     "Renewals stay well below the 90% tripwire, which keeps the renewal-rate assumption weakened."
+    ],
+    "prior_refs": [
+     "R4-5",
+     "C4-3",
+     "R3-2",
+     "C3-2"
+    ]
+   },
+   {
+    "id": "R5-4",
+    "actor": "sales_org",
+    "category": "internal incentives",
+    "objective": "Protect the US-weighted bonus and keep the US expansion path open.",
+    "trigger": "The 8% question, the commission base and the SEA weighting draft are all settled in the FY2028 plan cycle. The funding gate stays closed.",
+    "reaction": "The sales director argues in the FY2028 review for keeping the 60% US weighting and the North America accelerator. He accepts SEA weighting only as a minor line. Sellers stay US-first through the period.",
+    "motivation": "The 2027 plan pays for US bookings and the US entry bonus [FACT: incentive_plan_2027.csv]. Nothing changes before the fiscal-year start.",
+    "alternatives": [
+     "The leadership team adopts meaningful SEA weighting, which reduces the drift only from FY2028, mostly beyond this horizon."
+    ],
+    "timing": "December review, with any effect after the FY2028 start.",
+    "effective_round": 5,
+    "impact_ranges": {},
+    "affected_variables": [
+     "sea_share_gain_pts"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No new shift is added. The existing US-first drift is already carried by C2-5 and earlier rounds, and any plan change lands after round 5."
+    ],
+    "uncertainty": "Medium. The outcome of the FY2028 plan is not simulated here.",
+    "interactions": [
+     "It aligns with Harbor Ridge in the FY2028 commission debate.",
+     "It is blocked on the gate by the COO's trained-only sign-off (R5-2)."
+    ],
+    "prior_refs": [
+     "R4-4",
+     "C2-5"
+    ]
+   }
+  ],
+  "limitations": [
+   "This is the final round. FY2028 plan outcomes (8%, the commission base, SEA weighting) fall outside the horizon and are not quantified.",
+   "Harbor Ridge's rebate-driven quoting is deliberately not re-shifted, because pending C4-1 already includes it.",
+   "No competitor quotes or duty positions are in the data. Tallgrass, Cobalt Creek and Northgate effects are treated as already embedded in earlier consequences.",
+   "Ranges are judgments, not calibrated probabilities."
+  ]
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.147,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "assessment": "The decision-gated package still serves the objective. It prices duty rather than buying volume, and it puts money into Brno capacity, the binding constraint at 376 h/week [SIMULATED]. value_3y is 82.21, below the 82.86 baseline [CALC: -0.65], with ranges overlapping. Its main benefits (renewal +1.5 in round 3, Brno +30 in round 4) are still pending, so 'maintain' is proportionate. Adding shifts now would double count. The response does need fewer moving parts, a measurable gate and a break-even consistent with its own commission stance.",
+  "refined_response": {
+   "action": "Maintain the round-2 package with no new lever shifts.\n(1) Hold the separator surcharge at 5% through round 3. Revisit 8% only at the round-4 review, on the gate metrics.\n(2) Confirm in writing to the 11 open-order customers that list prices are held and no surcharge applies. Keep the surcharge outside Harbor Ridge's commission base for now. Revisit at round 3 if Harbor Ridge's separator quoting drops.\n(3) Have Laine sign the capped multi-year renewal terms before the round-3 renewal cycle.\n(4) Keep the funding gate closed until the round-4 review. Open it only if both hold:\n- Brno reaches at least 400 h/week for US orders.\n- Lost-on-price share on surcharged new separator quotes is no worse than the 30% reference plus a tolerance [ASSUMPTION: +5 to +10 pts, to be set by finance at the start of round 3]. Also track a separator quote-conversion baseline built from the first round-3 quotes [ASSUMPTION].\n(5) Treat local assembly as a costed study only, for decision in round 4.\n(6) Assign one owner for pump-tariff pricing against Tallgrass, so that point (4) of the round-1 action is not orphaned.",
+   "param_shifts": {},
+   "rationale": "Each relevant company lever already carries a pending or applied shift: surcharge 5%, ACT-2 renewal +1.5 in round 3, ACT-2 Brno +30 in round 4, plus the C2-4 bridge. New shifts would double count and blur the round-3 test. The open-book artefact (+0.147 price_protection_share, source ACT-2) is an updater correction, not a company lever, and must land before value_3y is judged against the baseline."
+  },
+  "strengths": [
+   "It aligns spend with the binding constraint. Delivery capacity, not sales coverage, limits US equipment margin while Brno is below 400 h [SIMULATED].",
+   "It avoids double counting and keeps a clean, dated test at round 3 (renewal lands) and round 4 (capacity lands).",
+   "The written open-order confirmation removes a source of protection requests at no extra price."
+  ],
+  "weaknesses": [
+   "The break-even was stated at about 22%, which assumes commission is paid on the surcharge, while the response refuses commission on it. The consistent figure is about 26% of new-separator volume [CALC: 0.05/(0.18×0.77+0.05)=0.05/0.1886]. If duty is also levied on the surcharge, it falls to about 23% [CALC: 0.0425/(0.1386+0.0425); ASSUMPTION: duty valued on transaction price].",
+   "The alternatives cannot yet be compared on the same value_3y basis. Only the current path has engine values: 82.21, range 78.87-84.01 [SIMULATED].\n- The 8% surcharge, local assembly and gate reversal have no engine run.\n- Local assembly capex and lead time are not in the case data.\nThis is stated explicitly rather than deferred again.",
+   "The '27%' tariff-end figure is the engine parameter. The prediction-market reading was 31% [FACT: per verifier]."
+  ],
+  "risks": [
+   "Refusing commission on the surcharge may push Harbor Ridge toward unsurcharged lines. This goes beyond the C2-3 effect already pending [ASSUMPTION].",
+   "Fitter hiring may slip, leaving Brno at 381-386 h in round 3 and below 400 in round 4. That keeps the gate shut and the 11 orders at delivery risk [CALC from C2-4, ACT-2].",
+   "Renewal may stay near 84.5% base (83-86) after round 3, still well below the 90% tripwire [CALC]. That would put sustained pressure on service margin."
+  ],
+  "opportunities": [
+   "Pump tariffs are handled separately but have no owner. A targeted lead-time or service bundle on contested pump deals could blunt Tallgrass's 8-week lead-time advantage without a general price cut [ASSUMPTION].",
+   "The local assembly study gives leadership a structural option if tariffs persist. Using the engine parameter, persistence is 73% [CALC: 100-27]; the market reading implies 69% [CALC: 100-31].",
+   "Spearhead headroom is large: EUR 0.5M spent of EUR 6M [FACT: spearhead_budget.csv]. That headroom could fund the assembly study or the contractor bridge without touching the US sales gate."
+  ],
+  "uncertainties": [
+   "The separator share of US equipment volume is an assumption (20-40%). The break-even only holds on a separator-only basis [ASSUMPTION].",
+   "Cobalt Creek and Northgate pricing and duty positions are unknown. Nothing beyond their role as the benchmark is inferred [ASSUMPTION].",
+   "The engine's open-order margin formula is not visible. The artefact's size (about EUR 0.02-0.03M) is pending the updater's reconciliation."
+  ],
+  "decision_points": [
+   "Start of round 3: finance sets the lost-on-price tolerance and the quote-conversion baseline. Laine signs the capped renewal terms.",
+   "Round 3 review: if Harbor Ridge's separator quoting falls materially, decide whether to commission part of the surcharge. The trade-off is a lower break-even (about 22-26%) against channel effort.",
+   "Round 4 review: decide on the gate (400 h and the lost-on-price test), on 5% vs 8%, and on whether to fund or drop local assembly."
+  ],
+  "signals": [
+   "Brno weekly US hours, hires and training completion against 400 h.",
+   "Lost-on-price share and conversion on surcharged separator quotes, against 30% and the round-3 baseline. Switch to 3% if separator volume loss nears about 23-26%.",
+   "US renewal rate after the capped option is offered. Review the terms if it stays below 85%.",
+   "Tariff-end probability (engine 27%, market 31%) and Harbor Ridge's monthly separator quoting."
+  ],
+  "new_factual_claims": [
+   "No-commission surcharge break-even of about 26% [CALC: 0.05/(0.1386+0.05)], using GEN's 18% margin assumption and the 23% commission.",
+   "Break-even of about 23% if duty applies to the surcharge [CALC: 0.0425/(0.1386+0.0425); ASSUMPTION: duty on transaction price].",
+   "Prediction-market tariff-end reading of 31%, against the engine parameter of 27% (as reported by the verifier).",
+   "Lost-on-price tolerance and quote-conversion baseline to be established in round 3 [ASSUMPTION]."
+  ],
+  "leadership_summary": "Stay the course. The plan targets the real bottleneck, Brno capacity, and prices duty instead of buying volume. Its benefits land in rounds 3-4, so do not add new moves now. Tighten three things. Use a measurable gate: Brno at 400 h and lost-on-price near 30%. Note that the surcharge break-even is about 23-26% of new-separator volume. Name an owner for pump pricing. Judge the result only after the open-order correction. Decide on 8%, the funding gate and local assembly at round 4."
+ }
+}

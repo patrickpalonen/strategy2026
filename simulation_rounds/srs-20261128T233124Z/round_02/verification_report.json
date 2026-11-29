@@ -1,0 +1,216 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-ver-a2",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "cost_usd": 0.2875,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "verdict": "PASS WITH CONDITIONS",
+  "checks": [
+   {
+    "area": "challenge alignment",
+    "ok": true,
+    "note": "The round tests the decision-gated adaptation. Outcomes are tagged [SIMULATED] and treated as rehearsal, not forecast."
+   },
+   {
+    "area": "source integrity",
+    "ok": false,
+    "note": "The updater's 0.62 factor in the open-book artefact calculation has no stated basis. RES calls the engine's 27% a 'market probability', but the market reading was 31%."
+   },
+   {
+    "area": "stakeholder realism and incentives",
+    "ok": true,
+    "note": "Customer, Harbor Ridge, COO, CFO/Laine and sales_org reactions follow stated incentives and data. The separator rivals are correctly kept as unknowns."
+   },
+   {
+    "area": "information availability",
+    "ok": true,
+    "note": "No actor uses information it could not plausibly have. Competitor duty positions stay unknown."
+   },
+   {
+    "area": "calculations",
+    "ok": false,
+    "note": "The break-even maths (22%/31%/26%) and the round-3 projections are arithmetically correct. The artefact estimate (EUR 0.03M) does not reconcile with the engine's +0.46 pt open-order margin, and its factor is unexplained."
+   },
+   {
+    "area": "causality",
+    "ok": true,
+    "note": "Each shift has a trigger and a mechanism, such as the surcharge leading to rival benchmarking and volume loss, and funding leading to the overtime bridge."
+   },
+   {
+    "area": "state-transition consistency",
+    "ok": false,
+    "note": "The accepted world shows open_orders_margin 18.47% and us_margin +0.05, although the action holds list on all 11 orders. This is a known artefact, not a valid state."
+   },
+   {
+    "area": "timing",
+    "ok": true,
+    "note": "ACT-2 delays are correct: renewal lands in round 3 and Brno in round 4. Matured C1 shifts land in round 2, and the fiscal-2028 incentive limit is respected."
+   },
+   {
+    "area": "assumptions and uncertainty",
+    "ok": true,
+    "note": "Separator share of volume, commission on the surcharge and recruitment slippage are tagged as assumptions with ranges."
+   },
+   {
+    "area": "feasibility",
+    "ok": true,
+    "note": "Brno stays below 400 h until round 4. The bridge is attrition-limited and no instant hiring is assumed."
+   },
+   {
+    "area": "double counting",
+    "ok": true,
+    "note": "C2-2 and C2-3 are trimmed for overlap, R2-4 gets no extra shift, and C2-1 absorbs the new protection requests."
+   },
+   {
+    "area": "consistency with earlier rounds",
+    "ok": true,
+    "note": "Pending C1-1, C1-3, C1-4 and C1-6 matured without re-application. Open conditions on Tallgrass, lost-on-price and margin reconciliation are addressed."
+   },
+   {
+    "area": "preservation of accumulated consequences",
+    "ok": true,
+    "note": "Commitments, recent events and pending shifts all carry forward."
+   },
+   {
+    "area": "future actions not treated as realised",
+    "ok": true,
+    "note": "GEN states that the renewal and capacity benefits 'have not landed yet' and does not count them."
+   }
+  ],
+  "findings": [
+   {
+    "agent": "updater",
+    "severity": "major",
+    "issue": "The accepted state leaves 0.147 of the open book exposed to the surcharge, so open_orders_margin (18.47%) and us_margin are overstated, contrary to the 'hold list on 11 orders' action.",
+    "evidence": "C2-1 is capped at 0.4, giving 0.853. The risks note says 'The open-order margin should read about 18.01%'.",
+    "correction": "In round 3, add a traceable shift of +0.147 on price_protection_share (source ACT-2 hold) to bring it to 1.0. Re-report open_orders_margin at about 18% and the corrected us_margin and value_3y.",
+    "uncertainty": "Small euro size (about EUR 0.02-0.03M), but it biases the round-2 value comparison."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "The artefact estimate uses an unexplained 0.62 factor, and its result does not reconcile with the engine's +0.46 pt open-order margin change.",
+    "evidence": "'0.147 × 6.2 × 5% × 0.62 ≈ EUR 0.03M'. GEN repeats it.",
+    "correction": "State the basis of 0.62 or use 0.77 (net of the 23% commission). Reconcile with the engine metric delta.",
+    "uncertainty": "The engine's internal formula is not visible."
+   },
+   {
+    "agent": "updater",
+    "severity": "minor",
+    "issue": "C2-1 is sourced to customer reaction R2-1 and labelled 'Verifier correction', but no such open verifier condition exists in the history. The shift is really the effect of the action's list hold.",
+    "evidence": "C2-1 source 'R2-1', rationale 'Verifier correction'.",
+    "correction": "Re-label the source as ACT-2, or cite the verifier condition it answers.",
+    "uncertainty": "It may stem from an intra-round verifier iteration that is not visible here."
+   },
+   {
+    "agent": "gen",
+    "severity": "major",
+    "issue": "The alternatives are still not compared on the same value_3y basis, and the comparison is again deferred to 'next round'. The open round-1 condition remains unresolved.",
+    "evidence": "'Compare on the same value_3y basis next round'. The local-assembly and gate-reversal alternatives have no quantified basis.",
+    "correction": "Give each alternative the same horizon, starting state and value_3y or break-even metric, or explicitly state that the engine cannot yet evaluate them.",
+    "uncertainty": "Local assembly capex and lead time are not in the case data."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The break-even assumes commission is paid on the surcharge, yet the response refuses to include the surcharge in Harbor Ridge's commission base. It also ignores the possibility of duty on the surcharge.",
+    "evidence": "'(0.05×0.77)/(0.18×0.77+0.05×0.77)' alongside 'refuse to add the surcharge to Harbor Ridge's commission'.",
+    "correction": "Use the roughly 26% no-commission break-even consistent with the proposed stance, and state the duty-on-surcharge assumption.",
+    "uncertainty": "The contract terms on commission base and duty valuation are unknown."
+   },
+   {
+    "agent": "gen",
+    "severity": "minor",
+    "issue": "The gate test uses a 'separator win rate October baseline' that does not exist in the data. Lost-on-price 30% is a loss-reason share, not a win rate.",
+    "evidence": "'separator win rate on surcharged quotes is at least the October baseline'.",
+    "correction": "Define a measurable baseline or tag it as [ASSUMPTION] to be established.",
+    "uncertainty": "No separator win-rate data exists."
+   },
+   {
+    "agent": "res",
+    "severity": "minor",
+    "issue": "RES calls the engine's 27% a market probability, but the prediction market read 31%. RES also assigns a gender to the COO, which the data does not give.",
+    "evidence": "'(27% market probability)'; 'Her R1-4 request'.",
+    "correction": "Call it the engine parameter (27%) and note the 31% market reading. Use neutral wording for the COO.",
+    "uncertainty": "None material."
+   }
+  ],
+  "conditions": [
+   "Updater corrects the open-book artefact in round 3 with a traceable +0.147 price_protection_share shift (source ACT-2) and re-reports open_orders_margin, us_margin and value_3y.",
+   "Updater states the basis of the 0.62 factor or recomputes the artefact at 0.77, reconciling with the engine delta.",
+   "GEN compares the 5% hold, 8% surcharge, local assembly and gate reversal on the same value_3y basis and horizon.",
+   "GEN aligns the break-even with its commission-base stance (about 26% without commission) and defines a measurable win-rate baseline.",
+   "RES/GEN describe 27% as the engine parameter, not the market reading (31%)."
+  ],
+  "standards": [
+   {
+    "id": 1,
+    "ok": true
+   },
+   {
+    "id": 2,
+    "ok": true
+   },
+   {
+    "id": 3,
+    "ok": false
+   },
+   {
+    "id": 4,
+    "ok": true
+   },
+   {
+    "id": 5,
+    "ok": false
+   },
+   {
+    "id": 6,
+    "ok": false
+   },
+   {
+    "id": 7,
+    "ok": true
+   },
+   {
+    "id": 8,
+    "ok": true
+   },
+   {
+    "id": 9,
+    "ok": true
+   },
+   {
+    "id": 10,
+    "ok": true
+   },
+   {
+    "id": 11,
+    "ok": true
+   },
+   {
+    "id": 12,
+    "ok": true
+   },
+   {
+    "id": 13,
+    "ok": false
+   },
+   {
+    "id": 14,
+    "ok": true
+   },
+   {
+    "id": 15,
+    "ok": true
+   }
+  ]
+ }
+}

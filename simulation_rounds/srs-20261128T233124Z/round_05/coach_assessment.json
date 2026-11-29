@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r5-coach-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "high",
+  "max_tokens": 12000,
+  "cost_usd": 0.1245,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 5,
+  "assessment": "The final-round hold advances the objective. value_3y is 81.43 [76.34-84.84] EUR M, the open book is protected at 18.01%, and orders at risk fell to 0.59 EUR M [SIMULATED]. It is proportionate, because reactions in round 5 added no new pressure that needs a lever. Three things remain to fix: the GEN conditions (trace m, apply the rebate to (b), re-anchor the deltas, drop the false 407/408 conflict); renewals sliding further below 84.2%; and the framing that ties the 8% decision to the incentive cycle.",
+  "refined_response": {
+   "action": "Carry the hold beyond the horizon with no lever shifts.\n(1) Keep 5% on new US separator quotes and list held on the 11 open orders. Add a written sunset: drop the surcharge on new quotes if US separator duty ends [ASSUMPTION: trigger owned by finance].\n(2) Funding gate: trained-only Brno US hours ≥400 for 4 consecutive weeks, signed off by the COO, with bridge hours separate. No reserve beyond EUR 0.5M.\n(3) Finance re-anchors the four deltas to 81.43 and applies the contingent rebate (0 to -0.1) to both (a) and (b):\n- (a) 76.19-84.99\n- (b) 75.34-85.74\n- (c) 74.34-84.34\n- (d) 74.49-84.59\nShow m = 18% × 4.774/6.2 ≈ 13.9% as a [CALC] from case data, and label 407→408 as before/after, not a conflict.\n(4) Split the December pack:\n- The commission base and SEA weighting are incentive-plan items, effective at FY2028 start.\n- 8% is a pricing decision, taken on the reason-coded, channel-split lost-on-price log against ≤35%, never on the volume break-even.\n(5) Name an owner for the lapsed-renewal tail, using existing service capacity and no new spend.",
+   "param_shifts": {},
+   "rationale": "This is the last round and every lever already carries an applied shift, so a new shift would double count and could not be played out. The hold has the best downside on one basis (a > b > d > c), but all ranges overlap. Splitting pricing from incentive items stops the 8% call from being held hostage to the commission fight."
+  },
+  "strengths": [
+   "Comparable one-basis option table, with break-evens recomputed and confirmed by the verifier.",
+   "The gate counts trained hours only, which neutralises the sales director's push to count bridge hours.",
+   "The open book stays fully protected, and orders at risk keep falling (0.61→0.59 EUR M) [SIMULATED]."
+  ],
+  "weaknesses": [
+   "Renewals at 83.9% are below the 84.2% reference and the 90% tripwire, and no in-horizon action addresses this.",
+   "[ASSUMPTION] Moving 8% to the FY2028 incentive cycle is a choice, not a constraint. The incentive_plan constraint binds the commission base and weighting, not list surcharges.",
+   "GEN conditions on m traceability and on the (b) rebate adjustment were still open at round end."
+  ],
+  "risks": [
+   "Brno is 8 h/week above the tripwire, with a low case of 351. One attrition event resets the 4-week clock [SIMULATED].",
+   "Harbor Ridge and the sales director are aligned on surcharge-inclusive commission and the US weighting. Refusing without a counter-offer risks a channel pullback [ASSUMPTION].",
+   "Reading the 18-37% volume break-even as a lost-on-price threshold could wrongly trigger 8%."
+  ],
+  "opportunities": [
+   "A pre-agreed tariff-end sunset on the surcharge buys customer goodwill if duties end (27% probability [SIMULATED]).",
+   "The rebate clarification gives Harbor Ridge a growth-linked counter-offer to surcharge-inclusive commission at FY2028.",
+   "SEA weighting in the FY2028 plan could reverse the -0.15 pts drift in a market growing 10.4% [SIMULATED]."
+  ],
+  "uncertainties": [
+   "Lost-on-price is 30% (instrument_readings) vs 40-45% (spearhead_market_comparison). This conflict decides the 8% call and is unresolved.",
+   "m≈13.9%: a ±3 pts change moves the 5% break-even (outside commission, no duty) to about 22.8-31.4% [CALC].",
+   "The updater's 18.18% open-orders high and the C5-1 -5 low are still not fully sourced."
+  ],
+  "decision_points": [
+   "December review: SEA weighting and the commission base for the FY2028 plan.",
+   "8% pricing decision, once the reason-coded log shows lost-on-price on surcharged quotes against ≤35% by channel.",
+   "Funding gate: after 4 consecutive trained-only weeks ≥400 with COO sign-off."
+  ],
+  "signals": [
+   "Weekly trained vs bridge Brno US hours, and fitter attrition.",
+   "Lost-on-price share and quote conversion, split Harbor Ridge vs direct; renewals vs 84.2%/90%.",
+   "Any US separator duty change from 15%, which would trigger the surcharge sunset."
+  ],
+  "new_factual_claims": [
+   "m = 18% net margin × 4.774/6.2 ≈ 13.9% of list [CALC: us_separator_orders_open.csv], as stated by the verifier.",
+   "The incentive_plan_2027.csv fiscal-year constraint covers the commission base and weighting, not separator surcharge pricing [ASSUMPTION, to verify]."
+  ],
+  "leadership_summary": "Hold the course: 5% surcharge on new quotes, open orders protected, and no new sales funding until Brno proves 400 trained hours for four weeks. Value stays around EUR 81.4M, and holding has the safest downside of the options. Fix the open finance-table items. Decide 8% on logged lost-price data, separately from the commission fight with Harbor Ridge. Put an owner on slipping service renewals. Add a tariff-end exit for the surcharge."
+ }
+}

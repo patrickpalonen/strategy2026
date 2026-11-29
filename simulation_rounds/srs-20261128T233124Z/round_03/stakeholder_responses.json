@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r3-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1622,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 3,
+  "action_tested": "Maintain the round-2 package with no new lever shifts: hold the 5% separator surcharge, confirm list in writing on the 11 open orders, keep the surcharge outside Harbor Ridge's commission base, have Laine sign capped multi-year renewals, keep the funding gate closed until round 4, run local assembly as a study only, and name a pump-tariff owner.",
+  "reactions": [
+   {
+    "id": "R3-1",
+    "actor": "harbor_ridge",
+    "category": "channel partner, negotiating behaviour",
+    "objective": "Protect its 23% commission and 3% growth rebate income on US volume, and its growth story after the -27% YoY November [FACT: harbor_ridge_monthly.csv].",
+    "trigger": "Surcharged revenue stays outside its commission base. The action makes that 'revisit at round 3 if Harbor Ridge's separator quoting drops', which gives Harbor Ridge a lever it controls.",
+    "reaction": "It lets separator quoting soften: slower follow-up on surcharged quotes and fewer new separator quotes opened. It then points to the weak quote count to argue at the round-4 review for surcharge-inclusive commission or a capped surcharge. Pump and service effort continues.",
+    "motivation": "[ASSUMPTION] Each surcharged separator sale pays commission on list but costs the same selling effort, so slowing quotes is cheap for Harbor Ridge. Basis: R2-2 lobbying and the explicit revisit trigger.",
+    "alternatives": [
+     "Accept the base and co-invest in separator quoting to protect the volume rebate (less likely while US volume is falling).",
+     "Ask for a one-off rebate top-up instead of a change to the commission base."
+    ],
+    "timing": "Quoting signal visible in Jun-Aug; the volume effect lands as fewer orders in the next period.",
+    "effective_round": 4,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -1.0,
+      -0.3,
+      0.2
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct",
+     "separator quote-conversion baseline"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The mechanism is distinct from C2-3. C2-3 is a round-3 shift in product mix; this is deliberate signalling aimed at the round-4 commission decision. The range is kept small to limit overlap."
+    ],
+    "uncertainty": "Medium-high. A drop in quoting cannot be cleanly separated from genuine price loss to Cobalt Creek and Northgate, so it contaminates the new conversion baseline.",
+    "interactions": [
+     "It distorts the round-3 quote-conversion baseline that the gate depends on (finance_service, R3-3).",
+     "It amplifies the customer benchmarking against separator rivals (R3-2)."
+    ],
+    "prior_refs": [
+     "R2-2",
+     "C2-3",
+     "ACT-2-sep_surcharge_pct"
+    ]
+   },
+   {
+    "id": "R3-2",
+    "actor": "us_customers",
+    "category": "customers, pricing and renewal",
+    "objective": "Lock in prices on open orders and get service renewals below list.",
+    "trigger": "Written list-hold confirmation on the 11 orders, and the capped multi-year renewal offer arriving in the round-3 cycle.",
+    "reaction": "Open-order customers accept the written hold, so no further protection requests arise. The open book is already covered (0.853 plus the pending +0.147 updater correction), so there is no new protection shift. On renewals, some customers take the capped multi-year term. The three-of-19 discount-seekers and others treat the cap as a floor to negotiate from, and some delay signing past the cycle. New separator buyers keep benchmarking the surcharged quotes against Cobalt Creek and Northgate.",
+    "motivation": "[ASSUMPTION] Buyers who already lapsed over discounts want price, not term length. A cap sets an anchor for bargaining, so it does not end the demand for discounts.",
+    "alternatives": [
+     "If Laine's terms land late (as R2-4 warned), more contracts lapse in the cycle.",
+     "Buyers who fully accept the multi-year terms would realise the high end of ACT-2's +1.5."
+    ],
+    "timing": "Renewal cycle in Jun-Aug 2027.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "us_renewal_rate_pct": [
+      -1.0,
+      -0.3,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "us_renewal_rate_pct"
+    ],
+    "evidence": [
+     "us_service_renewals_quarterly.csv 2026-Q2 94.4%, 2026-Q3 84.2%",
+     "instrument_readings.csv 2026-10-16 renewals 84 (three of 19 asked for a discount and lapsed)",
+     "us_separator_orders_open.csv price_protection_requested (4 yes)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] This is a partial offset to ACT-2's pending +1.5, not a repeat of it. It reflects timing slippage and discount anchoring. Range basis: about 0-2 of roughly 19 contracts per cycle."
+    ],
+    "uncertainty": "Medium. It depends on whether Laine signs before the cycle opens.",
+    "interactions": [
+     "Interacts with finance_service, since the timing of Laine's signature drives the outcome (R3-3).",
+     "The separator volume loss to rivals is already carried in C2-2, so it is not repeated here."
+    ],
+    "prior_refs": [
+     "R2-1",
+     "R2-4",
+     "C1-3",
+     "C2-1",
+     "ACT-2-us_renewal_rate_pct"
+    ]
+   },
+   {
+    "id": "R3-3",
+    "actor": "finance_service",
+    "category": "internal governance",
+    "objective": "CFO: restore the margin lost to the 15% duty. Laine: stop renewal erosion without a discount spiral.",
+    "trigger": "Finance must set the lost-on-price tolerance at the start of round 3, and Laine must sign the capped renewal terms.",
+    "reaction": "The CFO sets a tight tolerance (+5 pts, i.e. 35% against the 30% reference). That keeps the gate hard to open and lays the ground for arguing 8% at round 4. Laine signs, but with a narrow cap. The surcharge stays at 5% as the action directs, so there is no shift on sep_surcharge_pct.",
+    "motivation": "[ASSUMPTION] The CFO owns the failed sub-10% tariff assumption and prefers price recovery to more spend. Basis: R2-4 and the assumptions.csv ownership.",
+    "alternatives": [
+     "A looser +10 pt tolerance if the sales director's lobbying succeeds (R3-4)."
+    ],
+    "timing": "Tolerance set early in Jun; renewal terms signed before the cycle.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "funding gate definition",
+     "us_renewal_rate_pct (via the timing of the signature)"
+    ],
+    "evidence": [
+     "instrument_readings.csv 2026-11-04 lost-on-price 30 (the reference; corrected source per the open condition)",
+     "assumptions.csv us-tariff, renewal-rate",
+     "decisions.csv renew-service-contracts, hold-us-prices"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] The 40-45% from spearhead_market_comparison.csv is the Harbor Ridge pipeline share across all lost deals. It is not the gate reference."
+    ],
+    "uncertainty": "Medium. It is a governance choice, with no parameter shift to avoid double counting.",
+    "interactions": [
+     "The conversion baseline it relies on is contaminated by Harbor Ridge's quoting signal (R3-1).",
+     "It conflicts with the sales director's push for an early or loose gate (R3-4)."
+    ],
+    "prior_refs": [
+     "R2-4",
+     "ACT-2-sep_surcharge_pct"
+    ]
+   },
+   {
+    "id": "R3-4",
+    "actor": "brno_ops",
+    "category": "operations capacity",
+    "objective": "Deliver the open book and show credible capacity without overpromising.",
+    "trigger": "The gate requires at least 400 h/week. Brno is at 376 h/week, with the C2-4 bridge (+5 base) landing this round and recruitment (+30) in round 4.",
+    "reaction": "The COO keeps the bridge running but refuses to count contractor or overtime hours as sustained capacity. She flags that the new fitters need training before the round-4 +30 is fully productive. [CALC] 376 + 5 = 381 h/week in round 3, still below 400. The base reaches about 411 in round 4 only if recruitment delivers. The sales org lobbies to count bridge hours toward the gate.",
+    "motivation": "[ASSUMPTION] She protects the credibility of the tripwire after decisions.csv still showed 'Armed' despite readings of 368-376.",
+    "alternatives": [
+     "Raise overtime further to hit 400 on paper, at the cost of higher attrition risk."
+    ],
+    "timing": "Ongoing through round 3; decisive in round 4.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "brno_us_hours_weekly (no new shift)",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] No new shift is proposed, because C2-4 and ACT-2 already carry the bridge and the recruitment."
+    ],
+    "uncertainty": "Medium. The ACT-2 low case (0) would leave Brno at about 381 h/week and keep the gate shut.",
+    "interactions": [
+     "The sales director pushes to count bridge hours and to set a loose tolerance. sales_org would carry this pressure but is not modelled with a shift this round.",
+     "It affects the funding-gate decision at round 4."
+    ],
+    "prior_refs": [
+     "R2-3",
+     "R2-5",
+     "C2-4",
+     "ACT-2-brno_us_hours_weekly"
+    ]
+   }
+  ],
+  "limitations": [
+   "tariffs_end_probability_pct = 27% is the engine parameter. The latest market reading is 31% (instrument_readings.csv 2026-11-15). No trade-policy move is modelled.",
+   "Separator rivals Cobalt Creek and Northgate are not actors here. Their effect is carried only through customer benchmarking already in C2-2, so their quotes and duty position are unknown.",
+   "Tallgrass is a pump-only rival and is not linked to the separator surcharge. Point (6), the pump-tariff owner, triggers no new Tallgrass move this round.",
+   "SEA drift continues through the pending C2-5, and no added shift is proposed. Any change to the incentive plan can only pay from fiscal 2028."
+  ]
+ }
+}

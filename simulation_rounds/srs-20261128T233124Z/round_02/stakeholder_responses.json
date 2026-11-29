@@ -1,0 +1,239 @@
+{
+ "meta": {
+  "job_id": "srs-20261128T233124Z-r2-res-a1",
+  "model": "anthropic/claude-opus-5.5",
+  "effort": "medium",
+  "max_tokens": 10000,
+  "cost_usd": 0.1729,
+  "mock": false,
+  "input_compaction": [],
+  "orchestrator_compaction": []
+ },
+ "output": {
+  "simulation_id": "srs-20261128T233124Z",
+  "round": 2,
+  "action_tested": "Adapt, decision-gated: redirect the EUR 0.5M to Brno fitter recruitment with the tripwire fired; dated separator surcharge on new US quotes only, list held on the 11 open orders, pump tariffs handled separately; bounded multi-year renewal option subject to Oskari Laine revisiting 'renew at list'; SEA weighting via the incentive review; no further sales funding unless Brno is at least 400 h/week and surcharged win rates hold.",
+  "reactions": [
+   {
+    "id": "R2-1",
+    "actor": "us_customers",
+    "category": "pricing / order behaviour",
+    "objective": "Minimise landed cost and secure delivery on separator purchases and service contracts.",
+    "trigger": "A dated surcharge on new separator quotes, with list held on the open orders, signals that later orders will cost more.",
+    "reaction": "Open-order customers without protection ask for written confirmation that the held list cannot be surcharged later. Prospective separator buyers either pull quotes forward before the surcharge date or benchmark against the separator rivals Cobalt Creek and Northgate, so some new-quote conversion is lost.",
+    "motivation": "A buyer's best move is to lock in the held price now and use the surcharge as leverage on new quotes. A multi-year renewal option that is not yet approved gives no reason to stop asking for discounts.",
+    "alternatives": [
+     "Accept a 3-5% surcharge with little resistance, because duty affects all EU-sourced separators [ASSUMPTION].",
+     "Delay new separator projects, hoping the tariff ends (27% market probability)."
+    ],
+    "timing": "Protection requests come immediately in Mar-May 2027. Lost new-quote conversion shows when the surcharged quotes close.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "price_protection_share": [
+      0.0,
+      0.09,
+      0.18
+     ],
+     "us_volume_change_pct": [
+      -3.0,
+      -1.0,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "price_protection_share",
+     "us_volume_change_pct",
+     "open_orders_margin_pct"
+    ],
+    "evidence": [
+     "us_separator_orders_open.csv price_protection_requested (4 yes)",
+     "us_pipeline_deals.csv separator rivals Cobalt Creek (8), Northgate (5)",
+     "instrument_readings.csv 2026-11-04 lost-on-price = 30 (October)",
+     "spearhead_market_comparison.csv 40-45% of lost deals on price"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] 0-2 more of the ~7 unprotected orders (about 0.09 of the book each) seek formal protection. Basis: the R1-2 request pattern.",
+     "[ASSUMPTION] Volume loss of -3 to +0.5% from the surcharge, partly offset by pull-forward. Basis: the price-sensitive lost-deal share."
+    ],
+    "uncertainty": "High. There is no data on separator rivals' duty position or pricing, so the surcharge win-rate effect is a judgment.",
+    "interactions": [
+     "Harbor Ridge relays the protection requests (R2-2).",
+     "The volume shift sits on top of pending C1-1 and is not netted into it.",
+     "Price protection is applied in round 2. Only the volume effect lands in round 3."
+    ],
+    "prior_refs": [
+     "C1-2",
+     "C1-1",
+     "C1-3"
+    ]
+   },
+   {
+    "id": "R2-2",
+    "actor": "harbor_ridge",
+    "category": "channel effort",
+    "objective": "Protect its 23% commission and the 3% growth rebate after US volume fell 27% YoY.",
+    "trigger": "Its R1-1 co-marketing ask is effectively refused: the EUR 0.5M goes to Brno and further funding is gated. A separator surcharge also lands on quotes it has to sell.",
+    "reaction": "Harbor Ridge lobbies for a lower or capped surcharge and for surcharged revenue to count toward its commission and rebate base. It tilts sales effort toward unsurcharged lines and toward deals it can close quickly.",
+    "motivation": "With no co-funding and harder separator quotes, its own best move is to spend effort where conversion is easiest rather than co-invest.",
+    "alternatives": [
+     "Co-invest in a US recovery if Brno lead times visibly improve [ASSUMPTION].",
+     "Promote local brands [ASSUMPTION; the data shows no such contract]."
+    ],
+    "timing": "Lobbying starts in Mar-May 2027. The effort shift shows in the next quarter's bookings.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "us_volume_change_pct": [
+      -1.5,
+      -0.5,
+      0.5
+     ]
+    },
+    "affected_variables": [
+     "us_volume_change_pct"
+    ],
+    "evidence": [
+     "harbor_ridge_monthly.csv 2026-11 volume_growth_yoy_pct -27.0",
+     "incentive_plan_2027.csv Distributor rebate",
+     "company_profile.csv Harbor Ridge commercial model"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Effort reallocation costs 0-1.5 pts of volume, with a small upside if quote pull-forward helps it. Basis: distributor incentive logic. The range is kept narrow to avoid double counting with R2-1."
+    ],
+    "uncertainty": "Medium. The data does not say whether the commission base includes a surcharge.",
+    "interactions": [
+     "Amplifies or dampens R2-1.",
+     "Watches R2-3 for delivery credibility."
+    ],
+    "prior_refs": [
+     "R1-1",
+     "C1-1"
+    ]
+   },
+   {
+    "id": "R2-3",
+    "actor": "brno_ops",
+    "category": "capacity",
+    "objective": "Restore US assembly capacity and limit delivery risk on the 11 open orders, which need 8,120 h.",
+    "trigger": "Her R1-4 request is met: the tripwire is fired and the EUR 0.5M is redirected to fitter recruitment.",
+    "reaction": "The COO starts recruitment, which the action already models at +30 h/week in round 4. Because the funding is secured, she also authorises a short overtime or contractor bridge, while warning that new fitters need training.",
+    "motivation": "A funded mandate lets her cut delivery risk without waiting, but attrition risk caps how far overtime can be pushed.",
+    "alternatives": [
+     "Keep overtime flat until the hires arrive (as in C1-5).",
+     "Recruitment slips beyond round 4 because the trained-fitter market is thin [ASSUMPTION]."
+    ],
+    "timing": "The bridge lands next period. Recruitment follows the action's 2-round delay.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "brno_us_hours_weekly": [
+      0.0,
+      5.0,
+      12.0
+     ]
+    },
+    "affected_variables": [
+     "brno_us_hours_weekly",
+     "orders_at_risk"
+    ],
+    "evidence": [
+     "brno_assembly_hours_weekly.csv 2026-11-09..2026-11-23",
+     "decisions.csv brno-assembly tripwire",
+     "us_separator_orders_open.csv assembly_hours_planned"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] +0-12 h/week from bridge overtime or contractors, on top of the existing 12-16 h overtime. Basis: C1-5 attrition limits. This is separate from the recruitment shift, so there is no double count."
+    ],
+    "uncertainty": "Medium. Even the high case leaves Brno at about 388 h, short of 400 until the hires land, so the funding gate stays closed in round 3 [CALC: 376+12].",
+    "interactions": [
+     "Gates further sales funding.",
+     "Supports Harbor Ridge credibility (R2-2)."
+    ],
+    "prior_refs": [
+     "R1-4",
+     "C1-5"
+    ]
+   },
+   {
+    "id": "R2-4",
+    "actor": "finance_service",
+    "category": "governance / pricing",
+    "objective": "CFO: recover duty margin. Service EVP Laine: protect renewal value without open-ended discounting.",
+    "trigger": "The action makes the renewal option subject to Laine formally revisiting 'renew at list', and the 'hold-us-prices' tripwire response is now a surcharge.",
+    "reaction": "The CFO backs the surcharge and pushes it to the mid-to-high end of the range. Laine approves a bounded multi-year option only with tight terms and a cap, which delays the offer to customers into late period.",
+    "motivation": "Both owners' assumptions failed. Approving with tight conditions protects their positions while still acting.",
+    "alternatives": [
+     "Laine refuses and holds list, so the action's renewal uplift does not materialise.",
+     "The CFO accepts the low 3% surcharge to protect win rates."
+    ],
+    "timing": "Approval is likely within Mar-May 2027, with customer offers following.",
+    "effective_round": 3,
+    "impact_ranges": {},
+    "affected_variables": [
+     "us_renewal_rate_pct",
+     "sep_surcharge_pct"
+    ],
+    "evidence": [
+     "assumptions.csv us-tariff, renewal-rate",
+     "decisions.csv renew-service-contracts, hold-us-prices"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] Approval is delayed but granted. No separate shift is given, because the action's +1.5 renewal (delay 1) and its 3-8% surcharge already cover this. Adding more would double count."
+    ],
+    "uncertainty": "Medium. Approval risk mainly affects the timing of the action's own renewal shift.",
+    "interactions": [
+     "Customers (R2-1) keep requesting discounts until the option is concrete.",
+     "Pending C1-3 still lands in round 2."
+    ],
+    "prior_refs": [
+     "C1-3",
+     "R1-2"
+    ]
+   },
+   {
+    "id": "R2-5",
+    "actor": "sales_org",
+    "category": "incentives / effort",
+    "objective": "Maximise pay under the 2027 plan: 60% weight on US bookings and a North America-only accelerator.",
+    "trigger": "The action plans to add SEA weighting via the December review. In Mar-May 2027 the December review has passed, and the plan changes only at a fiscal-year start.",
+    "reaction": "Sellers keep US-first effort for all of 2027, because SEA weighting cannot pay before fiscal 2028. The sales director also lobbies to lift the funding gate early so US bookings keep growing.",
+    "motivation": "Pay still rewards US bookings, and SEA new hires earn no commission for 6 months.",
+    "alternatives": [
+     "Leadership uses non-incentive levers, such as SEA coverage assignments, to partly offset the drift [ASSUMPTION]."
+    ],
+    "timing": "Continuous through 2027.",
+    "effective_round": 3,
+    "impact_ranges": {
+     "sea_share_gain_pts": [
+      -0.1,
+      -0.05,
+      0.0
+     ]
+    },
+    "affected_variables": [
+     "sea_share_gain_pts",
+     "sea_margin"
+    ],
+    "evidence": [
+     "incentive_plan_2027.csv (all rows)"
+    ],
+    "assumptions": [
+     "[ASSUMPTION] A further -0 to -0.1 pts of SEA drift in round 3 beyond C1-6. The range is smaller than C1-6 because no new US sales funding is added."
+    ],
+    "uncertainty": "Medium. The size depends on the SEA rival's moves, which are not modelled here.",
+    "interactions": [
+     "Adds to pending C1-6.",
+     "The SEA rival could exploit the reduced SEA attention."
+    ],
+    "prior_refs": [
+     "R1-5",
+     "C1-6"
+    ]
+   }
+  ],
+  "limitations": [
+   "Correction to an open verifier condition: the 30% lost-on-price reading comes from instrument_readings.csv (2026-11-04, October). The 40-45% figure comes from spearhead_market_comparison.csv.",
+   "Tallgrass is pump-only and gets no surcharge reaction. Separator rivals Cobalt Creek and Northgate are not listed actors, so their effect is folded into R2-1 as an assumption. The data has nothing on their duty position or pricing.",
+   "The 'December review' in the action cannot apply in 2027, so SEA weighting takes effect from fiscal 2028 at the earliest.",
+   "All shifts are judgment ranges [ASSUMPTION/SIMULATED], not calibrated probabilities."
+  ]
+ }
+}

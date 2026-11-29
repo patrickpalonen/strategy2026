@@ -1,0 +1,288 @@
+{
+ "simulation_id": "srs-20261128T233124Z",
+ "company": "vireon",
+ "round": 2,
+ "period": "Mar - May 2027",
+ "assumptions": {},
+ "params": {
+  "low": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.363,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 366.0,
+   "sea_market_growth_pct": 8.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.25
+  },
+  "base": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.45299999999999996,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 376.0,
+   "sea_market_growth_pct": 10.4,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 0.5
+  },
+  "high": {
+   "us_duty_rate_pct": 15.0,
+   "sep_surcharge_pct": 0.0,
+   "price_protection_share": 0.613,
+   "local_assembly_share": 0.0,
+   "us_volume_change_pct": 0.0,
+   "us_renewal_rate_pct": 84.0,
+   "brno_us_hours_weekly": 382.0,
+   "sea_market_growth_pct": 11.0,
+   "sea_share_gain_pts": 0.0,
+   "us_share_gain_pts": 0.0,
+   "tariffs_end_probability_pct": 27.0,
+   "reserve_released_m": 1.0
+  }
+ },
+ "pending": [
+  {
+   "id": "C1-1",
+   "source": "R1-1",
+   "param": "us_volume_change_pct",
+   "shift": [
+    -2.0,
+    1.0,
+    3.0
+   ],
+   "effective_round": 2,
+   "rationale": "Harbor Ridge pushes harder on co-funded deals, but 40-45% of lost deals cite price and the 15% duty is unaddressed. New separator orders also cannot ship before Q2 because of Brno, so RES's base and high are trimmed. This shift also stands in for the sales_org push on US volume, to avoid double counting.",
+   "evidence": "harbor_ridge_monthly.csv 2026-11 -27% YoY; spearhead_market_comparison.csv lost on price 40-45%; R1-4 capacity flag",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  },
+  {
+   "id": "C1-3",
+   "source": "R1-2",
+   "param": "us_renewal_rate_pct",
+   "shift": [
+    -3.0,
+    -1.0,
+    1.0
+   ],
+   "effective_round": 2,
+   "rationale": "Renewals come at the next quarterly cycle. Sellers have no discount authority, so more outreach mainly invites more discount requests. RES's +2 high is trimmed and its base moved slightly negative.",
+   "evidence": "us_service_renewals_quarterly.csv 94.4% to 84.2%; decisions.csv renewal tripwire met",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  },
+  {
+   "id": "C1-4",
+   "source": "R1-3",
+   "param": "us_share_gain_pts",
+   "shift": [
+    -0.1,
+    -0.03,
+    0.0
+   ],
+   "effective_round": 2,
+   "rationale": "Tallgrass defends contested pump deals with 8-week lead times and selective price matching. Part of this blunting is already netted in the Harbor Ridge volume shift, so RES's range is narrowed to avoid double counting.",
+   "evidence": "us_pipeline_deals.csv Tallgrass 52 won, 29 on price; events_log.csv 2026-05-14",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  },
+  {
+   "id": "C1-6",
+   "source": "R1-5",
+   "param": "sea_share_gain_pts",
+   "shift": [
+    -0.2,
+    -0.1,
+    0.0
+   ],
+   "effective_round": 2,
+   "rationale": "The 2027 plan, effective from January, pays for US bookings (60% weight, 1.5x North America accelerator). Extra US funding pulls senior effort away from SEA teams on flat quotas.",
+   "evidence": "incentive_plan_2027.csv all rows; decisions.csv spearhead-southeast-asia",
+   "basis": "ASSUMPTION",
+   "created_round": 1
+  }
+ ],
+ "ledger": [
+  "A1-1",
+  "C1-1",
+  "C1-2",
+  "C1-3",
+  "C1-4",
+  "C1-5",
+  "C1-6"
+ ],
+ "commitments": [
+  {
+   "round": 1,
+   "action": "Planning to increase sales team funding to boost sales to US market amidst tariff changes"
+  }
+ ],
+ "events": [
+  {
+   "id": "A1-1",
+   "round": 1,
+   "source": "ACT-1",
+   "param": "reserve_released_m",
+   "shift": [
+    0.25,
+    0.5,
+    1.0
+   ],
+   "why": "[ASSUMPTION] The action funds US selling but states no amount or source, so a modest reserve release of EUR 0.25-1.0M is assumed in order to register its cost. It does not change Brno capacity, the su"
+  },
+  {
+   "id": "C1-2",
+   "round": 1,
+   "source": "R1-2",
+   "param": "price_protection_share",
+   "shift": [
+    0.0,
+    0.09,
+    0.25
+   ],
+   "why": "Customers read the visible sales push as willingness to concede. Each of the 7 unprotected orders averages about EUR 0.56M, or about 0.09 of the EUR 6.2M book, so 0-3 more requests gives 0-0.27, cappe"
+  },
+  {
+   "id": "C1-5",
+   "round": 1,
+   "source": "R1-4",
+   "param": "brno_us_hours_weekly",
+   "shift": [
+    -10.0,
+    0.0,
+    6.0
+   ],
+   "why": "The COO holds overtime at current levels, and no trained fitters can be hired within the period. The upside is limited to small overtime variation, so RES's +12 high is trimmed, while attrition risk k"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "value_3y",
+   "label": "3-year margin net of spend",
+   "value": 82.65,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 81.89,
+   "high": 82.98,
+   "source": "engine.value: US separators + pumps + service + SEA, minus spend and rebate"
+  },
+  {
+   "key": "annual_margin",
+   "label": "Annual margin (touched businesses)",
+   "value": 27.72,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 27.38,
+   "high": 27.99,
+   "source": "engine.annual"
+  },
+  {
+   "key": "us_margin",
+   "label": "US margin (equipment + service)",
+   "value": 15.38,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 15.32,
+   "high": 15.59,
+   "source": "engine.annual"
+  },
+  {
+   "key": "sea_margin",
+   "label": "SEA margin",
+   "value": 12.33,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 12.06,
+   "high": 12.4,
+   "source": "engine.annual"
+  },
+  {
+   "key": "open_orders_margin_pct",
+   "label": "Margin on the 11 open US orders",
+   "value": 18.01,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "us_separator_orders_open.csv + duty/commission formula"
+  },
+  {
+   "key": "orders_at_risk",
+   "label": "Open US orders at delivery risk (Brno)",
+   "value": 1.03,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 0.95,
+   "high": 1.17,
+   "source": "Brno hours x 18 weeks vs 8,120 planned hours"
+  },
+  {
+   "key": "us_renewal_rate_pct",
+   "label": "US service renewal rate",
+   "value": 84.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_duty_rate_pct",
+   "label": "US duty rate",
+   "value": 15.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "us_volume_change_pct",
+   "label": "US equipment volume change",
+   "value": 0.0,
+   "unit": "%",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param"
+  },
+  {
+   "key": "brno_us_hours_weekly",
+   "label": "Brno hours a week for US orders",
+   "value": 376.0,
+   "unit": "h/week",
+   "kind": "SIMULATED",
+   "low": 366.0,
+   "high": 382.0,
+   "source": "param"
+  },
+  {
+   "key": "sea_share_gain_pts",
+   "label": "SEA share gain",
+   "value": 0.0,
+   "unit": "pts",
+   "kind": "SIMULATED",
+   "low": null,
+   "high": null,
+   "source": "param + spend effect"
+  },
+  {
+   "key": "spend",
+   "label": "Spearhead spend",
+   "value": 0.5,
+   "unit": "EUR M",
+   "kind": "SIMULATED",
+   "low": 0.25,
+   "high": 1.0,
+   "source": "alternative levers"
+  }
+ ]
+}

@@ -10,7 +10,15 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.52: Current
+## 1.53: Current
+- **Patch notes:** records and deliverables of the first `agent-run` (no gates), `srs-20261128T233124Z`, started from the InsightLabs UI: "Planning to increase sales team funding to boost sales to US market amidst tariff changes".
+  - All 5 rounds PASS WITH CONDITIONS; COMP-AGENT done, including the first `opportunities.md`. Cost $5.09.
+  - The run stopped once in round 3 on gen-agent's daily call limit (fixed in 1.50) and resumed without repeating stages.
+  - Headline [SIMULATED]: 3-year value EUR 82.86M → 81.43M. More than half of the loss is SEA margin, from sellers going US-first. Open-order delivery risk fell 1.03 → 0.59 EUR M, and Brno rose 376 → 408 h/week.
+- **Method:** `python -m agents.sim auto`, run by the UI; all six gates are recorded in `decisions.jsonl` as `approved_by: agent-run (standing approval)`.
+- **Review / steps:** every metric's per-round changes reconcile with initial → final; COMP's headline value matches the engine's final world state; no run lock left behind.
+
+## 1.52: 2026-11-29 02:39 +0200 · `137b68b`
 - **Patch notes:** `main` and `b/insight-ui` synced. The branch's UI work (1.48 "Obtaining insight" box, ready screen and completion alerts; 1.49 hidden form hint) joins `main`'s agent changes (1.50 daily call limit 60; 1.51 run lock). The InsightLabs UI now runs with the run lock.
 - **Method:** `git merge --no-ff origin/main` on `b/insight-ui`, then `main` fast-forwarded to it. The only overlapping file was this log: entries ordered newest first, exactly one **Current**. App, agents and tests merged without conflicts.
 - **Review / steps:** offline `pytest` on the merged tree before pushing; no force push.
