@@ -10,7 +10,12 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.58: Current
+## 1.59: Current
+- **Patch notes:** Insight page metrics: the "?" tooltips showed engine method codes such as "param". Each now says what the number means and summarises how it moved: start to end, the biggest round, the likely end range, and that it is simulated, not a forecast. Hour changes show whole hours (+32 h/week).
+- **Method:** `app/streamlit_app.py`: `MEANING` (one line per KPI), `metric_note(x)` built from `quantitative_results.json` (`initial`, `final`, `cumulative_change`, `per_round`), `delta_text` shared by the badge and the tooltip; €M values in tooltips use two decimals.
+- **Review / steps:** Printed the notes for both recorded runs; hovered the tooltip on `srs-20261128T233124Z` in the browser. `pytest`: 114 passed.
+
+## 1.58: 2026-11-29 11:19 +0200 · `4f2bddd`
 - **Patch notes:** Switching report tabs (e.g. Action plan → Opportunities) now fades the new text in line by line, the same as scrolling.
 - **Method:** `app/streamlit_app.py` `REVEAL_JS`: Streamlit reuses the same elements across tabs, so nothing left the screen. The MutationObserver now also watches `aria-selected`; on a tab switch it hides the new panel's blocks instantly and fades the on-screen ones in with the 70 ms stagger, before the browser paints.
 - **Review / steps:** Browser check on `srs-20261128T233124Z`, switching Action plan, Opportunities, Risks and Summary: each switch reveals that tab's own text and everything on screen ends fully visible; no console errors. `pytest`: 114 passed.

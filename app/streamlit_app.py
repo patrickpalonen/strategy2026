@@ -427,6 +427,44 @@ def fmt(value: float, unit: str) -> str:
     return f"{value:,.0f} h/wk" if unit == "h/week" else f"{value:,.4g} {unit}"
 
 
+MEANING = {
+    "annual_margin": "Vireon's yearly margin across all businesses.",
+    "orders_at_risk": "Value of open US orders at risk if Brno can't build them in time. Lower is better.",
+    "us_renewal_rate_pct": "Share of US customers expected to renew their contracts.",
+    "brno_us_hours_weekly": "Brno factory hours a week set aside for US orders.",
+}
+
+
+def delta_text(change: float, unit: str) -> str:
+    if unit == "h/week":
+        return f"{change:+.0f} h/week"
+    suffix = " €M" if unit == "EUR M" else " pts" if unit == "%" else f" {unit}"
+    return f"{change:+.2f}{suffix}"
+
+
+def metric_note(x: dict) -> str:
+    """Tooltip for a KPI: what it means and how it moved, in plain words (no engine method codes)."""
+    unit, rounds = x["unit"], x.get("per_round", [])
+
+    def num(value: float) -> str:  # two decimals for €M, so small moves don't read as "€1.0M to €1.0M"
+        return f"€{value:,.2f}M" if unit == "EUR M" else fmt(value, unit)
+
+    change = x.get("cumulative_change", 0)
+    lines = [MEANING.get(x["key"], "")]
+    if round(change, 2):
+        lines.append(f"Moved from {num(x['initial'])} to {num(x['final'])} over {len(rounds)} rounds "
+                     f"({delta_text(change, unit)}).")
+    else:
+        lines.append(f"Held at {num(x['final'])} through all {len(rounds)} rounds.")
+    big = max(rounds, key=lambda r: abs(r.get("change", 0)), default=None)
+    if big and round(big.get("change", 0), 2) and round(big["change"], 2) != round(change, 2):
+        lines.append(f"Biggest shift: round {big['round']} ({delta_text(big['change'], unit)}).")
+    if rounds and "low" in rounds[-1] and rounds[-1]["low"] != rounds[-1]["high"]:
+        lines.append(f"Likely range at the end: {num(rounds[-1]['low'])} to {num(rounds[-1]['high'])}.")
+    lines.append("Simulated from the agents' moves, not a forecast.")
+    return "\n\n".join(line for line in lines if line)
+
+
 def esc(text: str) -> str:
     return html.escape(text or "")
 
@@ -855,10 +893,9 @@ def insight(sim: str) -> None:
     shown = [metrics[k] for k in KPIS if k in metrics]
     for col, x in zip(st.columns(len(shown) or 1, gap="medium"), shown):
         change = x.get("cumulative_change", 0)
-        unit = " €M" if x["unit"] == "EUR M" else " pts" if x["unit"] == "%" else f" {x['unit']}"
-        col.metric(x["label"], fmt(x["final"], x["unit"]), delta=f"{change:+.2f}{unit}",
+        col.metric(x["label"], fmt(x["final"], x["unit"]), delta=delta_text(change, x["unit"]),
                    delta_color="off" if not round(change, 2) else "inverse" if x["key"] in LOWER_IS_BETTER else "normal",
-                   help=x.get("method", ""))
+                   help=metric_note(x))
 
     space(3)
     docs = [("Summary", "executive_summary"), ("Recommendations", "strategic_recommendations"), ("Action plan", "action_plan"),
