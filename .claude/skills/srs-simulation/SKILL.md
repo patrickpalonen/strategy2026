@@ -43,5 +43,8 @@ The command is the OK to pay for round 1 (at most $2.35, typically about $0.90).
 ### After round 5
 Ask: "Do you approve running COMP-AGENT on the full five-round trajectory?" (at most $0.50). On yes: `approve <sim_id>`, then `compare <sim_id>`. Deliverables land in `outputs/<sim_id>/`; commit them with the records and a version entry.
 
+## "already running in another process"
+Another run (often the UI) is working on that simulation. Don't start a second one. Wait for it, and check `python -m agents.sim status <sim_id>` (`running_in`). Only if that process is gone and the lock wasn't cleared automatically: `python -m agents.sim unlock <sim_id>`.
+
 ## Free rehearsal
 Add `--mock` to `start` or `auto` to run everything locally with mock replies: no keys, no cost.

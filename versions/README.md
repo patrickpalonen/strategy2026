@@ -10,7 +10,24 @@ All version updates and changes will be marked in here with a timestamp for time
 
 ---
 
-## 1.49: Current
+## 1.52: Current
+- **Patch notes:** `main` and `b/insight-ui` synced. The branch's UI work (1.48 "Obtaining insight" box, ready screen and completion alerts; 1.49 hidden form hint) joins `main`'s agent changes (1.50 daily call limit 60; 1.51 run lock). The InsightLabs UI now runs with the run lock.
+- **Method:** `git merge --no-ff origin/main` on `b/insight-ui`, then `main` fast-forwarded to it. The only overlapping file was this log: entries ordered newest first, exactly one **Current**. App, agents and tests merged without conflicts.
+- **Review / steps:** offline `pytest` on the merged tree before pushing; no force push.
+
+## 1.51: 2026-11-29 02:35 +0200 · `fd82038`
+- **Patch notes:** a run lock: only one orchestrator at a time per simulation. During the agent-run `srs-20261128T233124Z`, the UI and a terminal both resumed it. The fixed job ids prevented a double charge and the write-once guard stopped the duplicate, but only after it had started. Now the second run is refused up front.
+  - `agents/sim.py`: `run`, `compare` and `auto` each hold `data/cache/srs-locks/<sim_id>.lock` (gitignored) and release it in `finally`. The lock is re-entrant inside one process (auto → run_round → compare), so clean runs behave exactly as before. A lock whose process is gone, or that is older than 12 hours, is stale and cleared automatically. The process check works on macOS and Windows; on Windows it doesn't use `os.kill`, which would end the process. Also new: `unlock <sim_id>` (refuses a live holder unless `--force`), and `status` shows `running_in`.
+  - Docs: `agents/README.md` and the skill (what to do on "already running").
+- **Method:** atomic create (`O_CREAT | O_EXCL`) with the holder's pid, host and start time.
+- **Review / steps:** offline `pytest`: 113 passed, with 5 new tests: clean single-round and agent-run runs leave no lock; a second run is refused with nothing sent; stale locks (dead process, or too old) are cleared; the lock is released after an interruption and after an error; unlock. The UI uses this only once `b/insight-ui` picks up `main`.
+
+## 1.50: 2026-11-29 01:52 +0200 · `b6ce51d`
+- **Patch notes:** `MAX_CYCLES_PER_DAY` raised from 24 to **60** on all six agents. The agent-run `srs-20261128T233124Z` stopped in round 3 when gen-agent reached 24 calls for the day (13 loop cycles + 11 simulation jobs). The dollar limits are unchanged ($8 a day on gen, ver and coach; $5 on res, updater and comp), so spending stays capped; only the call count was limiting. `agents/README.md` is updated.
+- **Method:** `maritime env set <agent> MAX_CYCLES_PER_DAY=60 --no-secret`, then a redeploy of all six. Only the README and this log change in git. (Numbered 1.50 because 1.48-1.49 are on `b/insight-ui`, not merged yet; on merge they go below this entry.)
+- **Review / steps:** the new value was read back inside each running VM (`agents.common.MAX_CYCLES_PER_DAY`). No paid calls.
+
+## 1.49: 2026-11-29 01:28 +0200 · `ee3e723`
 - **Patch notes:** Hid Streamlit's "Press Enter to submit form" hint that appeared in the strategic-move search bar. Pressing Enter and clicking Get insight both still submit.
 - **Method:** One CSS rule in `app/streamlit_app.py`: `[data-testid="InputInstructions"] {display: none}`. The element stays in the page, so form behaviour is unchanged.
 - **Review / steps:** In the browser, the hint element is present with `display: none`, and pressing Enter in the search bar opened the live confirmation screen (cancelled, no run started). 109 offline tests passed (Get insight via the button).

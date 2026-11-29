@@ -17,11 +17,14 @@ PAID in Maritime mode (see the estimate `start` and `run` print). --mock runs ev
 import argparse
 import datetime as dt
 import json
+import os
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from agents import common as c
@@ -54,6 +57,112 @@ CONSTRAINTS = [
 
 class SimError(RuntimeError):
     pass
+
+
+# ── Run lock: one orchestrator per simulation at a time ───────────────────────────────────────
+# A clean run takes the lock and always releases it (finally), so a normal run never notices it. A second run
+# of the same simulation is refused before it sends anything. A lock left by a crashed or killed run is stale
+# (its process is gone, or it's older than LOCK_STALE_HOURS) and is cleared automatically on the next run.
+LOCK_STALE_HOURS = 12
+_held: dict[str, int] = {}  # sim ids this process holds (re-entrant: auto -> run_round -> compare)
+
+
+def lock_path(sim_id: str) -> Path:
+    return SIM_DIR.parent / "data" / "cache" / "srs-locks" / f"{sim_id}.lock"  # gitignored, never committed
+
+
+def _alive(pid: int) -> bool:
+    if pid == os.getpid():
+        return True
+    if os.name == "nt":  # os.kill(pid, 0) would terminate the process on Windows, so ask the OS instead
+        import ctypes
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+        k.CloseHandle(h)
+        return bool(ok) and code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def lock_holder(sim_id: str) -> dict | None:
+    """The live holder of the lock, or None if there's no lock or it is stale."""
+    p = lock_path(sim_id)
+    try:
+        h = json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError):  # half-written by a run starting this instant, or corrupt
+        return {"pid": None, "note": "unreadable lock"} if time.time() - p.stat().st_mtime < 60 else None
+    try:
+        age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(h["started"])).total_seconds() / 3600
+    except (KeyError, ValueError, TypeError):
+        age_h = LOCK_STALE_HOURS + 1
+    if age_h > LOCK_STALE_HOURS:
+        return None
+    if h.get("host") == socket.gethostname() and not _alive(int(h.get("pid", 0))):
+        return None
+    return h
+
+
+@contextmanager
+def run_lock(sim_id: str):
+    if _held.get(sim_id):
+        _held[sim_id] += 1
+        try:
+            yield
+        finally:
+            _held[sim_id] -= 1
+        return
+    p = lock_path(sim_id)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    me = {"pid": os.getpid(), "host": socket.gethostname(), "started": now(), "command": " ".join(sys.argv[1:])[:200]}
+    for _ in range(2):
+        try:
+            fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            holder = lock_holder(sim_id)
+            if holder:
+                raise SimError(f"{sim_id} is already running in another process (pid {holder.get('pid')}, "
+                               f"since {holder.get('started', '?')}). Nothing was sent. Wait for it to finish; if that "
+                               f"process is gone, run `python -m agents.sim unlock {sim_id}`.")
+            log(f"Clearing a stale run lock on {sim_id} (its process is gone).")
+            p.unlink(missing_ok=True)
+            continue
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(me, f)
+        break
+    else:
+        raise SimError(f"Could not take the run lock for {sim_id}.")
+    _held[sim_id] = 1
+    try:
+        yield
+    finally:
+        _held.pop(sim_id, None)
+        try:
+            h = json.loads(p.read_text(encoding="utf-8"))
+            if h.get("pid") == me["pid"] and h.get("host") == me["host"]:
+                p.unlink(missing_ok=True)
+        except (OSError, ValueError):
+            pass
+
+
+def unlock(sim_id: str, force: bool = False) -> str:
+    holder = lock_holder(sim_id)
+    if holder and not force:
+        raise SimError(f"{sim_id} is held by a live process (pid {holder.get('pid')}); use --force only if you are sure.")
+    lock_path(sim_id).unlink(missing_ok=True)
+    return f"Run lock on {sim_id} cleared."
 
 
 def log(msg: str):
@@ -342,6 +451,12 @@ def _stage(t, cfg, n, stage, action, start_w, saved, provisional, m, attempt=1, 
 
 
 def run_round(sim_id: str, accept_failed: bool = False, transport=None) -> str:
+    sim_path(sim_id)  # validates the id before it is used in a file name
+    with run_lock(sim_id):
+        return _run_round(sim_id, accept_failed, transport)
+
+
+def _run_round(sim_id: str, accept_failed: bool = False, transport=None) -> str:
     d = sim_path(sim_id)
     cfg, m = read(d / "simulation_config.json"), read(d / "manifest.json")
     if not cfg:
@@ -545,6 +660,12 @@ def stop(sim_id: str, note: str = "") -> str:
 
 
 def compare(sim_id: str, transport=None) -> str:
+    sim_path(sim_id)
+    with run_lock(sim_id):
+        return _compare(sim_id, transport)
+
+
+def _compare(sim_id: str, transport=None) -> str:
     d = sim_path(sim_id)
     cfg, m = read(d / "simulation_config.json"), read(d / "manifest.json")
     done = [n for n in range(1, sw.ROUNDS + 1) if (rdir(sim_id, n) / "final_world_state.json").exists()]
@@ -625,6 +746,11 @@ def auto(action_or_id: str, objective: str | None = None, surprise: bool = False
         msg = start(action_or_id, objective, surprise, mock)
         print(msg, flush=True)
         sim_id = re.match(r"Simulation (\S+) initialised", msg).group(1)
+    with run_lock(sim_id):  # held for the whole agent-run; the inner run_round/compare calls re-enter it
+        return _auto_loop(sim_id, max_cost, transport)
+
+
+def _auto_loop(sim_id: str, max_cost: float, transport) -> str:
     by = "agent-run (standing approval)"
     m = read(sim_path(sim_id) / "manifest.json")
     m["approval_mode"] = "agent-run"
@@ -654,7 +780,9 @@ def auto(action_or_id: str, objective: str | None = None, surprise: bool = False
 
 def status(sim_id: str) -> str:
     m = read(sim_path(sim_id) / "manifest.json")
-    return json.dumps({k: m[k] for k in ("simulation_id", "status", "current_round", "rounds", "cost_usd", "next_action")}, indent=1)
+    out = {k: m[k] for k in ("simulation_id", "status", "current_round", "rounds", "cost_usd", "next_action")}
+    out["running_in"] = lock_holder(sim_id)  # None = no run is active
+    return json.dumps(out, indent=1)
 
 
 def main(argv=None):
@@ -679,6 +807,9 @@ def main(argv=None):
     u.add_argument("--surprise", action="store_true")
     u.add_argument("--mock", action="store_true")
     u.add_argument("--max-cost", type=float, default=AUTO_MAX_USD)
+    k = sub.add_parser("unlock", help="clear a run lock left by a process that is gone")
+    k.add_argument("sim_id")
+    k.add_argument("--force", action="store_true")
     for name in ("stop", "compare", "status"):
         x = sub.add_parser(name)
         x.add_argument("sim_id")
@@ -696,6 +827,8 @@ def main(argv=None):
             print(approve(args.sim_id, args.action, args.note, args.assume))
         elif args.cmd == "stop":
             print(stop(args.sim_id, args.note))
+        elif args.cmd == "unlock":
+            print(unlock(args.sim_id, args.force))
         elif args.cmd == "compare":
             print(compare(args.sim_id))
         else:

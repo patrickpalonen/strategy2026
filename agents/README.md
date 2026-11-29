@@ -30,7 +30,7 @@ After a merge, the next generator cycle uses the new prompt.
 
 ## Spending limits (per VM, in its env)
 - `CYCLE_BUDGET_USD` (default 0.25): checked *before* every LLM call against a worst-case estimate.
-- `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24).
+- `DAILY_BUDGET_USD` (default 2) and `MAX_CYCLES_PER_DAY` (default 24; set to **60** on all six VMs, because every simulation stage job counts as one cycle and a full run takes 5-7 each from gen-agent and ver-agent). The counters reset at 00:00 UTC.
 - `AGENT_MAX_TOKENS` (default 1000) caps each reply.
 - `LLM_PRICE_IN_PER_M` / `LLM_PRICE_OUT_PER_M` (defaults 5 / 25): set them to your model's real price. The defaults are deliberately high, so spend is overcounted rather than undercounted. All three VMs use OpenRouter's Opus 5.5 price: 4 / 20.
 - Create a file `/data/STOP` on a VM to halt it: `maritime files write <agent_id> ...` or `maritime exec`.
@@ -122,6 +122,7 @@ Add `--mock` to `start` for a free local run (no keys, no Maritime).
 - **Causal and temporal continuity.** Every change has an id and a source (`ACT-r`, a reaction `Rr-n`, `EVT-r`). Delayed changes wait in `pending` until their round and then apply once; those past round 5 are reported as beyond the horizon. The coach's proposal is never realised in its own round: its lever shifts apply in the next round's transition, after approval.
 - **Bounded correction.** On FAIL, the earliest failing stage and everything downstream are redone once with VER's findings, then re-verified. A second FAIL pauses the simulation for a human (`run --accept-failed` or `stop`).
 - **Gates.** No round starts without an approval event for the previous one; COMP needs five accepted rounds plus an approval. Completed rounds and deliverables are never overwritten.
+- **One run at a time.** Each `run`, `compare` and `auto` holds a lock on its simulation (`data/cache/srs-locks/<sim_id>.lock`, gitignored) and always releases it when it ends, so a clean run never notices it. A second run of the same simulation (for example the UI and a terminal at once) is refused before it sends anything. A lock left by a crashed or killed run is cleared automatically once its process is gone (or after 12 hours); `python -m agents.sim unlock <sim_id>` clears it by hand. `status` shows `running_in`.
 - **Checkpoints.** Each stage output is saved on arrival; `run` resumes at the first missing stage. Job ids are deterministic, so a VM never re-runs (or re-bills) a job it has already finished.
 
 **Communication.** The orchestrator uploads `<job_id>.json` to `/data/srs/jobs` on the stage's VM (`maritime files upload`), sends `srs <job_id>` (`maritime chat`), polls `srs-status <job_id>` (free), and downloads `/data/srs/out/<job_id>.json`. Jobs are self-contained, so the VM needs no case data and no git access. GitHub holds the record (`simulation_rounds/`), not the messages.
